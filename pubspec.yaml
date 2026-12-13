@@ -96,3 +96,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Bundle SQLite3MultipleCiphers so the local database can be encrypted.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
