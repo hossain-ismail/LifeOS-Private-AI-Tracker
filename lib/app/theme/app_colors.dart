@@ -12,6 +12,13 @@ class AppColors {
   static const Color violet = Color(0xFF6D5DF6);
   static const Color danger = Color(0xFFD6455B);
 
+  // Module colours, from the logo. Use these (never the raw colours above)
+  // wherever a module is shown, so Money is always amber, and so on.
+  static const Color money = amber;
+  static const Color time = indigo;
+  static const Color health = danger;
+  static const Color ai = violet;
+
   // Light neutrals
   static const Color lightBackground = Color(0xFFEEF6F0);
   static const Color lightSurface = Color(0xFFFFFFFF);
