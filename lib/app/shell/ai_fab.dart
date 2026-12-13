@@ -9,7 +9,7 @@ class AiFab extends StatelessWidget {
   /// Gradient circle, without the ring around it.
   static const double diameter = 54;
 
-  /// Ring in the page colour. It cuts a clean gap between the button and bar.
+  /// Ring around the circle. It separates the button from the bar.
   static const double ringWidth = 4;
 
   static const double size = diameter + ringWidth * 2;
@@ -21,6 +21,9 @@ class AiFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Same colour as the page behind the bar (the design's 4px ring), so the
+    // button looks cut out of the bar.
+    final ringColor = Theme.of(context).scaffoldBackgroundColor;
     return Semantics(
       button: true,
       label: 'AI assistant',
@@ -30,10 +33,7 @@ class AiFab extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Theme.of(context).scaffoldBackgroundColor,
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: ringColor),
           padding: const EdgeInsets.all(ringWidth),
           child: Container(
             decoration: BoxDecoration(

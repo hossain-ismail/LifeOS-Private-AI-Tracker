@@ -20,17 +20,18 @@ class AppColors {
   static const Color ai = violet;
 
   // Light neutrals
-  static const Color lightBackground = Color(0xFFEEF6F0);
+  static const Color lightBackground = Color(0xFFF6FBF7);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightInk = Color(0xFF0F1B18);
   static const Color lightMuted = Color(0xFF5C6B63);
   static const Color lightBorder = Color(0xFFE7EBE8);
 
-  // Dark neutrals (derived; the design has no dark mode yet)
-  static const Color darkBackground = Color(0xFF0F1B18);
-  static const Color darkSurface = Color(0xFF16241F);
-  static const Color darkInk = Color(0xFFE7EBE8);
+  // Dark neutrals. Background, ink, surface and border are from the design's
+  // dark screen (App lock). Muted and primary are derived.
+  static const Color darkBackground = Color(0xFF0C1210);
+  static const Color darkSurface = Color(0xFF18211D);
+  static const Color darkInk = Color(0xFFEDF3F0);
   static const Color darkMuted = Color(0xFF93A29A);
-  static const Color darkBorder = Color(0xFF26362F);
+  static const Color darkBorder = Color(0xFF26332C);
   static const Color darkPrimary = Color(0xFF5BC088);
 }

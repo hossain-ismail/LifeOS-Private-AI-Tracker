@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
+import 'package:lifeos/app/shell/ai_fab.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
+import 'package:lifeos/app/theme/app_colors.dart';
 import 'package:lifeos/app/shell/placeholder_tab.dart';
 
 void main() {
@@ -54,6 +56,28 @@ void main() {
     expect(button.center.dy, greaterThan(bar.top));
     // And it is centred horizontally.
     expect(button.center.dx, closeTo(bar.center.dx, 0.5));
+  });
+
+  testWidgets('AI button has a ring in the page colour, as in the design', (
+    tester,
+  ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await tester.pumpWidget(const LifeOSApp());
+
+    final ring = tester
+        .widgetList<Container>(
+          find.descendant(
+            of: find.byType(AiFab),
+            matching: find.byType(Container),
+          ),
+        )
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .map((d) => d.color)
+        .whereType<Color>();
+    expect(ring, contains(AppColors.lightBackground));
+    expect(AppColors.lightBackground, const Color(0xFFF6FBF7));
   });
 
   testWidgets('AI button tells the user it is coming', (tester) async {
