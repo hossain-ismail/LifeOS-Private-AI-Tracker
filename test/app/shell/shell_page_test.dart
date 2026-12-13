@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
+import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/ai_fab.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
@@ -15,7 +16,7 @@ void main() {
   );
 
   testWidgets('shows the four tabs and the centre AI button', (tester) async {
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     for (final label in ['Home', 'Money', 'Time', 'Health', 'AI assistant']) {
       expect(tabLabel(label), findsOneWidget, reason: label);
@@ -23,7 +24,7 @@ void main() {
   });
 
   testWidgets('opens on Home and switches tab when tapped', (tester) async {
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     // The Home placeholder is the visible one.
     expect(find.widgetWithText(PlaceholderTab, 'Home'), findsOneWidget);
@@ -36,7 +37,7 @@ void main() {
   });
 
   testWidgets('keeps every tab alive when switching', (tester) async {
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     expect(find.byType(PlaceholderTab, skipOffstage: false), findsNWidgets(4));
     await tester.tap(tabLabel('Health'));
@@ -45,7 +46,7 @@ void main() {
   });
 
   testWidgets('AI button rises above the top line of the bar', (tester) async {
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     final bar = tester.getRect(find.byType(AppBottomBar));
     final button = tester.getRect(tabLabel('AI assistant'));
@@ -63,7 +64,7 @@ void main() {
   ) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     final ring = tester
         .widgetList<Container>(
@@ -81,7 +82,7 @@ void main() {
   });
 
   testWidgets('AI button tells the user it is coming', (tester) async {
-    await tester.pumpWidget(const LifeOSApp());
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     await tester.tap(tabLabel('AI assistant'));
     await tester.pump();

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/app/app.dart';
+import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
 import 'package:lifeos/app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
       addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-      await tester.pumpWidget(const LifeOSApp());
+      await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
       final context = tester.element(find.byType(Scaffold));
       expect(Theme.of(context).brightness, Brightness.light);
@@ -32,7 +33,7 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-      await tester.pumpWidget(const LifeOSApp());
+      await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
       final context = tester.element(find.byType(Scaffold));
       expect(Theme.of(context).brightness, Brightness.dark);
