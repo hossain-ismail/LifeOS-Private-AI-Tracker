@@ -10,8 +10,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // TODO(F03): swap TemporaryDevKeyProvider for the Keystore-backed provider.
-  final executor =
-      await openEncryptedAppDatabase(const TemporaryDevKeyProvider());
+  final executor = await openEncryptedAppDatabase(
+    const TemporaryDevKeyProvider(),
+  );
   Get.put<AppDatabase>(AppDatabase(executor), permanent: true);
 
   runApp(const LifeOSApp());

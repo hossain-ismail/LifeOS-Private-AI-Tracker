@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
+import 'routes/app_pages.dart';
+import 'routes/app_routes.dart';
 import 'theme/app_theme.dart';
 
 class LifeOSApp extends StatelessWidget {
@@ -14,8 +16,8 @@ class LifeOSApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      // Temporary home. Replaced by the bottom navigation shell in step 4.
-      home: const Scaffold(body: Center(child: Text('LifeOS'))),
+      initialRoute: AppRoutes.shell,
+      getPages: AppPages.pages,
     );
   }
 }

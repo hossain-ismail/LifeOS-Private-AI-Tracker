@@ -13,10 +13,7 @@ void main() {
 
     test('dark theme is dark and readable', () {
       expect(AppTheme.dark.colorScheme.brightness, Brightness.dark);
-      expect(
-        AppTheme.dark.scaffoldBackgroundColor,
-        AppColors.darkBackground,
-      );
+      expect(AppTheme.dark.scaffoldBackgroundColor, AppColors.darkBackground);
     });
   });
 
@@ -27,7 +24,7 @@ void main() {
 
       await tester.pumpWidget(const LifeOSApp());
 
-      final context = tester.element(find.text('LifeOS'));
+      final context = tester.element(find.byType(Scaffold));
       expect(Theme.of(context).brightness, Brightness.light);
     });
 
@@ -37,7 +34,7 @@ void main() {
 
       await tester.pumpWidget(const LifeOSApp());
 
-      final context = tester.element(find.text('LifeOS'));
+      final context = tester.element(find.byType(Scaffold));
       expect(Theme.of(context).brightness, Brightness.dark);
     });
   });
