@@ -49,6 +49,9 @@ class AppTheme {
   }) {
     return ThemeData(
       useMaterial3: true,
+      // Bundled fonts (offline-first). Bengali glyphs fall back to Hind Siliguri.
+      fontFamily: 'Inter',
+      fontFamilyFallback: const ['HindSiliguri'],
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffoldBackground,
       dividerColor: scheme.outline,
