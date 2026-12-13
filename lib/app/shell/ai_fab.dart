@@ -30,26 +30,31 @@ class AiFab extends StatelessWidget {
       excludeSemantics: true,
       child: GestureDetector(
         onTap: onPressed,
+        // The glow is on the whole outer circle (ring included), as in the
+        // design, so the ring itself stays clean instead of turning violet.
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: ringColor),
           padding: const EdgeInsets.all(ringWidth),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: ringColor,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.violet.withValues(alpha: 0.38),
+                blurRadius: 24,
+                offset: const Offset(0, 12),
+              ),
+            ],
+          ),
           child: Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [AppColors.violet, AppColors.primary],
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.violet.withValues(alpha: 0.38),
-                  blurRadius: 24,
-                  offset: const Offset(0, 12),
-                ),
-              ],
             ),
             child: const Icon(Icons.auto_awesome, color: Colors.white),
           ),
