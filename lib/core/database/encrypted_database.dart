@@ -37,16 +37,11 @@ Future<QueryExecutor> openEncryptedAppDatabase(
   final key = await keyProvider.readKey();
   return driftDatabase(
     name: name,
-    native: DriftNativeOptions(
-      setup: (db) => applyEncryptionKey(db, key),
-    ),
+    native: DriftNativeOptions(setup: (db) => applyEncryptionKey(db, key)),
   );
 }
 
 /// Opens a database at [file], encrypted. Used by tests.
 QueryExecutor openEncryptedFileDatabase(File file, String hexKey) {
-  return NativeDatabase(
-    file,
-    setup: (db) => applyEncryptionKey(db, hexKey),
-  );
+  return NativeDatabase(file, setup: (db) => applyEncryptionKey(db, hexKey));
 }

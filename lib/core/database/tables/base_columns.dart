@@ -27,8 +27,7 @@ mixin BaseColumns on Table {
   TextColumn get updatedAt =>
       text().clientDefault(nowUtcIso).map(const UtcIsoConverter())();
 
-  TextColumn get deletedAt =>
-      text().map(const UtcIsoConverter()).nullable()();
+  TextColumn get deletedAt => text().map(const UtcIsoConverter()).nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

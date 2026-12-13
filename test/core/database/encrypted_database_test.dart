@@ -33,7 +33,9 @@ void main() {
 
     expect(db.schemaVersion, 1);
 
-    await db.into(db.appSettings).insert(
+    await db
+        .into(db.appSettings)
+        .insert(
           AppSettingsCompanion.insert(
             settingKey: 'language',
             settingValue: 'bn',
@@ -48,15 +50,18 @@ void main() {
     final db = AppDatabase(openEncryptedFileDatabase(file, key));
     addTearDown(db.close);
 
-    await db.into(db.appSettings).insert(
+    await db
+        .into(db.appSettings)
+        .insert(
           AppSettingsCompanion.insert(settingKey: 'a', settingValue: '1'),
         );
     final row = await db.select(db.appSettings).getSingle();
 
     expect(
-      RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-'
-              r'[0-9a-f]{12}$')
-          .hasMatch(row.id),
+      RegExp(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-'
+        r'[0-9a-f]{12}$',
+      ).hasMatch(row.id),
       isTrue,
     );
     expect(row.createdAt.isUtc, isTrue);
@@ -72,7 +77,9 @@ void main() {
   test('file on disk is encrypted: no SQLite header, cannot be opened '
       'without the key or with a wrong key', () async {
     final db = AppDatabase(openEncryptedFileDatabase(file, key));
-    await db.into(db.appSettings).insert(
+    await db
+        .into(db.appSettings)
+        .insert(
           AppSettingsCompanion.insert(
             settingKey: 'secret',
             settingValue: 'private-value',
@@ -92,12 +99,9 @@ void main() {
     plain.dispose();
 
     final wrong = sqlite.sqlite3.open(file.path);
-    expect(
-      () {
-        applyEncryptionKey(wrong, wrongKey);
-      },
-      throwsA(isA<sqlite.SqliteException>()),
-    );
+    expect(() {
+      applyEncryptionKey(wrong, wrongKey);
+    }, throwsA(isA<sqlite.SqliteException>()));
     wrong.dispose();
 
     final reopened = AppDatabase(openEncryptedFileDatabase(file, key));
