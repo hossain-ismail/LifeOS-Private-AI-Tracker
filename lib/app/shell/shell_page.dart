@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'ai_fab.dart';
 import 'app_bottom_bar.dart';
 import 'placeholder_tab.dart';
 import 'shell_controller.dart';
@@ -22,10 +23,11 @@ class ShellPage extends GetView<ShellController> {
             for (final tab in ShellTab.values) PlaceholderTab(tab: tab),
           ],
         ),
+        floatingActionButton: AiFab(onPressed: controller.onAiPressed),
+        floatingActionButtonLocation: const AiFabLocation(),
         bottomNavigationBar: AppBottomBar(
           current: controller.currentTab.value,
           onSelected: controller.select,
-          onAiPressed: controller.onAiPressed,
         ),
       ),
     );

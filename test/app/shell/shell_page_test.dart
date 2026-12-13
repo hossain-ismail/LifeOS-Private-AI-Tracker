@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
+import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/shell/placeholder_tab.dart';
 
 void main() {
@@ -39,6 +40,20 @@ void main() {
     await tester.tap(tabLabel('Health'));
     await tester.pump();
     expect(find.byType(PlaceholderTab, skipOffstage: false), findsNWidgets(4));
+  });
+
+  testWidgets('AI button rises above the top line of the bar', (tester) async {
+    await tester.pumpWidget(const LifeOSApp());
+
+    final bar = tester.getRect(find.byType(AppBottomBar));
+    final button = tester.getRect(tabLabel('AI assistant'));
+
+    // It straddles the bar's top line: part above it, most of it below it.
+    expect(button.top, lessThan(bar.top));
+    expect(button.bottom, greaterThan(bar.top));
+    expect(button.center.dy, greaterThan(bar.top));
+    // And it is centred horizontally.
+    expect(button.center.dx, closeTo(bar.center.dx, 0.5));
   });
 
   testWidgets('AI button tells the user it is coming', (tester) async {

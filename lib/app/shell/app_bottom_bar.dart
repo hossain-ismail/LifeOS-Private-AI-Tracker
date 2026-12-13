@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import 'shell_tab.dart';
 
-/// Home · Money · (AI) · Time · Health, as in the design.
+/// Home · Money · (gap for the AI button) · Time · Health.
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({
     super.key,
     required this.current,
     required this.onSelected,
-    required this.onAiPressed,
   });
 
   final ShellTab current;
   final ValueChanged<ShellTab> onSelected;
-  final VoidCallback onAiPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +30,8 @@ class AppBottomBar extends StatelessWidget {
               children: [
                 _item(context, ShellTab.home),
                 _item(context, ShellTab.money),
-                Expanded(child: _AiButton(onPressed: onAiPressed)),
+                // Space for the AI button, which floats above (see ShellPage).
+                const Expanded(child: SizedBox.shrink()),
                 _item(context, ShellTab.time),
                 _item(context, ShellTab.health),
               ],
@@ -70,39 +68,6 @@ class AppBottomBar extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AiButton extends StatelessWidget {
-  const _AiButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Semantics(
-        button: true,
-        label: 'AI assistant',
-        excludeSemantics: true,
-        child: GestureDetector(
-          onTap: onPressed,
-          child: Container(
-            width: 54,
-            height: 54,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.violet, AppColors.primary],
-              ),
-            ),
-            child: const Icon(Icons.auto_awesome, color: Colors.white),
           ),
         ),
       ),

@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_colors.dart';
+
+/// The round AI button that sits on the top edge of the bottom bar.
+class AiFab extends StatelessWidget {
+  const AiFab({super.key, required this.onPressed});
+
+  /// Gradient circle, without the ring around it.
+  static const double diameter = 54;
+
+  /// Ring in the page colour. It cuts a clean gap between the button and bar.
+  static const double ringWidth = 4;
+
+  static const double size = diameter + ringWidth * 2;
+
+  /// How far the gradient circle rises above the bar's top line.
+  static const double riseAboveBar = 13;
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'AI assistant',
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onPressed,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Theme.of(context).scaffoldBackgroundColor,
+          ),
+          padding: const EdgeInsets.all(ringWidth),
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.violet, AppColors.primary],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.violet.withValues(alpha: 0.38),
+                  blurRadius: 24,
+                  offset: const Offset(0, 12),
+                ),
+              ],
+            ),
+            child: const Icon(Icons.auto_awesome, color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Puts [AiFab] in the middle of the screen, rising above the bottom bar.
+class AiFabLocation extends FloatingActionButtonLocation {
+  const AiFabLocation();
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry geometry) {
+    final x =
+        (geometry.scaffoldSize.width -
+            geometry.floatingActionButtonSize.width) /
+        2;
+    // contentBottom is the top of the bottom bar.
+    final y = geometry.contentBottom - AiFab.riseAboveBar - AiFab.ringWidth;
+    return Offset(x, y);
+  }
+}
