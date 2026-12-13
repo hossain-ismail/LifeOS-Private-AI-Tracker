@@ -10,6 +10,10 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
+  /// Drift opens the file lazily, on the first query. Call this at startup so
+  /// a wrong key or missing encryption fails immediately, not at first use.
+  Future<void> ensureOpen() => doWhenOpened((_) {});
+
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
   int get schemaVersion => 1;

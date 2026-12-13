@@ -13,7 +13,9 @@ Future<void> main() async {
   final executor = await openEncryptedAppDatabase(
     const TemporaryDevKeyProvider(),
   );
-  Get.put<AppDatabase>(AppDatabase(executor), permanent: true);
+  final database = AppDatabase(executor);
+  await database.ensureOpen();
+  Get.put<AppDatabase>(database, permanent: true);
 
   runApp(const LifeOSApp());
 }

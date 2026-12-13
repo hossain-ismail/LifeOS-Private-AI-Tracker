@@ -110,6 +110,25 @@ void main() {
     expect(rows.single.settingValue, 'private-value');
   });
 
+  test('ensureOpen creates the encrypted file straight away', () async {
+    final db = AppDatabase(openEncryptedFileDatabase(file, key));
+    addTearDown(db.close);
+
+    expect(file.existsSync(), isFalse, reason: 'opening is lazy');
+    await db.ensureOpen();
+    expect(file.existsSync(), isTrue);
+  });
+
+  test('ensureOpen fails fast when the key is wrong', () async {
+    final first = AppDatabase(openEncryptedFileDatabase(file, key));
+    await first.ensureOpen();
+    await first.close();
+
+    final wrong = AppDatabase(openEncryptedFileDatabase(file, wrongKey));
+    addTearDown(wrong.close);
+    await expectLater(wrong.ensureOpen(), throwsA(anything));
+  });
+
   test('rejects a key that is not 64 hex characters', () {
     final db = sqlite.sqlite3.openInMemory();
     addTearDown(db.dispose);
