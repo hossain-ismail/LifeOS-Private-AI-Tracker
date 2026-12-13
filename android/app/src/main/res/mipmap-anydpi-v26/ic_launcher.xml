@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <!-- The artwork is larger than Android's safe zone, so draw it at about
+         82% to keep the three module badges inside the circular mask. -->
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_launcher_foreground"
+            android:inset="9%" />
+    </foreground>
+</adaptive-icon>
