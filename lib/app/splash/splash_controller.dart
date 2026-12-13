@@ -10,14 +10,14 @@ enum SplashStatus { loading, error }
 class SplashController extends GetxController {
   SplashController({
     required this.startup,
-    this.minimumDuration = const Duration(milliseconds: 1200),
+    this.minimumDuration = const Duration(milliseconds: 3000),
     void Function()? navigateToNext,
   }) : _navigateToNext =
            navigateToNext ?? (() => Get.offAllNamed(AppRoutes.shell));
 
   final AppStartup startup;
 
-  /// The splash stays at least this long so its animation can finish.
+  /// The splash stays at least this long (3 s; with the app launch it feels like 3 to 4 s).
   final Duration minimumDuration;
 
   final void Function() _navigateToNext;

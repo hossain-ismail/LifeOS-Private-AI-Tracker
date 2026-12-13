@@ -18,7 +18,7 @@ void main() {
 
   /// Plays the splash to the end so no timer is left running.
   Future<void> finish(WidgetTester tester) async {
-    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pump(const Duration(milliseconds: 4000));
     await tester.pumpAndSettle();
   }
 
@@ -43,22 +43,29 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets(
-    'stays on the splash for the minimum time, then opens the shell',
-    (tester) async {
-      useStartup(() async {});
-      await tester.pumpWidget(const LifeOSApp());
+  testWidgets('stays on the splash for 3 seconds, then opens the shell', (
+    tester,
+  ) async {
+    useStartup(() async {});
+    await tester.pumpWidget(const LifeOSApp());
 
-      await tester.pump(const Duration(milliseconds: 1000));
-      expect(find.byType(SplashPage), findsOneWidget);
-      expect(find.byType(ShellPage), findsNothing);
+    // Startup is instant, yet the splash is still showing at 2.9 s. Time
+    // moves in small steps so every frame is drawn, as on a real phone.
+    for (var i = 0; i < 29; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(SplashPage), findsOneWidget);
+    expect(find.byType(ShellPage), findsNothing);
 
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pumpAndSettle();
-      expect(find.byType(ShellPage), findsOneWidget);
-      expect(find.byType(SplashPage), findsNothing);
-    },
-  );
+    // ...and the app is already opening a moment after 3 s.
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(ShellPage), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(ShellPage), findsOneWidget);
+    expect(find.byType(SplashPage), findsNothing);
+  });
 
   testWidgets('a failed startup shows a message and a retry that works', (
     tester,
@@ -78,7 +85,7 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
     expect(find.byType(ShellPage), findsNothing);
     // The first attempt's minimum-time timer must run out before we retry.
-    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(const Duration(milliseconds: 3100));
 
     await tester.tap(find.text('Try again'));
     await finish(tester);
