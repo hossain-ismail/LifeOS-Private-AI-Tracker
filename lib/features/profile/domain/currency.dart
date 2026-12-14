@@ -17,6 +17,10 @@ class Currency {
   /// Money is always stored as a whole number of these small units.
   final int minorUnitDigits;
 
+  /// What to show: "BDT ৳", or just "SAR" when the symbol is the code
+  /// itself (so it never reads "SAR SAR").
+  String get label => symbol == code ? code : '$code $symbol';
+
   @override
   bool operator ==(Object other) => other is Currency && other.code == code;
 

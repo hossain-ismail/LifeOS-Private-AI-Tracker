@@ -34,6 +34,17 @@ void main() {
     expect(Currencies.byCode('usd'), isNull, reason: 'codes are upper case');
   });
 
+  test('the label shows code and symbol, or the code once', () {
+    expect(Currencies.bdt.label, 'BDT ৳');
+    expect(Currencies.byCode('USD')!.label, r'USD $');
+    // These two have no separate symbol, so the code is not repeated.
+    expect(Currencies.byCode('SAR')!.label, 'SAR');
+    expect(Currencies.byCode('AED')!.label, 'AED');
+    for (final c in Currencies.all) {
+      expect(c.label, isNot('${c.code} ${c.code}'));
+    }
+  });
+
   test('currencies are equal when their codes are equal', () {
     expect(Currencies.byCode('BDT'), Currencies.bdt);
     expect(Currencies.bdt == Currencies.byCode('USD'), isFalse);
