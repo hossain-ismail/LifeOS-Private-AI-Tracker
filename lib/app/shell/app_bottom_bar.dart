@@ -2,20 +2,25 @@ import 'package:flutter/material.dart';
 
 import 'shell_tab.dart';
 
-/// Home · Money · (gap for the AI button) · Time · Health.
+/// The tabs, with a gap in the middle for the AI button: Home · Money · (AI) ·
+/// Time · Health when everything is on, fewer tabs when modules are off. The
+/// tabs are split around the AI button: 2 tabs 1+1, 3 tabs 2+1, 4 tabs 2+2.
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({
     super.key,
+    required this.tabs,
     required this.current,
     required this.onSelected,
   });
 
+  final List<ShellTab> tabs;
   final ShellTab current;
   final ValueChanged<ShellTab> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final leftCount = (tabs.length + 1) ~/ 2;
     return Material(
       color: scheme.surface,
       child: DecoratedBox(
@@ -30,12 +35,10 @@ class AppBottomBar extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 70),
             child: Row(
               children: [
-                _item(context, ShellTab.home),
-                _item(context, ShellTab.money),
+                for (final tab in tabs.take(leftCount)) _item(context, tab),
                 // Space for the AI button, which floats above (see ShellPage).
                 const Expanded(child: SizedBox.shrink()),
-                _item(context, ShellTab.time),
-                _item(context, ShellTab.health),
+                for (final tab in tabs.skip(leftCount)) _item(context, tab),
               ],
             ),
           ),

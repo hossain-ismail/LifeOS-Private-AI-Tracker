@@ -1,17 +1,59 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 
+import '../../features/profile/domain/app_module.dart';
+import '../../features/profile/domain/user_profile.dart';
 import '../translations/strings.dart';
 import 'shell_tab.dart';
 
-/// Holds only which tab is open. No business logic lives here.
+/// Which tab is open, and which tabs exist. The tabs follow the modules in the
+/// user's profile. No business logic lives here.
 class ShellController extends GetxController {
+  /// [profile] is the stream of the user's profile (see `WatchUserProfile`).
+  /// Without one, all main modules are shown.
+  ShellController({Stream<UserProfile?>? profile})
+    : _profile = profile,
+      ready = (profile == null).obs;
+
+  final Stream<UserProfile?>? _profile;
+  StreamSubscription<UserProfile?>? _subscription;
+
+  /// False until the first profile arrives, so the bar never flashes four
+  /// tabs and then drops to two.
+  final RxBool ready;
+
+  final RxList<ShellTab> tabs = ShellTab.forModules(AppModule.defaults).obs;
   final Rx<ShellTab> currentTab = ShellTab.home.obs;
 
-  void select(ShellTab tab) => currentTab.value = tab;
+  @override
+  void onInit() {
+    super.onInit();
+    _subscription = _profile?.listen(_onProfile);
+  }
+
+  void _onProfile(UserProfile? profile) {
+    final modules = profile?.modules ?? AppModule.defaults;
+    tabs.assignAll(ShellTab.forModules(modules));
+    // If the open tab was switched off, fall back to Home.
+    if (!tabs.contains(currentTab.value)) currentTab.value = ShellTab.home;
+    ready.value = true;
+  }
+
+  /// Opens [tab]. A tab that is not on the bar is ignored.
+  void select(ShellTab tab) {
+    if (tabs.contains(tab)) currentTab.value = tab;
+  }
 
   /// The AI assistant arrives with F15. Until then the centre button only
   /// tells the user it is coming.
   void onAiPressed() {
     Get.snackbar(Strings.aiAssistant.text, Strings.comingSoon.text);
+  }
+
+  @override
+  void onClose() {
+    _subscription?.cancel();
+    super.onClose();
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/profile/domain/app_module.dart';
 import '../translations/app_string.dart';
 import '../translations/strings.dart';
 
@@ -18,6 +19,15 @@ enum ShellTab {
 
   /// The tab's name, in the language the app is using.
   final AppString title;
+
+  /// The tabs to show for the modules the user switched on: Home always, then
+  /// Money, Time and Health in that order if they are on. Medicines has no tab.
+  static List<ShellTab> forModules(Set<AppModule> modules) => [
+    home,
+    if (modules.contains(AppModule.money)) money,
+    if (modules.contains(AppModule.time)) time,
+    if (modules.contains(AppModule.health)) health,
+  ];
   final IconData icon;
   final IconData selectedIcon;
 }
