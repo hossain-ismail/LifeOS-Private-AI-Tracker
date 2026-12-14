@@ -4,7 +4,10 @@ import '../../features/finance/data/account_dao.dart';
 import '../../features/finance/data/accounts_table.dart';
 import '../../features/finance/data/categories_table.dart';
 import '../../features/finance/data/category_dao.dart';
+import '../../features/finance/data/transaction_dao.dart';
+import '../../features/finance/data/transactions_table.dart';
 import '../../features/finance/domain/account_type.dart';
+import '../../features/finance/domain/transaction_type.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/profile/domain/app_module.dart';
 import '../../features/profile/data/user_profile_dao.dart';
@@ -16,8 +19,15 @@ import 'tables/base_columns.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [AppSettings, UserProfiles, Accounts, Categories],
-  daos: [UserProfileDao, AccountDao, CategoryDao],
+  tables: [
+    AppSettings,
+    UserProfiles,
+    Accounts,
+    Categories,
+    Transactions,
+    TransactionItems,
+  ],
+  daos: [UserProfileDao, AccountDao, CategoryDao, TransactionDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -28,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -42,6 +52,15 @@ class AppDatabase extends _$AppDatabase {
       if (from < 3) {
         await m.createTable(accounts);
         await m.createTable(categories);
+      }
+      // v3 -> v4 (F05): transactions and their items, with their indexes.
+      if (from < 4) {
+        await m.createTable(transactions);
+        await m.createTable(transactionItems);
+        await m.createIndex(transactionsAccountTime);
+        await m.createIndex(transactionsTime);
+        await m.createIndex(transactionsGroup);
+        await m.createIndex(transactionItemsTx);
       }
     },
     beforeOpen: (details) async {

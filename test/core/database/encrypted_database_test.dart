@@ -34,7 +34,7 @@ void main() {
       final db = AppDatabase(openEncryptedFileDatabase(file, key));
       addTearDown(db.close);
 
-      expect(db.schemaVersion, 3);
+      expect(db.schemaVersion, 4);
 
       await db
           .into(db.appSettings)

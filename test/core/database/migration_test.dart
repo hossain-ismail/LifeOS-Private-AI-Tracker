@@ -7,10 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
 import 'package:lifeos/features/finance/domain/account_type.dart';
+import 'package:lifeos/features/finance/domain/transaction_type.dart';
 
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v2.dart' as v2;
+import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../support/test_database_key.dart';
 
 void main() {
@@ -39,7 +41,7 @@ void main() {
 
       // Fails if the upgraded schema differs in any way from the latest
       // snapshot.
-      await verifier.migrateAndValidate(db, 3);
+      await verifier.migrateAndValidate(db, 4);
 
       final settings = await db.select(db.appSettings).get();
       expect(settings, hasLength(1), reason: 'old data must survive');
@@ -73,7 +75,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
 
     expect((await db.select(db.appSettings).get()).single.settingValue, 'bn');
     final profile = (await db.select(db.userProfiles).get()).single;
@@ -117,7 +119,7 @@ void main() {
         );
     expect(await db.select(db.accounts).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 3);
+    expect(version.read<int>('user_version'), 4);
   });
 
   test(
@@ -146,11 +148,93 @@ void main() {
       expect(settings.single.settingValue, 'BDT');
       expect(await db.select(db.userProfiles).get(), isEmpty);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
     },
   );
 
-  test('a fresh install creates the same tables as the v3 snapshot', () async {
+  test('v3 to v4 keeps accounts and categories and adds empty transaction '
+      'tables with their indexes', () async {
+    final schema = await verifier.schemaAt(3);
+    final oldDb = v3.DatabaseAtV3(schema.newConnection());
+    await oldDb.customStatement(
+      'INSERT INTO accounts '
+      '(id, created_at, updated_at, name, type, currency_code, '
+      'opening_balance_minor, archived, sort_order) '
+      "VALUES ('a1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'Cash', 'cash', 'BDT', 150000, 0, 0)",
+    );
+    await oldDb.customStatement(
+      'INSERT INTO categories '
+      '(id, created_at, updated_at, system_key, type, icon, color, archived, '
+      'sort_order) '
+      "VALUES ('c1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'food', 'expense', 'restaurant', 4290508063, 0, 0)",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 4);
+
+    final account = (await db.select(db.accounts).get()).single;
+    expect(account.name, 'Cash');
+    expect(account.openingBalanceMinor, 150000);
+    expect((await db.select(db.categories).get()).single.systemKey, 'food');
+    expect(await db.select(db.transactions).get(), isEmpty);
+    expect(await db.select(db.transactionItems).get(), isEmpty);
+
+    final indexes = await db
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'index' "
+          "AND name LIKE 'transaction%' ORDER BY name",
+        )
+        .get();
+    expect(indexes.map((r) => r.read<String>('name')), [
+      'transaction_items_tx',
+      'transactions_account_time',
+      'transactions_group',
+      'transactions_time',
+    ]);
+  });
+
+  test('an ENCRYPTED v3 file upgrades to v4, keeps its data and accepts a '
+      'transaction', () async {
+    final dir = await Directory.systemTemp.createTemp('lifeos_migration4');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/lifeos.db');
+    final key = randomTestKey();
+
+    final oldDb = v3.DatabaseAtV3(openEncryptedFileDatabase(file, key));
+    await oldDb.customStatement(
+      'INSERT INTO accounts '
+      '(id, created_at, updated_at, name, type, currency_code, '
+      'opening_balance_minor, archived, sort_order) '
+      "VALUES ('a1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'bKash', 'mobile', 'BDT', 842000, 0, 0)",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(openEncryptedFileDatabase(file, key));
+    addTearDown(db.close);
+    await db.ensureOpen();
+
+    expect((await db.select(db.accounts).get()).single.name, 'bKash');
+    await db
+        .into(db.transactions)
+        .insert(
+          TransactionsCompanion.insert(
+            accountId: 'a1',
+            type: TransactionType.income,
+            amountMinor: 5000000,
+            occurredAt: DateTime.utc(2026, 12, 13),
+          ),
+        );
+    expect(await db.select(db.transactions).get(), hasLength(1));
+    final version = await db.customSelect('PRAGMA user_version').getSingle();
+    expect(version.read<int>('user_version'), 4);
+  });
+
+  test('a fresh install creates the same tables as the v4 snapshot', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await db.ensureOpen();
@@ -165,6 +249,8 @@ void main() {
       'accounts',
       'app_settings',
       'categories',
+      'transaction_items',
+      'transactions',
       'user_profile',
     ]);
 
@@ -184,7 +270,7 @@ void main() {
     ]);
   });
 
-  test('the current schema version is 3', () {
-    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 3);
+  test('the current schema version is 4', () {
+    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 4);
   });
 }
