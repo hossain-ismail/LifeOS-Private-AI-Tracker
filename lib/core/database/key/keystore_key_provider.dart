@@ -33,13 +33,11 @@ class KeyStorageException implements Exception {
 /// saved key. The key is never written in the code, in a log or in an error.
 class KeystoreKeyProvider implements DatabaseKeyProvider {
   KeystoreKeyProvider({
-    required SecureKeyStore store,
-    required Future<bool> Function() databaseExists,
+    required this._store,
+    required this._databaseExists,
     Random? random,
     this.keyName = defaultKeyName,
-  }) : _store = store,
-       _databaseExists = databaseExists,
-       _random = random ?? Random.secure();
+  }) : _random = random ?? Random.secure();
 
   final SecureKeyStore _store;
   final Future<bool> Function() _databaseExists;
