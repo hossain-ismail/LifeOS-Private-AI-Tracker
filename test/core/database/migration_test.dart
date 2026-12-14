@@ -6,9 +6,11 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
+import 'package:lifeos/features/finance/domain/account_type.dart';
 
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
+import '../../generated_migrations/schema_v2.dart' as v2;
 import '../../support/test_database_key.dart';
 
 void main() {
@@ -18,7 +20,7 @@ void main() {
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
   test(
-    'v1 to v2 keeps existing data and adds the empty profile table',
+    'v1 to the latest version keeps existing data and adds the new tables',
     () async {
       // A phone that already has the app at schema v1, with a saved setting.
       final schema = await verifier.schemaAt(1);
@@ -35,8 +37,9 @@ void main() {
       final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
 
-      // Fails if the upgraded schema differs in any way from the v2 snapshot.
-      await verifier.migrateAndValidate(db, 2);
+      // Fails if the upgraded schema differs in any way from the latest
+      // snapshot.
+      await verifier.migrateAndValidate(db, 3);
 
       final settings = await db.select(db.appSettings).get();
       expect(settings, hasLength(1), reason: 'old data must survive');
@@ -44,22 +47,55 @@ void main() {
       expect(settings.single.settingValue, 'bn');
 
       expect(await db.select(db.userProfiles).get(), isEmpty);
+      expect(await db.select(db.accounts).get(), isEmpty);
+      expect(await db.select(db.categories).get(), isEmpty);
     },
   );
 
-  test('an ENCRYPTED v1 file upgrades to v2 and keeps its data', () async {
-    // The real phone has an encrypted file, not an in-memory database.
-    final dir = await Directory.systemTemp.createTemp('lifeos_migration');
-    addTearDown(() => dir.delete(recursive: true));
-    final file = File('${dir.path}/lifeos.db');
-    final key = randomTestKey();
-
-    final oldDb = v1.DatabaseAtV1(openEncryptedFileDatabase(file, key));
+  test('v2 to v3 keeps the profile and settings and adds empty finance '
+      'tables', () async {
+    final schema = await verifier.schemaAt(2);
+    final oldDb = v2.DatabaseAtV2(schema.newConnection());
     await oldDb.customStatement(
       'INSERT INTO app_settings '
       '(id, created_at, updated_at, setting_key, setting_value) '
       "VALUES ('s1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
-      "'currency', 'BDT')",
+      "'language', 'bn')",
+    );
+    await oldDb.customStatement(
+      'INSERT INTO user_profile '
+      '(id, created_at, updated_at, name, currency_code, timezone_id, '
+      'language_code, enabled_modules) '
+      "VALUES ('p1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'Rina', 'BDT', 'Asia/Dhaka', 'bn', 'money,health')",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+
+    expect((await db.select(db.appSettings).get()).single.settingValue, 'bn');
+    final profile = (await db.select(db.userProfiles).get()).single;
+    expect(profile.name, 'Rina');
+    expect(profile.currencyCode, 'BDT');
+    expect(await db.select(db.accounts).get(), isEmpty);
+    expect(await db.select(db.categories).get(), isEmpty);
+  });
+
+  test('an ENCRYPTED v2 file upgrades to v3 and keeps its data', () async {
+    final dir = await Directory.systemTemp.createTemp('lifeos_migration3');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/lifeos.db');
+    final key = randomTestKey();
+
+    final oldDb = v2.DatabaseAtV2(openEncryptedFileDatabase(file, key));
+    await oldDb.customStatement(
+      'INSERT INTO user_profile '
+      '(id, created_at, updated_at, name, currency_code, timezone_id, '
+      'language_code, enabled_modules) '
+      "VALUES ('p1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'Rina', 'BDT', 'Asia/Dhaka', 'en', 'money')",
     );
     await oldDb.close();
 
@@ -67,14 +103,54 @@ void main() {
     addTearDown(db.close);
     await db.ensureOpen();
 
-    final settings = await db.select(db.appSettings).get();
-    expect(settings.single.settingValue, 'BDT');
-    expect(await db.select(db.userProfiles).get(), isEmpty);
+    expect((await db.select(db.userProfiles).get()).single.name, 'Rina');
+    expect(await db.select(db.accounts).get(), isEmpty);
+    // The new tables really work in the upgraded file.
+    await db
+        .into(db.accounts)
+        .insert(
+          AccountsCompanion.insert(
+            name: 'Cash',
+            type: AccountType.cash,
+            currencyCode: 'BDT',
+          ),
+        );
+    expect(await db.select(db.accounts).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 2);
+    expect(version.read<int>('user_version'), 3);
   });
 
-  test('a fresh install creates the same tables as the v2 snapshot', () async {
+  test(
+    'an ENCRYPTED v1 file upgrades to the latest and keeps its data',
+    () async {
+      // The real phone has an encrypted file, not an in-memory database.
+      final dir = await Directory.systemTemp.createTemp('lifeos_migration');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/lifeos.db');
+      final key = randomTestKey();
+
+      final oldDb = v1.DatabaseAtV1(openEncryptedFileDatabase(file, key));
+      await oldDb.customStatement(
+        'INSERT INTO app_settings '
+        '(id, created_at, updated_at, setting_key, setting_value) '
+        "VALUES ('s1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+        "'currency', 'BDT')",
+      );
+      await oldDb.close();
+
+      final db = AppDatabase(openEncryptedFileDatabase(file, key));
+      addTearDown(db.close);
+      await db.ensureOpen();
+
+      final settings = await db.select(db.appSettings).get();
+      expect(settings.single.settingValue, 'BDT');
+      expect(await db.select(db.userProfiles).get(), isEmpty);
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 3);
+    },
+  );
+
+  test('a fresh install creates the same tables as the v3 snapshot', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await db.ensureOpen();
@@ -86,7 +162,9 @@ void main() {
         )
         .get();
     expect(tables.map((r) => r.read<String>('name')), [
+      'accounts',
       'app_settings',
+      'categories',
       'user_profile',
     ]);
 
@@ -106,7 +184,7 @@ void main() {
     ]);
   });
 
-  test('the current schema version is 2', () {
-    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 2);
+  test('the current schema version is 3', () {
+    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 3);
   });
 }

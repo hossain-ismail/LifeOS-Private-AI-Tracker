@@ -1,5 +1,10 @@
 import 'package:drift/drift.dart';
 
+import '../../features/finance/data/account_dao.dart';
+import '../../features/finance/data/accounts_table.dart';
+import '../../features/finance/data/categories_table.dart';
+import '../../features/finance/data/category_dao.dart';
+import '../../features/finance/domain/account_type.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/profile/domain/app_module.dart';
 import '../../features/profile/data/user_profile_dao.dart';
@@ -10,7 +15,10 @@ import 'tables/base_columns.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [AppSettings, UserProfiles], daos: [UserProfileDao])
+@DriftDatabase(
+  tables: [AppSettings, UserProfiles, Accounts, Categories],
+  daos: [UserProfileDao, AccountDao, CategoryDao],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
@@ -20,7 +28,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -29,6 +37,11 @@ class AppDatabase extends _$AppDatabase {
       // v1 -> v2 (F02): the user profile. Existing tables are left alone.
       if (from < 2) {
         await m.createTable(userProfiles);
+      }
+      // v2 -> v3 (F04): accounts and categories.
+      if (from < 3) {
+        await m.createTable(accounts);
+        await m.createTable(categories);
       }
     },
     beforeOpen: (details) async {

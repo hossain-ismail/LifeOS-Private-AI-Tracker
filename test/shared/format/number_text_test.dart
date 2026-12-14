@@ -114,7 +114,10 @@ void main() {
     });
 
     test('the biggest amount does not overflow or lose digits', () {
-      expect(NumberText.money(AmountParser.maxMinor, bdt), '৳9,99,99,99,999.99');
+      expect(
+        NumberText.money(AmountParser.maxMinor, bdt),
+        '৳9,99,99,99,999.99',
+      );
     });
   });
 
