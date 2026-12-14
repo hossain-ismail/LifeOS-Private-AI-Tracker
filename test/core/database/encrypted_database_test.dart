@@ -27,24 +27,27 @@ void main() {
     expect(RegExp(r'^[0-9a-f]{64}$').hasMatch(key), isTrue);
   });
 
-  test('database opens, is at schema version 1 and stores a row', () async {
-    final db = AppDatabase(openEncryptedFileDatabase(file, key));
-    addTearDown(db.close);
+  test(
+    'database opens, is at the current schema version and stores a row',
+    () async {
+      final db = AppDatabase(openEncryptedFileDatabase(file, key));
+      addTearDown(db.close);
 
-    expect(db.schemaVersion, 1);
+      expect(db.schemaVersion, 2);
 
-    await db
-        .into(db.appSettings)
-        .insert(
-          AppSettingsCompanion.insert(
-            settingKey: 'language',
-            settingValue: 'bn',
-          ),
-        );
-    final rows = await db.select(db.appSettings).get();
-    expect(rows, hasLength(1));
-    expect(rows.single.settingValue, 'bn');
-  });
+      await db
+          .into(db.appSettings)
+          .insert(
+            AppSettingsCompanion.insert(
+              settingKey: 'language',
+              settingValue: 'bn',
+            ),
+          );
+      final rows = await db.select(db.appSettings).get();
+      expect(rows, hasLength(1));
+      expect(rows.single.settingValue, 'bn');
+    },
+  );
 
   test('base columns: uuid id, UTC timestamps, deletedAt is null', () async {
     final db = AppDatabase(openEncryptedFileDatabase(file, key));
