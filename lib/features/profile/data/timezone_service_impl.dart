@@ -49,4 +49,35 @@ class TimezoneServiceImpl implements TimezoneService {
     if (!isValid(id)) throw ArgumentError.value(id, 'id', 'Unknown time zone');
     return tz.TZDateTime.from(utc, tz.getLocation(id)).timeZoneOffset;
   }
+
+  @override
+  DateTime toWallClock(String id, DateTime utc) {
+    if (!isValid(id)) throw ArgumentError.value(id, 'id', 'Unknown time zone');
+    final local = tz.TZDateTime.from(utc, tz.getLocation(id));
+    return DateTime.utc(
+      local.year,
+      local.month,
+      local.day,
+      local.hour,
+      local.minute,
+      local.second,
+      local.millisecond,
+    );
+  }
+
+  @override
+  DateTime fromWallClock(String id, DateTime wall) {
+    if (!isValid(id)) throw ArgumentError.value(id, 'id', 'Unknown time zone');
+    final local = tz.TZDateTime(
+      tz.getLocation(id),
+      wall.year,
+      wall.month,
+      wall.day,
+      wall.hour,
+      wall.minute,
+      wall.second,
+      wall.millisecond,
+    );
+    return local.toUtc();
+  }
 }

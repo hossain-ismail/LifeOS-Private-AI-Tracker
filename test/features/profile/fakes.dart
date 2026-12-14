@@ -43,4 +43,17 @@ class FakeTimezones implements TimezoneService {
 
   @override
   Duration offsetAt(String id, DateTime utc) => const Duration(hours: 6);
+
+  @override
+  DateTime toWallClock(String id, DateTime utc) =>
+      utc.toUtc().add(const Duration(hours: 6));
+
+  @override
+  DateTime fromWallClock(String id, DateTime wall) => DateTime.utc(
+    wall.year,
+    wall.month,
+    wall.day,
+    wall.hour,
+    wall.minute,
+  ).subtract(const Duration(hours: 6));
 }

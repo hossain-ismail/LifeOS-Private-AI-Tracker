@@ -9,6 +9,16 @@ abstract class TimezoneService {
   /// The zone's offset from UTC at [utc]. Daylight saving is included, so the
   /// answer depends on the date. Throws [ArgumentError] for an unknown id.
   Duration offsetAt(String id, DateTime utc);
+
+  /// The clock on the wall of zone [id] at the moment [utc], as a DateTime
+  /// flagged UTC whose year, month, day, hour... are the zone's. (The flag is
+  /// only a way to keep the device's own zone out of it.)
+  DateTime toWallClock(String id, DateTime utc);
+
+  /// The real moment (UTC) at which the wall of zone [id] shows [wall]'s
+  /// fields. If the wall time does not exist (the hour skipped when clocks go
+  /// forward) the moment right after the gap is returned.
+  DateTime fromWallClock(String id, DateTime wall);
 }
 
 /// The zone new users start with.
