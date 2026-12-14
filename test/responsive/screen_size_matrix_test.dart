@@ -3,6 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 
+import 'package:lifeos/features/profile/domain/app_module.dart';
+import 'package:lifeos/features/profile/domain/user_profile.dart';
+
+import '../features/profile/fakes.dart';
 import '../support/open_screen.dart';
 
 /// Every screen of the app, opened at every phone and tablet size, at normal
@@ -76,6 +80,41 @@ void main() {
               if (screen.value == AppRoutes.splash) await letSplashEnd(tester);
               expect(tester.takeException(), isNull);
             });
+          }
+        }
+      }
+    }
+  });
+
+  group('the shell with fewer tabs, every size', () {
+    final variants = {
+      '3 tabs': {AppModule.money, AppModule.time},
+      '2 tabs': {AppModule.health},
+    };
+    for (final variant in variants.entries) {
+      for (final size in testScreenSizes.entries) {
+        for (final scale in [1.0, 2.0]) {
+          for (final bengali in [false, true]) {
+            testWidgets(
+              'App shell ${variant.key} · ${size.key} · text ×$scale · '
+              '${bengali ? 'বাংলা' : 'English'}',
+              (tester) async {
+                await openScreen(
+                  tester,
+                  AppRoutes.shell,
+                  size: size.value,
+                  textScale: scale,
+                  repository: FakeProfileRepository(
+                    UserProfile.defaults().copyWith(modules: variant.value),
+                  ),
+                  phoneLocale: bengali
+                      ? const Locale('bn', 'BD')
+                      : const Locale('en', 'US'),
+                );
+                await playAndCheck(tester);
+                expect(tester.takeException(), isNull);
+              },
+            );
           }
         }
       }
