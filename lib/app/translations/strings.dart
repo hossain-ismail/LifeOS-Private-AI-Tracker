@@ -473,6 +473,296 @@ abstract class Strings {
     bn: 'পণ্যগুলো দেখুন: প্রতিটির একটি নাম লাগবে, আর পরিমাণের সাথে একক।',
   );
 
+  static const segAll = AppString('segment.all', en: 'All', bn: 'সব');
+  static const segTransfers = AppString(
+    'segment.transfers',
+    en: 'Transfers',
+    bn: 'ট্রান্সফার',
+  );
+  static const segExpenses = AppString(
+    'segment.expenses',
+    en: 'Expenses',
+    bn: 'খরচ',
+  );
+  static const segTransfer = AppString(
+    'segment.transfer',
+    en: 'Transfer',
+    bn: 'ট্রান্সফার',
+  );
+  static const moneyTotalBalance = AppString(
+    'money.totalBalance',
+    en: 'Total balance',
+    bn: 'মোট জমা',
+  );
+  static const moneyIncome = AppString('money.income', en: 'Income', bn: 'আয়');
+  static const moneySpent = AppString('money.spent', en: 'Spent', bn: 'খরচ');
+  static const moneyToday = AppString('money.today', en: 'Today', bn: 'আজ');
+  static const moneyYesterday = AppString(
+    'money.yesterday',
+    en: 'Yesterday',
+    bn: 'গতকাল',
+  );
+  static const moneyEmptyMonth = AppString(
+    'money.empty.month',
+    en: 'No transactions this month. Tap + to add one.',
+    bn: 'এই মাসে কোনো লেনদেন নেই। যোগ করতে + চাপুন।',
+  );
+  static const moneyEmptySearch = AppString(
+    'money.empty.search',
+    en: 'Nothing matches your search.',
+    bn: 'খোঁজার সাথে কিছু মেলেনি।',
+  );
+  static const moneySearchHint = AppString(
+    'money.search.hint',
+    en: 'Search notes, categories, accounts, items',
+    bn: 'নোট, ক্যাটেগরি, অ্যাকাউন্ট, পণ্য খুঁজুন',
+  );
+  static const moneySearchLabel = AppString(
+    'money.search.label',
+    en: 'Search',
+    bn: 'খুঁজুন',
+  );
+  static const moneySearchClose = AppString(
+    'money.search.close',
+    en: 'Close search',
+    bn: 'খোঁজা বন্ধ করুন',
+  );
+  static const moneyPrevMonth = AppString(
+    'money.prevMonth',
+    en: 'Previous month',
+    bn: 'আগের মাস',
+  );
+  static const moneyNextMonth = AppString(
+    'money.nextMonth',
+    en: 'Next month',
+    bn: 'পরের মাস',
+  );
+  static const moneyAddLabel = AppString(
+    'money.add',
+    en: 'Add transaction',
+    bn: 'লেনদেন যোগ করুন',
+  );
+  static const moneyTransferNote = AppString(
+    'money.transfer.note',
+    en: 'Transfer · not an expense',
+    bn: 'ট্রান্সফার · খরচ নয়',
+  );
+  static const txAddExpense = AppString(
+    'tx.add.expense',
+    en: 'Add expense',
+    bn: 'খরচ যোগ করুন',
+  );
+  static const txAddIncome = AppString(
+    'tx.add.income',
+    en: 'Add income',
+    bn: 'আয় যোগ করুন',
+  );
+  static const txAddTransfer = AppString(
+    'tx.add.transfer',
+    en: 'Add transfer',
+    bn: 'ট্রান্সফার যোগ করুন',
+  );
+  static const txEditExpense = AppString(
+    'tx.edit.expense',
+    en: 'Edit expense',
+    bn: 'খরচ সম্পাদনা',
+  );
+  static const txEditIncome = AppString(
+    'tx.edit.income',
+    en: 'Edit income',
+    bn: 'আয় সম্পাদনা',
+  );
+  static const txEditTransfer = AppString(
+    'tx.edit.transfer',
+    en: 'Edit transfer',
+    bn: 'ট্রান্সফার সম্পাদনা',
+  );
+  static const txFieldAmount = AppString(
+    'tx.field.amount',
+    en: 'Amount',
+    bn: 'অঙ্ক',
+  );
+  static const txFieldCategory = AppString(
+    'tx.field.category',
+    en: 'Category',
+    bn: 'ক্যাটেগরি',
+  );
+  static const txFieldAccount = AppString(
+    'tx.field.account',
+    en: 'Account',
+    bn: 'অ্যাকাউন্ট',
+  );
+  static const txFieldFrom = AppString(
+    'tx.field.from',
+    en: 'From',
+    bn: 'যে অ্যাকাউন্ট থেকে',
+  );
+  static const txFieldTo = AppString(
+    'tx.field.to',
+    en: 'To',
+    bn: 'যে অ্যাকাউন্টে',
+  );
+  static const txFieldDate = AppString(
+    'tx.field.date',
+    en: 'Date',
+    bn: 'তারিখ',
+  );
+  static const txFieldNote = AppString('tx.field.note', en: 'Note', bn: 'নোট');
+  static const txHintNote = AppString(
+    'tx.hint.note',
+    en: 'Optional',
+    bn: 'ঐচ্ছিক',
+  );
+  static const txPickAccount = AppString(
+    'tx.pick.account',
+    en: 'Choose an account',
+    bn: 'একটি অ্যাকাউন্ট বেছে নিন',
+  );
+  static const txDelete = AppString(
+    'tx.delete',
+    en: 'Delete',
+    bn: 'মুছে ফেলুন',
+  );
+  static const txDeleteTitle = AppString(
+    'tx.delete.title',
+    en: 'Delete this transaction?',
+    bn: 'এই লেনদেন মুছবেন?',
+  );
+  static const txDeleteBody = AppString(
+    'tx.delete.body',
+    en: 'It will be removed from your lists and totals.',
+    bn: 'এটি আপনার তালিকা ও হিসাব থেকে সরে যাবে।',
+  );
+  static const txDeleteTransferBody = AppString(
+    'tx.delete.transferBody',
+    en: 'Both sides of the transfer will be removed.',
+    bn: 'ট্রান্সফারের দুই দিকই সরে যাবে।',
+  );
+  static const txNoAccounts = AppString(
+    'tx.noAccounts',
+    en: 'Add an account first.',
+    bn: 'আগে একটি অ্যাকাউন্ট যোগ করুন।',
+  );
+  static const txNoCategories = AppString(
+    'tx.noCategories',
+    en: 'No categories to choose from.',
+    bn: 'বেছে নেওয়ার মতো ক্যাটেগরি নেই।',
+  );
+  static const txTodayShort = AppString('tx.todayShort', en: 'Today', bn: 'আজ');
+  static const itemsTitle = AppString('items.title', en: 'Items', bn: 'পণ্য');
+  static const itemsOptional = AppString(
+    'items.optional',
+    en: 'optional · per-product tracking',
+    bn: 'ঐচ্ছিক · পণ্য ধরে হিসাব',
+  );
+  static const itemsAdd = AppString('items.add', en: '+ Add', bn: '+ যোগ');
+  static const itemsAddTitle = AppString(
+    'items.add.title',
+    en: 'Add item',
+    bn: 'পণ্য যোগ করুন',
+  );
+  static const itemsEditTitle = AppString(
+    'items.edit.title',
+    en: 'Edit item',
+    bn: 'পণ্য সম্পাদনা',
+  );
+  static const itemFieldName = AppString(
+    'item.field.name',
+    en: 'Item name',
+    bn: 'পণ্যের নাম',
+  );
+  static const itemHintName = AppString(
+    'item.hint.name',
+    en: 'e.g. Eggs, Rice, Onion',
+    bn: 'যেমন ডিম, চাল, পেঁয়াজ',
+  );
+  static const itemFieldQuantity = AppString(
+    'item.field.quantity',
+    en: 'Quantity',
+    bn: 'পরিমাণ',
+  );
+  static const itemFieldUnit = AppString(
+    'item.field.unit',
+    en: 'Unit',
+    bn: 'একক',
+  );
+  static const itemFieldPrice = AppString(
+    'item.field.price',
+    en: 'Price',
+    bn: 'দাম',
+  );
+  static const itemRemove = AppString(
+    'item.remove',
+    en: 'Remove item',
+    bn: 'পণ্য সরান',
+  );
+  static const itemUnitNone = AppString(
+    'item.unit.none',
+    en: 'No quantity',
+    bn: 'পরিমাণ নেই',
+  );
+  static const itemsDisagree = AppString(
+    'items.disagree',
+    en: 'The items add up to @items, but the total is @total.',
+    bn: 'পণ্যের দাম মিলিয়ে @items, কিন্তু মোট @total।',
+  );
+  static const itemQuantityInvalid = AppString(
+    'item.quantity.invalid',
+    en: 'Enter a quantity like 2 or 1.5.',
+    bn: 'পরিমাণ লিখুন, যেমন ২ বা ১.৫।',
+  );
+  static const unitPcs = AppString('unit.pcs', en: 'pcs', bn: 'টি');
+  static const unitHali = AppString('unit.hali', en: 'hali', bn: 'হালি');
+  static const unitDozen = AppString('unit.dozen', en: 'dozen', bn: 'ডজন');
+  static const unitTray = AppString('unit.tray', en: 'tray', bn: 'ট্রে');
+  static const unitKg = AppString('unit.kg', en: 'kg', bn: 'কেজি');
+  static const unitGram = AppString('unit.gram', en: 'g', bn: 'গ্রাম');
+  static const unitPao = AppString('unit.pao', en: 'pao', bn: 'পোয়া');
+  static const unitLitre = AppString('unit.litre', en: 'litre', bn: 'লিটার');
+  static const unitMl = AppString('unit.ml', en: 'ml', bn: 'মি.লি.');
+  static const unitPacket = AppString(
+    'unit.packet',
+    en: 'packet',
+    bn: 'প্যাকেট',
+  );
+  static const unitOther = AppString('unit.other', en: 'other', bn: 'অন্যান্য');
+  static const month01 = AppString('month.1', en: 'January', bn: 'জানুয়ারি');
+  static const month02 = AppString(
+    'month.2',
+    en: 'February',
+    bn: 'ফেব্রুয়ারি',
+  );
+  static const month03 = AppString('month.3', en: 'March', bn: 'মার্চ');
+  static const month04 = AppString('month.4', en: 'April', bn: 'এপ্রিল');
+  static const month05 = AppString('month.5', en: 'May', bn: 'মে');
+  static const month06 = AppString('month.6', en: 'June', bn: 'জুন');
+  static const month07 = AppString('month.7', en: 'July', bn: 'জুলাই');
+  static const month08 = AppString('month.8', en: 'August', bn: 'আগস্ট');
+  static const month09 = AppString(
+    'month.9',
+    en: 'September',
+    bn: 'সেপ্টেম্বর',
+  );
+  static const month10 = AppString('month.10', en: 'October', bn: 'অক্টোবর');
+  static const month11 = AppString('month.11', en: 'November', bn: 'নভেম্বর');
+  static const month12 = AppString('month.12', en: 'December', bn: 'ডিসেম্বর');
+
+  /// The twelve month names, January first.
+  static const List<AppString> months = [
+    month01,
+    month02,
+    month03,
+    month04,
+    month05,
+    month06,
+    month07,
+    month08,
+    month09,
+    month10,
+    month11,
+    month12,
+  ];
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -814,6 +1104,83 @@ abstract class Strings {
     errFutureDate,
     errNoteTooLong,
     errItemInvalid,
+    segAll,
+    segTransfers,
+    segExpenses,
+    segTransfer,
+    moneyTotalBalance,
+    moneyIncome,
+    moneySpent,
+    moneyToday,
+    moneyYesterday,
+    moneyEmptyMonth,
+    moneyEmptySearch,
+    moneySearchHint,
+    moneySearchLabel,
+    moneySearchClose,
+    moneyPrevMonth,
+    moneyNextMonth,
+    moneyAddLabel,
+    moneyTransferNote,
+    txAddExpense,
+    txAddIncome,
+    txAddTransfer,
+    txEditExpense,
+    txEditIncome,
+    txEditTransfer,
+    txFieldAmount,
+    txFieldCategory,
+    txFieldAccount,
+    txFieldFrom,
+    txFieldTo,
+    txFieldDate,
+    txFieldNote,
+    txHintNote,
+    txPickAccount,
+    txDelete,
+    txDeleteTitle,
+    txDeleteBody,
+    txDeleteTransferBody,
+    txNoAccounts,
+    txNoCategories,
+    txTodayShort,
+    itemsTitle,
+    itemsOptional,
+    itemsAdd,
+    itemsAddTitle,
+    itemsEditTitle,
+    itemFieldName,
+    itemHintName,
+    itemFieldQuantity,
+    itemFieldUnit,
+    itemFieldPrice,
+    itemRemove,
+    itemUnitNone,
+    itemsDisagree,
+    itemQuantityInvalid,
+    unitPcs,
+    unitHali,
+    unitDozen,
+    unitTray,
+    unitKg,
+    unitGram,
+    unitPao,
+    unitLitre,
+    unitMl,
+    unitPacket,
+    unitOther,
+    month01,
+    month02,
+    month03,
+    month04,
+    month05,
+    month06,
+    month07,
+    month08,
+    month09,
+    month10,
+    month11,
+    month12,
     ...currencyNames,
   ];
 }
