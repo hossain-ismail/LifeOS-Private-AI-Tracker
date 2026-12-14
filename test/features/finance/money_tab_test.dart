@@ -3,7 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
+import 'package:lifeos/features/finance/domain/account.dart';
+import 'package:lifeos/features/finance/domain/account_type.dart';
 import 'package:lifeos/features/finance/domain/transaction.dart';
+import 'package:lifeos/features/profile/domain/currency.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/finance/presentation/money_tab.dart';
 import 'package:lifeos/features/finance/presentation/transaction_form_page.dart';
@@ -54,11 +57,41 @@ void main() {
       await openMoney(tester);
       expect(find.text('December 2026'), findsOneWidget);
       expect(find.text('Total balance'), findsOneWidget);
-      // bKash 8,420.00 - 14,430.00 and DBBL 31,000.00 + 51,940.00, in BDT
+      // bKash 8,420.00 - 14,630.00 and DBBL 31,000.00 + 51,940.00, in BDT
       // only (dollars and the archived wallet are not in it).
-      expect(find.text('৳76,930.00'), findsOneWidget);
+      expect(find.text('৳76,730.00'), findsOneWidget);
       expect(find.textContaining('↑ Income ৳50,000.00'), findsOneWidget);
-      expect(find.textContaining('↓ Spent ৳490.00'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳690.00'), findsOneWidget);
+    });
+
+    testWidgets('dollars are never added to taka', (tester) async {
+      await openMoney(tester);
+      // A \$12.00 coffee is in the data, but the taka numbers do not move.
+      expect(find.textContaining('↓ Spent ৳690.00'), findsOneWidget);
+      expect(find.text('৳76,730.00'), findsOneWidget);
+    });
+
+    testWidgets("an archived account's money is not in the total", (
+      tester,
+    ) async {
+      final accounts = FakeAccountRepository([
+        ...FakeAccountRepository.sample().items,
+        Account(
+          id: 'a9',
+          name: 'Closed bank',
+          type: AccountType.bank,
+          currency: Currencies.bdt,
+          openingBalanceMinor: 99900000,
+          archived: true,
+          sortOrder: 9,
+        ),
+      ]);
+      await openMoney(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository.sample(accounts),
+      );
+      expect(find.text('৳76,730.00'), findsOneWidget);
     });
 
     testWidgets('a transfer is in no one\'s spending or income', (
@@ -66,7 +99,7 @@ void main() {
     ) async {
       await openMoney(tester);
       // The 2,000.00 transfer of yesterday is not in "Spent" or "Income".
-      expect(find.textContaining('↓ Spent ৳490.00'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳690.00'), findsOneWidget);
       expect(find.textContaining('↑ Income ৳50,000.00'), findsOneWidget);
     });
 
@@ -74,7 +107,7 @@ void main() {
       await openMoney(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('ডিসেম্বর ২০২৬'), findsOneWidget);
       expect(find.text('মোট জমা'), findsOneWidget);
-      expect(find.text('৳৭৬,৯৩০.০০'), findsOneWidget);
+      expect(find.text('৳৭৬,৭৩০.০০'), findsOneWidget);
     });
   });
 
@@ -85,12 +118,55 @@ void main() {
       expect(find.text('Yesterday'), findsOneWidget);
 
       expect(find.text('Lunch'), findsOneWidget);
-      expect(find.text('Food · bKash'), findsOneWidget);
+      expect(find.text('Food · bKash'), findsNWidgets(2)); // lunch and snack
       expect(find.text('−৳250.00'), findsOneWidget);
       expect(find.text('Bus fare'), findsOneWidget);
       expect(find.text('−৳60.00'), findsOneWidget);
       expect(find.text('Salary'), findsOneWidget);
       expect(find.text('+৳50,000.00'), findsOneWidget);
+    });
+
+    testWidgets('a purchase after midnight in the user\'s zone is under Today, '
+        'though UTC says yesterday', (tester) async {
+      await openMoney(tester);
+      final today = tester.getRect(find.text('Today'));
+      final yesterday = tester.getRect(find.text('Yesterday'));
+      final snack = tester.getRect(find.text('Late snack'));
+      expect(snack.top, greaterThan(today.top));
+      expect(snack.top, lessThan(yesterday.top), reason: 'above Yesterday');
+    });
+
+    testWidgets('a note that repeats its category does not repeat it again', (
+      tester,
+    ) async {
+      await openMoney(tester);
+      // The salary line has the note "Salary" in category Salary: its second
+      // line is just the account.
+      expect(find.text('DBBL'), findsOneWidget);
+      expect(find.text('Salary · DBBL'), findsNothing);
+    });
+
+    testWidgets(
+      "a purchase after midnight in the user's zone is under Today, though "
+      'UTC says yesterday',
+      (tester) async {
+        await openMoney(tester);
+        final today = tester.getRect(find.text('Today'));
+        final yesterday = tester.getRect(find.text('Yesterday'));
+        final snack = tester.getRect(find.text('Late snack'));
+        expect(snack.top, greaterThan(today.top));
+        expect(snack.top, lessThan(yesterday.top), reason: 'above Yesterday');
+      },
+    );
+
+    testWidgets('a note that repeats its category does not repeat it again', (
+      tester,
+    ) async {
+      await openMoney(tester);
+      // The salary line has the note "Salary" in category Salary: its second
+      // line is just the account.
+      expect(find.text('DBBL'), findsOneWidget);
+      expect(find.text('Salary · DBBL'), findsNothing);
     });
 
     testWidgets('shows the products of an expense', (tester) async {

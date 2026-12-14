@@ -332,6 +332,27 @@ class FakeTransactionRepository implements TransactionRepository {
         DateTime.utc(2026, 11, 5, 8),
         note: 'Rent',
       ),
+      // 20:00 UTC on the 12th is already 02:00 on the 13th in Dhaka: for the
+      // user it is today, though UTC still says yesterday.
+      t(
+        't8',
+        TransactionType.expense,
+        'a1',
+        'c-food',
+        20000,
+        DateTime.utc(2026, 12, 12, 20),
+        note: 'Late snack',
+      ),
+      // A second currency in the same month: dollars are never added to taka.
+      t(
+        't9',
+        TransactionType.expense,
+        'a3',
+        'c-food',
+        1200,
+        today.subtract(const Duration(hours: 3)),
+        note: 'Coffee',
+      ),
     ]);
   }
 

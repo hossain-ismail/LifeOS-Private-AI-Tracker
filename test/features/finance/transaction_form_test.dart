@@ -220,6 +220,7 @@ void main() {
 
     testWidgets('an over-long note', (tester) async {
       await openForm(tester);
+      final before = txs.items.length;
       await tester.enterText(amountBox(), '10');
       await tester.enterText(find.byType(TextField).last, 'n' * 201);
       await tapSave(tester);
@@ -227,7 +228,7 @@ void main() {
         find.text('Use at most 200 characters in the note.'),
         findsOneWidget,
       );
-      expect(txs.items.length, 7, reason: 'nothing was added');
+      expect(txs.items.length, before, reason: 'nothing was added');
     });
 
     testWidgets('the message goes away when the amount is typed again', (
@@ -410,6 +411,19 @@ void main() {
       expect(find.text('Duck eggs'), findsNothing);
     });
 
+    testWidgets('switching to income and back clears the products', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await addEggs(tester);
+      expect(find.text('Eggs'), findsOneWidget);
+      await tester.tap(find.text('Income').last);
+      await settle(tester);
+      await tester.tap(find.text('Expense').last);
+      await settle(tester);
+      expect(find.text('Eggs'), findsNothing);
+    });
+
     testWidgets('a product with only a name is fine', (tester) async {
       await openForm(tester);
       await tester.enterText(amountBox(), '100');
@@ -450,6 +464,39 @@ void main() {
       expect(after.amountMinor, 30000);
       expect(after.occurredAt, before);
       expect(find.text('−৳300.00'), findsOneWidget);
+    });
+
+    testWidgets('changing only the note keeps the time of day', (tester) async {
+      await openLine(tester, 'Bus fare');
+      final before = txs.items.firstWhere((t) => t.id == 't2').occurredAt;
+      expect(before, isNot(testNow), reason: 'not the current moment');
+      await tester.enterText(find.byType(TextField).last, 'Bus fare to work');
+      await tapSave(tester);
+      expect(txs.items.firstWhere((t) => t.id == 't2').occurredAt, before);
+    });
+
+    testWidgets('moving to another day sets noon on that day', (tester) async {
+      await openLine(tester, 'Bus fare');
+      await tester.scrollUntilVisible(
+        find.text('Today, 13 December'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Today, 13 December'));
+      await settle(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(DatePickerDialog),
+          matching: find.text('11'),
+        ),
+      );
+      await tester.tap(find.text('OK'));
+      await settle(tester);
+      await tapSave(tester);
+      expect(
+        txs.items.firstWhere((t) => t.id == 't2').occurredAt,
+        DateTime.utc(2026, 12, 11, 6),
+      );
     });
 
     testWidgets('an expense can become an income', (tester) async {
