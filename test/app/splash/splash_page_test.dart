@@ -5,15 +5,22 @@ import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/shell/shell_page.dart';
 import 'package:lifeos/app/splash/splash_page.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
+import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
+import 'package:lifeos/features/profile/domain/user_profile.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
 
+import '../../features/profile/fakes.dart';
 import 'fake_startup.dart';
 
 void main() {
   tearDown(Get.reset);
 
-  void useStartup(Future<void> Function() work) {
+  /// A returning user by default, so the splash ends in the app.
+  void useStartup(Future<void> Function() work, {UserProfile? profile}) {
     Get.put<AppStartup>(FakeStartup(work));
+    Get.put<GetUserProfile>(
+      GetUserProfile(FakeProfileRepository(profile ?? UserProfile.defaults())),
+    );
   }
 
   /// Plays the splash to the end so no timer is left running.
