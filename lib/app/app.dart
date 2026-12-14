@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
 import 'theme/app_theme.dart';
+import 'translations/app_translations.dart';
 
 class LifeOSApp extends StatelessWidget {
   const LifeOSApp({super.key, this.initialRoute = AppRoutes.splash});
@@ -19,6 +20,11 @@ class LifeOSApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
+      // Text: the phone's language if we have it (Bengali or English), else
+      // English. A saved profile language replaces this later (F02).
+      translations: AppTranslations(),
+      locale: AppTranslations.deviceLocale(),
+      fallbackLocale: AppTranslations.fallback,
       initialRoute: initialRoute,
       getPages: AppPages.pages,
     );
