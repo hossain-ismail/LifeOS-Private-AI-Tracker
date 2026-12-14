@@ -114,6 +114,7 @@ AppString financeErrorText(FinanceError error) => switch (error) {
   FinanceError.futureDate => Strings.errFutureDate,
   FinanceError.noteTooLong => Strings.errNoteTooLong,
   FinanceError.itemInvalid => Strings.errItemInvalid,
+  FinanceError.budgetExists => Strings.errBudgetExists,
 };
 
 String financeErrorMessage(FinanceError error) => switch (error) {

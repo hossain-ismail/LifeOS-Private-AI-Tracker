@@ -408,6 +408,7 @@ class TransactionFormController extends GetxController {
       case FinanceError.nameTooLong:
       case FinanceError.nameTaken:
       case FinanceError.notFound:
+      case FinanceError.budgetExists:
         saveFailed.value = true;
     }
   }

@@ -467,6 +467,11 @@ abstract class Strings {
     en: 'Use at most @max characters in the note.',
     bn: 'নোটে সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
   );
+  static const errBudgetExists = AppString(
+    'error.budgetExists',
+    en: 'You already have a budget for this.',
+    bn: 'এর জন্য আপনার আগে থেকেই একটি বাজেট আছে।',
+  );
   static const errItemInvalid = AppString(
     'error.itemInvalid',
     en: 'Check the items: each needs a name, and a quantity needs its unit.',
@@ -1104,6 +1109,7 @@ abstract class Strings {
     errFutureDate,
     errNoteTooLong,
     errItemInvalid,
+    errBudgetExists,
     segAll,
     segTransfers,
     segExpenses,

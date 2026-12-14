@@ -11,6 +11,14 @@ class CalendarDay implements Comparable<CalendarDay> {
   final int month;
   final int day;
 
+  /// 1 for Monday to 7 for Sunday (as `DateTime.weekday`).
+  int get weekday => wallStart.weekday;
+
+  /// The first day of the week this day is in, for a week that begins on
+  /// [weekStart] (`DateTime.monday` to `DateTime.sunday`).
+  CalendarDay startOfWeek(int weekStart) =>
+      addDays(-((weekday - weekStart + 7) % 7));
+
   /// Midnight of this day as the zone's wall fields (flagged UTC).
   DateTime get wallStart => DateTime.utc(year, month, day);
 

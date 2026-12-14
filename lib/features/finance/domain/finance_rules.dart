@@ -19,6 +19,7 @@ enum FinanceError {
   futureDate,
   noteTooLong,
   itemInvalid,
+  budgetExists,
 }
 
 class FinanceException implements Exception {
