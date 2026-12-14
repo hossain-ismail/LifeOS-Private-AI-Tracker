@@ -12,6 +12,7 @@ import '../domain/currency.dart';
 import '../domain/timezone_service.dart';
 import '../domain/user_profile.dart';
 import 'profile_setup_controller.dart';
+import '../../../core/layout/scale.dart';
 
 /// S02. The user's name, currency, language, time zone and modules.
 class ProfileSetupPage extends GetView<ProfileSetupController> {
@@ -36,21 +37,21 @@ class ProfileSetupPage extends GetView<ProfileSetupController> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const _Header(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _Avatar(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _NameField(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _CurrencyAndLanguage(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _TimezoneField(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _SectionLabel(),
-                    const SizedBox(height: 13),
+                    SizedBox(height: 13.w),
                     const _ModulesCard(),
                     const _KeepOneModuleHint(),
                     const Spacer(),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16.w),
                     const _SaveError(),
                     const _ContinueButton(),
                   ],
@@ -93,9 +94,13 @@ class _CurrencyAndLanguage extends StatelessWidget {
         ],
       );
     }
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [_CurrencyField(), SizedBox(height: 13), _LanguageField()],
+      children: [
+        _CurrencyField(),
+        SizedBox(height: 13.w),
+        _LanguageField(),
+      ],
     );
   }
 }
@@ -121,14 +126,14 @@ class _Header extends StatelessWidget {
           excludeSemantics: true,
           child: InkResponse(
             onTap: Get.back,
-            radius: 24,
+            radius: 24.w,
             child: SizedBox(
-              width: 48,
-              height: 48,
+              width: 48.w,
+              height: 48.w,
               child: Center(
                 child: Container(
-                  width: 36,
-                  height: 36,
+                  width: 36.w,
+                  height: 36.w,
                   decoration: BoxDecoration(
                     color: scheme.surface,
                     shape: BoxShape.circle,
@@ -136,7 +141,7 @@ class _Header extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.chevron_left,
-                    size: 22,
+                    size: 22.w,
                     color: scheme.onSurface,
                   ),
                 ),
@@ -144,7 +149,7 @@ class _Header extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 4),
+        SizedBox(width: 4.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,23 +159,26 @@ class _Header extends StatelessWidget {
                 child: Text(
                   Strings.profileTitle.text,
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 20.sp,
                     fontWeight: FontWeight.w700,
-                    height: 1.2,
+                    height: 1.2.w,
                     letterSpacing: _spacing(-0.4),
                     color: scheme.onSurface,
                   ),
                 ),
               ),
-              const SizedBox(height: 1),
+              SizedBox(height: 1.w),
               Text(
                 Strings.profileSubtitle.text,
-                style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(width: 48),
+        SizedBox(width: 48.w),
       ],
     );
   }
@@ -184,8 +192,8 @@ class _Avatar extends GetView<ProfileSetupController> {
     return Center(
       child: ExcludeSemantics(
         child: Container(
-          width: 66,
-          height: 66,
+          width: 66.w,
+          height: 66.w,
           alignment: Alignment.center,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
@@ -198,11 +206,11 @@ class _Avatar extends GetView<ProfileSetupController> {
           child: Obx(() {
             final initial = controller.avatarInitial;
             return initial == null
-                ? const Icon(Icons.person, size: 32, color: Colors.white)
+                ? Icon(Icons.person, size: 32.w, color: Colors.white)
                 : Text(
                     initial,
-                    style: const TextStyle(
-                      fontSize: 27,
+                    style: TextStyle(
+                      fontSize: 27.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -225,13 +233,13 @@ class _FieldBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      constraints: const BoxConstraints(minHeight: 48),
-      padding: padding ?? const EdgeInsets.symmetric(horizontal: 15),
+      constraints: BoxConstraints(minHeight: 48.w),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 15.w),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         border: Border.all(color: AppColors.fieldBorder(theme.brightness)),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14.w),
       ),
       child: child,
     );
@@ -239,7 +247,7 @@ class _FieldBox extends StatelessWidget {
 }
 
 TextStyle _fieldText(BuildContext context) => TextStyle(
-  fontSize: 13.5,
+  fontSize: 13.5.sp,
   fontWeight: FontWeight.w600,
   color: Theme.of(context).colorScheme.onSurface,
 );
@@ -252,11 +260,11 @@ class _FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: EdgeInsets.only(bottom: 6.w),
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 11.5,
+          fontSize: 11.5.sp,
           fontWeight: FontWeight.w600,
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
@@ -295,15 +303,15 @@ class _NameField extends GetView<ProfileSetupController> {
         Obx(
           () => controller.nameTooLong
               ? Padding(
-                  padding: const EdgeInsets.only(top: 6),
+                  padding: EdgeInsets.only(top: 6.w),
                   child: Semantics(
                     liveRegion: true,
                     child: Text(
                       Strings.profileNameTooLong.withParams({
                         'max': '${UserProfile.maxNameLength}',
                       }),
-                      style: const TextStyle(
-                        fontSize: 12,
+                      style: TextStyle(
+                        fontSize: 12.sp,
                         color: AppColors.danger,
                       ),
                     ),
@@ -339,7 +347,7 @@ class _PickerField extends StatelessWidget {
           label: '$label: $value',
           excludeSemantics: true,
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(14.w),
             onTap: onTap,
             child: _FieldBox(child: Text(value, style: _fieldText(context))),
           ),
@@ -410,7 +418,7 @@ class _LanguageField extends GetView<ProfileSetupController> {
                 Text(
                   '/',
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: 13.5.sp,
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
@@ -453,14 +461,14 @@ class _LanguageSegment extends StatelessWidget {
       label: description,
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14.w),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.w),
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 13.5,
+              fontSize: 13.5.sp,
               fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
               color: selected ? scheme.primary : scheme.onSurfaceVariant,
             ),
@@ -519,7 +527,7 @@ class _SectionLabel extends StatelessWidget {
         // Capital letters and wide spacing only make sense in English.
         _isBengali() ? text : text.toUpperCase(),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 11.sp,
           fontWeight: FontWeight.w700,
           letterSpacing: _spacing(0.99),
           color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -554,18 +562,18 @@ class _ModulesCard extends GetView<ProfileSetupController> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
       decoration: BoxDecoration(
         color: scheme.surface,
         border: Border.all(color: scheme.outline),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.w),
       ),
       child: Column(
         children: [
           for (var i = 0; i < AppModule.values.length; i++) ...[
             _ModuleRow(module: AppModule.values[i]),
             if (i < AppModule.values.length - 1)
-              Divider(height: 1, thickness: 1, color: scheme.outline),
+              Divider(height: 1.w, thickness: 1.w, color: scheme.outline),
           ],
         ],
       ),
@@ -595,19 +603,19 @@ class _ModuleRow extends GetView<ProfileSetupController> {
         child: InkWell(
           onTap: () => controller.toggleModule(module),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: EdgeInsets.symmetric(vertical: 12.w),
             child: Row(
               children: [
                 Container(
-                  width: 39,
-                  height: 39,
+                  width: 39.w,
+                  height: 39.w,
                   decoration: BoxDecoration(
                     color: style.color.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(13),
+                    borderRadius: BorderRadius.circular(13.w),
                   ),
-                  child: Icon(style.icon, size: 20, color: style.color),
+                  child: Icon(style.icon, size: 20.w, color: style.color),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,7 +623,7 @@ class _ModuleRow extends GetView<ProfileSetupController> {
                       Text(
                         name,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 13.5.sp,
                           fontWeight: FontWeight.w600,
                           color: scheme.onSurface,
                         ),
@@ -623,14 +631,14 @@ class _ModuleRow extends GetView<ProfileSetupController> {
                       Text(
                         description,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 11.5.sp,
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12.w),
                 AppToggle(value: on),
               ],
             ),
@@ -649,12 +657,12 @@ class _KeepOneModuleHint extends GetView<ProfileSetupController> {
     return Obx(
       () => controller.keepOneModuleHint.value
           ? Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: EdgeInsets.only(top: 8.w),
               child: Semantics(
                 liveRegion: true,
                 child: Text(
                   Strings.profileKeepOneModule.text,
-                  style: const TextStyle(fontSize: 12, color: AppColors.danger),
+                  style: TextStyle(fontSize: 12.sp, color: AppColors.danger),
                 ),
               ),
             )
@@ -671,13 +679,13 @@ class _SaveError extends GetView<ProfileSetupController> {
     return Obx(
       () => controller.saveFailed.value
           ? Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: EdgeInsets.only(bottom: 10.w),
               child: Semantics(
                 liveRegion: true,
                 child: Text(
                   Strings.profileSaveError.text,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 13, color: AppColors.danger),
+                  style: TextStyle(fontSize: 13.sp, color: AppColors.danger),
                 ),
               ),
             )
@@ -698,10 +706,10 @@ class _ContinueButton extends GetView<ProfileSetupController> {
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(16.w),
           ),
           textStyle: TextStyle(
-            fontSize: 15,
+            fontSize: 15.sp,
             fontWeight: FontWeight.w700,
             letterSpacing: _spacing(-0.15),
           ),
