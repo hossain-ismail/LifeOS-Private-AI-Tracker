@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../core/layout/scale.dart';
+
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
 import 'theme/app_theme.dart';
@@ -25,6 +27,8 @@ class LifeOSApp extends StatelessWidget {
       translations: AppTranslations(),
       locale: AppTranslations.deviceLocale(),
       fallbackLocale: AppTranslations.fallback,
+      // Sizes follow the phone's width (and stop scaling on tablets).
+      builder: (context, child) => AdaptiveScale(child: child!),
       initialRoute: initialRoute,
       getPages: AppPages.pages,
     );
