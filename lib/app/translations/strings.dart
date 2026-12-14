@@ -119,6 +119,314 @@ abstract class Strings {
   );
   static const cancel = AppString('common.cancel', en: 'Cancel', bn: 'বাতিল');
 
+  // ---- Finance (F04) ------------------------------------------------------
+  static const settingsTitle = AppString(
+    'settings.title',
+    en: 'Settings',
+    bn: 'সেটিংস',
+  );
+  static const settingsSubtitle = AppString(
+    'settings.subtitle',
+    en: 'Make LifeOS yours',
+    bn: 'LifeOS-কে নিজের মতো করুন',
+  );
+  static const settingsLabel = AppString(
+    'settings.label',
+    en: 'Settings',
+    bn: 'সেটিংস',
+  );
+  static const settingsAccounts = AppString(
+    'settings.accounts',
+    en: 'Accounts',
+    bn: 'অ্যাকাউন্ট',
+  );
+  static const settingsAccountsDesc = AppString(
+    'settings.accounts.desc',
+    en: 'Cash, mobile banking, banks',
+    bn: 'নগদ, মোবাইল ব্যাংকিং, ব্যাংক',
+  );
+  static const settingsCategories = AppString(
+    'settings.categories',
+    en: 'Categories',
+    bn: 'ক্যাটেগরি',
+  );
+  static const settingsCategoriesDesc = AppString(
+    'settings.categories.desc',
+    en: 'Where money goes and comes from',
+    bn: 'টাকা কোথায় যায়, কোথা থেকে আসে',
+  );
+  static const cashAccount = AppString('finance.cash', en: 'Cash', bn: 'ক্যাশ');
+  static const accountsTitle = AppString(
+    'accounts.title',
+    en: 'Accounts',
+    bn: 'অ্যাকাউন্ট',
+  );
+  static const accountsSubtitle = AppString(
+    'accounts.subtitle',
+    en: 'Your accounts, your names',
+    bn: 'আপনার অ্যাকাউন্ট, আপনার নাম',
+  );
+  static const accountsTotal = AppString(
+    'accounts.total',
+    en: 'Total · @code accounts',
+    bn: 'মোট · @code অ্যাকাউন্ট',
+  );
+  static const accountsAlso = AppString(
+    'accounts.also',
+    en: 'Also',
+    bn: 'এছাড়াও',
+  );
+  static const accountsAdd = AppString(
+    'accounts.add',
+    en: 'Add account',
+    bn: 'অ্যাকাউন্ট যোগ করুন',
+  );
+  static const accountsEmpty = AppString(
+    'accounts.empty',
+    en: 'No accounts yet. Add one to start.',
+    bn: 'এখনো কোনো অ্যাকাউন্ট নেই। শুরু করতে একটি যোগ করুন।',
+  );
+  static const accountsArchived = AppString(
+    'accounts.archived',
+    en: 'Archived',
+    bn: 'আর্কাইভ করা',
+  );
+  static const accountTypeCash = AppString(
+    'account.type.cash',
+    en: 'Cash',
+    bn: 'নগদ',
+  );
+  static const accountTypeMobile = AppString(
+    'account.type.mobile',
+    en: 'Mobile banking',
+    bn: 'মোবাইল ব্যাংকিং',
+  );
+  static const accountTypeBank = AppString(
+    'account.type.bank',
+    en: 'Bank',
+    bn: 'ব্যাংক',
+  );
+  static const accountTypeOther = AppString(
+    'account.type.other',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+  static const accountFormAdd = AppString(
+    'account.form.add',
+    en: 'Add account',
+    bn: 'অ্যাকাউন্ট যোগ করুন',
+  );
+  static const accountFormEdit = AppString(
+    'account.form.edit',
+    en: 'Edit account',
+    bn: 'অ্যাকাউন্ট সম্পাদনা',
+  );
+  static const accountFormSubtitle = AppString(
+    'account.form.subtitle',
+    en: 'Nothing is fixed: name it yourself',
+    bn: 'কিছুই ঠিক করা নেই: নাম নিজে দিন',
+  );
+  static const fieldAccountName = AppString(
+    'field.accountName',
+    en: 'Account name',
+    bn: 'অ্যাকাউন্টের নাম',
+  );
+  static const hintAccountName = AppString(
+    'hint.accountName',
+    en: 'e.g. bKash, M-Pesa, PayPal',
+    bn: 'যেমন bKash, Nagad, PayPal',
+  );
+  static const fieldAccountType = AppString(
+    'field.accountType',
+    en: 'Type',
+    bn: 'ধরন',
+  );
+  static const fieldOpening = AppString(
+    'field.opening',
+    en: 'Opening balance',
+    bn: 'শুরুর জমা',
+  );
+  static const hintOpening = AppString('hint.opening', en: '0.00', bn: '০.০০');
+  static const fieldCurrency = AppString(
+    'field.currency',
+    en: 'Currency',
+    bn: 'মুদ্রা',
+  );
+  static const currencyLocked = AppString(
+    'field.currency.locked',
+    en: 'The currency cannot be changed after the account is made.',
+    bn: 'অ্যাকাউন্ট বানানোর পর মুদ্রা বদলানো যায় না।',
+  );
+  static const suggestedNames = AppString(
+    'accounts.suggested',
+    en: 'Suggested:',
+    bn: 'প্রস্তাব:',
+  );
+  static const save = AppString('common.save', en: 'Save', bn: 'সংরক্ষণ করুন');
+  static const archiveAccount = AppString(
+    'account.archive',
+    en: 'Archive account',
+    bn: 'অ্যাকাউন্ট আর্কাইভ করুন',
+  );
+  static const unarchiveAccount = AppString(
+    'account.unarchive',
+    en: 'Bring it back',
+    bn: 'ফিরিয়ে আনুন',
+  );
+  static const archiveAccountNote = AppString(
+    'account.archive.note',
+    en: 'Archived accounts are hidden from new entries. Old records stay.',
+    bn: 'আর্কাইভ করা অ্যাকাউন্ট নতুন এন্ট্রিতে দেখা যায় না। পুরনো রেকর্ড থাকে।',
+  );
+  static const errNameEmpty = AppString(
+    'error.nameEmpty',
+    en: 'Please enter a name.',
+    bn: 'একটি নাম লিখুন।',
+  );
+  static const errNameTooLong = AppString(
+    'error.nameTooLong',
+    en: 'Use at most @max characters.',
+    bn: 'সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
+  );
+  static const errNameTaken = AppString(
+    'error.nameTaken',
+    en: 'You already have one with this name.',
+    bn: 'এই নামে আপনার আগে থেকেই একটি আছে।',
+  );
+  static const errAmountInvalid = AppString(
+    'error.amountInvalid',
+    en: 'Enter an amount like 250 or 250.50.',
+    bn: 'টাকার অঙ্ক লিখুন, যেমন ২৫০ বা ২৫০.৫০।',
+  );
+  static const errAmountDecimals = AppString(
+    'error.amountDecimals',
+    en: 'Use at most two digits after the point.',
+    bn: 'দশমিকের পর সর্বোচ্চ দুই অঙ্ক দিন।',
+  );
+  static const errAmountTooLarge = AppString(
+    'error.amountTooLarge',
+    en: 'That amount is too large.',
+    bn: 'এই অঙ্কটি অনেক বড়।',
+  );
+  static const errSaveFailed = AppString(
+    'error.saveFailed',
+    en: 'Could not save. Please try again.',
+    bn: 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
+  );
+  static const categoriesTitle = AppString(
+    'categories.title',
+    en: 'Categories',
+    bn: 'ক্যাটেগরি',
+  );
+  static const categoriesSubtitle = AppString(
+    'categories.subtitle',
+    en: 'Where money goes and comes from',
+    bn: 'টাকা কোথায় যায়, কোথা থেকে আসে',
+  );
+  static const segExpense = AppString(
+    'segment.expense',
+    en: 'Expense',
+    bn: 'খরচ',
+  );
+  static const segIncome = AppString('segment.income', en: 'Income', bn: 'আয়');
+  static const categoryAdd = AppString(
+    'category.add',
+    en: 'Add category',
+    bn: 'ক্যাটেগরি যোগ করুন',
+  );
+  static const categoryEdit = AppString(
+    'category.edit',
+    en: 'Edit category',
+    bn: 'ক্যাটেগরি সম্পাদনা',
+  );
+  static const fieldCategoryName = AppString(
+    'field.categoryName',
+    en: 'Category name',
+    bn: 'ক্যাটেগরির নাম',
+  );
+  static const hintCategoryName = AppString(
+    'hint.categoryName',
+    en: 'e.g. Coffee, Pets',
+    bn: 'যেমন কফি, পোষা প্রাণী',
+  );
+  static const fieldIcon = AppString('field.icon', en: 'Icon', bn: 'আইকন');
+  static const fieldColour = AppString('field.colour', en: 'Colour', bn: 'রং');
+  static const categoryBuiltInNote = AppString(
+    'category.builtin.note',
+    en: 'Built-in category: its name follows your language. You can change its icon and colour.',
+    bn: 'তৈরি-করা ক্যাটেগরি: এর নাম আপনার ভাষা অনুযায়ী বদলায়। আইকন ও রং বদলাতে পারবেন।',
+  );
+  static const hideCategory = AppString(
+    'category.hide',
+    en: 'Hide category',
+    bn: 'ক্যাটেগরি লুকান',
+  );
+  static const showCategory = AppString(
+    'category.show',
+    en: 'Show again',
+    bn: 'আবার দেখান',
+  );
+  static const categoriesHidden = AppString(
+    'categories.hidden',
+    en: 'Hidden',
+    bn: 'লুকানো',
+  );
+  static const categoriesEmpty = AppString(
+    'categories.empty',
+    en: 'No categories here yet.',
+    bn: 'এখানে এখনো কোনো ক্যাটেগরি নেই।',
+  );
+  static const catFood = AppString('cat.food', en: 'Food', bn: 'খাবার');
+  static const catGroceries = AppString(
+    'cat.groceries',
+    en: 'Groceries',
+    bn: 'বাজার',
+  );
+  static const catTransport = AppString(
+    'cat.transport',
+    en: 'Transport',
+    bn: 'যাতায়াত',
+  );
+  static const catBills = AppString('cat.bills', en: 'Bills', bn: 'বিল');
+  static const catShopping = AppString(
+    'cat.shopping',
+    en: 'Shopping',
+    bn: 'কেনাকাটা',
+  );
+  static const catHealth = AppString(
+    'cat.health',
+    en: 'Health',
+    bn: 'স্বাস্থ্য',
+  );
+  static const catEducation = AppString(
+    'cat.education',
+    en: 'Education',
+    bn: 'শিক্ষা',
+  );
+  static const catEntertainment = AppString(
+    'cat.entertainment',
+    en: 'Entertainment',
+    bn: 'বিনোদন',
+  );
+  static const catRent = AppString('cat.rent', en: 'Rent', bn: 'ভাড়া');
+  static const catOtherExpense = AppString(
+    'cat.other_expense',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+  static const catSalary = AppString('cat.salary', en: 'Salary', bn: 'বেতন');
+  static const catBusiness = AppString(
+    'cat.business',
+    en: 'Business',
+    bn: 'ব্যবসা',
+  );
+  static const catGift = AppString('cat.gift', en: 'Gift', bn: 'উপহার');
+  static const catOtherIncome = AppString(
+    'cat.other_income',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -381,6 +689,76 @@ abstract class Strings {
     pickTimezone,
     searchHint,
     noResults,
+    settingsTitle,
+    settingsSubtitle,
+    settingsLabel,
+    settingsAccounts,
+    settingsAccountsDesc,
+    settingsCategories,
+    settingsCategoriesDesc,
+    cashAccount,
+    accountsTitle,
+    accountsSubtitle,
+    accountsTotal,
+    accountsAlso,
+    accountsAdd,
+    accountsEmpty,
+    accountsArchived,
+    accountTypeCash,
+    accountTypeMobile,
+    accountTypeBank,
+    accountTypeOther,
+    accountFormAdd,
+    accountFormEdit,
+    accountFormSubtitle,
+    fieldAccountName,
+    hintAccountName,
+    fieldAccountType,
+    fieldOpening,
+    hintOpening,
+    fieldCurrency,
+    currencyLocked,
+    suggestedNames,
+    save,
+    archiveAccount,
+    unarchiveAccount,
+    archiveAccountNote,
+    errNameEmpty,
+    errNameTooLong,
+    errNameTaken,
+    errAmountInvalid,
+    errAmountDecimals,
+    errAmountTooLarge,
+    errSaveFailed,
+    categoriesTitle,
+    categoriesSubtitle,
+    segExpense,
+    segIncome,
+    categoryAdd,
+    categoryEdit,
+    fieldCategoryName,
+    hintCategoryName,
+    fieldIcon,
+    fieldColour,
+    categoryBuiltInNote,
+    hideCategory,
+    showCategory,
+    categoriesHidden,
+    categoriesEmpty,
+    catFood,
+    catGroceries,
+    catTransport,
+    catBills,
+    catShopping,
+    catHealth,
+    catEducation,
+    catEntertainment,
+    catRent,
+    catOtherExpense,
+    catSalary,
+    catBusiness,
+    catGift,
+    catOtherIncome,
     ...currencyNames,
   ];
 }
