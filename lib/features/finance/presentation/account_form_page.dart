@@ -186,6 +186,8 @@ class _Suggestions extends GetView<AccountFormController> {
             for (final name in names)
               ActionChip(
                 label: Text(name),
+                backgroundColor: scheme.surface,
+                side: BorderSide(color: scheme.outline),
                 onPressed: () => controller.useSuggestion(name),
               ),
           ],
