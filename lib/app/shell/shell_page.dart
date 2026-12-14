@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'ai_fab.dart';
+import '../../core/layout/window_size.dart';
 import 'app_bottom_bar.dart';
+import 'app_side_rail.dart';
 import 'placeholder_tab.dart';
 import 'shell_controller.dart';
 
-/// The app frame: the open tab above, the bottom bar below.
+/// The app frame: the open tab, with the bottom bar below on a phone and the
+/// rail at the left on a wide screen.
 class ShellPage extends GetView<ShellController> {
   const ShellPage({super.key});
 
@@ -20,25 +23,46 @@ class ShellPage extends GetView<ShellController> {
       final ready = controller.ready.value;
       final tabs = controller.tabs.toList();
       final current = controller.currentTab.value;
+      final wide = context.windowSize.isWide;
+
+      // IndexedStack keeps every tab alive, so scroll position and half
+      // filled forms are not lost when the user switches tabs. The key keeps
+      // a tab's state when other tabs appear or disappear.
+      final content = ready
+          ? IndexedStack(
+              index: tabs.contains(current) ? tabs.indexOf(current) : 0,
+              children: [
+                for (final tab in tabs)
+                  PlaceholderTab(key: ValueKey(tab), tab: tab),
+              ],
+            )
+          : const SizedBox.shrink();
 
       return Scaffold(
-        // IndexedStack keeps every tab alive, so scroll position and half
-        // filled forms are not lost when the user switches tabs. The key keeps
-        // a tab's state when other tabs appear or disappear.
-        body: ready
-            ? IndexedStack(
-                index: tabs.contains(current) ? tabs.indexOf(current) : 0,
+        // Wide: the rail at the left. The keyed Expanded keeps the open tab's
+        // state when the screen is turned and the layout changes.
+        body: wide && ready
+            ? Row(
                 children: [
-                  for (final tab in tabs)
-                    PlaceholderTab(key: ValueKey(tab), tab: tab),
+                  AppSideRail(
+                    tabs: tabs,
+                    current: current,
+                    onSelected: controller.select,
+                    onAiPressed: controller.onAiPressed,
+                  ),
+                  Expanded(key: const ValueKey('content'), child: content),
                 ],
               )
-            : const SizedBox.shrink(),
-        floatingActionButton: ready
+            : Row(
+                children: [
+                  Expanded(key: const ValueKey('content'), child: content),
+                ],
+              ),
+        floatingActionButton: ready && !wide
             ? AiFab(onPressed: controller.onAiPressed)
             : null,
         floatingActionButtonLocation: const AiFabLocation(),
-        bottomNavigationBar: ready
+        bottomNavigationBar: ready && !wide
             ? AppBottomBar(
                 tabs: tabs,
                 current: current,

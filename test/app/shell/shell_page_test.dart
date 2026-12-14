@@ -8,6 +8,14 @@ import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
 import 'package:lifeos/app/shell/placeholder_tab.dart';
 
+/// These tests are about the phone layout (bottom bar), so use a phone-sized
+/// window. The wide layout is tested in shell_rail_test.dart.
+void phone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(411 * 2.625, 914 * 2.625);
+  tester.view.devicePixelRatio = 2.625;
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   tearDown(Get.reset);
 
@@ -16,6 +24,7 @@ void main() {
   );
 
   testWidgets('shows the four tabs and the centre AI button', (tester) async {
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     for (final label in ['Home', 'Money', 'Time', 'Health', 'AI assistant']) {
@@ -24,6 +33,7 @@ void main() {
   });
 
   testWidgets('opens on Home and switches tab when tapped', (tester) async {
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     // The Home placeholder is the visible one.
@@ -37,6 +47,7 @@ void main() {
   });
 
   testWidgets('keeps every tab alive when switching', (tester) async {
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     expect(find.byType(PlaceholderTab, skipOffstage: false), findsNWidgets(4));
@@ -46,6 +57,7 @@ void main() {
   });
 
   testWidgets('AI button rises above the top line of the bar', (tester) async {
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     final bar = tester.getRect(find.byType(AppBottomBar));
@@ -64,6 +76,7 @@ void main() {
   ) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     addTearDown(tester.platformDispatcher.clearAllTestValues);
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     final ring = tester
@@ -86,6 +99,7 @@ void main() {
     (tester) async {
       tester.platformDispatcher.localeTestValue = const Locale('bn', 'BD');
       addTearDown(tester.platformDispatcher.clearAllTestValues);
+      phone(tester);
       await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
       for (final label in ['হোম', 'অর্থ', 'সময়', 'স্বাস্থ্য', 'এআই সহকারী']) {
@@ -104,6 +118,7 @@ void main() {
   );
 
   testWidgets('AI button tells the user it is coming', (tester) async {
+    phone(tester);
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 
     await tester.tap(tabLabel('AI assistant'));

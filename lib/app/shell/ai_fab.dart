@@ -6,7 +6,11 @@ import '../translations/strings.dart';
 
 /// The round AI button that sits on the top edge of the bottom bar.
 class AiFab extends StatelessWidget {
-  const AiFab({super.key, required this.onPressed});
+  const AiFab({super.key, required this.onPressed, this.ringColor});
+
+  /// The ring's colour; by default the page behind (the button then looks
+  /// cut out of the bar below it). On the side rail it is the rail's colour.
+  final Color? ringColor;
 
   /// Gradient circle, without the ring around it.
   static double get diameter => 54.w;
@@ -25,7 +29,7 @@ class AiFab extends StatelessWidget {
   Widget build(BuildContext context) {
     // Same colour as the page behind the bar (the design's 4px ring), so the
     // button looks cut out of the bar.
-    final ringColor = Theme.of(context).scaffoldBackgroundColor;
+    final ring = ringColor ?? Theme.of(context).scaffoldBackgroundColor;
     return Semantics(
       button: true,
       label: Strings.aiAssistant.text,
@@ -40,7 +44,7 @@ class AiFab extends StatelessWidget {
           padding: EdgeInsets.all(ringWidth),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: ringColor,
+            color: ring,
             boxShadow: [
               BoxShadow(
                 color: AppColors.violet.withValues(alpha: 0.38),
