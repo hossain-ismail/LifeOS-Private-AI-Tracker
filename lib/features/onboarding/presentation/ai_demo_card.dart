@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/app_string.dart';
 import '../../../app/translations/strings.dart';
+import '../../../core/layout/scale.dart';
 
 /// One short story the example plays: a message, and what the AI makes of it.
 class AiDemoExample {
@@ -160,7 +161,7 @@ class _DemoFrame extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            top: 8,
+            top: 8.w,
             child: _MessagePill(
               text: example.input.text,
               shown: typed,
@@ -170,7 +171,7 @@ class _DemoFrame extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            top: 88,
+            top: 88.w,
             child: thinking
                 ? _ThinkingDots(ms: ms)
                 : cardT == 0
@@ -198,13 +199,13 @@ BoxDecoration _cardLook(BuildContext context, {Gradient? gradient}) {
   return BoxDecoration(
     color: gradient == null ? scheme.surface : null,
     gradient: gradient,
-    borderRadius: BorderRadius.circular(22),
+    borderRadius: BorderRadius.circular(22.w),
     border: gradient == null ? Border.all(color: scheme.outline) : null,
-    boxShadow: const [
+    boxShadow: [
       BoxShadow(
         color: Color(0x210F1B18),
-        blurRadius: 44,
-        offset: Offset(0, 22),
+        blurRadius: 44.w,
+        offset: Offset(0, 22.w),
       ),
     ],
   );
@@ -232,12 +233,12 @@ class _MessagePill extends StatelessWidget {
     final visible = letters.take((letters.length * shown).ceil()).toString();
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w),
       decoration: _cardLook(context),
       child: Row(
         children: [
-          const Icon(Icons.auto_awesome, size: 20, color: AppColors.ai),
-          const SizedBox(width: 10),
+          Icon(Icons.auto_awesome, size: 20.w, color: AppColors.ai),
+          SizedBox(width: 10.w),
           Expanded(
             child: Text.rich(
               TextSpan(
@@ -256,13 +257,13 @@ class _MessagePill extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurface,
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8.w),
           const _ExampleBadge(),
         ],
       ),
@@ -278,15 +279,15 @@ class _ExampleBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.w),
       decoration: BoxDecoration(
         color: AppColors.ai.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(99.w),
       ),
       child: Text(
         Strings.demoBadge.text,
         style: TextStyle(
-          fontSize: 10.5,
+          fontSize: 10.5.sp,
           fontWeight: FontWeight.w700,
           color: Theme.of(context).brightness == Brightness.dark
               ? scheme.onSurface
@@ -308,7 +309,7 @@ class _ThinkingDots extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.w),
         decoration: _cardLook(context),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -320,8 +321,8 @@ class _ThinkingDots extends StatelessWidget {
                   // The three dots light up one after another.
                   opacity: ((ms ~/ 150) % 3 == i) ? 1 : 0.35,
                   child: Container(
-                    width: 8,
-                    height: 8,
+                    width: 8.w,
+                    height: 8.w,
                     decoration: BoxDecoration(
                       color: scheme.onSurfaceVariant,
                       shape: BoxShape.circle,
@@ -345,7 +346,7 @@ class _ResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Color.lerp(example.color, Colors.black, 0.28)!;
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(18.w),
       decoration: _cardLook(
         context,
         gradient: LinearGradient(
@@ -357,15 +358,15 @@ class _ResultCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 44.w,
+            height: 44.w,
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Icon(example.icon, color: Colors.white),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: 14.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,20 +374,20 @@ class _ResultCard extends StatelessWidget {
               children: [
                 Text(
                   example.title.text,
-                  style: const TextStyle(
-                    fontSize: 13,
+                  style: TextStyle(
+                    fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2.w),
                 Text(
                   example.detail.text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    height: 1.2,
+                  style: TextStyle(
+                    fontSize: 22.sp,
+                    height: 1.2.w,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),
