@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'shell_tab.dart';
+import '../../core/layout/scale.dart';
 
 /// The tabs, with a gap in the middle for the AI button: Home · Money · (AI) ·
 /// Time · Health when everything is on, fewer tabs when modules are off. The
@@ -32,7 +33,7 @@ class AppBottomBar extends StatelessWidget {
           // At least 70 high, taller when the user's text is large, so the
           // labels are never squeezed out.
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 70),
+            constraints: BoxConstraints(minHeight: 70.w),
             child: Row(
               children: [
                 for (final tab in tabs.take(leftCount)) _item(context, tab),
@@ -60,13 +61,13 @@ class AppBottomBar extends StatelessWidget {
         child: InkWell(
           onTap: () => onSelected(tab),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.symmetric(vertical: 8.w),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(selected ? tab.selectedIcon : tab.icon, color: color),
-                const SizedBox(height: 2),
+                SizedBox(height: 2.w),
                 // Labels grow with the user's text size only up to 1.3 times,
                 // like Material's own navigation bar, so four of them still
                 // fit in a row on a narrow phone.
@@ -78,7 +79,7 @@ class AppBottomBar extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 11.sp,
                       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                       color: color,
                     ),

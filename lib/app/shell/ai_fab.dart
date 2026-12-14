@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/layout/scale.dart';
 import '../theme/app_colors.dart';
 import '../translations/strings.dart';
 
@@ -8,15 +9,15 @@ class AiFab extends StatelessWidget {
   const AiFab({super.key, required this.onPressed});
 
   /// Gradient circle, without the ring around it.
-  static const double diameter = 54;
+  static double get diameter => 54.w;
 
   /// Ring around the circle. It separates the button from the bar.
-  static const double ringWidth = 4;
+  static double get ringWidth => 4.w;
 
-  static const double size = diameter + ringWidth * 2;
+  static double get size => diameter + ringWidth * 2;
 
   /// How far the gradient circle rises above the bar's top line.
-  static const double riseAboveBar = 13;
+  static double get riseAboveBar => 13.w;
 
   final VoidCallback onPressed;
 
@@ -36,15 +37,15 @@ class AiFab extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          padding: const EdgeInsets.all(ringWidth),
+          padding: EdgeInsets.all(ringWidth),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: ringColor,
             boxShadow: [
               BoxShadow(
                 color: AppColors.violet.withValues(alpha: 0.38),
-                blurRadius: 24,
-                offset: const Offset(0, 12),
+                blurRadius: 24.w,
+                offset: Offset(0, 12.w),
               ),
             ],
           ),
@@ -57,7 +58,7 @@ class AiFab extends StatelessWidget {
                 colors: [AppColors.violet, AppColors.primary],
               ),
             ),
-            child: const Icon(Icons.auto_awesome, color: Colors.white),
+            child: Icon(Icons.auto_awesome, size: 24.w, color: Colors.white),
           ),
         ),
       ),
