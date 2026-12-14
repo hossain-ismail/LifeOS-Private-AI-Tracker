@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../translations/strings.dart';
 import 'shell_tab.dart';
 
 /// Holds only which tab is open. No business logic lives here.
@@ -11,6 +12,6 @@ class ShellController extends GetxController {
   /// The AI assistant arrives with F15. Until then the centre button only
   /// tells the user it is coming.
   void onAiPressed() {
-    Get.snackbar('AI assistant', 'Coming soon');
+    Get.snackbar(Strings.aiAssistant.text, Strings.comingSoon.text);
   }
 }

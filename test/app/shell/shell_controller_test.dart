@@ -16,7 +16,7 @@ void main() {
   });
 
   test('tabs are in design order', () {
-    expect(ShellTab.values.map((t) => t.label), [
+    expect(ShellTab.values.map((t) => t.title.en), [
       'Home',
       'Money',
       'Time',

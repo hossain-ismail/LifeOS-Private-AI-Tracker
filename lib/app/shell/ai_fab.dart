@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../translations/strings.dart';
 
 /// The round AI button that sits on the top edge of the bottom bar.
 class AiFab extends StatelessWidget {
@@ -26,7 +27,7 @@ class AiFab extends StatelessWidget {
     final ringColor = Theme.of(context).scaffoldBackgroundColor;
     return Semantics(
       button: true,
-      label: 'AI assistant',
+      label: Strings.aiAssistant.text,
       excludeSemantics: true,
       child: GestureDetector(
         onTap: onPressed,

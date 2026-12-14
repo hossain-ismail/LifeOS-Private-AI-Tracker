@@ -81,6 +81,28 @@ void main() {
     expect(AppColors.lightBackground, const Color(0xFFF6FBF7));
   });
 
+  testWidgets(
+    'with a Bengali phone the tabs and the AI button are in Bengali',
+    (tester) async {
+      tester.platformDispatcher.localeTestValue = const Locale('bn', 'BD');
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
+
+      for (final label in ['হোম', 'অর্থ', 'সময়', 'স্বাস্থ্য', 'এআই সহকারী']) {
+        expect(tabLabel(label), findsOneWidget, reason: label);
+      }
+      // And none of the English labels is left behind.
+      for (final label in ['Home', 'Money', 'Time', 'Health', 'AI assistant']) {
+        expect(tabLabel(label), findsNothing, reason: label);
+      }
+
+      await tester.tap(tabLabel('এআই সহকারী'));
+      await tester.pump();
+      expect(find.text('শীঘ্রই আসছে'), findsWidgets);
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    },
+  );
+
   testWidgets('AI button tells the user it is coming', (tester) async {
     await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
 

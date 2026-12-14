@@ -50,7 +50,7 @@ class AppBottomBar extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: selected,
-        label: tab.label,
+        label: tab.title.text,
         excludeSemantics: true,
         child: InkWell(
           onTap: () => onSelected(tab),
@@ -60,7 +60,7 @@ class AppBottomBar extends StatelessWidget {
               Icon(selected ? tab.selectedIcon : tab.icon, color: color),
               const SizedBox(height: 2),
               Text(
-                tab.label,
+                tab.title.text,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
