@@ -1,9 +1,12 @@
 import 'package:get/get.dart';
 
 import '../../features/finance/domain/finance_use_cases.dart';
+import '../../features/finance/domain/transaction_use_cases.dart';
+import '../../features/finance/presentation/money_controller.dart';
+import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
-import '../translations/strings.dart';
 import '../shell/shell_controller.dart';
+import '../translations/strings.dart';
 
 /// Says which objects the shell needs. GetX creates them when the page opens
 /// and disposes them when it closes.
@@ -26,5 +29,20 @@ class ShellBinding extends Bindings {
             : null,
       ),
     );
+
+    // The Money tab's state. It exists only once the finance objects do (they
+    // come with the open database).
+    if (Get.isRegistered<WatchTransactions>()) {
+      Get.lazyPut<MoneyController>(
+        () => MoneyController(
+          watchTransactions: Get.find<WatchTransactions>(),
+          watchAccounts: Get.find<WatchAccounts>(),
+          watchCategories: Get.find<WatchCategories>(),
+          watchTotals: Get.find<WatchPeriodTotals>(),
+          watchBalanceChanges: Get.find<WatchBalanceChanges>(),
+          context: Get.find<UserContext>(),
+        ),
+      );
+    }
   }
 }

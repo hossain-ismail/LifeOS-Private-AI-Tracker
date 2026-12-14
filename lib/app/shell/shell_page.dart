@@ -5,6 +5,8 @@ import 'ai_fab.dart';
 import '../../core/layout/window_size.dart';
 import 'app_bottom_bar.dart';
 import 'app_side_rail.dart';
+import '../../features/finance/presentation/money_controller.dart';
+import '../../features/finance/presentation/money_tab.dart';
 import 'home_tab.dart';
 import 'placeholder_tab.dart';
 import 'shell_tab.dart';
@@ -35,9 +37,14 @@ class ShellPage extends GetView<ShellController> {
               index: tabs.contains(current) ? tabs.indexOf(current) : 0,
               children: [
                 for (final tab in tabs)
-                  tab == ShellTab.home
-                      ? HomeTab(key: ValueKey(tab))
-                      : PlaceholderTab(key: ValueKey(tab), tab: tab),
+                  switch (tab) {
+                    ShellTab.home => HomeTab(key: ValueKey(tab)),
+                    // The Money tab needs its state; it exists once the finance
+                    // objects do (always, in the real app, after startup).
+                    ShellTab.money when Get.isRegistered<MoneyController>() =>
+                      MoneyTab(key: ValueKey(tab)),
+                    _ => PlaceholderTab(key: ValueKey(tab), tab: tab),
+                  },
               ],
             )
           : const SizedBox.shrink();

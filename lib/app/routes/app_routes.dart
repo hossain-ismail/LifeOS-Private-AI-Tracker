@@ -10,4 +10,5 @@ abstract class AppRoutes {
   static const String accountForm = '/accounts/form';
   static const String categories = '/categories';
   static const String categoryForm = '/categories/form';
+  static const String transactionForm = '/transactions/form';
 }
