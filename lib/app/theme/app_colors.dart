@@ -34,4 +34,16 @@ class AppColors {
   static const Color darkMuted = Color(0xFF93A29A);
   static const Color darkBorder = Color(0xFF26332C);
   static const Color darkPrimary = Color(0xFF5BC088);
+
+  // Form controls. Light values are from the design; dark ones are derived.
+  static const Color lightFieldBorder = Color(0xFFDEE4E0);
+  static const Color darkFieldBorder = Color(0xFF34453C);
+  static const Color lightToggleOff = Color(0xFFD5DCD8);
+  static const Color darkToggleOff = Color(0xFF3B4A43);
+
+  static Color fieldBorder(Brightness brightness) =>
+      brightness == Brightness.dark ? darkFieldBorder : lightFieldBorder;
+
+  static Color toggleOff(Brightness brightness) =>
+      brightness == Brightness.dark ? darkToggleOff : lightToggleOff;
 }
