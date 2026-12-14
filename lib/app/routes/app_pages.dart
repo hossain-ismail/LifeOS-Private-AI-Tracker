@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../features/profile/presentation/profile_setup_page.dart';
+import '../bindings/profile_setup_binding.dart';
 import '../bindings/shell_binding.dart';
 import '../bindings/splash_binding.dart';
 import '../shell/shell_page.dart';
@@ -12,6 +14,11 @@ abstract class AppPages {
       name: AppRoutes.splash,
       page: () => const SplashPage(),
       binding: SplashBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.profileSetup,
+      page: () => const ProfileSetupPage(),
+      binding: ProfileSetupBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.shell,
