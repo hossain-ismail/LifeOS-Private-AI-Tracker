@@ -27,7 +27,8 @@ class InMemorySecureKeyStore implements SecureKeyStore {
   @override
   Future<void> write(String name, String value) async {
     writes++;
-    if (failWrites) throw StateError('keystore unavailable');
+    // A careless real error might repeat the value it was asked to save.
+    if (failWrites) throw StateError('keystore unavailable for value $value');
     if (!forgetWrites) values[name] = value;
   }
 
