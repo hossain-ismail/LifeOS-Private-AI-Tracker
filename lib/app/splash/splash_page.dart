@@ -7,6 +7,7 @@ import '../../shared/widgets/lifeos_logo.dart';
 import '../theme/app_colors.dart';
 import '../translations/strings.dart';
 import 'splash_controller.dart';
+import '../../core/layout/scale.dart';
 
 /// S00. The branded screen shown on every cold start while the app opens its
 /// encrypted database. Layout and timings follow the design.
@@ -95,7 +96,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
             decoration: BoxDecoration(
               gradient: RadialGradient(
                 center: const Alignment(0.76, -1),
-                radius: 1,
+                radius: 1.w,
                 colors: [palette.violetGlow, Colors.transparent],
                 stops: const [0, 0.6],
               ),
@@ -105,7 +106,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
             decoration: BoxDecoration(
               gradient: RadialGradient(
                 center: const Alignment(-1, 1),
-                radius: 1,
+                radius: 1.w,
                 colors: [palette.greenGlow, Colors.transparent],
                 stops: const [0, 0.6],
               ),
@@ -119,12 +120,12 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 0, 28, 36),
+                      padding: EdgeInsets.fromLTRB(28.w, 0, 28.w, 36.w),
                       child: Column(
                         children: [
                           SizedBox(height: size.height * 0.08),
                           _buildLogo(logoSize, palette),
-                          const SizedBox(height: 28),
+                          SizedBox(height: 28.w),
                           _Reveal(
                             animation: _title,
                             child: Semantics(
@@ -132,36 +133,36 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                               child: Text(
                                 'LifeOS',
                                 style: TextStyle(
-                                  fontSize: 52,
+                                  fontSize: 52.sp,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: -1.56,
-                                  height: 1.1,
+                                  height: 1.1.w,
                                   color: palette.title,
                                 ),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8.w),
                           _Reveal(
                             animation: _tagline,
                             child: Text(
                               Strings.splashTagline.text,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 17,
+                                fontSize: 17.sp,
                                 fontWeight: FontWeight.w600,
-                                height: 1.6,
+                                height: 1.6.w,
                                 color: palette.tagline,
                               ),
                             ),
                           ),
-                          const SizedBox(height: 26),
+                          SizedBox(height: 26.w),
                           _Reveal(
                             animation: _legend,
                             child: _Legend(color: palette.legend),
                           ),
                           const Spacer(),
-                          const SizedBox(height: 24),
+                          SizedBox(height: 24.w),
                           Obx(
                             () => controller.status.value == SplashStatus.error
                                 ? _ErrorMessage(
@@ -173,12 +174,12 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                     palette: palette,
                                   ),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16.w),
                           Text(
                             Strings.splashFooter.text,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 12.5.sp,
                               fontWeight: FontWeight.w600,
                               color: palette.footer,
                             ),
@@ -213,8 +214,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
           boxShadow: [
             BoxShadow(
               color: palette.logoShadow,
-              blurRadius: 60,
-              offset: const Offset(0, 30),
+              blurRadius: 60.w,
+              offset: Offset(0, 30.w),
             ),
           ],
         ),
@@ -273,16 +274,16 @@ class _Legend extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: Container(
-                  width: 9,
-                  height: 9,
+                  width: 9.w,
+                  height: 9.w,
                   decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
                 ),
               ),
-              const SizedBox(width: 6),
+              SizedBox(width: 6.w),
               Text(
                 label.text,
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 12.5.sp,
                   fontWeight: FontWeight.w700,
                   color: color,
                 ),
@@ -309,11 +310,11 @@ class _LoadingBar extends StatelessWidget {
       label: Strings.splashLoading.text,
       child: Container(
         width: _width,
-        height: 5,
+        height: 5.w,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: palette.track,
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: BorderRadius.circular(99.w),
         ),
         child: AnimatedBuilder(
           animation: animation,
@@ -331,7 +332,7 @@ class _LoadingBar extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: palette.fill,
-                      borderRadius: BorderRadius.circular(99),
+                      borderRadius: BorderRadius.circular(99.w),
                     ),
                   ),
                 ),
@@ -361,14 +362,14 @@ class _ErrorMessage extends StatelessWidget {
             Strings.splashError.text,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w600,
-              height: 1.5,
+              height: 1.5.w,
               color: palette.tagline,
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12.w),
         FilledButton(onPressed: onRetry, child: Text(Strings.tryAgain.text)),
       ],
     );
