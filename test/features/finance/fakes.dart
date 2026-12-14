@@ -6,6 +6,10 @@ import 'package:lifeos/features/finance/domain/account_type.dart';
 import 'package:lifeos/features/finance/domain/category.dart';
 import 'package:lifeos/features/finance/domain/default_categories.dart';
 import 'package:lifeos/features/finance/domain/finance_repositories.dart';
+import 'package:lifeos/features/finance/domain/item_unit.dart';
+import 'package:lifeos/features/finance/domain/transaction.dart';
+import 'package:lifeos/features/finance/domain/transaction_repository.dart';
+import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/profile/domain/currency.dart';
 
 /// Accounts kept in memory, in the order they were added.
@@ -201,5 +205,324 @@ class FakeFinanceDefaults implements FinanceDefaultsRepository {
     lastCurrency = currency;
     if (fail) throw StateError('database busy');
     return true;
+  }
+}
+
+/// Transactions kept in memory. It follows the same rules as the real
+/// storage (newest first, deleted ones hidden, transfers in two rows, totals
+/// without transfers) so screens can be tested without a database.
+class FakeTransactionRepository implements TransactionRepository {
+  FakeTransactionRepository(this._accounts, [List<Transaction>? start])
+    : _items = [...?start];
+
+  final FakeAccountRepository _accounts;
+  final List<Transaction> _items;
+  final Set<String> _deleted = {};
+  final _changes = StreamController<void>.broadcast();
+
+  List<Transaction> get items =>
+      _items.where((t) => !_deleted.contains(t.id)).toList();
+
+  /// A fixed set around 13 December 2026: lunch, bus fare and groceries today;
+  /// salary and a transfer yesterday; an expense in November.
+  factory FakeTransactionRepository.sample(FakeAccountRepository accounts) {
+    Transaction t(
+      String id,
+      TransactionType type,
+      String account,
+      String? category,
+      int amount,
+      DateTime at, {
+      String? note,
+      TransferDirection? direction,
+      String? group,
+      List<TransactionItem> items = const [],
+    }) => Transaction(
+      id: id,
+      type: type,
+      accountId: account,
+      categoryId: category,
+      amountMinor: amount,
+      direction: direction,
+      occurredAt: at,
+      note: note,
+      transferGroupId: group,
+      source: TransactionSource.manual,
+      items: items,
+    );
+    // 10:00 UTC is 16:00 in Dhaka, on 13 December.
+    final today = DateTime.utc(2026, 12, 13, 10);
+    final yesterday = DateTime.utc(2026, 12, 12, 10);
+    return FakeTransactionRepository(accounts, [
+      t(
+        't1',
+        TransactionType.expense,
+        'a1',
+        'c-food',
+        25000,
+        today,
+        note: 'Lunch',
+      ),
+      t(
+        't2',
+        TransactionType.expense,
+        'a2',
+        'c-transport',
+        6000,
+        today.subtract(const Duration(hours: 1)),
+        note: 'Bus fare',
+      ),
+      t(
+        't3',
+        TransactionType.expense,
+        'a1',
+        'c-groceries',
+        18000,
+        today.subtract(const Duration(hours: 2)),
+        items: const [
+          TransactionItem(
+            name: 'Eggs',
+            quantityMilli: 2000,
+            unit: ItemUnit.hali,
+            amountMinor: 10000,
+          ),
+          TransactionItem(
+            name: 'Onion',
+            quantityMilli: 1000,
+            unit: ItemUnit.kg,
+            amountMinor: 8000,
+          ),
+        ],
+      ),
+      t(
+        't4',
+        TransactionType.income,
+        'a2',
+        'c-salary',
+        5000000,
+        yesterday,
+        note: 'Salary',
+      ),
+      t(
+        't5',
+        TransactionType.transfer,
+        'a1',
+        null,
+        200000,
+        yesterday.subtract(const Duration(hours: 1)),
+        direction: TransferDirection.outgoing,
+        group: 'g1',
+      ),
+      t(
+        't6',
+        TransactionType.transfer,
+        'a2',
+        null,
+        200000,
+        yesterday.subtract(const Duration(hours: 1)),
+        direction: TransferDirection.incoming,
+        group: 'g1',
+      ),
+      t(
+        't7',
+        TransactionType.expense,
+        'a1',
+        'c-rent',
+        1200000,
+        DateTime.utc(2026, 11, 5, 8),
+        note: 'Rent',
+      ),
+    ]);
+  }
+
+  List<Transaction> _view({DateTime? fromUtc, DateTime? toUtc}) {
+    final list = items.where((t) {
+      if (fromUtc != null && t.occurredAt.isBefore(fromUtc)) return false;
+      if (toUtc != null && !t.occurredAt.isBefore(toUtc)) return false;
+      return true;
+    }).toList();
+    // Newest first; among equal moments the one added later first.
+    final order = {for (var i = 0; i < _items.length; i++) _items[i].id: i};
+    list.sort((a, b) {
+      final byTime = b.occurredAt.compareTo(a.occurredAt);
+      return byTime != 0 ? byTime : order[b.id]!.compareTo(order[a.id]!);
+    });
+    return list;
+  }
+
+  @override
+  Stream<List<Transaction>> watch({DateTime? fromUtc, DateTime? toUtc}) async* {
+    yield _view(fromUtc: fromUtc, toUtc: toUtc);
+    await for (final _ in _changes.stream) {
+      yield _view(fromUtc: fromUtc, toUtc: toUtc);
+    }
+  }
+
+  @override
+  Future<Transaction?> byId(String id) async {
+    for (final t in items) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+
+  @override
+  Future<List<Transaction>> group(String groupId) async =>
+      items.where((t) => t.transferGroupId == groupId).toList();
+
+  @override
+  Future<Transaction> addSimple(TransactionDraft d) async {
+    final t = Transaction(
+      id: newId(),
+      type: d.type,
+      accountId: d.accountId,
+      categoryId: d.categoryId,
+      amountMinor: d.amountMinor,
+      direction: null,
+      occurredAt: d.occurredAt,
+      note: d.note,
+      transferGroupId: null,
+      source: d.source,
+      items: d.items,
+    );
+    _items.add(t);
+    _changes.add(null);
+    return t;
+  }
+
+  @override
+  Future<List<Transaction>> addTransfer(TransferDraft d) async {
+    final group = newId();
+    Transaction row(String account, TransferDirection direction) => Transaction(
+      id: newId(),
+      type: TransactionType.transfer,
+      accountId: account,
+      categoryId: null,
+      amountMinor: d.amountMinor,
+      direction: direction,
+      occurredAt: d.occurredAt,
+      note: d.note,
+      transferGroupId: group,
+      source: d.source,
+      items: const [],
+    );
+    final rows = [
+      row(d.fromAccountId, TransferDirection.outgoing),
+      row(d.toAccountId, TransferDirection.incoming),
+    ];
+    _items.addAll(rows);
+    _changes.add(null);
+    return rows;
+  }
+
+  Transaction _replace(String id, Transaction Function(Transaction) change) {
+    final i = _items.indexWhere((t) => t.id == id);
+    return _items[i] = change(_items[i]);
+  }
+
+  @override
+  Future<void> updateSimple(String id, TransactionDraft d) async {
+    _replace(
+      id,
+      (t) => Transaction(
+        id: t.id,
+        type: d.type,
+        accountId: d.accountId,
+        categoryId: d.categoryId,
+        amountMinor: d.amountMinor,
+        direction: null,
+        occurredAt: d.occurredAt,
+        note: d.note,
+        transferGroupId: null,
+        source: t.source,
+        items: d.items,
+      ),
+    );
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> updateTransfer(String groupId, TransferDraft d) async {
+    for (final t in items.where((t) => t.transferGroupId == groupId)) {
+      final outgoing = t.direction == TransferDirection.outgoing;
+      _replace(
+        t.id,
+        (t) => Transaction(
+          id: t.id,
+          type: t.type,
+          accountId: outgoing ? d.fromAccountId : d.toAccountId,
+          categoryId: null,
+          amountMinor: d.amountMinor,
+          direction: t.direction,
+          occurredAt: d.occurredAt,
+          note: d.note,
+          transferGroupId: t.transferGroupId,
+          source: t.source,
+          items: const [],
+        ),
+      );
+    }
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    final t = await byId(id);
+    if (t == null) return;
+    final group = t.transferGroupId;
+    for (final row in items) {
+      if (row.id == id || (group != null && row.transferGroupId == group)) {
+        _deleted.add(row.id);
+      }
+    }
+    _changes.add(null);
+  }
+
+  Map<String, int> _balanceChanges() {
+    final map = <String, int>{};
+    for (final t in items) {
+      map[t.accountId] = (map[t.accountId] ?? 0) + t.balanceEffect;
+    }
+    return map;
+  }
+
+  @override
+  Stream<Map<String, int>> watchBalanceChanges() async* {
+    yield _balanceChanges();
+    await for (final _ in _changes.stream) {
+      yield _balanceChanges();
+    }
+  }
+
+  Map<String, PeriodTotals> _totals(DateTime from, DateTime to) {
+    final income = <String, int>{};
+    final expense = <String, int>{};
+    for (final t in _view(fromUtc: from, toUtc: to)) {
+      if (t.isTransfer) continue;
+      final code = _accounts.items
+          .firstWhere((a) => a.id == t.accountId)
+          .currency
+          .code;
+      final target = t.type == TransactionType.income ? income : expense;
+      target[code] = (target[code] ?? 0) + t.amountMinor;
+    }
+    return {
+      for (final code in {...income.keys, ...expense.keys})
+        code: PeriodTotals(
+          incomeMinor: income[code] ?? 0,
+          expenseMinor: expense[code] ?? 0,
+        ),
+    };
+  }
+
+  @override
+  Stream<Map<String, PeriodTotals>> watchTotals({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) async* {
+    yield _totals(fromUtc, toUtc);
+    await for (final _ in _changes.stream) {
+      yield _totals(fromUtc, toUtc);
+    }
   }
 }

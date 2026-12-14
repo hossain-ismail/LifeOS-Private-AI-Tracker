@@ -5,13 +5,21 @@ import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/features/finance/domain/finance_repositories.dart';
 import 'package:lifeos/features/finance/domain/finance_use_cases.dart';
+import 'package:lifeos/features/finance/domain/transaction_repository.dart';
+import 'package:lifeos/features/finance/domain/transaction_use_cases.dart';
+import 'package:lifeos/features/finance/presentation/user_context.dart';
 import 'package:lifeos/features/profile/data/timezone_service_impl.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 
+import 'package:lifeos/features/profile/domain/user_profile.dart';
+
 import '../features/finance/fakes.dart';
 import '../features/profile/fakes.dart';
 import '../app/splash/fake_startup.dart';
+
+/// The "current moment" in screen tests: 13 December 2026, 16:00 in Dhaka.
+final DateTime testNow = DateTime.utc(2026, 12, 13, 10);
 
 /// Phone and tablet sizes every screen is tested at, in logical pixels.
 const Map<String, Size> testScreenSizes = {
@@ -38,6 +46,7 @@ Future<FakeProfileRepository> openScreen(
   AppStartup? startup,
   FakeAccountRepository? accounts,
   FakeCategoryRepository? categories,
+  FakeTransactionRepository? transactions,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -69,6 +78,25 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddCategory(categoryRepo));
   Get.put(UpdateCategory(categoryRepo));
   Get.put(EnsureFinanceDefaults(FakeFinanceDefaults()));
+  final txRepo = transactions ?? FakeTransactionRepository(accountRepo);
+  Get.put<TransactionRepository>(txRepo);
+  Get.put(WatchTransactions(txRepo));
+  Get.put(WatchBalanceChanges(txRepo));
+  Get.put(WatchPeriodTotals(txRepo));
+  // A fixed "now" (13 December 2026, 16:00 in Dhaka) so dates are stable.
+  DateTime fixedNow() => testNow;
+  Get.put(AddTransaction(txRepo, accountRepo, categoryRepo, fixedNow));
+  Get.put(UpdateTransaction(txRepo, accountRepo, categoryRepo, fixedNow));
+  Get.put(AddTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
+  Get.put(UpdateTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
+  Get.put(DeleteTransaction(txRepo));
+  Get.put(
+    UserContext(
+      profile: Stream.value(repo.saved ?? UserProfile.defaults()),
+      zones: FakeTimezones(),
+      now: fixedNow,
+    ),
+  );
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();
