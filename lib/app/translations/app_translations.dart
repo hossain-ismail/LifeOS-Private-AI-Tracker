@@ -25,6 +25,9 @@ class AppTranslations extends Translations {
   );
 
   /// Switches the whole app to [language] at once.
-  static Future<void> apply(AppLanguage language) =>
-      Get.updateLocale(localeFor(language));
+  static Future<void> apply(AppLanguage language) {
+    // Already in this language: do nothing. (Switching redraws the whole app.)
+    if (Get.locale?.languageCode == language.code) return Future.value();
+    return Get.updateLocale(localeFor(language));
+  }
 }

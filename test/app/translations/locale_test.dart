@@ -61,6 +61,42 @@ void main() {
     expect(Strings.moduleMoney.text, 'Money');
   });
 
+  testWidgets('switching to the language already in use does nothing', (
+    tester,
+  ) async {
+    await openAppWithPhoneLanguage(tester, const Locale('en', 'US'));
+
+    // A real switch finishes only after a frame is drawn. We do not draw one
+    // here, so if this finishes by itself it did not switch (and did not
+    // redraw the app).
+    var finished = false;
+    unawaited(
+      AppTranslations.apply(AppLanguage.english).then((_) => finished = true),
+    );
+    await tester.idle();
+
+    expect(finished, isTrue);
+    expect(Get.locale?.languageCode, 'en');
+  });
+
+  testWidgets('switching to a different language needs a drawn frame', (
+    tester,
+  ) async {
+    await openAppWithPhoneLanguage(tester, const Locale('en', 'US'));
+
+    var finished = false;
+    unawaited(
+      AppTranslations.apply(AppLanguage.bengali).then((_) => finished = true),
+    );
+    await tester.idle();
+    expect(finished, isFalse, reason: 'it redraws the app first');
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(finished, isTrue);
+    expect(Get.locale?.languageCode, 'bn');
+  });
+
   testWidgets('a text with a @placeholder is filled in, in either language', (
     tester,
   ) async {
