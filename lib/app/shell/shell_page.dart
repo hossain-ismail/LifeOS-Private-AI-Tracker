@@ -5,7 +5,9 @@ import 'ai_fab.dart';
 import '../../core/layout/window_size.dart';
 import 'app_bottom_bar.dart';
 import 'app_side_rail.dart';
+import 'home_tab.dart';
 import 'placeholder_tab.dart';
+import 'shell_tab.dart';
 import 'shell_controller.dart';
 
 /// The app frame: the open tab, with the bottom bar below on a phone and the
@@ -33,7 +35,9 @@ class ShellPage extends GetView<ShellController> {
               index: tabs.contains(current) ? tabs.indexOf(current) : 0,
               children: [
                 for (final tab in tabs)
-                  PlaceholderTab(key: ValueKey(tab), tab: tab),
+                  tab == ShellTab.home
+                      ? HomeTab(key: ValueKey(tab))
+                      : PlaceholderTab(key: ValueKey(tab), tab: tab),
               ],
             )
           : const SizedBox.shrink();

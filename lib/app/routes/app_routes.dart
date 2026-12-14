@@ -5,4 +5,9 @@ abstract class AppRoutes {
   static const String welcome = '/welcome';
   static const String profileSetup = '/profile-setup';
   static const String shell = '/';
+  static const String settings = '/settings';
+  static const String accounts = '/accounts';
+  static const String accountForm = '/accounts/form';
+  static const String categories = '/categories';
+  static const String categoryForm = '/categories/form';
 }

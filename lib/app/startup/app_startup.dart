@@ -6,6 +6,7 @@ import '../../core/database/erase_database.dart' as erase;
 import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
+import '../../features/finance/finance_dependencies.dart';
 import '../../features/profile/profile_dependencies.dart';
 
 /// Work the app must finish before its first real screen: open the encrypted
@@ -51,5 +52,6 @@ class AppStartup {
     }
     Get.put<AppDatabase>(database, permanent: true);
     registerProfileDependencies(database);
+    registerFinanceDependencies(database);
   }
 }

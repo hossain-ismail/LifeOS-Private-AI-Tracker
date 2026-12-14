@@ -1,10 +1,16 @@
 import 'package:get/get.dart';
 
+import '../../features/finance/presentation/account_form_page.dart';
+import '../../features/finance/presentation/accounts_page.dart';
+import '../../features/finance/presentation/categories_page.dart';
+import '../../features/finance/presentation/category_form_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
+import '../bindings/finance_bindings.dart';
 import '../bindings/profile_setup_binding.dart';
 import '../bindings/shell_binding.dart';
 import '../bindings/splash_binding.dart';
+import '../settings/settings_page.dart';
 import '../shell/shell_page.dart';
 import '../splash/splash_page.dart';
 import 'app_routes.dart';
@@ -26,6 +32,27 @@ abstract class AppPages {
       name: AppRoutes.shell,
       page: () => const ShellPage(),
       binding: ShellBinding(),
+    ),
+    GetPage<void>(name: AppRoutes.settings, page: () => const SettingsPage()),
+    GetPage<void>(
+      name: AppRoutes.accounts,
+      page: () => const AccountsPage(),
+      binding: AccountsBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.accountForm,
+      page: () => const AccountFormPage(),
+      binding: AccountFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.categories,
+      page: () => const CategoriesPage(),
+      binding: CategoriesBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.categoryForm,
+      page: () => const CategoryFormPage(),
+      binding: CategoryFormBinding(),
     ),
   ];
 }

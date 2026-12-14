@@ -12,11 +12,19 @@ import 'shell_tab.dart';
 class ShellController extends GetxController {
   /// [profile] is the stream of the user's profile (see `WatchUserProfile`).
   /// Without one, all main modules are shown.
-  ShellController({Stream<UserProfile?>? profile})
-    : _profile = profile,
-      ready = (profile == null).obs;
+  ShellController({
+    Stream<UserProfile?>? profile,
+    Future<void> Function(UserProfile profile)? prepareFinance,
+  }) : _profile = profile,
+       _prepareFinance = prepareFinance,
+       ready = (profile == null).obs;
 
   final Stream<UserProfile?>? _profile;
+
+  /// Adds the starting account and categories the first time the app opens
+  /// with a profile. Failing is not fatal: it is tried again next time.
+  final Future<void> Function(UserProfile profile)? _prepareFinance;
+  bool _financePrepared = false;
   StreamSubscription<UserProfile?>? _subscription;
 
   /// False until the first profile arrives, so the bar never flashes four
@@ -38,6 +46,14 @@ class ShellController extends GetxController {
     // If the open tab was switched off, fall back to Home.
     if (!tabs.contains(currentTab.value)) currentTab.value = ShellTab.home;
     ready.value = true;
+    if (profile != null && !_financePrepared && _prepareFinance != null) {
+      _financePrepared = true;
+      unawaited(
+        _prepareFinance(profile).catchError((Object _) {
+          _financePrepared = false; // try again on the next profile change
+        }),
+      );
+    }
   }
 
   /// Opens [tab]. A tab that is not on the bar is ignored.
