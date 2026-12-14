@@ -151,6 +151,47 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('with a Bengali phone the splash is in Bengali', (tester) async {
+    useStartup(() async {});
+    tester.platformDispatcher.localeTestValue = const Locale('bn', 'BD');
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+    await tester.pumpWidget(const LifeOSApp());
+    await tester.pump(const Duration(milliseconds: 1100));
+
+    expect(find.text('LifeOS'), findsOneWidget, reason: 'the brand stays');
+    expect(find.textContaining('আপনার অর্থ। আপনার সময়।'), findsOneWidget);
+    expect(find.textContaining('আপনার স্বাস্থ্য। আপনার এআই।'), findsOneWidget);
+    for (final label in ['অর্থ', 'সময়', 'স্বাস্থ্য', 'এআই']) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
+    expect(
+      find.text('গোপনীয়তা সুরক্ষিত · কোনো অ্যাকাউন্ট লাগে না · অফলাইনেই চলে'),
+      findsOneWidget,
+    );
+    // No English sentence is left on the screen.
+    expect(find.textContaining('Your Money'), findsNothing);
+    expect(find.textContaining('Private by design'), findsNothing);
+
+    await finish(tester);
+  });
+
+  testWidgets('the error and retry button are in Bengali too', (tester) async {
+    useStartup(() async => throw StateError('cannot open'));
+    tester.platformDispatcher.localeTestValue = const Locale('bn', 'BD');
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+    await tester.pumpWidget(const LifeOSApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.textContaining('ব্যক্তিগত ডেটা খোলা যায়নি'), findsOneWidget);
+    expect(find.text('আবার চেষ্টা করুন'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+
+    // Let the first attempt's timer run out so no timer is left behind.
+    await tester.pump(const Duration(milliseconds: 3100));
+  });
+
   testWidgets('the loading bar is announced to screen readers', (tester) async {
     final handle = tester.ensureSemantics();
     useStartup(() async {});

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../shared/widgets/lifeos_logo.dart';
 import '../theme/app_colors.dart';
+import '../translations/strings.dart';
 import 'splash_controller.dart';
 
 /// S00. The branded screen shown on every cold start while the app opens its
@@ -144,7 +145,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           _Reveal(
                             animation: _tagline,
                             child: Text(
-                              'Your Money. Your Time.\nYour Health. Your AI.',
+                              Strings.splashTagline.text,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 17,
@@ -174,7 +175,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Private by design · No account · Works offline',
+                            Strings.splashFooter.text,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 12.5,
@@ -253,10 +254,10 @@ class _Legend extends StatelessWidget {
   final Color color;
 
   static const _items = [
-    ('Finance', AppColors.money),
-    ('Time', AppColors.time),
-    ('Health', AppColors.health),
-    ('AI', AppColors.ai),
+    (Strings.legendFinance, AppColors.money),
+    (Strings.moduleTime, AppColors.time),
+    (Strings.moduleHealth, AppColors.health),
+    (Strings.aiShort, AppColors.ai),
   ];
 
   @override
@@ -279,7 +280,7 @@ class _Legend extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                label,
+                label.text,
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
@@ -305,7 +306,7 @@ class _LoadingBar extends StatelessWidget {
   Widget build(BuildContext context) {
     const fill = _width * 0.4;
     return Semantics(
-      label: 'Loading',
+      label: Strings.splashLoading.text,
       child: Container(
         width: _width,
         height: 5,
@@ -357,7 +358,7 @@ class _ErrorMessage extends StatelessWidget {
         Semantics(
           liveRegion: true,
           child: Text(
-            "We couldn't open your private data.\nPlease try again.",
+            Strings.splashError.text,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -368,7 +369,7 @@ class _ErrorMessage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: onRetry, child: const Text('Try again')),
+        FilledButton(onPressed: onRetry, child: Text(Strings.tryAgain.text)),
       ],
     );
   }
