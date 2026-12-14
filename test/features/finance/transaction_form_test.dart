@@ -138,6 +138,14 @@ void main() {
       expect(txs.items.last.amountMinor, 50000);
     });
 
+    testWidgets('a long category name stays on one line, never broken in the '
+        'middle of the word', (tester) async {
+      await openForm(tester);
+      final size = tester.getSize(find.text('Entertainment'));
+      // One line of 11 high text, not two.
+      expect(size.height, lessThan(11 * 1.6));
+    });
+
     testWidgets('the first account and category are chosen already', (
       tester,
     ) async {

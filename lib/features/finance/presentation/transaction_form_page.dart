@@ -352,16 +352,9 @@ class _CategorySection extends GetView<TransactionFormController> {
                                 color: Color(c.colorValue),
                               ),
                               SizedBox(height: 4.w),
-                              Text(
-                                categoryLabel(c),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: scheme.onSurface,
-                                ),
+                              _TileLabel(
+                                text: categoryLabel(c),
+                                color: scheme.onSurface,
                               ),
                             ],
                           ),
@@ -375,6 +368,34 @@ class _CategorySection extends GetView<TransactionFormController> {
         ],
       );
     });
+  }
+}
+
+/// The name under a category icon. A name of several words may use two
+/// lines; a single long word ("Entertainment") is made smaller to fit, never
+/// cut in the middle of the word.
+class _TileLabel extends StatelessWidget {
+  const _TileLabel({required this.text, required this.color});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = Text(
+      text,
+      maxLines: text.contains(' ') ? 2 : 1,
+      softWrap: text.contains(' '),
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w600,
+        color: color,
+      ),
+    );
+    if (text.contains(' ')) return label;
+    return FittedBox(fit: BoxFit.scaleDown, child: label);
   }
 }
 
