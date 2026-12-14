@@ -48,6 +48,11 @@ void main() {
       final rail = tester.getRect(find.byType(AppSideRail));
       expect(rail.left, 0);
       expect(rail.width, AppSideRail.width);
+      // It runs the whole height of the screen, not just as tall as its tabs.
+      final screenHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      expect(rail.top, 0);
+      expect(rail.height, closeTo(screenHeight, 0.5));
 
       // The AI button is on top of the rail, above every tab, and centred in it.
       final ai = tester.getRect(find.byType(AiFab));

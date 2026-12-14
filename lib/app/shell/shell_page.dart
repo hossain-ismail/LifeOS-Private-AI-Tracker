@@ -43,6 +43,8 @@ class ShellPage extends GetView<ShellController> {
         // state when the screen is turned and the layout changes.
         body: wide && ready
             ? Row(
+                // The rail runs the full height of the screen.
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AppSideRail(
                     tabs: tabs,
