@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:lifeos/app/translations/app_translations.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
 import 'package:lifeos/shared/widgets/lifeos_logo.dart';
 
 void main() {
+  // These tests draw the logo without the whole app, so register the text
+  // the way the app does.
+  setUp(() {
+    Get.addTranslations(AppTranslations().keys);
+    Get.locale = const Locale('en');
+  });
+  tearDown(Get.reset);
+
   test('the logo asset is declared in pubspec and loads', () async {
     final data = await rootBundle.load(LifeOsLogo.assetPath);
     expect(data.lengthInBytes, greaterThan(1000));
@@ -38,6 +48,26 @@ void main() {
     );
 
     expect(find.bySemanticsLabel('LifeOS logo'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('the screen-reader label is Bengali in a Bengali app', (
+    tester,
+  ) async {
+    Get.locale = const Locale('bn');
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: MediaQueryData(),
+          child: Center(child: LifeOsLogo()),
+        ),
+      ),
+    );
+
+    expect(find.bySemanticsLabel('LifeOS লোগো'), findsOneWidget);
+    expect(find.bySemanticsLabel('LifeOS logo'), findsNothing);
     handle.dispose();
   });
 

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../app/translations/strings.dart';
+
 /// The LifeOS logo. Use this everywhere the logo is shown, so size, loading
 /// and the screen-reader label stay the same on every screen.
 class LifeOsLogo extends StatelessWidget {
@@ -33,7 +35,7 @@ class LifeOsLogo extends StatelessWidget {
       width: size,
       height: size,
       cacheWidth: decodeWidth,
-      semanticLabel: decorative ? null : 'LifeOS logo',
+      semanticLabel: decorative ? null : Strings.logoLabel.text,
       excludeFromSemantics: decorative,
     );
   }
