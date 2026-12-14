@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/translations/strings.dart';
+import '../../core/layout/scale.dart';
 
 /// One choice in [showOptionSheet].
 class OptionItem<T> {
@@ -88,7 +89,7 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 8.w),
               child: Semantics(
                 header: true,
                 child: Text(
@@ -101,14 +102,14 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
             ),
             if (widget.searchable)
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 8.w),
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: Strings.searchHint.text,
                     prefixIcon: const Icon(Icons.search),
                     isDense: true,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(14.w),
                     ),
                   ),
                   onChanged: (value) => setState(() => _query = value),
@@ -117,7 +118,7 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
             Flexible(
               child: shown.isEmpty
                   ? Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: EdgeInsets.all(24.w),
                       child: Center(child: Text(Strings.noResults.text)),
                     )
                   : ListView.builder(
