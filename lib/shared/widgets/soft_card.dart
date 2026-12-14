@@ -136,7 +136,7 @@ class RowTile extends StatelessWidget {
           : InkWell(
               onTap: onTap,
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: 48.w),
+                constraints: BoxConstraints(minHeight: tapSize()),
                 child: content,
               ),
             ),

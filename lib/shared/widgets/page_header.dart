@@ -41,8 +41,8 @@ class PageHeader extends StatelessWidget {
               onTap: Get.back,
               radius: 24.w,
               child: SizedBox(
-                width: 48.w,
-                height: 48.w,
+                width: tapSize(),
+                height: tapSize(),
                 child: Center(
                   child: Container(
                     width: 36.w,
@@ -93,7 +93,7 @@ class PageHeader extends StatelessWidget {
             ],
           ),
         ),
-        trailing ?? SizedBox(width: showBack ? 48.w : 0),
+        trailing ?? SizedBox(width: showBack ? tapSize() : 0),
       ],
     );
   }

@@ -138,8 +138,8 @@ class _IconGrid extends GetView<CategoryFormController> {
                 borderRadius: BorderRadius.circular(12.w),
                 onTap: () => controller.setIcon(key),
                 child: Container(
-                  width: 48.w,
-                  height: 48.w,
+                  width: tapSize(),
+                  height: tapSize(),
                   decoration: BoxDecoration(
                     color: controller.iconKey.value == key
                         ? Color(controller.colorValue.value)
@@ -192,8 +192,8 @@ class _ColourRow extends GetView<CategoryFormController> {
                 onTap: () => controller.setColor(value),
                 radius: 26.w,
                 child: SizedBox(
-                  width: 48.w,
-                  height: 48.w,
+                  width: tapSize(),
+                  height: tapSize(),
                   child: Center(
                     child: Container(
                       width: 32.w,

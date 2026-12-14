@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' as su;
 
@@ -19,6 +21,14 @@ extension LayoutScale on num {
   /// setting still applies on top of it.
   double get sp => _ready ? su.ScreenUtil().setSp(this) : toDouble();
 }
+
+/// The smallest size, in logical pixels, of anything a finger has to hit.
+const double minTapSize = 48;
+
+/// A size for something tappable. It follows the phone's width like `.w` but
+/// never goes below [minTapSize]: on a small phone `48.w` alone would shrink
+/// to 37 and become hard to hit.
+double tapSize([num size = 48]) => math.max(minTapSize, LayoutScale(size).w);
 
 bool _ready = false;
 

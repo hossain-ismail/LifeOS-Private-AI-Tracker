@@ -14,7 +14,7 @@ class FieldBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      constraints: BoxConstraints(minHeight: 48.w),
+      constraints: BoxConstraints(minHeight: tapSize()),
       padding: padding ?? EdgeInsets.symmetric(horizontal: 15.w),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(

@@ -32,8 +32,8 @@ class HomeTab extends StatelessWidget {
                   onTap: () => Get.toNamed<void>(AppRoutes.settings),
                   radius: 26.w,
                   child: SizedBox(
-                    width: 48.w,
-                    height: 48.w,
+                    width: tapSize(),
+                    height: tapSize(),
                     child: Center(
                       child: Container(
                         width: 36.w,

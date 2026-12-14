@@ -128,8 +128,8 @@ class _Header extends StatelessWidget {
             onTap: Get.back,
             radius: 24.w,
             child: SizedBox(
-              width: 48.w,
-              height: 48.w,
+              width: tapSize(),
+              height: tapSize(),
               child: Center(
                 child: Container(
                   width: 36.w,
@@ -178,7 +178,7 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: 48.w),
+        SizedBox(width: tapSize()),
       ],
     );
   }
@@ -233,7 +233,7 @@ class _FieldBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      constraints: BoxConstraints(minHeight: 48.w),
+      constraints: BoxConstraints(minHeight: tapSize()),
       padding: padding ?? EdgeInsets.symmetric(horizontal: 15.w),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(

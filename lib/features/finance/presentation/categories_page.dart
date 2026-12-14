@@ -68,7 +68,7 @@ class _TypeSwitch extends GetView<CategoriesController> {
               borderRadius: BorderRadius.circular(12.w),
               onTap: () => controller.selectTab(type),
               child: Container(
-                constraints: BoxConstraints(minHeight: 44.w),
+                constraints: BoxConstraints(minHeight: tapSize()),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: on ? scheme.surface : Colors.transparent,

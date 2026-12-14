@@ -68,8 +68,8 @@ class _AddIconButton extends StatelessWidget {
         onTap: onTap,
         radius: 24.w,
         child: SizedBox(
-          width: 48.w,
-          height: 48.w,
+          width: tapSize(),
+          height: tapSize(),
           child: Center(
             child: Container(
               width: 36.w,
