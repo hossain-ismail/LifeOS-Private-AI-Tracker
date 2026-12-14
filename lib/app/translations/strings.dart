@@ -92,6 +92,33 @@ abstract class Strings {
     bn: 'আপনার ব্যক্তিগত ডেটা খোলা যায়নি।\nআবার চেষ্টা করুন।',
   );
 
+  static const splashKeyLost = AppString(
+    'splash.keyLost',
+    en: "The key to your data is missing on this phone, so your data can't be read.",
+    bn: 'এই ফোনে আপনার ডেটার চাবি পাওয়া যাচ্ছে না, তাই ডেটা পড়া যাচ্ছে না।',
+  );
+  static const startFresh = AppString(
+    'splash.startFresh',
+    en: 'Start fresh',
+    bn: 'নতুন করে শুরু করুন',
+  );
+  static const eraseTitle = AppString(
+    'splash.erase.title',
+    en: 'Erase all data?',
+    bn: 'সব ডেটা মুছে ফেলবেন?',
+  );
+  static const eraseBody = AppString(
+    'splash.erase.body',
+    en: 'Everything LifeOS saved on this phone will be erased. This cannot be undone.',
+    bn: 'এই ফোনে LifeOS-এ সংরক্ষিত সবকিছু মুছে যাবে। এটি আর ফেরানো যাবে না।',
+  );
+  static const eraseConfirm = AppString(
+    'splash.erase.confirm',
+    en: 'Erase',
+    bn: 'মুছে ফেলুন',
+  );
+  static const cancel = AppString('common.cancel', en: 'Cancel', bn: 'বাতিল');
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -316,6 +343,12 @@ abstract class Strings {
     splashFooter,
     splashLoading,
     splashError,
+    splashKeyLost,
+    startFresh,
+    eraseTitle,
+    eraseBody,
+    eraseConfirm,
+    cancel,
     welcomeTitle,
     welcomeSubtitle,
     getStarted,

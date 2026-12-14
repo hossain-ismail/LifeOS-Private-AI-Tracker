@@ -36,7 +36,7 @@ class KeystoreKeyProvider implements DatabaseKeyProvider {
     required SecureKeyStore store,
     required Future<bool> Function() databaseExists,
     Random? random,
-    this.keyName = 'database_key',
+    this.keyName = defaultKeyName,
   }) : _store = store,
        _databaseExists = databaseExists,
        _random = random ?? Random.secure();
@@ -44,6 +44,9 @@ class KeystoreKeyProvider implements DatabaseKeyProvider {
   final SecureKeyStore _store;
   final Future<bool> Function() _databaseExists;
   final Random _random;
+
+  /// What the key is called in the Keystore.
+  static const defaultKeyName = 'database_key';
 
   /// The name the key is saved under.
   final String keyName;

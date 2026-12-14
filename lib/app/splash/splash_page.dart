@@ -163,17 +163,25 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           ),
                           const Spacer(),
                           SizedBox(height: 24.w),
-                          Obx(
-                            () => controller.status.value == SplashStatus.error
-                                ? _ErrorMessage(
-                                    palette: palette,
-                                    onRetry: controller.retry,
-                                  )
-                                : _LoadingBar(
-                                    animation: _load,
-                                    palette: palette,
-                                  ),
-                          ),
+                          Obx(() {
+                            switch (controller.status.value) {
+                              case SplashStatus.error:
+                                return _ErrorMessage(
+                                  palette: palette,
+                                  onRetry: controller.retry,
+                                );
+                              case SplashStatus.keyLost:
+                                return _KeyLostMessage(
+                                  palette: palette,
+                                  onStartFresh: controller.startFresh,
+                                );
+                              case SplashStatus.loading:
+                                return _LoadingBar(
+                                  animation: _load,
+                                  palette: palette,
+                                );
+                            }
+                          }),
                           SizedBox(height: 16.w),
                           Text(
                             Strings.splashFooter.text,
@@ -371,6 +379,67 @@ class _ErrorMessage extends StatelessWidget {
         ),
         SizedBox(height: 12.w),
         FilledButton(onPressed: onRetry, child: Text(Strings.tryAgain.text)),
+      ],
+    );
+  }
+}
+
+/// The database key is gone. Trying again cannot help, so the only way on is
+/// to erase the unreadable data, and that asks first.
+class _KeyLostMessage extends StatelessWidget {
+  const _KeyLostMessage({required this.palette, required this.onStartFresh});
+
+  final _Palette palette;
+  final Future<void> Function() onStartFresh;
+
+  Future<void> _confirm(BuildContext context) async {
+    final erase = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(Strings.eraseTitle.text),
+        content: Text(Strings.eraseBody.text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(Strings.cancel.text),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(Strings.eraseConfirm.text),
+          ),
+        ],
+      ),
+    );
+    if (erase == true) await onStartFresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            Strings.splashKeyLost.text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              height: 1.5.w,
+              color: palette.tagline,
+            ),
+          ),
+        ),
+        SizedBox(height: 12.w),
+        FilledButton(
+          onPressed: () => _confirm(context),
+          child: Text(Strings.startFresh.text),
+        ),
       ],
     );
   }

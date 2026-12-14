@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 
+import '../../core/database/key/keystore_key_provider.dart';
 import '../../features/profile/domain/app_language.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
 import '../../features/profile/domain/user_profile.dart';
@@ -9,7 +10,8 @@ import '../routes/app_routes.dart';
 import '../startup/app_startup.dart';
 import '../translations/app_translations.dart';
 
-enum SplashStatus { loading, error }
+/// [keyLost]: the database key is gone, so retrying cannot help.
+enum SplashStatus { loading, error, keyLost }
 
 /// Runs startup while the splash is on screen, then decides where the user
 /// goes: Welcome if there is no profile yet, otherwise the app, in the
@@ -62,6 +64,9 @@ class SplashController extends GetxController {
         Future<void>.delayed(minimumDuration),
       ], eagerError: true);
       profile = results.first as UserProfile?;
+    } on DatabaseKeyLostException {
+      status.value = SplashStatus.keyLost;
+      return;
     } catch (_) {
       // Details are not shown or logged: they could contain paths or keys.
       status.value = SplashStatus.error;
@@ -80,4 +85,16 @@ class SplashController extends GetxController {
   }
 
   Future<void> retry() => start();
+
+  /// The user confirmed: erase the unreadable data and begin again, as a new
+  /// user. If erasing fails, show the ordinary error with "Try again".
+  Future<void> startFresh() async {
+    try {
+      await startup.eraseDatabase();
+    } catch (_) {
+      status.value = SplashStatus.error;
+      return;
+    }
+    await start();
+  }
 }

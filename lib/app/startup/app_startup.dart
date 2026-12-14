@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../core/database/app_database.dart';
 import '../../core/database/encrypted_database.dart';
+import '../../core/database/erase_database.dart' as erase;
 import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
@@ -11,8 +12,9 @@ import '../../features/profile/profile_dependencies.dart';
 /// database and register it. The splash screen runs this.
 class AppStartup {
   /// By default the key lives in the Android Keystore. Tests give their own.
-  AppStartup({DatabaseKeyProvider? keyProvider})
-    : keyProvider =
+  AppStartup({DatabaseKeyProvider? keyProvider, Future<void> Function()? erase})
+    : _erase = erase ?? _eraseDatabaseAndKey,
+      keyProvider =
           keyProvider ??
           KeystoreKeyProvider(
             store: const AndroidKeystoreKeyStore(),
@@ -20,6 +22,16 @@ class AppStartup {
           );
 
   final DatabaseKeyProvider keyProvider;
+  final Future<void> Function() _erase;
+
+  /// Deletes the database and its key, for a user who chose to start fresh
+  /// after the key was lost.
+  Future<void> eraseDatabase() => _erase();
+
+  static Future<void> _eraseDatabaseAndKey() async => erase.eraseDatabase(
+    await appDatabaseFile(),
+    const AndroidKeystoreKeyStore(),
+  );
 
   /// Safe to call again after a failure (the splash "Try again" button), and
   /// does nothing if the database is already open.
