@@ -47,6 +47,24 @@ void main() {
       expect(find.text('৳31,000.00'), findsOneWidget);
     });
 
+    testWidgets('even a short balance sits at the right edge of its row', (
+      tester,
+    ) async {
+      await openAccounts(tester);
+      // "Old wallet" has ৳0.00, a short text that does not fill its space.
+      final row = tester.getRect(
+        find
+            .ancestor(
+              of: find.text('Old wallet'),
+              matching: find.byType(InkWell),
+            )
+            .first,
+      );
+      final amount = tester.getRect(find.text('৳0.00'));
+      // The row has 14 of padding at each side.
+      expect(amount.right, closeTo(row.right - 14, 1.5));
+    });
+
     testWidgets('the total is per currency and never mixes them', (
       tester,
     ) async {

@@ -117,6 +117,7 @@ class RowTile extends StatelessWidget {
               SizedBox(width: 8.w),
               Flexible(
                 flex: 2,
+                fit: FlexFit.tight,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerEnd,
