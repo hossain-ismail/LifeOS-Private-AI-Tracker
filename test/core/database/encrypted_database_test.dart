@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
-import 'package:lifeos/core/database/key/temporary_dev_key_provider.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
+
+import '../../support/test_database_key.dart';
 
 void main() {
   late Directory dir;
@@ -16,7 +17,7 @@ void main() {
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('lifeos_db_test');
     file = File('${dir.path}/test.db');
-    key = await const TemporaryDevKeyProvider().readKey();
+    key = randomTestKey();
   });
 
   tearDown(() async {

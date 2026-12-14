@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
-import 'package:lifeos/core/database/key/temporary_dev_key_provider.dart';
 import 'package:lifeos/features/profile/data/user_profile_repository_impl.dart';
 import 'package:lifeos/features/profile/domain/app_language.dart';
 import 'package:lifeos/features/profile/domain/app_module.dart';
@@ -11,6 +10,7 @@ import 'package:lifeos/features/profile/domain/currency.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../fakes.dart';
+import '../../../support/test_database_key.dart';
 
 void main() {
   late Directory dir;
@@ -19,7 +19,7 @@ void main() {
 
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('lifeos_profile_test');
-    final key = await const TemporaryDevKeyProvider().readKey();
+    final key = randomTestKey();
     db = AppDatabase(openEncryptedFileDatabase(File('${dir.path}/t.db'), key));
     repository = UserProfileRepositoryImpl(db.userProfileDao, FakeTimezones());
   });

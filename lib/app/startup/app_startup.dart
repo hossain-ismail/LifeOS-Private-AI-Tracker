@@ -3,14 +3,21 @@ import 'package:get/get.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/encrypted_database.dart';
 import '../../core/database/key/database_key_provider.dart';
-import '../../core/database/key/temporary_dev_key_provider.dart';
+import '../../core/database/key/keystore_key_provider.dart';
+import '../../core/security/secure_key_store.dart';
 import '../../features/profile/profile_dependencies.dart';
 
 /// Work the app must finish before its first real screen: open the encrypted
 /// database and register it. The splash screen runs this.
 class AppStartup {
-  // TODO(F03): swap TemporaryDevKeyProvider for the Keystore-backed provider.
-  AppStartup({this.keyProvider = const TemporaryDevKeyProvider()});
+  /// By default the key lives in the Android Keystore. Tests give their own.
+  AppStartup({DatabaseKeyProvider? keyProvider})
+    : keyProvider =
+          keyProvider ??
+          KeystoreKeyProvider(
+            store: const AndroidKeystoreKeyStore(),
+            databaseExists: () async => (await appDatabaseFile()).exists(),
+          );
 
   final DatabaseKeyProvider keyProvider;
 

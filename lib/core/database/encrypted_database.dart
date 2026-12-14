@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/common.dart' as sqlite;
 
 import 'key/database_key_provider.dart';
@@ -29,15 +31,25 @@ void applyEncryptionKey(sqlite.CommonDatabase db, String hexKey) {
   db.select('SELECT count(*) FROM sqlite_master;');
 }
 
+/// Where the app database lives: the app's private documents folder.
+Future<File> appDatabaseFile({String name = 'lifeos'}) async {
+  final folder = await getApplicationDocumentsDirectory();
+  return File(p.join(folder.path, '$name.sqlite'));
+}
+
 /// Opens the app database in the app's documents folder, encrypted.
 Future<QueryExecutor> openEncryptedAppDatabase(
   DatabaseKeyProvider keyProvider, {
   String name = 'lifeos',
 }) async {
   final key = await keyProvider.readKey();
+  final file = await appDatabaseFile(name: name);
   return driftDatabase(
     name: name,
-    native: DriftNativeOptions(setup: (db) => applyEncryptionKey(db, key)),
+    native: DriftNativeOptions(
+      databasePath: () async => file.path,
+      setup: (db) => applyEncryptionKey(db, key),
+    ),
   );
 }
 

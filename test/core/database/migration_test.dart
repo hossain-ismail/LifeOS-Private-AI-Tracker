@@ -6,10 +6,10 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
-import 'package:lifeos/core/database/key/temporary_dev_key_provider.dart';
 
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
+import '../../support/test_database_key.dart';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -52,7 +52,7 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('lifeos_migration');
     addTearDown(() => dir.delete(recursive: true));
     final file = File('${dir.path}/lifeos.db');
-    final key = await const TemporaryDevKeyProvider().readKey();
+    final key = randomTestKey();
 
     final oldDb = v1.DatabaseAtV1(openEncryptedFileDatabase(file, key));
     await oldDb.customStatement(
