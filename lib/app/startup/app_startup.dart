@@ -4,6 +4,7 @@ import '../../core/database/app_database.dart';
 import '../../core/database/encrypted_database.dart';
 import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/temporary_dev_key_provider.dart';
+import '../../features/profile/profile_dependencies.dart';
 
 /// Work the app must finish before its first real screen: open the encrypted
 /// database and register it. The splash screen runs this.
@@ -30,5 +31,6 @@ class AppStartup {
       rethrow;
     }
     Get.put<AppDatabase>(database, permanent: true);
+    registerProfileDependencies(database);
   }
 }
