@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/strings.dart';
 import '../../../shared/widgets/app_toggle.dart';
+import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/option_sheet.dart';
 import '../domain/app_language.dart';
 import '../domain/app_module.dart';
@@ -25,7 +26,12 @@ class ProfileSetupPage extends GetView<ProfileSetupController> {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+                padding: EdgeInsets.fromLTRB(
+                  ContentWidth.sidePadding(context),
+                  16,
+                  ContentWidth.sidePadding(context),
+                  18,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -68,15 +74,12 @@ class _CurrencyAndLanguage extends StatelessWidget {
   static const double _neededHalf = 150;
   static const double _gap = 12;
 
-  /// The page pads its content by 20 on each side.
-  static const double _pagePadding = 20;
-
   @override
   Widget build(BuildContext context) {
     // Not a LayoutBuilder: the page lays out its children by intrinsic height,
-    // which LayoutBuilder cannot answer. The page is full width, so the
-    // available width is the screen width minus its padding.
-    final contentWidth = MediaQuery.sizeOf(context).width - _pagePadding * 2;
+    // which LayoutBuilder cannot answer. The page keeps its content in a
+    // centred column of limited width, so use that width.
+    final contentWidth = ContentWidth.availableWidth(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final half = (contentWidth - _gap) / 2;
 

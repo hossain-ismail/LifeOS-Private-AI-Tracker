@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/strings.dart';
+import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/lifeos_logo.dart';
 import '../../profile/domain/app_language.dart';
 import 'ai_demo_card.dart';
@@ -33,7 +34,12 @@ class WelcomePage extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
+                padding: EdgeInsets.fromLTRB(
+                  ContentWidth.sidePadding(context),
+                  24,
+                  ContentWidth.sidePadding(context),
+                  18,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
