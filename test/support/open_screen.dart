@@ -3,10 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
+import 'package:lifeos/features/finance/domain/finance_repositories.dart';
+import 'package:lifeos/features/finance/domain/finance_use_cases.dart';
 import 'package:lifeos/features/profile/data/timezone_service_impl.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 
+import '../features/finance/fakes.dart';
 import '../features/profile/fakes.dart';
 import '../app/splash/fake_startup.dart';
 
@@ -33,6 +36,8 @@ Future<FakeProfileRepository> openScreen(
   Brightness brightness = Brightness.light,
   FakeProfileRepository? repository,
   AppStartup? startup,
+  FakeAccountRepository? accounts,
+  FakeCategoryRepository? categories,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -50,6 +55,20 @@ Future<FakeProfileRepository> openScreen(
   Get.put<WatchUserProfile>(WatchUserProfile(repo));
   Get.put<SaveUserProfile>(SaveUserProfile(repo, timezones));
   Get.put<AppStartup>(startup ?? FakeStartup(() async {}));
+
+  // The finance objects, on in-memory repositories filled with realistic data.
+  final accountRepo = accounts ?? FakeAccountRepository.sample();
+  final categoryRepo = categories ?? FakeCategoryRepository.defaults();
+  Get.put<AccountRepository>(accountRepo);
+  Get.put<CategoryRepository>(categoryRepo);
+  Get.put(WatchAccounts(accountRepo));
+  Get.put(AddAccount(accountRepo));
+  Get.put(UpdateAccount(accountRepo));
+  Get.put(SetAccountArchived(accountRepo));
+  Get.put(WatchCategories(categoryRepo));
+  Get.put(AddCategory(categoryRepo));
+  Get.put(UpdateCategory(categoryRepo));
+  Get.put(EnsureFinanceDefaults(FakeFinanceDefaults()));
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();

@@ -19,6 +19,11 @@ const Map<String, String> screens = {
   'Welcome': AppRoutes.welcome,
   'Profile setup': AppRoutes.profileSetup,
   'App shell': AppRoutes.shell,
+  'Settings': AppRoutes.settings,
+  'Accounts': AppRoutes.accounts,
+  'Account form': AppRoutes.accountForm,
+  'Categories': AppRoutes.categories,
+  'Category form': AppRoutes.categoryForm,
 };
 
 void main() {
