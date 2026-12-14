@@ -8,6 +8,9 @@ const _uuid = Uuid();
 /// A new UUID v4. Public because Drift's generated code calls it.
 String newUuid() => _uuid.v4();
 
+/// Same as [newUuid], for code outside the generated files.
+String newId() => newUuid();
+
 /// The current time as a UTC ISO-8601 string. Public for the same reason.
 String nowUtcIso() => const UtcIsoConverter().toSql(DateTime.now());
 

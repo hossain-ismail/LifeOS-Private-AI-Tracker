@@ -7,8 +7,7 @@ part 'account_dao.g.dart';
 
 /// Database access for accounts. It knows rows, not the domain entity.
 @DriftAccessor(tables: [Accounts])
-class AccountDao extends DatabaseAccessor<AppDatabase>
-    with _$AccountDaoMixin {
+class AccountDao extends DatabaseAccessor<AppDatabase> with _$AccountDaoMixin {
   AccountDao(super.attachedDatabase);
 
   /// Accounts that were not deleted, in the order the user sees them.
