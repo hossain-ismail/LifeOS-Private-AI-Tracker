@@ -7,6 +7,7 @@ import '../../../shared/format/number_text.dart';
 import '../domain/account_type.dart';
 import '../domain/category.dart';
 import '../domain/finance_rules.dart';
+import '../domain/transaction_rules.dart';
 
 /// Words, icons and colours for the finance screens.
 AppString accountTypeLabel(AccountType type) => switch (type) {
@@ -104,14 +105,26 @@ AppString financeErrorText(FinanceError error) => switch (error) {
   FinanceError.nameTaken => Strings.errNameTaken,
   FinanceError.amountTooLarge => Strings.errAmountTooLarge,
   FinanceError.notFound => Strings.errSaveFailed,
+  FinanceError.amountNotPositive => Strings.errAmountNotPositive,
+  FinanceError.accountUnavailable => Strings.errAccountUnavailable,
+  FinanceError.categoryUnavailable => Strings.errCategoryUnavailable,
+  FinanceError.categoryTypeMismatch => Strings.errCategoryMismatch,
+  FinanceError.sameAccount => Strings.errSameAccount,
+  FinanceError.differentCurrency => Strings.errDifferentCurrency,
+  FinanceError.futureDate => Strings.errFutureDate,
+  FinanceError.noteTooLong => Strings.errNoteTooLong,
+  FinanceError.itemInvalid => Strings.errItemInvalid,
 };
 
-String financeErrorMessage(FinanceError error) =>
-    error == FinanceError.nameTooLong
-    ? Strings.errNameTooLong.withParams({
-        'max': '${FinanceRules.maxNameLength}',
-      })
-    : financeErrorText(error).text;
+String financeErrorMessage(FinanceError error) => switch (error) {
+  FinanceError.nameTooLong => Strings.errNameTooLong.withParams({
+    'max': '${FinanceRules.maxNameLength}',
+  }),
+  FinanceError.noteTooLong => Strings.errNoteTooLong.withParams({
+    'max': '${TransactionRules.maxNoteLength}',
+  }),
+  _ => financeErrorText(error).text,
+};
 
 AppString amountErrorText(AmountError error) => switch (error) {
   AmountError.empty || AmountError.notANumber => Strings.errAmountInvalid,

@@ -10,6 +10,15 @@ enum FinanceError {
   nameTaken,
   amountTooLarge,
   notFound,
+  amountNotPositive,
+  accountUnavailable,
+  categoryUnavailable,
+  categoryTypeMismatch,
+  sameAccount,
+  differentCurrency,
+  futureDate,
+  noteTooLong,
+  itemInvalid,
 }
 
 class FinanceException implements Exception {

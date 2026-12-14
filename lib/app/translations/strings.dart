@@ -427,6 +427,52 @@ abstract class Strings {
     bn: 'অন্যান্য',
   );
 
+  static const errAmountNotPositive = AppString(
+    'error.amountNotPositive',
+    en: 'Enter an amount above zero.',
+    bn: 'শূন্যের বেশি একটি অঙ্ক লিখুন।',
+  );
+  static const errAccountUnavailable = AppString(
+    'error.accountUnavailable',
+    en: 'Choose an account that is available.',
+    bn: 'একটি ব্যবহারযোগ্য অ্যাকাউন্ট বেছে নিন।',
+  );
+  static const errCategoryUnavailable = AppString(
+    'error.categoryUnavailable',
+    en: 'Choose a category.',
+    bn: 'একটি ক্যাটেগরি বেছে নিন।',
+  );
+  static const errCategoryMismatch = AppString(
+    'error.categoryMismatch',
+    en: 'This category does not match the type.',
+    bn: 'এই ক্যাটেগরি ধরনের সাথে মেলে না।',
+  );
+  static const errSameAccount = AppString(
+    'error.sameAccount',
+    en: 'Choose two different accounts.',
+    bn: 'দুটি ভিন্ন অ্যাকাউন্ট বেছে নিন।',
+  );
+  static const errDifferentCurrency = AppString(
+    'error.differentCurrency',
+    en: 'Accounts in different currencies cannot be transferred between yet.',
+    bn: 'ভিন্ন মুদ্রার অ্যাকাউন্টের মধ্যে এখনো টাকা সরানো যায় না।',
+  );
+  static const errFutureDate = AppString(
+    'error.futureDate',
+    en: 'That date is too far in the future.',
+    bn: 'তারিখটি অনেক ভবিষ্যতের।',
+  );
+  static const errNoteTooLong = AppString(
+    'error.noteTooLong',
+    en: 'Use at most @max characters in the note.',
+    bn: 'নোটে সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
+  );
+  static const errItemInvalid = AppString(
+    'error.itemInvalid',
+    en: 'Check the items: each needs a name, and a quantity needs its unit.',
+    bn: 'পণ্যগুলো দেখুন: প্রতিটির একটি নাম লাগবে, আর পরিমাণের সাথে একক।',
+  );
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -759,6 +805,15 @@ abstract class Strings {
     catBusiness,
     catGift,
     catOtherIncome,
+    errAmountNotPositive,
+    errAccountUnavailable,
+    errCategoryUnavailable,
+    errCategoryMismatch,
+    errSameAccount,
+    errDifferentCurrency,
+    errFutureDate,
+    errNoteTooLong,
+    errItemInvalid,
     ...currencyNames,
   ];
 }

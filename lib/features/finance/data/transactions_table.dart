@@ -9,7 +9,10 @@ import 'categories_table.dart';
 /// One money movement: an expense, an income, or one of the two rows of a
 /// transfer.
 @DataClassName('TransactionRow')
-@TableIndex(name: 'transactions_account_time', columns: {#accountId, #occurredAt})
+@TableIndex(
+  name: 'transactions_account_time',
+  columns: {#accountId, #occurredAt},
+)
 @TableIndex(name: 'transactions_time', columns: {#occurredAt})
 @TableIndex(name: 'transactions_group', columns: {#transferGroupId})
 class Transactions extends Table with BaseColumns {
