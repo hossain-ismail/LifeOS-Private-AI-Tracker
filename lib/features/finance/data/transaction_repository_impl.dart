@@ -218,4 +218,22 @@ class TransactionRepositoryImpl implements TransactionRepository {
     required DateTime fromUtc,
     required DateTime toUtc,
   }) async => _spends(await _dao.spend(fromUtc, toUtc));
+
+  @override
+  Stream<List<CategorySpend>> watchCategoryTotals({
+    required TransactionType type,
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) {
+    // The type goes into the SQL text, so only these two fixed words are ever
+    // allowed in; anything else is a mistake in the code.
+    if (type == TransactionType.transfer) {
+      throw ArgumentError.value(
+        type,
+        'type',
+        'Transfers are not a category total',
+      );
+    }
+    return _dao.watchSpend(fromUtc, toUtc, type: type.name).map(_spends);
+  }
 }

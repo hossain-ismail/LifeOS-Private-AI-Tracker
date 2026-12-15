@@ -175,15 +175,18 @@ class TransactionDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
+  /// The type, start and end are passed as bound values, never spliced into
+  /// the text, so nothing typed or chosen can change the query.
   static const _spendSql =
       'SELECT t.category_id AS category, a.currency_code AS code, '
       'SUM(t.amount_minor) AS spent '
       'FROM transactions t JOIN accounts a ON a.id = t.account_id '
-      "WHERE t.deleted_at IS NULL AND t.type = 'expense' "
+      'WHERE t.deleted_at IS NULL AND t.type = ? '
       'AND t.occurred_at >= ? AND t.occurred_at < ? '
       'GROUP BY t.category_id, a.currency_code';
 
-  List<Variable<String>> _range(DateTime from, DateTime to) => [
+  List<Variable<String>> _range(String type, DateTime from, DateTime to) => [
+    Variable<String>(type),
     Variable<String>(_time.toSql(from)),
     Variable<String>(_time.toSql(to)),
   ];
@@ -202,10 +205,11 @@ class TransactionDao extends DatabaseAccessor<AppDatabase>
   /// Expense totals per category and currency in a period.
   Stream<List<({String? category, String code, int spent})>> watchSpend(
     DateTime from,
-    DateTime to,
-  ) => customSelect(
+    DateTime to, {
+    String type = 'expense',
+  }) => customSelect(
     _spendSql,
-    variables: _range(from, to),
+    variables: _range(type, from, to),
     readsFrom: {transactions, db.accounts},
   ).watch().map(_spend);
 
@@ -215,7 +219,7 @@ class TransactionDao extends DatabaseAccessor<AppDatabase>
   ) async => _spend(
     await customSelect(
       _spendSql,
-      variables: _range(from, to),
+      variables: _range('expense', from, to),
       readsFrom: {transactions, db.accounts},
     ).get(),
   );

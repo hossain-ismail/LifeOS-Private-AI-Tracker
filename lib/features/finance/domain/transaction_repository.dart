@@ -1,4 +1,5 @@
 import 'transaction.dart';
+import 'transaction_type.dart';
 
 abstract class TransactionRepository {
   /// Transactions newest first (items included), optionally only those with
@@ -45,6 +46,15 @@ abstract class TransactionRepository {
   });
 
   Future<List<CategorySpend>> spendByCategory({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  });
+
+  /// What expenses or incomes added up to per category and currency in
+  /// `fromUtc <= when < toUtc`. [type] must be expense or income; transfers
+  /// never appear.
+  Stream<List<CategorySpend>> watchCategoryTotals({
+    required TransactionType type,
     required DateTime fromUtc,
     required DateTime toUtc,
   });

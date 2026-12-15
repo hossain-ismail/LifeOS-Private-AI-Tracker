@@ -567,6 +567,43 @@ class FakeTransactionRepository implements TransactionRepository {
     required DateTime toUtc,
   }) async => _spend(fromUtc, toUtc);
 
+  List<CategorySpend> _totalsOf(
+    TransactionType type,
+    DateTime from,
+    DateTime to,
+  ) {
+    final sums = <(String?, String), int>{};
+    for (final t in _view(fromUtc: from, toUtc: to)) {
+      if (t.type != type) continue;
+      final code = _accounts.items
+          .firstWhere((a) => a.id == t.accountId)
+          .currency
+          .code;
+      final key = (t.categoryId, code);
+      sums[key] = (sums[key] ?? 0) + t.amountMinor;
+    }
+    return [
+      for (final e in sums.entries)
+        CategorySpend(
+          categoryId: e.key.$1,
+          currencyCode: e.key.$2,
+          spentMinor: e.value,
+        ),
+    ];
+  }
+
+  @override
+  Stream<List<CategorySpend>> watchCategoryTotals({
+    required TransactionType type,
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) async* {
+    yield _totalsOf(type, fromUtc, toUtc);
+    await for (final _ in _changes.stream) {
+      yield _totalsOf(type, fromUtc, toUtc);
+    }
+  }
+
   @override
   Stream<List<CategorySpend>> watchSpendByCategory({
     required DateTime fromUtc,
