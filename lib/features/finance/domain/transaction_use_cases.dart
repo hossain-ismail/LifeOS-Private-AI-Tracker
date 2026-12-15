@@ -18,6 +18,22 @@ class WatchTransactions {
       _repository.watch(fromUtc: fromUtc, toUtc: toUtc);
 }
 
+/// What expenses (or incomes) added up to per category in a period.
+class WatchCategoryTotals {
+  const WatchCategoryTotals(this._repository);
+  final TransactionRepository _repository;
+
+  Stream<List<CategorySpend>> call({
+    required TransactionType type,
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) => _repository.watchCategoryTotals(
+    type: type,
+    fromUtc: fromUtc,
+    toUtc: toUtc,
+  );
+}
+
 class WatchBalanceChanges {
   const WatchBalanceChanges(this._repository);
   final TransactionRepository _repository;

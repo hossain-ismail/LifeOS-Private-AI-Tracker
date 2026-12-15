@@ -42,6 +42,7 @@ void registerFinanceDependencies(AppDatabase database) {
   DateTime now() => DateTime.now().toUtc();
   Get.put(WatchTransactions(transactions), permanent: true);
   Get.put(WatchBalanceChanges(transactions), permanent: true);
+  Get.put(WatchCategoryTotals(transactions), permanent: true);
   Get.put(WatchPeriodTotals(transactions), permanent: true);
   Get.put(
     AddTransaction(transactions, accounts, categories, now),

@@ -16,6 +16,7 @@ import '../../features/finance/presentation/categories_controller.dart';
 import '../../features/finance/presentation/budget_form_controller.dart';
 import '../../features/finance/presentation/budgets_controller.dart';
 import '../../features/finance/presentation/category_form_controller.dart';
+import '../../features/finance/presentation/reports_controller.dart';
 import '../../features/finance/presentation/transaction_form_controller.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/currency.dart';
@@ -149,6 +150,20 @@ class BudgetFormBinding extends Bindings {
         initialPeriod: map['period'] is BudgetPeriod
             ? map['period'] as BudgetPeriod
             : BudgetPeriod.monthly,
+      ),
+    );
+  }
+}
+
+class ReportsBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<ReportsController>(
+      () => ReportsController(
+        watchCategoryTotals: Get.find<WatchCategoryTotals>(),
+        watchPeriodTotals: Get.find<WatchPeriodTotals>(),
+        watchCategories: Get.find<WatchCategories>(),
+        context: Get.find<UserContext>(),
       ),
     );
   }

@@ -35,12 +35,15 @@ class MoneyTab extends GetView<MoneyController> {
             padding: EdgeInsets.fromLTRB(side, 16.w, side, 96.w),
             children: [
               const _Header(),
+              // Right under the header, so it is where you just tapped even
+              // on a small screen.
+              const _SearchBox(),
               SizedBox(height: 14.w),
               const _BalanceCard(),
               SizedBox(height: 14.w),
               const _BudgetSummary(),
+              const _ReportsLink(),
               const _Filter(),
-              const _SearchBox(),
               SizedBox(height: 14.w),
               const _Sections(),
             ],
@@ -269,6 +272,36 @@ class _BudgetSummary extends StatelessWidget {
               ),
       );
     });
+  }
+}
+
+/// A card that opens the reports.
+class _ReportsLink extends StatelessWidget {
+  const _ReportsLink();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 14.w),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18.w),
+        onTap: () => Get.toNamed<void>(AppRoutes.reports),
+        child: SoftCard(
+          child: RowTile(
+            icon: Icons.bar_chart_rounded,
+            color: AppColors.indigo,
+            title: Strings.reportsTitle.text,
+            subtitle: Strings.reportsLinkDesc.text,
+            trailing: Icon(
+              Icons.chevron_right,
+              size: 20.w,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
