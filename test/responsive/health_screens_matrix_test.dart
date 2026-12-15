@@ -10,6 +10,8 @@ import 'package:lifeos/features/health/presentation/health_form_page.dart';
 import 'package:lifeos/features/health/presentation/health_tab.dart';
 
 import 'package:lifeos/features/health/presentation/meal_form_page.dart';
+import 'package:lifeos/features/health/presentation/medicine_form_page.dart';
+import 'package:lifeos/features/health/presentation/medicines_page.dart';
 import 'package:lifeos/features/health/presentation/meals_page.dart';
 
 import '../features/health/fakes.dart';
@@ -303,6 +305,75 @@ void main() {
           await tester.tap(save2);
           await settle(tester);
           expect(tester.takeException(), isNull, reason: 'errors');
+        });
+
+        testWidgets('Medicines and the medicine form · $label', (tester) async {
+          await openScreen(
+            tester,
+            AppRoutes.medicines,
+            size: size.value,
+            textScale: scale,
+            phoneLocale: bengali
+                ? const Locale('bn', 'BD')
+                : const Locale('en', 'US'),
+            medicines: FakeMedicineRepository.sample(),
+          );
+          await settle(tester);
+          expect(find.byType(MedicinesPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'medicines');
+          final add = tester.getRect(
+            find
+                .bySemanticsLabel(bengali ? 'ওষুধ যোগ করুন' : 'Add medicine')
+                .first,
+          );
+          expect(add.height, greaterThanOrEqualTo(47.9));
+          expect(add.width, greaterThanOrEqualTo(47.9));
+          // Down to the list, then answer a dose.
+          await scrollTo(
+            tester,
+            find.text(bengali ? 'আমার ওষুধ' : 'My medicines'),
+          );
+          expect(tester.takeException(), isNull, reason: 'list');
+          await tester.drag(find.byType(ListView).last, const Offset(0, 4000));
+          await settle(tester);
+          await tester.tap(
+            find
+                .widgetWithText(FilledButton, bengali ? 'খেয়েছি' : 'Taken')
+                .first,
+          );
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'taken');
+
+          // The form: empty, with its errors, and filled.
+          await tester.tap(
+            find.bySemanticsLabel(bengali ? 'ওষুধ যোগ করুন' : 'Add medicine'),
+          );
+          await settle(tester);
+          expect(find.byType(MedicineFormPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'form');
+          final save = find.text(bengali ? 'সংরক্ষণ করুন' : 'Save');
+          await scrollTo(tester, save);
+          expect(
+            (Offset.zero & size.value).contains(tester.getRect(save).center),
+            isTrue,
+            reason: 'Save is on the screen after scrolling',
+          );
+          await tester.tap(save);
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'errors');
+          // Many times at once, so the chips wrap (back to the top first).
+          await tester.drag(find.byType(ListView).last, const Offset(0, 4000));
+          await settle(tester);
+          for (final label
+              in bengali
+                  ? ['সকাল', 'দুপুর', 'রাত']
+                  : ['Morning', 'Noon', 'Night']) {
+            final chip = find.textContaining(label);
+            await scrollTo(tester, chip);
+            await tester.tap(chip);
+            await tester.pump();
+          }
+          expect(tester.takeException(), isNull, reason: 'chips');
         });
 
         testWidgets('Change a record and the delete question · $label', (
