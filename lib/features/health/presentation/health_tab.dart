@@ -74,6 +74,7 @@ class HealthTab extends GetView<HealthController> {
               const _LatestGrid(),
               SizedBox(height: 14.w),
               const _ChartsLink(),
+              const _FoodLink(),
               const _Recent(),
               SizedBox(height: 8.w),
               Text(
@@ -118,6 +119,36 @@ class _ChartsLink extends StatelessWidget {
             color: AppColors.indigo,
             title: Strings.healthChartsTitle.text,
             subtitle: Strings.healthChartsLinkDesc.text,
+            trailing: Icon(
+              Icons.chevron_right,
+              size: 20.w,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A card that opens the food log.
+class _FoodLink extends StatelessWidget {
+  const _FoodLink();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 14.w),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18.w),
+        onTap: () => Get.toNamed<void>(AppRoutes.meals),
+        child: SoftCard(
+          child: RowTile(
+            icon: Icons.restaurant_outlined,
+            color: AppColors.amber,
+            title: Strings.foodTitle.text,
+            subtitle: Strings.foodLinkDesc.text,
             trailing: Icon(
               Icons.chevron_right,
               size: 20.w,

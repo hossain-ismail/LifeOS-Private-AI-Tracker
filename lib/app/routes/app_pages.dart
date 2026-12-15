@@ -10,12 +10,15 @@ import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
 import '../../features/health/presentation/health_charts_page.dart';
 import '../../features/health/presentation/health_form_page.dart';
+import '../../features/health/presentation/meal_form_page.dart';
+import '../../features/health/presentation/meals_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/time/presentation/time_form_page.dart';
 import '../../features/time/presentation/time_reports_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
 import '../bindings/finance_bindings.dart';
 import '../bindings/health_bindings.dart';
+import '../bindings/meal_bindings.dart';
 import '../bindings/profile_setup_binding.dart';
 import '../bindings/shell_binding.dart';
 import '../bindings/splash_binding.dart';
@@ -98,6 +101,16 @@ abstract class AppPages {
       name: AppRoutes.healthCharts,
       page: () => const HealthChartsPage(),
       binding: HealthChartsBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.meals,
+      page: () => const MealsPage(),
+      binding: MealsBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.mealForm,
+      page: () => const MealFormPage(),
+      binding: MealFormBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.categoryForm,
