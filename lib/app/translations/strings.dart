@@ -822,6 +822,152 @@ abstract class Strings {
     daySunday,
   ];
 
+  static const settingsBudgets = AppString(
+    'settings.budgets',
+    en: 'Budgets',
+    bn: 'বাজেট',
+  );
+  static const settingsBudgetsDesc = AppString(
+    'settings.budgets.desc',
+    en: 'Monthly and weekly limits',
+    bn: 'মাসিক ও সাপ্তাহিক সীমা',
+  );
+  static const budgetsTitle = AppString(
+    'budgets.title',
+    en: 'Budgets',
+    bn: 'বাজেট',
+  );
+  static const segMonthly = AppString(
+    'segment.monthly',
+    en: 'Monthly',
+    bn: 'মাসিক',
+  );
+  static const segWeekly = AppString(
+    'segment.weekly',
+    en: 'Weekly',
+    bn: 'সাপ্তাহিক',
+  );
+  static const budgetTotalTitle = AppString(
+    'budget.total',
+    en: 'Total budget',
+    bn: 'মোট বাজেট',
+  );
+  static const budgetAllSpending = AppString(
+    'budget.allSpending',
+    en: 'All spending',
+    bn: 'সব খরচ',
+  );
+  static const budgetLeft = AppString(
+    'budget.left',
+    en: '@amount left',
+    bn: '@amount বাকি',
+  );
+  static const budgetOver = AppString(
+    'budget.over',
+    en: '@amount over',
+    bn: '@amount বেশি',
+  );
+  static const budgetPercentUsed = AppString(
+    'budget.percent',
+    en: '@percent% used',
+    bn: '@percent% খরচ হয়েছে',
+  );
+  static const budgetDay = AppString(
+    'budget.day',
+    en: 'Day @day of @total',
+    bn: 'দিন @day / @total',
+  );
+  static const budgetPace = AppString(
+    'budget.pace',
+    en: 'Day @day of @total · on pace for about @amount',
+    bn: 'দিন @day / @total · এই হারে প্রায় @amount',
+  );
+  static const budgetsEmpty = AppString(
+    'budgets.empty',
+    en: 'No budgets yet. Set a limit to keep spending in check.',
+    bn: 'এখনো কোনো বাজেট নেই। খরচ নিয়ন্ত্রণে রাখতে একটি সীমা ঠিক করুন।',
+  );
+  static const budgetsAdd = AppString(
+    'budgets.add',
+    en: 'Add budget',
+    bn: 'বাজেট যোগ করুন',
+  );
+  static const budgetFormAdd = AppString(
+    'budget.form.add',
+    en: 'Add budget',
+    bn: 'বাজেট যোগ করুন',
+  );
+  static const budgetFormEdit = AppString(
+    'budget.form.edit',
+    en: 'Edit budget',
+    bn: 'বাজেট সম্পাদনা',
+  );
+  static const fieldBudgetFor = AppString(
+    'budget.field.for',
+    en: 'Budget for',
+    bn: 'কীসের বাজেট',
+  );
+  static const fieldBudgetLimit = AppString(
+    'budget.field.limit',
+    en: 'Limit',
+    bn: 'সীমা',
+  );
+  static const fieldBudgetPeriod = AppString(
+    'budget.field.period',
+    en: 'Repeats',
+    bn: 'কখন নতুন হয়',
+  );
+  static const budgetPickFor = AppString(
+    'budget.pick.for',
+    en: 'Choose what the budget is for',
+    bn: 'বাজেট কীসের জন্য বেছে নিন',
+  );
+  static const budgetDelete = AppString(
+    'budget.delete',
+    en: 'Delete budget',
+    bn: 'বাজেট মুছুন',
+  );
+  static const budgetDeleteTitle = AppString(
+    'budget.delete.title',
+    en: 'Delete this budget?',
+    bn: 'এই বাজেট মুছবেন?',
+  );
+  static const budgetDeleteBody = AppString(
+    'budget.delete.body',
+    en: 'Your transactions are not changed.',
+    bn: 'আপনার লেনদেন বদলাবে না।',
+  );
+  static const budgetFixedNote = AppString(
+    'budget.fixed.note',
+    en: 'Only the limit can be changed. To change what it is for, make a new budget.',
+    bn: 'শুধু সীমা বদলানো যায়। কীসের জন্য তা বদলাতে নতুন বাজেট বানান।',
+  );
+  static const moneyBudgetTitle = AppString(
+    'money.budget.title',
+    en: 'Budget',
+    bn: 'বাজেট',
+  );
+  static const moneyBudgetSet = AppString(
+    'money.budget.set',
+    en: 'Set a budget',
+    bn: 'বাজেট ঠিক করুন',
+  );
+  static const moneyBudgetSetDesc = AppString(
+    'money.budget.setDesc',
+    en: 'Keep your spending in check',
+    bn: 'খরচ নিয়ন্ত্রণে রাখুন',
+  );
+  static const budgetAlertWarning = AppString(
+    'budget.alert.warning',
+    en: '@name: @percent% of the budget is used',
+    bn: '@name: বাজেটের @percent% খরচ হয়ে গেছে',
+  );
+  static const budgetAlertOver = AppString(
+    'budget.alert.over',
+    en: '@name: budget reached (@spent of @limit)',
+    bn: '@name: বাজেটের সীমায় পৌঁছেছে (@limit-এর মধ্যে @spent)',
+  );
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -1251,6 +1397,35 @@ abstract class Strings {
     dayFriday,
     daySaturday,
     daySunday,
+    settingsBudgets,
+    settingsBudgetsDesc,
+    budgetsTitle,
+    segMonthly,
+    segWeekly,
+    budgetTotalTitle,
+    budgetAllSpending,
+    budgetLeft,
+    budgetOver,
+    budgetPercentUsed,
+    budgetDay,
+    budgetPace,
+    budgetsEmpty,
+    budgetsAdd,
+    budgetFormAdd,
+    budgetFormEdit,
+    fieldBudgetFor,
+    fieldBudgetLimit,
+    fieldBudgetPeriod,
+    budgetPickFor,
+    budgetDelete,
+    budgetDeleteTitle,
+    budgetDeleteBody,
+    budgetFixedNote,
+    moneyBudgetTitle,
+    moneyBudgetSet,
+    moneyBudgetSetDesc,
+    budgetAlertWarning,
+    budgetAlertOver,
     ...currencyNames,
   ];
 }
