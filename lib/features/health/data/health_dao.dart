@@ -75,7 +75,9 @@ class HealthDao extends DatabaseAccessor<AppDatabase> with _$HealthDaoMixin {
 
   Stream<MetricRow?> watchLatestMetric(HealthKind type) =>
       (select(healthMetrics)
-            ..where((r) => r.deletedAt.isNull() & r.metricType.equalsValue(type))
+            ..where(
+              (r) => r.deletedAt.isNull() & r.metricType.equalsValue(type),
+            )
             ..orderBy([(r) => OrderingTerm.desc(r.recordedAt)])
             ..limit(1))
           .watchSingleOrNull();

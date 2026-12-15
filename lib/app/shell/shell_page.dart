@@ -7,6 +7,8 @@ import 'app_bottom_bar.dart';
 import 'app_side_rail.dart';
 import '../../features/finance/presentation/money_controller.dart';
 import '../../features/finance/presentation/money_tab.dart';
+import '../../features/health/presentation/health_controller.dart';
+import '../../features/health/presentation/health_tab.dart';
 import '../../features/time/presentation/time_controller.dart';
 import '../../features/time/presentation/time_tab.dart';
 import 'home_tab.dart';
@@ -47,6 +49,8 @@ class ShellPage extends GetView<ShellController> {
                       MoneyTab(key: ValueKey(tab)),
                     ShellTab.time when Get.isRegistered<TimeController>() =>
                       TimeTab(key: ValueKey(tab)),
+                    ShellTab.health when Get.isRegistered<HealthController>() =>
+                      HealthTab(key: ValueKey(tab)),
                     _ => PlaceholderTab(key: ValueKey(tab), tab: tab),
                   },
               ],
