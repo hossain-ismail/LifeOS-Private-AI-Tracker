@@ -1262,6 +1262,236 @@ abstract class Strings {
     AppModule.medicines => moduleMedicinesDesc,
   };
 
+  // ---- Time log (F08) -----------------------------------------------------
+  /// The unit words after a number: "5h" in English, "৫ ঘণ্টা" in Bengali
+  /// (the number and the gap are put in front by `DurationText`).
+  static const durUnitHour = AppString('dur.unit.hour', en: 'h', bn: 'ঘণ্টা');
+  static const durUnitMinute = AppString(
+    'dur.unit.minute',
+    en: 'm',
+    bn: 'মিনিট',
+  );
+  static const timeDayTotal = AppString(
+    'time.dayTotal',
+    en: 'Logged',
+    bn: 'লগ করা হয়েছে',
+  );
+  static const timeWeekTotal = AppString(
+    'time.weekTotal',
+    en: 'This week',
+    bn: 'এই সপ্তাহে',
+  );
+  static const timePrevDay = AppString(
+    'time.prevDay',
+    en: 'Previous day',
+    bn: 'আগের দিন',
+  );
+  static const timeNextDay = AppString(
+    'time.nextDay',
+    en: 'Next day',
+    bn: 'পরের দিন',
+  );
+  static const timeAddLabel = AppString(
+    'time.add',
+    en: 'Log time',
+    bn: 'সময় লগ করুন',
+  );
+  static const timeEmptyDay = AppString(
+    'time.emptyDay',
+    en: 'Nothing logged for this day. Tap + to add what you worked on.',
+    bn: 'এই দিনে কিছু লগ করা নেই। কী করেছেন যোগ করতে + চাপুন।',
+  );
+  static const timeFormAdd = AppString(
+    'time.form.add',
+    en: 'Log time',
+    bn: 'সময় লগ করুন',
+  );
+  static const timeFormEdit = AppString(
+    'time.form.edit',
+    en: 'Change entry',
+    bn: 'এন্ট্রি পরিবর্তন',
+  );
+  static const timeFieldDuration = AppString(
+    'time.field.duration',
+    en: 'How long',
+    bn: 'কতক্ষণ',
+  );
+  static const timeHintDuration = AppString(
+    'time.hint.duration',
+    en: 'e.g. 1h 30m or 90 min',
+    bn: 'যেমন ১ ঘণ্টা ৩০ মিনিট বা 1h 30m',
+  );
+  static const timeFieldTopic = AppString(
+    'time.field.topic',
+    en: 'Topic',
+    bn: 'বিষয়',
+  );
+  static const timeHintTopic = AppString(
+    'time.hint.topic',
+    en: 'e.g. Kotlin (optional)',
+    bn: 'যেমন Kotlin (ঐচ্ছিক)',
+  );
+  static const timeSuggestions = AppString(
+    'time.suggestions',
+    en: 'Used before',
+    bn: 'আগে ব্যবহার করা',
+  );
+  static const timeNewCategory = AppString(
+    'time.newCategory',
+    en: 'New category',
+    bn: 'নতুন ক্যাটেগরি',
+  );
+  static const timeNewCategoryTitle = AppString(
+    'time.newCategory.title',
+    en: 'Add a category',
+    bn: 'ক্যাটেগরি যোগ করুন',
+  );
+  static const timeCategoryName = AppString(
+    'time.category.name',
+    en: 'Name',
+    bn: 'নাম',
+  );
+  static const timeCatLearning = AppString(
+    'time.cat.learning',
+    en: 'Learning',
+    bn: 'শেখা',
+  );
+  static const timeCatCoding = AppString(
+    'time.cat.coding',
+    en: 'Coding',
+    bn: 'কোডিং',
+  );
+  static const timeCatOfficeWork = AppString(
+    'time.cat.officeWork',
+    en: 'Office work',
+    bn: 'অফিসের কাজ',
+  );
+  static const timeCatReading = AppString(
+    'time.cat.reading',
+    en: 'Reading',
+    bn: 'পড়া',
+  );
+  static const timeCatSideProject = AppString(
+    'time.cat.sideProject',
+    en: 'Side project',
+    bn: 'নিজের প্রজেক্ট',
+  );
+  static const timeCatOther = AppString(
+    'time.cat.other',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+  static const timeErrDurationEmpty = AppString(
+    'time.err.durationEmpty',
+    en: 'Enter how long, like 1h 30m.',
+    bn: 'কতক্ষণ লিখুন, যেমন ১ ঘণ্টা ৩০ মিনিট।',
+  );
+  static const timeErrDurationUnclear = AppString(
+    'time.err.durationUnclear',
+    en: 'Write it with h or m, like 1h 30m or 90 min.',
+    bn: 'h বা m সহ লিখুন, যেমন 1h 30m বা ৯০ মিনিট।',
+  );
+  static const timeErrDurationShort = AppString(
+    'time.err.durationShort',
+    en: 'It must be at least 1 minute.',
+    bn: 'কমপক্ষে ১ মিনিট হতে হবে।',
+  );
+  static const timeErrDurationLong = AppString(
+    'time.err.durationLong',
+    en: 'A day has only 24 hours.',
+    bn: 'একদিনে মাত্র ২৪ ঘণ্টা।',
+  );
+  static const timeErrTopicLong = AppString(
+    'time.err.topicLong',
+    en: 'Use at most @max characters in the topic.',
+    bn: 'বিষয়ে সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
+  );
+  static const timeErrNoteLong = AppString(
+    'time.err.noteLong',
+    en: 'Use at most @max characters in the note.',
+    bn: 'নোটে সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
+  );
+  static const timeErrFuture = AppString(
+    'time.err.future',
+    en: 'You cannot log time for a future day.',
+    bn: 'ভবিষ্যতের দিনের সময় লগ করা যায় না।',
+  );
+  static const timeErrCategory = AppString(
+    'time.err.category',
+    en: 'Choose a category.',
+    bn: 'একটি ক্যাটেগরি বেছে নিন।',
+  );
+  static const timeErrNameEmpty = AppString(
+    'time.err.nameEmpty',
+    en: 'Enter a name.',
+    bn: 'একটি নাম লিখুন।',
+  );
+  static const timeErrNameLong = AppString(
+    'time.err.nameLong',
+    en: 'Use at most @max characters in the name.',
+    bn: 'নামে সর্বোচ্চ @max অক্ষর ব্যবহার করুন।',
+  );
+  static const timeErrNameTaken = AppString(
+    'time.err.nameTaken',
+    en: 'You already have a category with this name.',
+    bn: 'এই নামে আপনার একটি ক্যাটেগরি আছে।',
+  );
+  static const timeMergeTitle = AppString(
+    'time.merge.title',
+    en: 'Same topic on this day',
+    bn: 'এই দিনে একই বিষয়',
+  );
+  static const timeMergeBody = AppString(
+    'time.merge.body',
+    en: 'You already logged @topic (@time) under @category on this day. Add this to it, or keep it as a separate entry?',
+    bn: 'এই দিনে @category-এ @topic (@time) আগেই লগ করেছেন। এটি তাতে যোগ করবেন, নাকি আলাদা এন্ট্রি রাখবেন?',
+  );
+  static const timeMergeAdd = AppString(
+    'time.merge.add',
+    en: 'Add to it',
+    bn: 'তাতে যোগ করুন',
+  );
+  static const timeMergeSeparate = AppString(
+    'time.merge.separate',
+    en: 'Keep separate',
+    bn: 'আলাদা রাখুন',
+  );
+  static const timeOverTitle = AppString(
+    'time.over.title',
+    en: 'More than 24 hours',
+    bn: '২৪ ঘণ্টার বেশি',
+  );
+  static const timeOverBody = AppString(
+    'time.over.body',
+    en: 'This day would add up to @total, which is more than 24 hours. Save anyway?',
+    bn: 'এই দিনের মোট হবে @total, যা ২৪ ঘণ্টার বেশি। তবুও সংরক্ষণ করবেন?',
+  );
+  static const timeOverSave = AppString(
+    'time.over.save',
+    en: 'Save anyway',
+    bn: 'তবুও সংরক্ষণ',
+  );
+  static const timeOverBack = AppString(
+    'time.over.back',
+    en: 'Go back',
+    bn: 'ফিরে যান',
+  );
+  static const timeDeleteTitle = AppString(
+    'time.delete.title',
+    en: 'Delete this entry?',
+    bn: 'এই এন্ট্রি মুছবেন?',
+  );
+  static const timeDeleteBody = AppString(
+    'time.delete.body',
+    en: 'It will be removed from your time log.',
+    bn: 'এটি আপনার সময়ের লগ থেকে মুছে যাবে।',
+  );
+  static const timeDelete = AppString(
+    'time.delete',
+    en: 'Delete entry',
+    bn: 'এন্ট্রি মুছুন',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -1537,6 +1767,52 @@ abstract class Strings {
     reportOverspent,
     reportDonutSemantics,
     reportBarSemantics,
+    durUnitHour,
+    durUnitMinute,
+    timeDayTotal,
+    timeWeekTotal,
+    timePrevDay,
+    timeNextDay,
+    timeAddLabel,
+    timeEmptyDay,
+    timeFormAdd,
+    timeFormEdit,
+    timeFieldDuration,
+    timeHintDuration,
+    timeFieldTopic,
+    timeHintTopic,
+    timeSuggestions,
+    timeNewCategory,
+    timeNewCategoryTitle,
+    timeCategoryName,
+    timeCatLearning,
+    timeCatCoding,
+    timeCatOfficeWork,
+    timeCatReading,
+    timeCatSideProject,
+    timeCatOther,
+    timeErrDurationEmpty,
+    timeErrDurationUnclear,
+    timeErrDurationShort,
+    timeErrDurationLong,
+    timeErrTopicLong,
+    timeErrNoteLong,
+    timeErrFuture,
+    timeErrCategory,
+    timeErrNameEmpty,
+    timeErrNameLong,
+    timeErrNameTaken,
+    timeMergeTitle,
+    timeMergeBody,
+    timeMergeAdd,
+    timeMergeSeparate,
+    timeOverTitle,
+    timeOverBody,
+    timeOverSave,
+    timeOverBack,
+    timeDeleteTitle,
+    timeDeleteBody,
+    timeDelete,
     ...currencyNames,
   ];
 }
