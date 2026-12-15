@@ -109,6 +109,25 @@ class UserClock {
   /// The moment the next month begins, UTC (exclusive end of [month]).
   DateTime endOfMonth(CalendarMonth month) => startOfMonth(month.addMonths(1));
 
+  /// The UTC moment of [minutesOfDay] (0 to 1439, e.g. 14:30 is 870) on the
+  /// user's [day]. For a time the user picked on a clock.
+  DateTime momentAt(CalendarDay day, int minutesOfDay) => _zones.fromWallClock(
+    timezoneId,
+    DateTime.utc(
+      day.year,
+      day.month,
+      day.day,
+      minutesOfDay ~/ 60,
+      minutesOfDay % 60,
+    ),
+  );
+
+  /// Minutes since midnight (0 to 1439) of [utc] on the user's clock.
+  int minutesOfDay(DateTime utc) {
+    final w = wall(utc);
+    return w.hour * 60 + w.minute;
+  }
+
   /// The moment to record for a transaction on [day]: if [day] is today, the
   /// current moment; any other day, 12:00 on that day, so a later change of
   /// time zone cannot move it to a neighbouring day.

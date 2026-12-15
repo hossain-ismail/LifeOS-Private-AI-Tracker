@@ -228,4 +228,46 @@ void main() {
       expect(const CalendarMonth(2026, 12).daysInMonth, 31);
     });
   });
+
+  group('a clock time on a day', () {
+    final dhaka = clock('Asia/Dhaka', DateTime.utc(2026, 12, 13, 10));
+    final newYork = clock('America/New_York', DateTime.utc(2026, 12, 13, 10));
+    const day = CalendarDay(2026, 12, 13);
+
+    test('14:30 on 13 December in Dhaka is 08:30 UTC', () {
+      expect(
+        dhaka.momentAt(day, 14 * 60 + 30),
+        DateTime.utc(2026, 12, 13, 8, 30),
+      );
+    });
+
+    test('midnight and the last minute stay on the same day', () {
+      expect(dhaka.momentAt(day, 0), DateTime.utc(2026, 12, 12, 18));
+      expect(dhaka.momentAt(day, 1439), DateTime.utc(2026, 12, 13, 17, 59));
+      expect(dhaka.dayOf(dhaka.momentAt(day, 0)), day);
+      expect(dhaka.dayOf(dhaka.momentAt(day, 1439)), day);
+    });
+
+    test(
+      'another zone, another offset (New York is 5 hours behind in winter)',
+      () {
+        expect(newYork.momentAt(day, 9 * 60), DateTime.utc(2026, 12, 13, 14));
+      },
+    );
+
+    test('minutesOfDay is the reverse', () {
+      expect(
+        dhaka.minutesOfDay(DateTime.utc(2026, 12, 13, 8, 30)),
+        14 * 60 + 30,
+      );
+      expect(dhaka.minutesOfDay(DateTime.utc(2026, 12, 12, 18)), 0);
+      expect(newYork.minutesOfDay(DateTime.utc(2026, 12, 13, 14)), 9 * 60);
+    });
+
+    test('every minute of a day round-trips', () {
+      for (var m = 0; m < 1440; m += 7) {
+        expect(dhaka.minutesOfDay(dhaka.momentAt(day, m)), m);
+      }
+    });
+  });
 }
