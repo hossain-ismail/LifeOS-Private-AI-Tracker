@@ -210,8 +210,7 @@ class _AmountField extends GetView<BudgetFormController> {
     return Obx(() {
       final error = controller.amountError.value;
       return LabeledTextField(
-        label:
-            '${Strings.fieldBudgetLimit.text} (${controller.currency.symbol})',
+        label: '${Strings.fieldBudgetLimit.text} (${controller.currency.code})',
         hint: Strings.hintOpening.text,
         controller: controller.amountField,
         onChanged: controller.setAmount,

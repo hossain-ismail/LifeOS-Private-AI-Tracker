@@ -260,8 +260,7 @@ class _ItemSheetState extends State<_ItemSheet> {
             ),
             SizedBox(height: 12.w),
             LabeledTextField(
-              label:
-                  '${Strings.itemFieldPrice.text} (${widget.currency.symbol})',
+              label: '${Strings.itemFieldPrice.text} (${widget.currency.code})',
               hint: Strings.hintOpening.text,
               controller: _price,
               keyboardType: const TextInputType.numberWithOptions(

@@ -138,7 +138,8 @@ class _TotalCard extends GetView<AccountsController> {
                 padding: EdgeInsets.only(top: 6.w),
                 child: Text(
                   '${Strings.accountsAlso.text}: '
-                  '${NumberText.money(other.value, other.key, language: language)}',
+                  '${NumberText.money(other.value, other.key, language: language)} '
+                  '${other.key.code}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,

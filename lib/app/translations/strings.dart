@@ -246,7 +246,7 @@ abstract class Strings {
     en: 'Opening balance',
     bn: 'শুরুর জমা',
   );
-  static const hintOpening = AppString('hint.opening', en: '0.00', bn: '০.০০');
+  static const hintOpening = AppString('hint.opening', en: '0', bn: '০');
   static const fieldCurrency = AppString(
     'field.currency',
     en: 'Currency',
@@ -1096,8 +1096,8 @@ abstract class Strings {
   );
   static const demoMoneyDetail = AppString(
     'demo.money.detail',
-    en: '৳250 · Food · Today',
-    bn: '৳২৫০ · খাবার · আজ',
+    en: '250 · Food · Today',
+    bn: '২৫০ · খাবার · আজ',
   );
   static const demoHealthInput = AppString(
     'demo.health.input',

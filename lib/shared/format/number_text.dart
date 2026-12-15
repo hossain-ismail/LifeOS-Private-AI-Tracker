@@ -13,10 +13,11 @@ enum Grouping {
 
 /// The one place that turns numbers into text for the screen.
 ///
-/// Rule of the app: a decimal number is always shown with exactly two digits
-/// after the point (250.00, 72.50, 3.00). Money is kept as a whole number of
-/// small units (poisha) and formatted with integer arithmetic, so it is
-/// exact. A whole count (3 items) is not a decimal and is shown as it is.
+/// Rule of the app: a number with a fraction is shown with exactly two digits
+/// after the point (250.50, 72.05); a whole number has no point and no zeros
+/// (250, 3). There is never a currency symbol before an amount. Money is kept
+/// as a whole number of small units (poisha) and formatted with integer
+/// arithmetic, so it is exact.
 abstract class NumberText {
   static const _bengaliDigits = '০১২৩৪৫৬৭৮৯';
 
@@ -37,10 +38,10 @@ abstract class NumberText {
     return out.toString();
   }
 
-  /// A decimal number with exactly two digits after the point.
+  /// A number with two digits after the point, or none when it is whole.
   ///
-  /// 250 -> "250.00", 0.5 -> "0.50", 1234567.891 -> "1,234,567.89".
-  /// A value that rounds to zero has no minus sign ("-0.001" -> "0.00").
+  /// 250 -> "250", 0.5 -> "0.50", 1234567.891 -> "1,234,567.89".
+  /// A value that rounds to zero is plain "0", without a minus sign.
   static String decimal(
     double value, {
     AppLanguage language = AppLanguage.english,
@@ -53,18 +54,16 @@ abstract class NumberText {
     final dot = fixed.indexOf('.');
     final whole = fixed.substring(0, dot);
     final fraction = fixed.substring(dot + 1);
-    return _assemble(
-      negative: negative,
-      whole: group ? _group(whole, grouping) : whole,
-      fraction: fraction,
-      language: language,
-      minus: '-',
+    final shownWhole = group ? _group(whole, grouping) : whole;
+    return digits(
+      '${negative ? '-' : ''}$shownWhole${fraction == '00' ? '' : '.$fraction'}',
+      language,
     );
   }
 
-  /// An amount kept in small units (poisha), as text with its currency
-  /// symbol: 25050 -> "৳250.50". Negative amounts show "−৳250.50"; with
-  /// [showPlus] a positive amount shows "+৳250.50".
+  /// An amount kept in small units (poisha), as text with no currency
+  /// symbol: 25050 -> "250.50", 25000 -> "250". Negative amounts show
+  /// "−250.50"; with [showPlus] a positive amount shows "+250.50".
   static String money(
     int minor,
     Currency currency, {
@@ -80,14 +79,12 @@ abstract class NumberText {
           : Grouping.western,
     );
     final body = digits(text, language);
-    final symbol = currency.symbol;
-    // "SAR 250.00" needs a space; "৳250.00" does not.
-    final glued = symbol == currency.code ? '$symbol ' : symbol;
     final sign = negative ? '−' : (showPlus && minor > 0 ? '+' : '');
-    return '$sign$glued$body';
+    return '$sign$body';
   }
 
-  /// Like [money] but without the symbol: "250.50". For input fields.
+  /// Like [money] but with a minus sign in the usual place and no grouping
+  /// unless asked: "250.50", "250". For input fields.
   static String plainAmount(
     int minor,
     int fractionDigits, {
@@ -121,19 +118,11 @@ abstract class NumberText {
       scale *= 10;
     }
     final whole = (absMinor ~/ scale).toString();
+    final shownWhole = group ? _group(whole, grouping) : whole;
+    // A whole amount has no point and no zeros: "250", not "250.00".
+    if (absMinor % scale == 0) return shownWhole;
     final fraction = (absMinor % scale).toString().padLeft(fractionDigits, '0');
-    return '${group ? _group(whole, grouping) : whole}.$fraction';
-  }
-
-  static String _assemble({
-    required bool negative,
-    required String whole,
-    required String fraction,
-    required AppLanguage language,
-    required String minus,
-  }) {
-    final text = '${negative ? minus : ''}$whole.$fraction';
-    return digits(text, language);
+    return '$shownWhole.$fraction';
   }
 
   static String _group(String whole, Grouping grouping) {

@@ -193,7 +193,7 @@ class _AmountSection extends GetView<TransactionFormController> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FieldLabel(Strings.txFieldAmount.text),
+          FieldLabel('${Strings.txFieldAmount.text} (${currency.code})'),
           Semantics(
             label: Strings.txFieldAmount.text,
             child: Container(
@@ -209,15 +209,6 @@ class _AmountSection extends GetView<TransactionFormController> {
               ),
               child: Row(
                 children: [
-                  Text(
-                    currency.symbol,
-                    style: TextStyle(
-                      fontSize: 26.sp,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
                   Expanded(
                     child: TextField(
                       controller: controller.amountField,

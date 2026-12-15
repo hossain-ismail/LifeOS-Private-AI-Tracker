@@ -39,6 +39,7 @@ class LedgerLine {
     required List<Account> accounts,
     required List<Category> categories,
     required AppLanguage language,
+    String? homeCurrencyCode,
   }) {
     Account? account(String? id) {
       for (final a in accounts) {
@@ -50,9 +51,23 @@ class LedgerLine {
     final t = entry.transaction;
     final from = account(t.accountId);
     final currency = from?.currency;
-    String money(int minor, {bool plus = false}) => currency == null
-        ? NumberText.decimal(minor / 100, language: language)
-        : NumberText.money(minor, currency, language: language, showPlus: plus);
+    // An amount has no currency symbol. When the account is not in the
+    // user's own currency, its code follows the number so a bare "12" is
+    // never mistaken for taka.
+    String money(int minor, {bool plus = false}) {
+      if (currency == null) {
+        return NumberText.decimal(minor / 100, language: language);
+      }
+      final text = NumberText.money(
+        minor,
+        currency,
+        language: language,
+        showPlus: plus,
+      );
+      final foreign =
+          homeCurrencyCode != null && currency.code != homeCurrencyCode;
+      return foreign ? '$text ${currency.code}' : text;
+    }
 
     if (t.isTransfer) {
       final to = account(entry.toAccountId);
