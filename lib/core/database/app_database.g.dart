@@ -5630,6 +5630,3077 @@ class TimeEntriesCompanion extends UpdateCompanion<TimeEntryRow> {
   }
 }
 
+class $BpRecordsTable extends BpRecords with TableInfo<$BpRecordsTable, BpRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BpRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuid,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> createdAt =
+      GeneratedColumn<String>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($BpRecordsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> updatedAt =
+      GeneratedColumn<String>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($BpRecordsTable.$converterupdatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> deletedAt =
+      GeneratedColumn<String>(
+        'deleted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($BpRecordsTable.$converterdeletedAtn);
+  static const VerificationMeta _systolicMeta = const VerificationMeta(
+    'systolic',
+  );
+  @override
+  late final GeneratedColumn<int> systolic = GeneratedColumn<int>(
+    'systolic',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diastolicMeta = const VerificationMeta(
+    'diastolic',
+  );
+  @override
+  late final GeneratedColumn<int> diastolic = GeneratedColumn<int>(
+    'diastolic',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pulseMeta = const VerificationMeta('pulse');
+  @override
+  late final GeneratedColumn<int> pulse = GeneratedColumn<int>(
+    'pulse',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> recordedAt =
+      GeneratedColumn<String>(
+        'recorded_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($BpRecordsTable.$converterrecordedAt);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    systolic,
+    diastolic,
+    pulse,
+    recordedAt,
+    note,
+    source,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bp_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BpRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('systolic')) {
+      context.handle(
+        _systolicMeta,
+        systolic.isAcceptableOrUnknown(data['systolic']!, _systolicMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_systolicMeta);
+    }
+    if (data.containsKey('diastolic')) {
+      context.handle(
+        _diastolicMeta,
+        diastolic.isAcceptableOrUnknown(data['diastolic']!, _diastolicMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diastolicMeta);
+    }
+    if (data.containsKey('pulse')) {
+      context.handle(
+        _pulseMeta,
+        pulse.isAcceptableOrUnknown(data['pulse']!, _pulseMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BpRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BpRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: $BpRecordsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $BpRecordsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+      deletedAt: $BpRecordsTable.$converterdeletedAtn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}deleted_at'],
+        ),
+      ),
+      systolic: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}systolic'],
+      )!,
+      diastolic: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diastolic'],
+      )!,
+      pulse: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pulse'],
+      ),
+      recordedAt: $BpRecordsTable.$converterrecordedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}recorded_at'],
+        )!,
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $BpRecordsTable createAlias(String alias) {
+    return $BpRecordsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertercreatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterupdatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterdeletedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime?, String?> $converterdeletedAtn =
+      NullAwareTypeConverter.wrap($converterdeletedAt);
+  static TypeConverter<DateTime, String> $converterrecordedAt =
+      const UtcIsoConverter();
+}
+
+class BpRow extends DataClass implements Insertable<BpRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int systolic;
+  final int diastolic;
+  final int? pulse;
+  final DateTime recordedAt;
+  final String? note;
+  final String source;
+  const BpRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.systolic,
+    required this.diastolic,
+    this.pulse,
+    required this.recordedAt,
+    this.note,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['created_at'] = Variable<String>(
+        $BpRecordsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<String>(
+        $BpRecordsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(
+        $BpRecordsTable.$converterdeletedAtn.toSql(deletedAt),
+      );
+    }
+    map['systolic'] = Variable<int>(systolic);
+    map['diastolic'] = Variable<int>(diastolic);
+    if (!nullToAbsent || pulse != null) {
+      map['pulse'] = Variable<int>(pulse);
+    }
+    {
+      map['recorded_at'] = Variable<String>(
+        $BpRecordsTable.$converterrecordedAt.toSql(recordedAt),
+      );
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  BpRecordsCompanion toCompanion(bool nullToAbsent) {
+    return BpRecordsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      systolic: Value(systolic),
+      diastolic: Value(diastolic),
+      pulse: pulse == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pulse),
+      recordedAt: Value(recordedAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      source: Value(source),
+    );
+  }
+
+  factory BpRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BpRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      systolic: serializer.fromJson<int>(json['systolic']),
+      diastolic: serializer.fromJson<int>(json['diastolic']),
+      pulse: serializer.fromJson<int?>(json['pulse']),
+      recordedAt: serializer.fromJson<DateTime>(json['recordedAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'systolic': serializer.toJson<int>(systolic),
+      'diastolic': serializer.toJson<int>(diastolic),
+      'pulse': serializer.toJson<int?>(pulse),
+      'recordedAt': serializer.toJson<DateTime>(recordedAt),
+      'note': serializer.toJson<String?>(note),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  BpRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? systolic,
+    int? diastolic,
+    Value<int?> pulse = const Value.absent(),
+    DateTime? recordedAt,
+    Value<String?> note = const Value.absent(),
+    String? source,
+  }) => BpRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    systolic: systolic ?? this.systolic,
+    diastolic: diastolic ?? this.diastolic,
+    pulse: pulse.present ? pulse.value : this.pulse,
+    recordedAt: recordedAt ?? this.recordedAt,
+    note: note.present ? note.value : this.note,
+    source: source ?? this.source,
+  );
+  BpRow copyWithCompanion(BpRecordsCompanion data) {
+    return BpRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      systolic: data.systolic.present ? data.systolic.value : this.systolic,
+      diastolic: data.diastolic.present ? data.diastolic.value : this.diastolic,
+      pulse: data.pulse.present ? data.pulse.value : this.pulse,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      note: data.note.present ? data.note.value : this.note,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BpRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('systolic: $systolic, ')
+          ..write('diastolic: $diastolic, ')
+          ..write('pulse: $pulse, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    systolic,
+    diastolic,
+    pulse,
+    recordedAt,
+    note,
+    source,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BpRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.systolic == this.systolic &&
+          other.diastolic == this.diastolic &&
+          other.pulse == this.pulse &&
+          other.recordedAt == this.recordedAt &&
+          other.note == this.note &&
+          other.source == this.source);
+}
+
+class BpRecordsCompanion extends UpdateCompanion<BpRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> systolic;
+  final Value<int> diastolic;
+  final Value<int?> pulse;
+  final Value<DateTime> recordedAt;
+  final Value<String?> note;
+  final Value<String> source;
+  final Value<int> rowid;
+  const BpRecordsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.systolic = const Value.absent(),
+    this.diastolic = const Value.absent(),
+    this.pulse = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BpRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required int systolic,
+    required int diastolic,
+    this.pulse = const Value.absent(),
+    required DateTime recordedAt,
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : systolic = Value(systolic),
+       diastolic = Value(diastolic),
+       recordedAt = Value(recordedAt);
+  static Insertable<BpRow> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<int>? systolic,
+    Expression<int>? diastolic,
+    Expression<int>? pulse,
+    Expression<String>? recordedAt,
+    Expression<String>? note,
+    Expression<String>? source,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (systolic != null) 'systolic': systolic,
+      if (diastolic != null) 'diastolic': diastolic,
+      if (pulse != null) 'pulse': pulse,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (note != null) 'note': note,
+      if (source != null) 'source': source,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BpRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? systolic,
+    Value<int>? diastolic,
+    Value<int?>? pulse,
+    Value<DateTime>? recordedAt,
+    Value<String?>? note,
+    Value<String>? source,
+    Value<int>? rowid,
+  }) {
+    return BpRecordsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      systolic: systolic ?? this.systolic,
+      diastolic: diastolic ?? this.diastolic,
+      pulse: pulse ?? this.pulse,
+      recordedAt: recordedAt ?? this.recordedAt,
+      note: note ?? this.note,
+      source: source ?? this.source,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(
+        $BpRecordsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(
+        $BpRecordsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(
+        $BpRecordsTable.$converterdeletedAtn.toSql(deletedAt.value),
+      );
+    }
+    if (systolic.present) {
+      map['systolic'] = Variable<int>(systolic.value);
+    }
+    if (diastolic.present) {
+      map['diastolic'] = Variable<int>(diastolic.value);
+    }
+    if (pulse.present) {
+      map['pulse'] = Variable<int>(pulse.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<String>(
+        $BpRecordsTable.$converterrecordedAt.toSql(recordedAt.value),
+      );
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BpRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('systolic: $systolic, ')
+          ..write('diastolic: $diastolic, ')
+          ..write('pulse: $pulse, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GlucoseRecordsTable extends GlucoseRecords
+    with TableInfo<$GlucoseRecordsTable, GlucoseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GlucoseRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuid,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> createdAt =
+      GeneratedColumn<String>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($GlucoseRecordsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> updatedAt =
+      GeneratedColumn<String>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($GlucoseRecordsTable.$converterupdatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> deletedAt =
+      GeneratedColumn<String>(
+        'deleted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($GlucoseRecordsTable.$converterdeletedAtn);
+  static const VerificationMeta _valueX100Meta = const VerificationMeta(
+    'valueX100',
+  );
+  @override
+  late final GeneratedColumn<int> valueX100 = GeneratedColumn<int>(
+    'value_x100',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GlucoseUnit, String> unit =
+      GeneratedColumn<String>(
+        'unit',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GlucoseUnit>($GlucoseRecordsTable.$converterunit);
+  @override
+  late final GeneratedColumnWithTypeConverter<GlucoseContext, String> context =
+      GeneratedColumn<String>(
+        'context',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GlucoseContext>($GlucoseRecordsTable.$convertercontext);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> recordedAt =
+      GeneratedColumn<String>(
+        'recorded_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($GlucoseRecordsTable.$converterrecordedAt);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    valueX100,
+    unit,
+    context,
+    recordedAt,
+    note,
+    source,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'glucose_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GlucoseRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('value_x100')) {
+      context.handle(
+        _valueX100Meta,
+        valueX100.isAcceptableOrUnknown(data['value_x100']!, _valueX100Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueX100Meta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GlucoseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GlucoseRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: $GlucoseRecordsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $GlucoseRecordsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+      deletedAt: $GlucoseRecordsTable.$converterdeletedAtn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}deleted_at'],
+        ),
+      ),
+      valueX100: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value_x100'],
+      )!,
+      unit: $GlucoseRecordsTable.$converterunit.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}unit'],
+        )!,
+      ),
+      context: $GlucoseRecordsTable.$convertercontext.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}context'],
+        )!,
+      ),
+      recordedAt: $GlucoseRecordsTable.$converterrecordedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}recorded_at'],
+        )!,
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $GlucoseRecordsTable createAlias(String alias) {
+    return $GlucoseRecordsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertercreatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterupdatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterdeletedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime?, String?> $converterdeletedAtn =
+      NullAwareTypeConverter.wrap($converterdeletedAt);
+  static JsonTypeConverter2<GlucoseUnit, String, String> $converterunit =
+      const EnumNameConverter<GlucoseUnit>(GlucoseUnit.values);
+  static JsonTypeConverter2<GlucoseContext, String, String> $convertercontext =
+      const EnumNameConverter<GlucoseContext>(GlucoseContext.values);
+  static TypeConverter<DateTime, String> $converterrecordedAt =
+      const UtcIsoConverter();
+}
+
+class GlucoseRow extends DataClass implements Insertable<GlucoseRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+
+  /// In hundredths of [unit].
+  final int valueX100;
+  final GlucoseUnit unit;
+  final GlucoseContext context;
+  final DateTime recordedAt;
+  final String? note;
+  final String source;
+  const GlucoseRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.valueX100,
+    required this.unit,
+    required this.context,
+    required this.recordedAt,
+    this.note,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['created_at'] = Variable<String>(
+        $GlucoseRecordsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterdeletedAtn.toSql(deletedAt),
+      );
+    }
+    map['value_x100'] = Variable<int>(valueX100);
+    {
+      map['unit'] = Variable<String>(
+        $GlucoseRecordsTable.$converterunit.toSql(unit),
+      );
+    }
+    {
+      map['context'] = Variable<String>(
+        $GlucoseRecordsTable.$convertercontext.toSql(context),
+      );
+    }
+    {
+      map['recorded_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterrecordedAt.toSql(recordedAt),
+      );
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  GlucoseRecordsCompanion toCompanion(bool nullToAbsent) {
+    return GlucoseRecordsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      valueX100: Value(valueX100),
+      unit: Value(unit),
+      context: Value(context),
+      recordedAt: Value(recordedAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      source: Value(source),
+    );
+  }
+
+  factory GlucoseRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GlucoseRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      valueX100: serializer.fromJson<int>(json['valueX100']),
+      unit: $GlucoseRecordsTable.$converterunit.fromJson(
+        serializer.fromJson<String>(json['unit']),
+      ),
+      context: $GlucoseRecordsTable.$convertercontext.fromJson(
+        serializer.fromJson<String>(json['context']),
+      ),
+      recordedAt: serializer.fromJson<DateTime>(json['recordedAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'valueX100': serializer.toJson<int>(valueX100),
+      'unit': serializer.toJson<String>(
+        $GlucoseRecordsTable.$converterunit.toJson(unit),
+      ),
+      'context': serializer.toJson<String>(
+        $GlucoseRecordsTable.$convertercontext.toJson(context),
+      ),
+      'recordedAt': serializer.toJson<DateTime>(recordedAt),
+      'note': serializer.toJson<String?>(note),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  GlucoseRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? valueX100,
+    GlucoseUnit? unit,
+    GlucoseContext? context,
+    DateTime? recordedAt,
+    Value<String?> note = const Value.absent(),
+    String? source,
+  }) => GlucoseRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    valueX100: valueX100 ?? this.valueX100,
+    unit: unit ?? this.unit,
+    context: context ?? this.context,
+    recordedAt: recordedAt ?? this.recordedAt,
+    note: note.present ? note.value : this.note,
+    source: source ?? this.source,
+  );
+  GlucoseRow copyWithCompanion(GlucoseRecordsCompanion data) {
+    return GlucoseRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      valueX100: data.valueX100.present ? data.valueX100.value : this.valueX100,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      context: data.context.present ? data.context.value : this.context,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      note: data.note.present ? data.note.value : this.note,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlucoseRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('valueX100: $valueX100, ')
+          ..write('unit: $unit, ')
+          ..write('context: $context, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    valueX100,
+    unit,
+    context,
+    recordedAt,
+    note,
+    source,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GlucoseRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.valueX100 == this.valueX100 &&
+          other.unit == this.unit &&
+          other.context == this.context &&
+          other.recordedAt == this.recordedAt &&
+          other.note == this.note &&
+          other.source == this.source);
+}
+
+class GlucoseRecordsCompanion extends UpdateCompanion<GlucoseRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> valueX100;
+  final Value<GlucoseUnit> unit;
+  final Value<GlucoseContext> context;
+  final Value<DateTime> recordedAt;
+  final Value<String?> note;
+  final Value<String> source;
+  final Value<int> rowid;
+  const GlucoseRecordsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.valueX100 = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.context = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GlucoseRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required int valueX100,
+    required GlucoseUnit unit,
+    required GlucoseContext context,
+    required DateTime recordedAt,
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : valueX100 = Value(valueX100),
+       unit = Value(unit),
+       context = Value(context),
+       recordedAt = Value(recordedAt);
+  static Insertable<GlucoseRow> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<int>? valueX100,
+    Expression<String>? unit,
+    Expression<String>? context,
+    Expression<String>? recordedAt,
+    Expression<String>? note,
+    Expression<String>? source,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (valueX100 != null) 'value_x100': valueX100,
+      if (unit != null) 'unit': unit,
+      if (context != null) 'context': context,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (note != null) 'note': note,
+      if (source != null) 'source': source,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GlucoseRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? valueX100,
+    Value<GlucoseUnit>? unit,
+    Value<GlucoseContext>? context,
+    Value<DateTime>? recordedAt,
+    Value<String?>? note,
+    Value<String>? source,
+    Value<int>? rowid,
+  }) {
+    return GlucoseRecordsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      valueX100: valueX100 ?? this.valueX100,
+      unit: unit ?? this.unit,
+      context: context ?? this.context,
+      recordedAt: recordedAt ?? this.recordedAt,
+      note: note ?? this.note,
+      source: source ?? this.source,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(
+        $GlucoseRecordsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterdeletedAtn.toSql(deletedAt.value),
+      );
+    }
+    if (valueX100.present) {
+      map['value_x100'] = Variable<int>(valueX100.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(
+        $GlucoseRecordsTable.$converterunit.toSql(unit.value),
+      );
+    }
+    if (context.present) {
+      map['context'] = Variable<String>(
+        $GlucoseRecordsTable.$convertercontext.toSql(context.value),
+      );
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<String>(
+        $GlucoseRecordsTable.$converterrecordedAt.toSql(recordedAt.value),
+      );
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlucoseRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('valueX100: $valueX100, ')
+          ..write('unit: $unit, ')
+          ..write('context: $context, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HealthMetricsTable extends HealthMetrics
+    with TableInfo<$HealthMetricsTable, MetricRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthMetricsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuid,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> createdAt =
+      GeneratedColumn<String>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($HealthMetricsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> updatedAt =
+      GeneratedColumn<String>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($HealthMetricsTable.$converterupdatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> deletedAt =
+      GeneratedColumn<String>(
+        'deleted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($HealthMetricsTable.$converterdeletedAtn);
+  @override
+  late final GeneratedColumnWithTypeConverter<HealthKind, String> metricType =
+      GeneratedColumn<String>(
+        'metric_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<HealthKind>($HealthMetricsTable.$convertermetricType);
+  static const VerificationMeta _valueX100Meta = const VerificationMeta(
+    'valueX100',
+  );
+  @override
+  late final GeneratedColumn<int> valueX100 = GeneratedColumn<int>(
+    'value_x100',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> recordedAt =
+      GeneratedColumn<String>(
+        'recorded_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($HealthMetricsTable.$converterrecordedAt);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    metricType,
+    valueX100,
+    recordedAt,
+    note,
+    source,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_metrics';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MetricRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('value_x100')) {
+      context.handle(
+        _valueX100Meta,
+        valueX100.isAcceptableOrUnknown(data['value_x100']!, _valueX100Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueX100Meta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MetricRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MetricRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: $HealthMetricsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $HealthMetricsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+      deletedAt: $HealthMetricsTable.$converterdeletedAtn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}deleted_at'],
+        ),
+      ),
+      metricType: $HealthMetricsTable.$convertermetricType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}metric_type'],
+        )!,
+      ),
+      valueX100: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value_x100'],
+      )!,
+      recordedAt: $HealthMetricsTable.$converterrecordedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}recorded_at'],
+        )!,
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $HealthMetricsTable createAlias(String alias) {
+    return $HealthMetricsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertercreatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterupdatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterdeletedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime?, String?> $converterdeletedAtn =
+      NullAwareTypeConverter.wrap($converterdeletedAt);
+  static JsonTypeConverter2<HealthKind, String, String> $convertermetricType =
+      const EnumNameConverter<HealthKind>(HealthKind.values);
+  static TypeConverter<DateTime, String> $converterrecordedAt =
+      const UtcIsoConverter();
+}
+
+class MetricRow extends DataClass implements Insertable<MetricRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+
+  /// `weight`, `height` or `heartRate`. Never rename these.
+  final HealthKind metricType;
+
+  /// In hundredths of the unit.
+  final int valueX100;
+  final DateTime recordedAt;
+  final String? note;
+  final String source;
+  const MetricRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.metricType,
+    required this.valueX100,
+    required this.recordedAt,
+    this.note,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['created_at'] = Variable<String>(
+        $HealthMetricsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<String>(
+        $HealthMetricsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(
+        $HealthMetricsTable.$converterdeletedAtn.toSql(deletedAt),
+      );
+    }
+    {
+      map['metric_type'] = Variable<String>(
+        $HealthMetricsTable.$convertermetricType.toSql(metricType),
+      );
+    }
+    map['value_x100'] = Variable<int>(valueX100);
+    {
+      map['recorded_at'] = Variable<String>(
+        $HealthMetricsTable.$converterrecordedAt.toSql(recordedAt),
+      );
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  HealthMetricsCompanion toCompanion(bool nullToAbsent) {
+    return HealthMetricsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      metricType: Value(metricType),
+      valueX100: Value(valueX100),
+      recordedAt: Value(recordedAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      source: Value(source),
+    );
+  }
+
+  factory MetricRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MetricRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      metricType: $HealthMetricsTable.$convertermetricType.fromJson(
+        serializer.fromJson<String>(json['metricType']),
+      ),
+      valueX100: serializer.fromJson<int>(json['valueX100']),
+      recordedAt: serializer.fromJson<DateTime>(json['recordedAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'metricType': serializer.toJson<String>(
+        $HealthMetricsTable.$convertermetricType.toJson(metricType),
+      ),
+      'valueX100': serializer.toJson<int>(valueX100),
+      'recordedAt': serializer.toJson<DateTime>(recordedAt),
+      'note': serializer.toJson<String?>(note),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  MetricRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    HealthKind? metricType,
+    int? valueX100,
+    DateTime? recordedAt,
+    Value<String?> note = const Value.absent(),
+    String? source,
+  }) => MetricRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    metricType: metricType ?? this.metricType,
+    valueX100: valueX100 ?? this.valueX100,
+    recordedAt: recordedAt ?? this.recordedAt,
+    note: note.present ? note.value : this.note,
+    source: source ?? this.source,
+  );
+  MetricRow copyWithCompanion(HealthMetricsCompanion data) {
+    return MetricRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      metricType: data.metricType.present
+          ? data.metricType.value
+          : this.metricType,
+      valueX100: data.valueX100.present ? data.valueX100.value : this.valueX100,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      note: data.note.present ? data.note.value : this.note,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MetricRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('metricType: $metricType, ')
+          ..write('valueX100: $valueX100, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    metricType,
+    valueX100,
+    recordedAt,
+    note,
+    source,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MetricRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.metricType == this.metricType &&
+          other.valueX100 == this.valueX100 &&
+          other.recordedAt == this.recordedAt &&
+          other.note == this.note &&
+          other.source == this.source);
+}
+
+class HealthMetricsCompanion extends UpdateCompanion<MetricRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<HealthKind> metricType;
+  final Value<int> valueX100;
+  final Value<DateTime> recordedAt;
+  final Value<String?> note;
+  final Value<String> source;
+  final Value<int> rowid;
+  const HealthMetricsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.metricType = const Value.absent(),
+    this.valueX100 = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HealthMetricsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required HealthKind metricType,
+    required int valueX100,
+    required DateTime recordedAt,
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : metricType = Value(metricType),
+       valueX100 = Value(valueX100),
+       recordedAt = Value(recordedAt);
+  static Insertable<MetricRow> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? metricType,
+    Expression<int>? valueX100,
+    Expression<String>? recordedAt,
+    Expression<String>? note,
+    Expression<String>? source,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (metricType != null) 'metric_type': metricType,
+      if (valueX100 != null) 'value_x100': valueX100,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (note != null) 'note': note,
+      if (source != null) 'source': source,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HealthMetricsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<HealthKind>? metricType,
+    Value<int>? valueX100,
+    Value<DateTime>? recordedAt,
+    Value<String?>? note,
+    Value<String>? source,
+    Value<int>? rowid,
+  }) {
+    return HealthMetricsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      metricType: metricType ?? this.metricType,
+      valueX100: valueX100 ?? this.valueX100,
+      recordedAt: recordedAt ?? this.recordedAt,
+      note: note ?? this.note,
+      source: source ?? this.source,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(
+        $HealthMetricsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(
+        $HealthMetricsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(
+        $HealthMetricsTable.$converterdeletedAtn.toSql(deletedAt.value),
+      );
+    }
+    if (metricType.present) {
+      map['metric_type'] = Variable<String>(
+        $HealthMetricsTable.$convertermetricType.toSql(metricType.value),
+      );
+    }
+    if (valueX100.present) {
+      map['value_x100'] = Variable<int>(valueX100.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<String>(
+        $HealthMetricsTable.$converterrecordedAt.toSql(recordedAt.value),
+      );
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthMetricsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('metricType: $metricType, ')
+          ..write('valueX100: $valueX100, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SleepRecordsTable extends SleepRecords
+    with TableInfo<$SleepRecordsTable, SleepRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SleepRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuid,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> createdAt =
+      GeneratedColumn<String>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($SleepRecordsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> updatedAt =
+      GeneratedColumn<String>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($SleepRecordsTable.$converterupdatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> deletedAt =
+      GeneratedColumn<String>(
+        'deleted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($SleepRecordsTable.$converterdeletedAtn);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> startAt =
+      GeneratedColumn<String>(
+        'start_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($SleepRecordsTable.$converterstartAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> endAt =
+      GeneratedColumn<String>(
+        'end_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($SleepRecordsTable.$converterendAt);
+  static const VerificationMeta _qualityMeta = const VerificationMeta(
+    'quality',
+  );
+  @override
+  late final GeneratedColumn<int> quality = GeneratedColumn<int>(
+    'quality',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    startAt,
+    endAt,
+    quality,
+    note,
+    source,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sleep_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SleepRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('quality')) {
+      context.handle(
+        _qualityMeta,
+        quality.isAcceptableOrUnknown(data['quality']!, _qualityMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SleepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SleepRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: $SleepRecordsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $SleepRecordsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+      deletedAt: $SleepRecordsTable.$converterdeletedAtn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}deleted_at'],
+        ),
+      ),
+      startAt: $SleepRecordsTable.$converterstartAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}start_at'],
+        )!,
+      ),
+      endAt: $SleepRecordsTable.$converterendAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}end_at'],
+        )!,
+      ),
+      quality: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quality'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $SleepRecordsTable createAlias(String alias) {
+    return $SleepRecordsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertercreatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterupdatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterdeletedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime?, String?> $converterdeletedAtn =
+      NullAwareTypeConverter.wrap($converterdeletedAt);
+  static TypeConverter<DateTime, String> $converterstartAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterendAt =
+      const UtcIsoConverter();
+}
+
+class SleepRow extends DataClass implements Insertable<SleepRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final DateTime startAt;
+  final DateTime endAt;
+  final int? quality;
+  final String? note;
+  final String source;
+  const SleepRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.startAt,
+    required this.endAt,
+    this.quality,
+    this.note,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['created_at'] = Variable<String>(
+        $SleepRecordsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<String>(
+        $SleepRecordsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(
+        $SleepRecordsTable.$converterdeletedAtn.toSql(deletedAt),
+      );
+    }
+    {
+      map['start_at'] = Variable<String>(
+        $SleepRecordsTable.$converterstartAt.toSql(startAt),
+      );
+    }
+    {
+      map['end_at'] = Variable<String>(
+        $SleepRecordsTable.$converterendAt.toSql(endAt),
+      );
+    }
+    if (!nullToAbsent || quality != null) {
+      map['quality'] = Variable<int>(quality);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  SleepRecordsCompanion toCompanion(bool nullToAbsent) {
+    return SleepRecordsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      startAt: Value(startAt),
+      endAt: Value(endAt),
+      quality: quality == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quality),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      source: Value(source),
+    );
+  }
+
+  factory SleepRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SleepRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      startAt: serializer.fromJson<DateTime>(json['startAt']),
+      endAt: serializer.fromJson<DateTime>(json['endAt']),
+      quality: serializer.fromJson<int?>(json['quality']),
+      note: serializer.fromJson<String?>(json['note']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'startAt': serializer.toJson<DateTime>(startAt),
+      'endAt': serializer.toJson<DateTime>(endAt),
+      'quality': serializer.toJson<int?>(quality),
+      'note': serializer.toJson<String?>(note),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  SleepRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    DateTime? startAt,
+    DateTime? endAt,
+    Value<int?> quality = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    String? source,
+  }) => SleepRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    startAt: startAt ?? this.startAt,
+    endAt: endAt ?? this.endAt,
+    quality: quality.present ? quality.value : this.quality,
+    note: note.present ? note.value : this.note,
+    source: source ?? this.source,
+  );
+  SleepRow copyWithCompanion(SleepRecordsCompanion data) {
+    return SleepRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      startAt: data.startAt.present ? data.startAt.value : this.startAt,
+      endAt: data.endAt.present ? data.endAt.value : this.endAt,
+      quality: data.quality.present ? data.quality.value : this.quality,
+      note: data.note.present ? data.note.value : this.note,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('startAt: $startAt, ')
+          ..write('endAt: $endAt, ')
+          ..write('quality: $quality, ')
+          ..write('note: $note, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    startAt,
+    endAt,
+    quality,
+    note,
+    source,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SleepRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.startAt == this.startAt &&
+          other.endAt == this.endAt &&
+          other.quality == this.quality &&
+          other.note == this.note &&
+          other.source == this.source);
+}
+
+class SleepRecordsCompanion extends UpdateCompanion<SleepRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime> startAt;
+  final Value<DateTime> endAt;
+  final Value<int?> quality;
+  final Value<String?> note;
+  final Value<String> source;
+  final Value<int> rowid;
+  const SleepRecordsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.startAt = const Value.absent(),
+    this.endAt = const Value.absent(),
+    this.quality = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SleepRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required DateTime startAt,
+    required DateTime endAt,
+    this.quality = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : startAt = Value(startAt),
+       endAt = Value(endAt);
+  static Insertable<SleepRow> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? startAt,
+    Expression<String>? endAt,
+    Expression<int>? quality,
+    Expression<String>? note,
+    Expression<String>? source,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (startAt != null) 'start_at': startAt,
+      if (endAt != null) 'end_at': endAt,
+      if (quality != null) 'quality': quality,
+      if (note != null) 'note': note,
+      if (source != null) 'source': source,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SleepRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime>? startAt,
+    Value<DateTime>? endAt,
+    Value<int?>? quality,
+    Value<String?>? note,
+    Value<String>? source,
+    Value<int>? rowid,
+  }) {
+    return SleepRecordsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      startAt: startAt ?? this.startAt,
+      endAt: endAt ?? this.endAt,
+      quality: quality ?? this.quality,
+      note: note ?? this.note,
+      source: source ?? this.source,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(
+        $SleepRecordsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(
+        $SleepRecordsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(
+        $SleepRecordsTable.$converterdeletedAtn.toSql(deletedAt.value),
+      );
+    }
+    if (startAt.present) {
+      map['start_at'] = Variable<String>(
+        $SleepRecordsTable.$converterstartAt.toSql(startAt.value),
+      );
+    }
+    if (endAt.present) {
+      map['end_at'] = Variable<String>(
+        $SleepRecordsTable.$converterendAt.toSql(endAt.value),
+      );
+    }
+    if (quality.present) {
+      map['quality'] = Variable<int>(quality.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('startAt: $startAt, ')
+          ..write('endAt: $endAt, ')
+          ..write('quality: $quality, ')
+          ..write('note: $note, ')
+          ..write('source: $source, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExerciseRecordsTable extends ExerciseRecords
+    with TableInfo<$ExerciseRecordsTable, ExerciseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExerciseRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newUuid,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> createdAt =
+      GeneratedColumn<String>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($ExerciseRecordsTable.$convertercreatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> updatedAt =
+      GeneratedColumn<String>(
+        'updated_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        clientDefault: nowUtcIso,
+      ).withConverter<DateTime>($ExerciseRecordsTable.$converterupdatedAt);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, String> deletedAt =
+      GeneratedColumn<String>(
+        'deleted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>($ExerciseRecordsTable.$converterdeletedAtn);
+  @override
+  late final GeneratedColumnWithTypeConverter<Activity, String> activity =
+      GeneratedColumn<String>(
+        'activity',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<Activity>($ExerciseRecordsTable.$converteractivity);
+  static const VerificationMeta _durationMinMeta = const VerificationMeta(
+    'durationMin',
+  );
+  @override
+  late final GeneratedColumn<int> durationMin = GeneratedColumn<int>(
+    'duration_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Intensity, String> intensity =
+      GeneratedColumn<String>(
+        'intensity',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<Intensity>($ExerciseRecordsTable.$converterintensity);
+  static const VerificationMeta _distanceX100Meta = const VerificationMeta(
+    'distanceX100',
+  );
+  @override
+  late final GeneratedColumn<int> distanceX100 = GeneratedColumn<int>(
+    'distance_x100',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _caloriesKcalMeta = const VerificationMeta(
+    'caloriesKcal',
+  );
+  @override
+  late final GeneratedColumn<int> caloriesKcal = GeneratedColumn<int>(
+    'calories_kcal',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, String> recordedAt =
+      GeneratedColumn<String>(
+        'recorded_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($ExerciseRecordsTable.$converterrecordedAt);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    activity,
+    durationMin,
+    intensity,
+    distanceX100,
+    caloriesKcal,
+    recordedAt,
+    note,
+    source,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exercise_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExerciseRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('duration_min')) {
+      context.handle(
+        _durationMinMeta,
+        durationMin.isAcceptableOrUnknown(
+          data['duration_min']!,
+          _durationMinMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMinMeta);
+    }
+    if (data.containsKey('distance_x100')) {
+      context.handle(
+        _distanceX100Meta,
+        distanceX100.isAcceptableOrUnknown(
+          data['distance_x100']!,
+          _distanceX100Meta,
+        ),
+      );
+    }
+    if (data.containsKey('calories_kcal')) {
+      context.handle(
+        _caloriesKcalMeta,
+        caloriesKcal.isAcceptableOrUnknown(
+          data['calories_kcal']!,
+          _caloriesKcalMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExerciseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExerciseRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: $ExerciseRecordsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+      updatedAt: $ExerciseRecordsTable.$converterupdatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}updated_at'],
+        )!,
+      ),
+      deletedAt: $ExerciseRecordsTable.$converterdeletedAtn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}deleted_at'],
+        ),
+      ),
+      activity: $ExerciseRecordsTable.$converteractivity.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}activity'],
+        )!,
+      ),
+      durationMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_min'],
+      )!,
+      intensity: $ExerciseRecordsTable.$converterintensity.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}intensity'],
+        )!,
+      ),
+      distanceX100: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}distance_x100'],
+      ),
+      caloriesKcal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}calories_kcal'],
+      ),
+      recordedAt: $ExerciseRecordsTable.$converterrecordedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}recorded_at'],
+        )!,
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+    );
+  }
+
+  @override
+  $ExerciseRecordsTable createAlias(String alias) {
+    return $ExerciseRecordsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, String> $convertercreatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterupdatedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime, String> $converterdeletedAt =
+      const UtcIsoConverter();
+  static TypeConverter<DateTime?, String?> $converterdeletedAtn =
+      NullAwareTypeConverter.wrap($converterdeletedAt);
+  static JsonTypeConverter2<Activity, String, String> $converteractivity =
+      const EnumNameConverter<Activity>(Activity.values);
+  static JsonTypeConverter2<Intensity, String, String> $converterintensity =
+      const EnumNameConverter<Intensity>(Intensity.values);
+  static TypeConverter<DateTime, String> $converterrecordedAt =
+      const UtcIsoConverter();
+}
+
+class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final Activity activity;
+  final int durationMin;
+  final Intensity intensity;
+
+  /// Kilometres in hundredths, when given.
+  final int? distanceX100;
+
+  /// Calories the user typed; null when we estimate them.
+  final int? caloriesKcal;
+  final DateTime recordedAt;
+  final String? note;
+  final String source;
+  const ExerciseRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.activity,
+    required this.durationMin,
+    required this.intensity,
+    this.distanceX100,
+    this.caloriesKcal,
+    required this.recordedAt,
+    this.note,
+    required this.source,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['created_at'] = Variable<String>(
+        $ExerciseRecordsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    {
+      map['updated_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterupdatedAt.toSql(updatedAt),
+      );
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterdeletedAtn.toSql(deletedAt),
+      );
+    }
+    {
+      map['activity'] = Variable<String>(
+        $ExerciseRecordsTable.$converteractivity.toSql(activity),
+      );
+    }
+    map['duration_min'] = Variable<int>(durationMin);
+    {
+      map['intensity'] = Variable<String>(
+        $ExerciseRecordsTable.$converterintensity.toSql(intensity),
+      );
+    }
+    if (!nullToAbsent || distanceX100 != null) {
+      map['distance_x100'] = Variable<int>(distanceX100);
+    }
+    if (!nullToAbsent || caloriesKcal != null) {
+      map['calories_kcal'] = Variable<int>(caloriesKcal);
+    }
+    {
+      map['recorded_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterrecordedAt.toSql(recordedAt),
+      );
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source'] = Variable<String>(source);
+    return map;
+  }
+
+  ExerciseRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ExerciseRecordsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      activity: Value(activity),
+      durationMin: Value(durationMin),
+      intensity: Value(intensity),
+      distanceX100: distanceX100 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(distanceX100),
+      caloriesKcal: caloriesKcal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(caloriesKcal),
+      recordedAt: Value(recordedAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      source: Value(source),
+    );
+  }
+
+  factory ExerciseRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExerciseRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      activity: $ExerciseRecordsTable.$converteractivity.fromJson(
+        serializer.fromJson<String>(json['activity']),
+      ),
+      durationMin: serializer.fromJson<int>(json['durationMin']),
+      intensity: $ExerciseRecordsTable.$converterintensity.fromJson(
+        serializer.fromJson<String>(json['intensity']),
+      ),
+      distanceX100: serializer.fromJson<int?>(json['distanceX100']),
+      caloriesKcal: serializer.fromJson<int?>(json['caloriesKcal']),
+      recordedAt: serializer.fromJson<DateTime>(json['recordedAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      source: serializer.fromJson<String>(json['source']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'activity': serializer.toJson<String>(
+        $ExerciseRecordsTable.$converteractivity.toJson(activity),
+      ),
+      'durationMin': serializer.toJson<int>(durationMin),
+      'intensity': serializer.toJson<String>(
+        $ExerciseRecordsTable.$converterintensity.toJson(intensity),
+      ),
+      'distanceX100': serializer.toJson<int?>(distanceX100),
+      'caloriesKcal': serializer.toJson<int?>(caloriesKcal),
+      'recordedAt': serializer.toJson<DateTime>(recordedAt),
+      'note': serializer.toJson<String?>(note),
+      'source': serializer.toJson<String>(source),
+    };
+  }
+
+  ExerciseRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Activity? activity,
+    int? durationMin,
+    Intensity? intensity,
+    Value<int?> distanceX100 = const Value.absent(),
+    Value<int?> caloriesKcal = const Value.absent(),
+    DateTime? recordedAt,
+    Value<String?> note = const Value.absent(),
+    String? source,
+  }) => ExerciseRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    activity: activity ?? this.activity,
+    durationMin: durationMin ?? this.durationMin,
+    intensity: intensity ?? this.intensity,
+    distanceX100: distanceX100.present ? distanceX100.value : this.distanceX100,
+    caloriesKcal: caloriesKcal.present ? caloriesKcal.value : this.caloriesKcal,
+    recordedAt: recordedAt ?? this.recordedAt,
+    note: note.present ? note.value : this.note,
+    source: source ?? this.source,
+  );
+  ExerciseRow copyWithCompanion(ExerciseRecordsCompanion data) {
+    return ExerciseRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      activity: data.activity.present ? data.activity.value : this.activity,
+      durationMin: data.durationMin.present
+          ? data.durationMin.value
+          : this.durationMin,
+      intensity: data.intensity.present ? data.intensity.value : this.intensity,
+      distanceX100: data.distanceX100.present
+          ? data.distanceX100.value
+          : this.distanceX100,
+      caloriesKcal: data.caloriesKcal.present
+          ? data.caloriesKcal.value
+          : this.caloriesKcal,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      note: data.note.present ? data.note.value : this.note,
+      source: data.source.present ? data.source.value : this.source,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('activity: $activity, ')
+          ..write('durationMin: $durationMin, ')
+          ..write('intensity: $intensity, ')
+          ..write('distanceX100: $distanceX100, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    activity,
+    durationMin,
+    intensity,
+    distanceX100,
+    caloriesKcal,
+    recordedAt,
+    note,
+    source,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExerciseRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.activity == this.activity &&
+          other.durationMin == this.durationMin &&
+          other.intensity == this.intensity &&
+          other.distanceX100 == this.distanceX100 &&
+          other.caloriesKcal == this.caloriesKcal &&
+          other.recordedAt == this.recordedAt &&
+          other.note == this.note &&
+          other.source == this.source);
+}
+
+class ExerciseRecordsCompanion extends UpdateCompanion<ExerciseRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<Activity> activity;
+  final Value<int> durationMin;
+  final Value<Intensity> intensity;
+  final Value<int?> distanceX100;
+  final Value<int?> caloriesKcal;
+  final Value<DateTime> recordedAt;
+  final Value<String?> note;
+  final Value<String> source;
+  final Value<int> rowid;
+  const ExerciseRecordsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.activity = const Value.absent(),
+    this.durationMin = const Value.absent(),
+    this.intensity = const Value.absent(),
+    this.distanceX100 = const Value.absent(),
+    this.caloriesKcal = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExerciseRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required Activity activity,
+    required int durationMin,
+    required Intensity intensity,
+    this.distanceX100 = const Value.absent(),
+    this.caloriesKcal = const Value.absent(),
+    required DateTime recordedAt,
+    this.note = const Value.absent(),
+    this.source = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : activity = Value(activity),
+       durationMin = Value(durationMin),
+       intensity = Value(intensity),
+       recordedAt = Value(recordedAt);
+  static Insertable<ExerciseRow> custom({
+    Expression<String>? id,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? activity,
+    Expression<int>? durationMin,
+    Expression<String>? intensity,
+    Expression<int>? distanceX100,
+    Expression<int>? caloriesKcal,
+    Expression<String>? recordedAt,
+    Expression<String>? note,
+    Expression<String>? source,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (activity != null) 'activity': activity,
+      if (durationMin != null) 'duration_min': durationMin,
+      if (intensity != null) 'intensity': intensity,
+      if (distanceX100 != null) 'distance_x100': distanceX100,
+      if (caloriesKcal != null) 'calories_kcal': caloriesKcal,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (note != null) 'note': note,
+      if (source != null) 'source': source,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExerciseRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<Activity>? activity,
+    Value<int>? durationMin,
+    Value<Intensity>? intensity,
+    Value<int?>? distanceX100,
+    Value<int?>? caloriesKcal,
+    Value<DateTime>? recordedAt,
+    Value<String?>? note,
+    Value<String>? source,
+    Value<int>? rowid,
+  }) {
+    return ExerciseRecordsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      activity: activity ?? this.activity,
+      durationMin: durationMin ?? this.durationMin,
+      intensity: intensity ?? this.intensity,
+      distanceX100: distanceX100 ?? this.distanceX100,
+      caloriesKcal: caloriesKcal ?? this.caloriesKcal,
+      recordedAt: recordedAt ?? this.recordedAt,
+      note: note ?? this.note,
+      source: source ?? this.source,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(
+        $ExerciseRecordsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterupdatedAt.toSql(updatedAt.value),
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterdeletedAtn.toSql(deletedAt.value),
+      );
+    }
+    if (activity.present) {
+      map['activity'] = Variable<String>(
+        $ExerciseRecordsTable.$converteractivity.toSql(activity.value),
+      );
+    }
+    if (durationMin.present) {
+      map['duration_min'] = Variable<int>(durationMin.value);
+    }
+    if (intensity.present) {
+      map['intensity'] = Variable<String>(
+        $ExerciseRecordsTable.$converterintensity.toSql(intensity.value),
+      );
+    }
+    if (distanceX100.present) {
+      map['distance_x100'] = Variable<int>(distanceX100.value);
+    }
+    if (caloriesKcal.present) {
+      map['calories_kcal'] = Variable<int>(caloriesKcal.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<String>(
+        $ExerciseRecordsTable.$converterrecordedAt.toSql(recordedAt.value),
+      );
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('activity: $activity, ')
+          ..write('durationMin: $durationMin, ')
+          ..write('intensity: $intensity, ')
+          ..write('distanceX100: $distanceX100, ')
+          ..write('caloriesKcal: $caloriesKcal, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('note: $note, ')
+          ..write('source: $source, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5645,6 +8716,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ActivityCategoriesTable activityCategories =
       $ActivityCategoriesTable(this);
   late final $TimeEntriesTable timeEntries = $TimeEntriesTable(this);
+  late final $BpRecordsTable bpRecords = $BpRecordsTable(this);
+  late final $GlucoseRecordsTable glucoseRecords = $GlucoseRecordsTable(this);
+  late final $HealthMetricsTable healthMetrics = $HealthMetricsTable(this);
+  late final $SleepRecordsTable sleepRecords = $SleepRecordsTable(this);
+  late final $ExerciseRecordsTable exerciseRecords = $ExerciseRecordsTable(
+    this,
+  );
   late final Index transactionsAccountTime = Index(
     'transactions_account_time',
     'CREATE INDEX transactions_account_time ON transactions (account_id, occurred_at)',
@@ -5669,6 +8747,26 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'time_entries_day',
     'CREATE INDEX time_entries_day ON time_entries (entry_date)',
   );
+  late final Index bpRecordsTime = Index(
+    'bp_records_time',
+    'CREATE INDEX bp_records_time ON bp_records (recorded_at)',
+  );
+  late final Index glucoseRecordsTime = Index(
+    'glucose_records_time',
+    'CREATE INDEX glucose_records_time ON glucose_records (recorded_at)',
+  );
+  late final Index healthMetricsTime = Index(
+    'health_metrics_time',
+    'CREATE INDEX health_metrics_time ON health_metrics (metric_type, recorded_at)',
+  );
+  late final Index sleepRecordsTime = Index(
+    'sleep_records_time',
+    'CREATE INDEX sleep_records_time ON sleep_records (end_at)',
+  );
+  late final Index exerciseRecordsTime = Index(
+    'exercise_records_time',
+    'CREATE INDEX exercise_records_time ON exercise_records (recorded_at)',
+  );
   late final UserProfileDao userProfileDao = UserProfileDao(
     this as AppDatabase,
   );
@@ -5685,6 +8783,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this as AppDatabase,
   );
   late final TimeEntryDao timeEntryDao = TimeEntryDao(this as AppDatabase);
+  late final HealthDao healthDao = HealthDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5699,12 +8798,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     budgets,
     activityCategories,
     timeEntries,
+    bpRecords,
+    glucoseRecords,
+    healthMetrics,
+    sleepRecords,
+    exerciseRecords,
     transactionsAccountTime,
     transactionsTime,
     transactionsGroup,
     transactionItemsTx,
     budgetsTarget,
     timeEntriesDay,
+    bpRecordsTime,
+    glucoseRecordsTime,
+    healthMetricsTime,
+    sleepRecordsTime,
+    exerciseRecordsTime,
   ];
 }
 
@@ -9507,6 +12616,1566 @@ typedef $$TimeEntriesTableProcessedTableManager =
       TimeEntryRow,
       PrefetchHooks Function({bool categoryId})
     >;
+typedef $$BpRecordsTableCreateCompanionBuilder = BpRecordsCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  required int systolic,
+  required int diastolic,
+  Value<int?> pulse,
+  required DateTime recordedAt,
+  Value<String?> note,
+  Value<String> source,
+  Value<int> rowid,
+});
+typedef $$BpRecordsTableUpdateCompanionBuilder = BpRecordsCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> systolic,
+  Value<int> diastolic,
+  Value<int?> pulse,
+  Value<DateTime> recordedAt,
+  Value<String?> note,
+  Value<String> source,
+  Value<int> rowid,
+});
+
+class $$BpRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $BpRecordsTable> {
+  $$BpRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get systolic => $composableBuilder(
+    column: $table.systolic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get diastolic => $composableBuilder(
+    column: $table.diastolic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pulse => $composableBuilder(
+    column: $table.pulse,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BpRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BpRecordsTable> {
+  $$BpRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get systolic => $composableBuilder(
+    column: $table.systolic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get diastolic => $composableBuilder(
+    column: $table.diastolic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pulse => $composableBuilder(
+    column: $table.pulse,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BpRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BpRecordsTable> {
+  $$BpRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get systolic =>
+      $composableBuilder(column: $table.systolic, builder: (column) => column);
+
+  GeneratedColumn<int> get diastolic =>
+      $composableBuilder(column: $table.diastolic, builder: (column) => column);
+
+  GeneratedColumn<int> get pulse =>
+      $composableBuilder(column: $table.pulse, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+}
+
+class $$BpRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BpRecordsTable,
+          BpRow,
+          $$BpRecordsTableFilterComposer,
+          $$BpRecordsTableOrderingComposer,
+          $$BpRecordsTableAnnotationComposer,
+          $$BpRecordsTableCreateCompanionBuilder,
+          $$BpRecordsTableUpdateCompanionBuilder,
+          (BpRow, BaseReferences<_$AppDatabase, $BpRecordsTable, BpRow>),
+          BpRow,
+          PrefetchHooks Function()
+        > {
+  $$BpRecordsTableTableManager(_$AppDatabase db, $BpRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BpRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BpRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BpRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> systolic = const Value.absent(),
+                Value<int> diastolic = const Value.absent(),
+                Value<int?> pulse = const Value.absent(),
+                Value<DateTime> recordedAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BpRecordsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                systolic: systolic,
+                diastolic: diastolic,
+                pulse: pulse,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required int systolic,
+                required int diastolic,
+                Value<int?> pulse = const Value.absent(),
+                required DateTime recordedAt,
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BpRecordsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                systolic: systolic,
+                diastolic: diastolic,
+                pulse: pulse,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BpRecordsTable, BpRow>(table),
+                  BaseReferences<_$AppDatabase, $BpRecordsTable, BpRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BpRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BpRecordsTable,
+      BpRow,
+      $$BpRecordsTableFilterComposer,
+      $$BpRecordsTableOrderingComposer,
+      $$BpRecordsTableAnnotationComposer,
+      $$BpRecordsTableCreateCompanionBuilder,
+      $$BpRecordsTableUpdateCompanionBuilder,
+      (BpRow, BaseReferences<_$AppDatabase, $BpRecordsTable, BpRow>),
+      BpRow,
+      PrefetchHooks Function()
+    >;
+typedef $$GlucoseRecordsTableCreateCompanionBuilder =
+    GlucoseRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required int valueX100,
+      required GlucoseUnit unit,
+      required GlucoseContext context,
+      required DateTime recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+typedef $$GlucoseRecordsTableUpdateCompanionBuilder =
+    GlucoseRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> valueX100,
+      Value<GlucoseUnit> unit,
+      Value<GlucoseContext> context,
+      Value<DateTime> recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+
+class $$GlucoseRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $GlucoseRecordsTable> {
+  $$GlucoseRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get valueX100 => $composableBuilder(
+    column: $table.valueX100,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<GlucoseUnit, GlucoseUnit, String> get unit =>
+      $composableBuilder(
+        column: $table.unit,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<GlucoseContext, GlucoseContext, String>
+  get context => $composableBuilder(
+    column: $table.context,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$GlucoseRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GlucoseRecordsTable> {
+  $$GlucoseRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get valueX100 => $composableBuilder(
+    column: $table.valueX100,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get context => $composableBuilder(
+    column: $table.context,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GlucoseRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GlucoseRecordsTable> {
+  $$GlucoseRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get valueX100 =>
+      $composableBuilder(column: $table.valueX100, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<GlucoseUnit, String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<GlucoseContext, String> get context =>
+      $composableBuilder(column: $table.context, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+}
+
+class $$GlucoseRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GlucoseRecordsTable,
+          GlucoseRow,
+          $$GlucoseRecordsTableFilterComposer,
+          $$GlucoseRecordsTableOrderingComposer,
+          $$GlucoseRecordsTableAnnotationComposer,
+          $$GlucoseRecordsTableCreateCompanionBuilder,
+          $$GlucoseRecordsTableUpdateCompanionBuilder,
+          (
+            GlucoseRow,
+            BaseReferences<_$AppDatabase, $GlucoseRecordsTable, GlucoseRow>,
+          ),
+          GlucoseRow,
+          PrefetchHooks Function()
+        > {
+  $$GlucoseRecordsTableTableManager(
+    _$AppDatabase db,
+    $GlucoseRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GlucoseRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GlucoseRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GlucoseRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> valueX100 = const Value.absent(),
+                Value<GlucoseUnit> unit = const Value.absent(),
+                Value<GlucoseContext> context = const Value.absent(),
+                Value<DateTime> recordedAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GlucoseRecordsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                valueX100: valueX100,
+                unit: unit,
+                context: context,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required int valueX100,
+                required GlucoseUnit unit,
+                required GlucoseContext context,
+                required DateTime recordedAt,
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GlucoseRecordsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                valueX100: valueX100,
+                unit: unit,
+                context: context,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GlucoseRecordsTable, GlucoseRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $GlucoseRecordsTable,
+                    GlucoseRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GlucoseRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GlucoseRecordsTable,
+      GlucoseRow,
+      $$GlucoseRecordsTableFilterComposer,
+      $$GlucoseRecordsTableOrderingComposer,
+      $$GlucoseRecordsTableAnnotationComposer,
+      $$GlucoseRecordsTableCreateCompanionBuilder,
+      $$GlucoseRecordsTableUpdateCompanionBuilder,
+      (
+        GlucoseRow,
+        BaseReferences<_$AppDatabase, $GlucoseRecordsTable, GlucoseRow>,
+      ),
+      GlucoseRow,
+      PrefetchHooks Function()
+    >;
+typedef $$HealthMetricsTableCreateCompanionBuilder =
+    HealthMetricsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required HealthKind metricType,
+      required int valueX100,
+      required DateTime recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+typedef $$HealthMetricsTableUpdateCompanionBuilder =
+    HealthMetricsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<HealthKind> metricType,
+      Value<int> valueX100,
+      Value<DateTime> recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+
+class $$HealthMetricsTableFilterComposer
+    extends Composer<_$AppDatabase, $HealthMetricsTable> {
+  $$HealthMetricsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<HealthKind, HealthKind, String>
+  get metricType => $composableBuilder(
+    column: $table.metricType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get valueX100 => $composableBuilder(
+    column: $table.valueX100,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HealthMetricsTableOrderingComposer
+    extends Composer<_$AppDatabase, $HealthMetricsTable> {
+  $$HealthMetricsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metricType => $composableBuilder(
+    column: $table.metricType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get valueX100 => $composableBuilder(
+    column: $table.valueX100,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HealthMetricsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HealthMetricsTable> {
+  $$HealthMetricsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<HealthKind, String> get metricType =>
+      $composableBuilder(
+        column: $table.metricType,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get valueX100 =>
+      $composableBuilder(column: $table.valueX100, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+}
+
+class $$HealthMetricsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HealthMetricsTable,
+          MetricRow,
+          $$HealthMetricsTableFilterComposer,
+          $$HealthMetricsTableOrderingComposer,
+          $$HealthMetricsTableAnnotationComposer,
+          $$HealthMetricsTableCreateCompanionBuilder,
+          $$HealthMetricsTableUpdateCompanionBuilder,
+          (
+            MetricRow,
+            BaseReferences<_$AppDatabase, $HealthMetricsTable, MetricRow>,
+          ),
+          MetricRow,
+          PrefetchHooks Function()
+        > {
+  $$HealthMetricsTableTableManager(_$AppDatabase db, $HealthMetricsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthMetricsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthMetricsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthMetricsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<HealthKind> metricType = const Value.absent(),
+                Value<int> valueX100 = const Value.absent(),
+                Value<DateTime> recordedAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthMetricsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                metricType: metricType,
+                valueX100: valueX100,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required HealthKind metricType,
+                required int valueX100,
+                required DateTime recordedAt,
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HealthMetricsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                metricType: metricType,
+                valueX100: valueX100,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HealthMetricsTable, MetricRow>(table),
+                  BaseReferences<_$AppDatabase, $HealthMetricsTable, MetricRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HealthMetricsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HealthMetricsTable,
+      MetricRow,
+      $$HealthMetricsTableFilterComposer,
+      $$HealthMetricsTableOrderingComposer,
+      $$HealthMetricsTableAnnotationComposer,
+      $$HealthMetricsTableCreateCompanionBuilder,
+      $$HealthMetricsTableUpdateCompanionBuilder,
+      (
+        MetricRow,
+        BaseReferences<_$AppDatabase, $HealthMetricsTable, MetricRow>,
+      ),
+      MetricRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SleepRecordsTableCreateCompanionBuilder =
+    SleepRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required DateTime startAt,
+      required DateTime endAt,
+      Value<int?> quality,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+typedef $$SleepRecordsTableUpdateCompanionBuilder =
+    SleepRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime> startAt,
+      Value<DateTime> endAt,
+      Value<int?> quality,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+
+class $$SleepRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $SleepRecordsTable> {
+  $$SleepRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get startAt =>
+      $composableBuilder(
+        column: $table.startAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get endAt =>
+      $composableBuilder(
+        column: $table.endAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get quality => $composableBuilder(
+    column: $table.quality,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SleepRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SleepRecordsTable> {
+  $$SleepRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startAt => $composableBuilder(
+    column: $table.startAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endAt => $composableBuilder(
+    column: $table.endAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quality => $composableBuilder(
+    column: $table.quality,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SleepRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SleepRecordsTable> {
+  $$SleepRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get startAt =>
+      $composableBuilder(column: $table.startAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get endAt =>
+      $composableBuilder(column: $table.endAt, builder: (column) => column);
+
+  GeneratedColumn<int> get quality =>
+      $composableBuilder(column: $table.quality, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+}
+
+class $$SleepRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SleepRecordsTable,
+          SleepRow,
+          $$SleepRecordsTableFilterComposer,
+          $$SleepRecordsTableOrderingComposer,
+          $$SleepRecordsTableAnnotationComposer,
+          $$SleepRecordsTableCreateCompanionBuilder,
+          $$SleepRecordsTableUpdateCompanionBuilder,
+          (
+            SleepRow,
+            BaseReferences<_$AppDatabase, $SleepRecordsTable, SleepRow>,
+          ),
+          SleepRow,
+          PrefetchHooks Function()
+        > {
+  $$SleepRecordsTableTableManager(_$AppDatabase db, $SleepRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SleepRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SleepRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SleepRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime> startAt = const Value.absent(),
+                Value<DateTime> endAt = const Value.absent(),
+                Value<int?> quality = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SleepRecordsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                startAt: startAt,
+                endAt: endAt,
+                quality: quality,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required DateTime startAt,
+                required DateTime endAt,
+                Value<int?> quality = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SleepRecordsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                startAt: startAt,
+                endAt: endAt,
+                quality: quality,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SleepRecordsTable, SleepRow>(table),
+                  BaseReferences<_$AppDatabase, $SleepRecordsTable, SleepRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SleepRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SleepRecordsTable,
+      SleepRow,
+      $$SleepRecordsTableFilterComposer,
+      $$SleepRecordsTableOrderingComposer,
+      $$SleepRecordsTableAnnotationComposer,
+      $$SleepRecordsTableCreateCompanionBuilder,
+      $$SleepRecordsTableUpdateCompanionBuilder,
+      (SleepRow, BaseReferences<_$AppDatabase, $SleepRecordsTable, SleepRow>),
+      SleepRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ExerciseRecordsTableCreateCompanionBuilder =
+    ExerciseRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required Activity activity,
+      required int durationMin,
+      required Intensity intensity,
+      Value<int?> distanceX100,
+      Value<int?> caloriesKcal,
+      required DateTime recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+typedef $$ExerciseRecordsTableUpdateCompanionBuilder =
+    ExerciseRecordsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<Activity> activity,
+      Value<int> durationMin,
+      Value<Intensity> intensity,
+      Value<int?> distanceX100,
+      Value<int?> caloriesKcal,
+      Value<DateTime> recordedAt,
+      Value<String?> note,
+      Value<String> source,
+      Value<int> rowid,
+    });
+
+class $$ExerciseRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $ExerciseRecordsTable> {
+  $$ExerciseRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get updatedAt =>
+      $composableBuilder(
+        column: $table.updatedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<DateTime?, DateTime, String> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<Activity, Activity, String> get activity =>
+      $composableBuilder(
+        column: $table.activity,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<Intensity, Intensity, String> get intensity =>
+      $composableBuilder(
+        column: $table.intensity,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get distanceX100 => $composableBuilder(
+    column: $table.distanceX100,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExerciseRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExerciseRecordsTable> {
+  $$ExerciseRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get activity => $composableBuilder(
+    column: $table.activity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get intensity => $composableBuilder(
+    column: $table.intensity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get distanceX100 => $composableBuilder(
+    column: $table.distanceX100,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExerciseRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExerciseRecordsTable> {
+  $$ExerciseRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime?, String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Activity, String> get activity =>
+      $composableBuilder(column: $table.activity, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<Intensity, String> get intensity =>
+      $composableBuilder(column: $table.intensity, builder: (column) => column);
+
+  GeneratedColumn<int> get distanceX100 => $composableBuilder(
+    column: $table.distanceX100,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get caloriesKcal => $composableBuilder(
+    column: $table.caloriesKcal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime, String> get recordedAt =>
+      $composableBuilder(
+        column: $table.recordedAt,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+}
+
+class $$ExerciseRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExerciseRecordsTable,
+          ExerciseRow,
+          $$ExerciseRecordsTableFilterComposer,
+          $$ExerciseRecordsTableOrderingComposer,
+          $$ExerciseRecordsTableAnnotationComposer,
+          $$ExerciseRecordsTableCreateCompanionBuilder,
+          $$ExerciseRecordsTableUpdateCompanionBuilder,
+          (
+            ExerciseRow,
+            BaseReferences<_$AppDatabase, $ExerciseRecordsTable, ExerciseRow>,
+          ),
+          ExerciseRow,
+          PrefetchHooks Function()
+        > {
+  $$ExerciseRecordsTableTableManager(
+    _$AppDatabase db,
+    $ExerciseRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExerciseRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExerciseRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExerciseRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<Activity> activity = const Value.absent(),
+                Value<int> durationMin = const Value.absent(),
+                Value<Intensity> intensity = const Value.absent(),
+                Value<int?> distanceX100 = const Value.absent(),
+                Value<int?> caloriesKcal = const Value.absent(),
+                Value<DateTime> recordedAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExerciseRecordsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                activity: activity,
+                durationMin: durationMin,
+                intensity: intensity,
+                distanceX100: distanceX100,
+                caloriesKcal: caloriesKcal,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required Activity activity,
+                required int durationMin,
+                required Intensity intensity,
+                Value<int?> distanceX100 = const Value.absent(),
+                Value<int?> caloriesKcal = const Value.absent(),
+                required DateTime recordedAt,
+                Value<String?> note = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExerciseRecordsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                activity: activity,
+                durationMin: durationMin,
+                intensity: intensity,
+                distanceX100: distanceX100,
+                caloriesKcal: caloriesKcal,
+                recordedAt: recordedAt,
+                note: note,
+                source: source,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExerciseRecordsTable, ExerciseRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ExerciseRecordsTable,
+                    ExerciseRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExerciseRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExerciseRecordsTable,
+      ExerciseRow,
+      $$ExerciseRecordsTableFilterComposer,
+      $$ExerciseRecordsTableOrderingComposer,
+      $$ExerciseRecordsTableAnnotationComposer,
+      $$ExerciseRecordsTableCreateCompanionBuilder,
+      $$ExerciseRecordsTableUpdateCompanionBuilder,
+      (
+        ExerciseRow,
+        BaseReferences<_$AppDatabase, $ExerciseRecordsTable, ExerciseRow>,
+      ),
+      ExerciseRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9529,4 +14198,14 @@ class $AppDatabaseManager {
       $$ActivityCategoriesTableTableManager(_db, _db.activityCategories);
   $$TimeEntriesTableTableManager get timeEntries =>
       $$TimeEntriesTableTableManager(_db, _db.timeEntries);
+  $$BpRecordsTableTableManager get bpRecords =>
+      $$BpRecordsTableTableManager(_db, _db.bpRecords);
+  $$GlucoseRecordsTableTableManager get glucoseRecords =>
+      $$GlucoseRecordsTableTableManager(_db, _db.glucoseRecords);
+  $$HealthMetricsTableTableManager get healthMetrics =>
+      $$HealthMetricsTableTableManager(_db, _db.healthMetrics);
+  $$SleepRecordsTableTableManager get sleepRecords =>
+      $$SleepRecordsTableTableManager(_db, _db.sleepRecords);
+  $$ExerciseRecordsTableTableManager get exerciseRecords =>
+      $$ExerciseRecordsTableTableManager(_db, _db.exerciseRecords);
 }

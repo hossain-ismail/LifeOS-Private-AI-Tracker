@@ -1632,6 +1632,289 @@ abstract class Strings {
     dayShortSun,
   ];
 
+  // ---- Health records (F10) -----------------------------------------------
+  static const healthKindBp = AppString(
+    'health.kind.bp',
+    en: 'Blood pressure',
+    bn: 'রক্তচাপ',
+  );
+  static const healthKindGlucose = AppString(
+    'health.kind.glucose',
+    en: 'Blood sugar',
+    bn: 'রক্তে শর্করা',
+  );
+  static const healthKindWeight = AppString(
+    'health.kind.weight',
+    en: 'Weight',
+    bn: 'ওজন',
+  );
+  static const healthKindHeight = AppString(
+    'health.kind.height',
+    en: 'Height',
+    bn: 'উচ্চতা',
+  );
+  static const healthKindHeartRate = AppString(
+    'health.kind.heartRate',
+    en: 'Heart rate',
+    bn: 'হৃৎস্পন্দন',
+  );
+  static const healthKindSleep = AppString(
+    'health.kind.sleep',
+    en: 'Sleep',
+    bn: 'ঘুম',
+  );
+  static const healthKindExercise = AppString(
+    'health.kind.exercise',
+    en: 'Exercise',
+    bn: 'ব্যায়াম',
+  );
+  static const healthLatest = AppString(
+    'health.latest',
+    en: 'Latest',
+    bn: 'সর্বশেষ',
+  );
+  static const healthRecent = AppString(
+    'health.recent',
+    en: 'Recent records',
+    bn: 'সাম্প্রতিক রেকর্ড',
+  );
+  static const healthEmpty = AppString(
+    'health.empty',
+    en: 'No records yet. Tap + to add your first measurement.',
+    bn: 'এখনো কোনো রেকর্ড নেই। প্রথম মাপ যোগ করতে + চাপুন।',
+  );
+  static const healthAddLabel = AppString(
+    'health.add',
+    en: 'Add health record',
+    bn: 'স্বাস্থ্য রেকর্ড যোগ করুন',
+  );
+  static const healthPickKind = AppString(
+    'health.pickKind',
+    en: 'What did you measure?',
+    bn: 'কী মাপলেন?',
+  );
+  static const healthNotYet = AppString(
+    'health.notYet',
+    en: 'Not recorded yet',
+    bn: 'এখনো লেখা হয়নি',
+  );
+  static const healthBmi = AppString(
+    'health.bmi',
+    en: 'BMI @value',
+    bn: 'বিএমআই @value',
+  );
+  static const healthEstimate = AppString(
+    'health.estimate',
+    en: 'about @kcal kcal (estimated)',
+    bn: 'প্রায় @kcal কিলোক্যালরি (আন্দাজ)',
+  );
+  static const healthNotice = AppString(
+    'health.notice',
+    en: 'LifeOS keeps your records and shows trends. It does not give medical advice.',
+    bn: 'LifeOS আপনার রেকর্ড রাখে ও প্রবণতা দেখায়। এটি চিকিৎসা পরামর্শ দেয় না।',
+  );
+  static const healthFormAdd = AppString(
+    'health.form.add',
+    en: 'Add @kind',
+    bn: '@kind যোগ করুন',
+  );
+  static const healthFormEdit = AppString(
+    'health.form.edit',
+    en: 'Change @kind',
+    bn: '@kind পরিবর্তন',
+  );
+  static const healthFieldSystolic = AppString(
+    'health.field.systolic',
+    en: 'Top number (systolic)',
+    bn: 'উপরের সংখ্যা (সিস্টোলিক)',
+  );
+  static const healthFieldDiastolic = AppString(
+    'health.field.diastolic',
+    en: 'Bottom number (diastolic)',
+    bn: 'নিচের সংখ্যা (ডায়াস্টোলিক)',
+  );
+  static const healthFieldPulse = AppString(
+    'health.field.pulse',
+    en: 'Pulse (optional)',
+    bn: 'নাড়ির গতি (ঐচ্ছিক)',
+  );
+  static const healthFieldGlucose = AppString(
+    'health.field.glucose',
+    en: 'Blood sugar value',
+    bn: 'রক্তে শর্করার মান',
+  );
+  static const healthFieldUnit = AppString(
+    'health.field.unit',
+    en: 'Unit',
+    bn: 'একক',
+  );
+  static const healthFieldContext = AppString(
+    'health.field.context',
+    en: 'When was it measured?',
+    bn: 'কখন মাপা হয়েছে?',
+  );
+  static const healthCtxFasting = AppString(
+    'health.ctx.fasting',
+    en: 'Fasting',
+    bn: 'খালি পেটে',
+  );
+  static const healthCtxPostMeal = AppString(
+    'health.ctx.postMeal',
+    en: 'After a meal',
+    bn: 'খাবারের পরে',
+  );
+  static const healthCtxRandom = AppString(
+    'health.ctx.random',
+    en: 'Any time',
+    bn: 'যেকোনো সময়',
+  );
+  static const healthFieldWeight = AppString(
+    'health.field.weight',
+    en: 'Weight (kg)',
+    bn: 'ওজন (kg)',
+  );
+  static const healthFieldHeight = AppString(
+    'health.field.height',
+    en: 'Height (cm)',
+    bn: 'উচ্চতা (cm)',
+  );
+  static const healthFieldHeartRate = AppString(
+    'health.field.heartRate',
+    en: 'Beats per minute',
+    bn: 'প্রতি মিনিটে স্পন্দন',
+  );
+  static const healthFieldTime = AppString(
+    'health.field.time',
+    en: 'Time',
+    bn: 'সময়',
+  );
+  static const healthFieldBed = AppString(
+    'health.field.bed',
+    en: 'Went to bed',
+    bn: 'ঘুমাতে গেছেন',
+  );
+  static const healthFieldWake = AppString(
+    'health.field.wake',
+    en: 'Woke up',
+    bn: 'ঘুম ভেঙেছে',
+  );
+  static const healthFieldQuality = AppString(
+    'health.field.quality',
+    en: 'Sleep quality (optional)',
+    bn: 'ঘুমের মান (ঐচ্ছিক)',
+  );
+  static const healthFieldActivity = AppString(
+    'health.field.activity',
+    en: 'Activity',
+    bn: 'কার্যকলাপ',
+  );
+  static const healthActWalking = AppString(
+    'health.act.walking',
+    en: 'Walking',
+    bn: 'হাঁটা',
+  );
+  static const healthActRunning = AppString(
+    'health.act.running',
+    en: 'Running',
+    bn: 'দৌড়',
+  );
+  static const healthActCycling = AppString(
+    'health.act.cycling',
+    en: 'Cycling',
+    bn: 'সাইকেল',
+  );
+  static const healthActSwimming = AppString(
+    'health.act.swimming',
+    en: 'Swimming',
+    bn: 'সাঁতার',
+  );
+  static const healthActGym = AppString('health.act.gym', en: 'Gym', bn: 'জিম');
+  static const healthActYoga = AppString(
+    'health.act.yoga',
+    en: 'Yoga',
+    bn: 'যোগব্যায়াম',
+  );
+  static const healthActOther = AppString(
+    'health.act.other',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+  static const healthFieldIntensity = AppString(
+    'health.field.intensity',
+    en: 'How hard was it?',
+    bn: 'কতটা পরিশ্রম হয়েছে?',
+  );
+  static const healthIntLight = AppString(
+    'health.int.light',
+    en: 'Light',
+    bn: 'হালকা',
+  );
+  static const healthIntModerate = AppString(
+    'health.int.moderate',
+    en: 'Moderate',
+    bn: 'মাঝারি',
+  );
+  static const healthIntVigorous = AppString(
+    'health.int.vigorous',
+    en: 'Hard',
+    bn: 'কঠিন',
+  );
+  static const healthFieldDistance = AppString(
+    'health.field.distance',
+    en: 'Distance in km (optional)',
+    bn: 'দূরত্ব কিমিতে (ঐচ্ছিক)',
+  );
+  static const healthFieldCalories = AppString(
+    'health.field.calories',
+    en: 'Calories (optional)',
+    bn: 'ক্যালরি (ঐচ্ছিক)',
+  );
+  static const healthHintCalories = AppString(
+    'health.hint.calories',
+    en: 'Leave empty and we will estimate',
+    bn: 'ফাঁকা রাখলে আমরা আন্দাজ করব',
+  );
+  static const healthErrNumber = AppString(
+    'health.err.number',
+    en: 'Enter a number.',
+    bn: 'একটি সংখ্যা লিখুন।',
+  );
+  static const healthErrRange = AppString(
+    'health.err.range',
+    en: 'That does not look right. Please check the number.',
+    bn: 'সংখ্যাটি ঠিক মনে হচ্ছে না। আবার দেখে নিন।',
+  );
+  static const healthErrBpOrder = AppString(
+    'health.err.bpOrder',
+    en: 'The top number must be bigger than the bottom one.',
+    bn: 'উপরের সংখ্যা নিচেরটির চেয়ে বড় হতে হবে।',
+  );
+  static const healthErrSleepSame = AppString(
+    'health.err.sleepSame',
+    en: 'Bedtime and wake-up time cannot be the same.',
+    bn: 'ঘুমাতে যাওয়া ও ঘুম ভাঙার সময় এক হতে পারে না।',
+  );
+  static const healthErrFuture = AppString(
+    'health.err.future',
+    en: 'This time has not come yet.',
+    bn: 'এই সময় এখনো আসেনি।',
+  );
+  static const healthDeleteTitle = AppString(
+    'health.delete.title',
+    en: 'Delete this record?',
+    bn: 'এই রেকর্ড মুছবেন?',
+  );
+  static const healthDeleteBody = AppString(
+    'health.delete.body',
+    en: 'It will be removed from your health log.',
+    bn: 'এটি আপনার স্বাস্থ্যের খাতা থেকে মুছে যাবে।',
+  );
+  static const healthDelete = AppString(
+    'health.delete',
+    en: 'Delete record',
+    bn: 'রেকর্ড মুছুন',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -1984,6 +2267,63 @@ abstract class Strings {
     dayShortWed,
     dayShortThu,
     dayShortFri,
+    healthKindBp,
+    healthKindGlucose,
+    healthKindWeight,
+    healthKindHeight,
+    healthKindHeartRate,
+    healthKindSleep,
+    healthKindExercise,
+    healthLatest,
+    healthRecent,
+    healthEmpty,
+    healthAddLabel,
+    healthPickKind,
+    healthNotYet,
+    healthBmi,
+    healthEstimate,
+    healthNotice,
+    healthFormAdd,
+    healthFormEdit,
+    healthFieldSystolic,
+    healthFieldDiastolic,
+    healthFieldPulse,
+    healthFieldGlucose,
+    healthFieldUnit,
+    healthFieldContext,
+    healthCtxFasting,
+    healthCtxPostMeal,
+    healthCtxRandom,
+    healthFieldWeight,
+    healthFieldHeight,
+    healthFieldHeartRate,
+    healthFieldTime,
+    healthFieldBed,
+    healthFieldWake,
+    healthFieldQuality,
+    healthFieldActivity,
+    healthActWalking,
+    healthActRunning,
+    healthActCycling,
+    healthActSwimming,
+    healthActGym,
+    healthActYoga,
+    healthActOther,
+    healthFieldIntensity,
+    healthIntLight,
+    healthIntModerate,
+    healthIntVigorous,
+    healthFieldDistance,
+    healthFieldCalories,
+    healthHintCalories,
+    healthErrNumber,
+    healthErrRange,
+    healthErrBpOrder,
+    healthErrSleepSame,
+    healthErrFuture,
+    healthDeleteTitle,
+    healthDeleteBody,
+    healthDelete,
     ...currencyNames,
   ];
 }

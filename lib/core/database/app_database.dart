@@ -12,6 +12,9 @@ import '../../features/finance/data/transactions_table.dart';
 import '../../features/finance/domain/account_type.dart';
 import '../../features/finance/domain/budget.dart';
 import '../../features/finance/domain/transaction_type.dart';
+import '../../features/health/data/health_dao.dart';
+import '../../features/health/data/health_tables.dart';
+import '../../features/health/domain/health_record.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/time/data/activity_categories_table.dart';
 import '../../features/time/data/activity_category_dao.dart';
@@ -37,6 +40,11 @@ part 'app_database.g.dart';
     Budgets,
     ActivityCategories,
     TimeEntries,
+    BpRecords,
+    GlucoseRecords,
+    HealthMetrics,
+    SleepRecords,
+    ExerciseRecords,
   ],
   daos: [
     UserProfileDao,
@@ -47,6 +55,7 @@ part 'app_database.g.dart';
     BudgetDao,
     ActivityCategoryDao,
     TimeEntryDao,
+    HealthDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -58,7 +67,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -92,6 +101,19 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(activityCategories);
         await m.createTable(timeEntries);
         await m.createIndex(timeEntriesDay);
+      }
+      // v6 -> v7 (F10): health records.
+      if (from < 7) {
+        await m.createTable(bpRecords);
+        await m.createTable(glucoseRecords);
+        await m.createTable(healthMetrics);
+        await m.createTable(sleepRecords);
+        await m.createTable(exerciseRecords);
+        await m.createIndex(bpRecordsTime);
+        await m.createIndex(glucoseRecordsTime);
+        await m.createIndex(healthMetricsTime);
+        await m.createIndex(sleepRecordsTime);
+        await m.createIndex(exerciseRecordsTime);
       }
     },
     beforeOpen: (details) async {

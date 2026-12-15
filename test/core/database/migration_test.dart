@@ -16,6 +16,7 @@ import '../../generated_migrations/schema_v2.dart' as v2;
 import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../generated_migrations/schema_v4.dart' as v4;
 import '../../generated_migrations/schema_v5.dart' as v5;
+import '../../generated_migrations/schema_v6.dart' as v6;
 import '../../support/test_database_key.dart';
 
 void main() {
@@ -44,7 +45,7 @@ void main() {
 
       // Fails if the upgraded schema differs in any way from the latest
       // snapshot.
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
 
       final settings = await db.select(db.appSettings).get();
       expect(settings, hasLength(1), reason: 'old data must survive');
@@ -78,7 +79,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     expect((await db.select(db.appSettings).get()).single.settingValue, 'bn');
     final profile = (await db.select(db.userProfiles).get()).single;
@@ -122,7 +123,7 @@ void main() {
         );
     expect(await db.select(db.accounts).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 6);
+    expect(version.read<int>('user_version'), 7);
   });
 
   test(
@@ -151,7 +152,7 @@ void main() {
       expect(settings.single.settingValue, 'BDT');
       expect(await db.select(db.userProfiles).get(), isEmpty);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 6);
+      expect(version.read<int>('user_version'), 7);
     },
   );
 
@@ -177,7 +178,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     final account = (await db.select(db.accounts).get()).single;
     expect(account.name, 'Cash');
@@ -234,7 +235,7 @@ void main() {
         );
     expect(await db.select(db.transactions).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 6);
+    expect(version.read<int>('user_version'), 7);
   });
 
   test('v4 to v5 keeps transactions and adds an empty budgets table', () async {
@@ -258,7 +259,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
 
     expect(
       (await db.select(db.transactions).get()).single.amountMinor,
@@ -307,10 +308,10 @@ void main() {
         );
     expect(await db.select(db.budgets).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 6);
+    expect(version.read<int>('user_version'), 7);
   });
 
-  test('a fresh install creates the same tables as the v6 snapshot', () async {
+  test('a fresh install creates the same tables as the v7 snapshot', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await db.ensureOpen();
@@ -325,8 +326,13 @@ void main() {
       'accounts',
       'activity_categories',
       'app_settings',
+      'bp_records',
       'budgets',
       'categories',
+      'exercise_records',
+      'glucose_records',
+      'health_metrics',
+      'sleep_records',
       'time_entries',
       'transaction_items',
       'transactions',
@@ -365,7 +371,7 @@ void main() {
 
       final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 6);
+      await verifier.migrateAndValidate(db, 7);
 
       expect((await db.select(db.budgets).get()).single.amountMinor, 3000000);
       expect(await db.select(db.activityCategories).get(), isEmpty);
@@ -426,11 +432,93 @@ void main() {
       expect(row.topic, '', reason: 'no topic by default');
       expect(row.source, 'manual');
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 6);
+      expect(version.read<int>('user_version'), 7);
     },
   );
 
-  test('the current schema version is 6', () {
-    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 6);
+  test('v6 to v7 keeps time entries and adds empty health tables', () async {
+    final schema = await verifier.schemaAt(6);
+    final oldDb = v6.DatabaseAtV6(schema.newConnection());
+    await oldDb.customStatement(
+      'INSERT INTO activity_categories '
+      '(id, created_at, updated_at, icon, color, archived, sort_order) '
+      "VALUES ('c1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'school', 4278190080, 0, 0)",
+    );
+    await oldDb.customStatement(
+      'INSERT INTO time_entries '
+      '(id, created_at, updated_at, category_id, topic, duration_min, '
+      'entry_date, source) '
+      "VALUES ('t1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'c1', 'Kotlin', 300, '2026-12-13', 'manual')",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 7);
+
+    expect((await db.select(db.timeEntries).get()).single.durationMin, 300);
+    for (final empty in [
+      db.select(db.bpRecords).get(),
+      db.select(db.glucoseRecords).get(),
+      db.select(db.healthMetrics).get(),
+      db.select(db.sleepRecords).get(),
+      db.select(db.exerciseRecords).get(),
+    ]) {
+      expect(await empty, isEmpty);
+    }
+    final indexes = await db
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'index' "
+          "AND name LIKE '%\\_time' ESCAPE '\\' "
+          "AND name IN ('bp_records_time', 'glucose_records_time', "
+          "'health_metrics_time', 'sleep_records_time', "
+          "'exercise_records_time')",
+        )
+        .get();
+    expect(indexes, hasLength(5));
+  });
+
+  test(
+    'an ENCRYPTED v6 file upgrades to v7 and accepts a health record',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('lifeos_migration7');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File('${dir.path}/lifeos.db');
+      final key = randomTestKey();
+
+      final oldDb = v6.DatabaseAtV6(openEncryptedFileDatabase(file, key));
+      await oldDb.customStatement(
+        'INSERT INTO accounts '
+        '(id, created_at, updated_at, name, type, currency_code, '
+        'opening_balance_minor, archived, sort_order) '
+        "VALUES ('a1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+        "'bKash', 'mobile', 'BDT', 842000, 0, 0)",
+      );
+      await oldDb.close();
+
+      final db = AppDatabase(openEncryptedFileDatabase(file, key));
+      addTearDown(db.close);
+      await db.ensureOpen();
+
+      expect((await db.select(db.accounts).get()).single.name, 'bKash');
+      await db
+          .into(db.bpRecords)
+          .insert(
+            BpRecordsCompanion.insert(
+              systolic: 120,
+              diastolic: 80,
+              recordedAt: DateTime.utc(2026, 12, 13, 4),
+            ),
+          );
+      expect((await db.select(db.bpRecords).get()).single.systolic, 120);
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.read<int>('user_version'), 7);
+    },
+  );
+
+  test('the current schema version is 7', () {
+    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 7);
   });
 }
