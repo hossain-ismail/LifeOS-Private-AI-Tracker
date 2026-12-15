@@ -118,6 +118,7 @@ void main() {
     AppRoutes.categories,
     AppRoutes.categoryForm,
     AppRoutes.budgets,
+    AppRoutes.reports,
   ]) {
     testWidgets('every button is at least 48 x 48 · $route · 320 wide', (
       tester,

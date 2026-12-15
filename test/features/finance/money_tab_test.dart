@@ -272,6 +272,18 @@ void main() {
     });
   });
 
+  group('search position', () {
+    testWidgets('the search box opens right under the header, above the '
+        'balance', (tester) async {
+      await openMoney(tester);
+      await tester.tap(find.bySemanticsLabel('Search'));
+      await settle(tester);
+      final box = tester.getRect(find.byType(TextField));
+      final balance = tester.getRect(find.text('Total balance'));
+      expect(box.top, lessThan(balance.top));
+    });
+  });
+
   group('search', () {
     Future<void> search(WidgetTester tester, String text) async {
       await tester.tap(find.bySemanticsLabel('Search'));

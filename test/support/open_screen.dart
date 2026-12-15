@@ -88,6 +88,7 @@ Future<FakeProfileRepository> openScreen(
   Get.put<TransactionRepository>(txRepo);
   Get.put(WatchTransactions(txRepo));
   Get.put(WatchBalanceChanges(txRepo));
+  Get.put(WatchCategoryTotals(txRepo));
   Get.put(WatchPeriodTotals(txRepo));
   // A fixed "now" (13 December 2026, 16:00 in Dhaka) so dates are stable.
   DateTime fixedNow() => testNow;

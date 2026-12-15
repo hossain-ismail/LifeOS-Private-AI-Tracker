@@ -7,6 +7,9 @@ import 'package:lifeos/app/shell/app_side_rail.dart';
 import 'package:lifeos/features/finance/presentation/budget_form_page.dart';
 import 'package:lifeos/features/finance/presentation/budgets_page.dart';
 import 'package:lifeos/features/finance/presentation/money_tab.dart';
+import 'package:lifeos/features/finance/presentation/reports_controller.dart';
+import 'package:lifeos/features/finance/presentation/reports_page.dart';
+import 'package:lifeos/shared/widgets/segmented_choice.dart';
 import 'package:lifeos/features/finance/presentation/transaction_form_page.dart';
 
 import '../features/finance/fakes.dart';
@@ -171,6 +174,66 @@ void main() {
           await settle(tester);
           expect(find.byType(BudgetFormPage), findsOneWidget);
           expect(tester.takeException(), isNull, reason: 'edit form');
+        });
+
+        testWidgets('Reports · $label', (tester) async {
+          await openMoney(tester, size.value, scale: scale, bengali: bengali);
+          // The Money tab's Reports card.
+          final link = find.text(bengali ? 'রিপোর্ট' : 'Reports');
+          await scrollTo(tester, link);
+          await tester.tap(link);
+          await settle(tester);
+          expect(find.byType(ReportsPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'Spending tab');
+
+          for (final tab
+              in bengali
+                  ? ['আয়', 'জমা', 'খরচ']
+                  : ['Income', 'Savings', 'Spending']) {
+            await tester.drag(
+              find.byType(ListView).last,
+              const Offset(0, 3000),
+            );
+            await settle(tester);
+            // The tab control itself (in Bengali the savings summary has a
+            // row with the same word as the Spending tab).
+            await tester.tap(
+              find.descendant(
+                of: find.byType(SegmentedChoice<ReportTab>),
+                matching: find.text(tab),
+              ),
+            );
+            await settle(tester);
+            expect(tester.takeException(), isNull, reason: tab);
+            await scrollTo(
+              tester,
+              find.text(
+                bengali
+                    ? 'মাসিক ${tab == 'আয়'
+                          ? 'আয়'
+                          : tab == 'জমা'
+                          ? 'জমা'
+                          : 'খরচ'}'
+                    : 'Monthly ${tab == 'Income'
+                          ? 'income'
+                          : tab == 'Savings'
+                          ? 'savings'
+                          : 'spending'}',
+              ),
+            );
+            expect(tester.takeException(), isNull, reason: '$tab months');
+          }
+
+          // An earlier month, with its own data (back to the top first).
+          await tester.drag(find.byType(ListView).last, const Offset(0, 3000));
+          await settle(tester);
+          await tester.tap(
+            find
+                .bySemanticsLabel(bengali ? 'আগের মাস' : 'Previous month')
+                .first,
+          );
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'earlier month');
         });
 
         testWidgets('Change a transfer · $label', (tester) async {
