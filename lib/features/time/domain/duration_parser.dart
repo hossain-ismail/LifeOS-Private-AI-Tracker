@@ -20,7 +20,9 @@ abstract class DurationParser {
 
   static const _bengaliDigits = '০১২৩৪৫৬৭৮৯';
 
-  static ParsedDuration parse(String input) {
+  /// [maxMinutes] is how long it may be: a day for a log line, more for a
+  /// weekly goal.
+  static ParsedDuration parse(String input, {int maxMinutes = maxMinutes}) {
     var text = _normalize(input);
     if (text.isEmpty) return const ParsedDuration.fail(DurationError.empty);
 
