@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/strings.dart';
 import '../../../core/layout/scale.dart';
 import '../../../shared/format/current_language.dart';
@@ -72,6 +73,7 @@ class HealthTab extends GetView<HealthController> {
               SizedBox(height: 14.w),
               const _LatestGrid(),
               SizedBox(height: 14.w),
+              const _ChartsLink(),
               const _Recent(),
               SizedBox(height: 8.w),
               Text(
@@ -93,6 +95,36 @@ class HealthTab extends GetView<HealthController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A card that opens the charts.
+class _ChartsLink extends StatelessWidget {
+  const _ChartsLink();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 14.w),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18.w),
+        onTap: () => Get.toNamed<void>(AppRoutes.healthCharts),
+        child: SoftCard(
+          child: RowTile(
+            icon: Icons.show_chart,
+            color: AppColors.indigo,
+            title: Strings.healthChartsTitle.text,
+            subtitle: Strings.healthChartsLinkDesc.text,
+            trailing: Icon(
+              Icons.chevron_right,
+              size: 20.w,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ),
     );
   }
