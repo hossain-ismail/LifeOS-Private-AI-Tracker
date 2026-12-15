@@ -372,6 +372,7 @@ class _CategoryCard extends GetView<TimeReportsController> {
                       ),
                       SizedBox(width: 12.w),
                       Expanded(
+                        flex: 3,
                         child: Text(
                           name,
                           maxLines: 2,
@@ -384,7 +385,11 @@ class _CategoryCard extends GetView<TimeReportsController> {
                         ),
                       ),
                       SizedBox(width: 8.w),
+                      // Fills its share so the text sits at the right edge,
+                      // and shrinks rather than overflowing.
                       Flexible(
+                        flex: 2,
+                        fit: FlexFit.tight,
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerEnd,
