@@ -5,7 +5,7 @@ import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/ai_fab.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/shell/app_side_rail.dart';
-import 'package:lifeos/app/shell/placeholder_tab.dart';
+import 'package:lifeos/features/dashboard/presentation/dashboard_view.dart';
 import 'package:lifeos/features/profile/domain/app_module.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 
@@ -64,7 +64,7 @@ void main() {
       for (final t in ['Home', 'Money', 'Time', 'Health']) {
         expect(railTab(t), findsOneWidget, reason: t);
       }
-      final page = tester.getRect(find.byType(PlaceholderTab).first);
+      final page = tester.getRect(find.byType(DashboardView).first);
       expect(page.left, greaterThanOrEqualTo(rail.right));
     });
   }
