@@ -17,6 +17,10 @@ import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
 import 'package:lifeos/features/health/domain/meal_repository.dart';
+import 'package:lifeos/features/health/domain/medicine_repository.dart';
+import 'package:lifeos/features/health/domain/medicine_use_cases.dart';
+import 'package:lifeos/features/health/domain/reminder_sync.dart';
+import 'package:lifeos/features/health/domain/reminders.dart';
 import 'package:lifeos/features/health/domain/meal_use_cases.dart';
 import 'package:lifeos/features/health/domain/health_use_cases.dart';
 import 'package:lifeos/features/time/domain/learning_goal.dart';
@@ -67,6 +71,8 @@ Future<FakeProfileRepository> openScreen(
   FakeActivityCategoryRepository? activityCategories,
   FakeHealthRepository? health,
   FakeMealRepository? meals,
+  FakeMedicineRepository? medicines,
+  FakeReminderScheduler? reminders,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -168,6 +174,26 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddMeal(mealRepo, fixedNow));
   Get.put(UpdateMeal(mealRepo, fixedNow));
   Get.put(DeleteMeal(mealRepo));
+
+  final medRepo = medicines ?? FakeMedicineRepository();
+  final scheduler = reminders ?? FakeReminderScheduler();
+  Get.put<MedicineRepository>(medRepo);
+  Get.put(WatchMedicines(medRepo));
+  Get.put(WatchDoseLogs(medRepo));
+  Get.put(AddMedicine(medRepo));
+  Get.put(ChangeMedicine(medRepo));
+  Get.put(StopMedicine(medRepo));
+  Get.put(AnswerDose(medRepo));
+  Get.put<ReminderScheduler>(scheduler);
+  final sync = ReminderSync(
+    medicines: medRepo.watchAll(),
+    scheduler: scheduler,
+    today: () => Get.find<UserContext>().clock.value.today(),
+    title: () => 'Time for your medicine',
+    body: (m) => m.name,
+  )..start();
+  Get.put<ReminderSync>(sync);
+  addTearDown(sync.stop);
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();

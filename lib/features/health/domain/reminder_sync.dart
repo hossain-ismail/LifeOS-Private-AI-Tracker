@@ -39,9 +39,12 @@ class ReminderSync {
     });
   }
 
-  Future<void> stop() async {
-    await _subscription?.cancel();
+  /// Stops listening. Does not wait for the stream to finish closing, which
+  /// some streams never report.
+  void stop() {
+    final sub = _subscription;
     _subscription = null;
+    if (sub != null) unawaited(sub.cancel());
   }
 
   /// Plans again from the latest medicines. [force] sends the plan even when

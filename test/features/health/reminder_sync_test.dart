@@ -3,35 +3,9 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/features/health/domain/medicine.dart';
 import 'package:lifeos/features/health/domain/reminder_sync.dart';
-import 'package:lifeos/features/health/domain/reminders.dart';
 import 'package:lifeos/shared/time/user_clock.dart';
 
-class FakeScheduler implements ReminderScheduler {
-  final List<List<Reminder>> calls = [];
-
-  /// When set, `replaceAll` waits for it (a slow phone).
-  Completer<void>? hold;
-  bool allowed = true;
-  bool fail = false;
-  int asked = 0;
-
-  @override
-  Future<bool> requestPermission() async {
-    asked++;
-    return allowed;
-  }
-
-  @override
-  Future<bool> isAllowed() async => allowed;
-
-  @override
-  Future<void> replaceAll(List<Reminder> reminders) async {
-    if (fail) throw StateError('refused');
-    final wait = hold;
-    if (wait != null) await wait.future;
-    calls.add(reminders);
-  }
-}
+import 'fakes.dart';
 
 const today = CalendarDay(2026, 12, 13);
 
@@ -51,14 +25,14 @@ Future<void> pump() => Future<void>.delayed(const Duration(milliseconds: 10));
 
 void main() {
   late StreamController<List<Medicine>> medicines;
-  late FakeScheduler scheduler;
+  late FakeReminderScheduler scheduler;
   late ReminderSync sync;
   var language = 'en';
 
   setUp(() {
     language = 'en';
     medicines = StreamController<List<Medicine>>.broadcast();
-    scheduler = FakeScheduler();
+    scheduler = FakeReminderScheduler();
     sync = ReminderSync(
       medicines: medicines.stream,
       scheduler: scheduler,
@@ -68,7 +42,7 @@ void main() {
     )..start();
   });
   tearDown(() async {
-    await sync.stop();
+    sync.stop();
     await medicines.close();
   });
 
@@ -172,7 +146,7 @@ void main() {
   );
 
   test('stopped, it listens no more', () async {
-    await sync.stop();
+    sync.stop();
     medicines.add([med('a')]);
     await pump();
     expect(scheduler.calls, isEmpty);

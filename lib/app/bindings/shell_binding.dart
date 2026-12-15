@@ -8,6 +8,8 @@ import '../../features/finance/presentation/money_controller.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
 import '../../features/health/domain/health_use_cases.dart';
+import '../../features/health/domain/medicine_use_cases.dart';
+import '../../features/health/presentation/medicines_controller.dart';
 import '../../features/health/presentation/health_controller.dart';
 import '../../features/time/domain/time_use_cases.dart';
 import '../../features/time/presentation/time_controller.dart';
@@ -15,6 +17,7 @@ import '../shell/shell_controller.dart';
 import '../translations/strings.dart';
 import 'finance_bindings.dart';
 import 'health_bindings.dart';
+import 'medicine_bindings.dart';
 import 'time_bindings.dart';
 
 /// Says which objects the shell needs. GetX creates them when the page opens
@@ -74,6 +77,11 @@ class ShellBinding extends Bindings {
     if (Get.isRegistered<WatchHealthRecords>() &&
         Get.isRegistered<UserContext>()) {
       Get.lazyPut<HealthController>(makeHealthController);
+      if (Get.isRegistered<WatchMedicines>()) {
+        // Shared by the Health tab's card and the Medicines screen. No timer
+        // here: the screen's own controller refreshes while it is open.
+        Get.lazyPut<MedicinesController>(makeMedicinesController);
+      }
     }
   }
 }

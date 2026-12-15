@@ -2159,6 +2159,245 @@ abstract class Strings {
     bn: 'দুগ্ধজাত',
   );
 
+  // ---- Medicines (F11) ----------------------------------------------------
+  static const medTitle = AppString('med.title', en: 'Medicines', bn: 'ওষুধ');
+  static const medLinkDesc = AppString(
+    'med.linkDesc',
+    en: 'Doses, reminders and how regularly you take them',
+    bn: 'ডোজ, রিমাইন্ডার ও নিয়মিত খাওয়ার হার',
+  );
+  static const medAddLabel = AppString(
+    'med.add',
+    en: 'Add medicine',
+    bn: 'ওষুধ যোগ করুন',
+  );
+  static const medToday = AppString('med.today', en: 'Today', bn: 'আজ');
+  static const medNone = AppString(
+    'med.none',
+    en: 'No medicines yet. Tap + to add one.',
+    bn: 'এখনো কোনো ওষুধ নেই। যোগ করতে + চাপুন।',
+  );
+  static const medNothingToday = AppString(
+    'med.nothingToday',
+    en: 'Nothing to take today.',
+    bn: 'আজ কিছু খাওয়ার নেই।',
+  );
+  static const medMine = AppString(
+    'med.mine',
+    en: 'My medicines',
+    bn: 'আমার ওষুধ',
+  );
+  static const medTaken = AppString('med.taken', en: 'Taken', bn: 'খেয়েছি');
+  static const medSkip = AppString('med.skip', en: 'Skip', bn: 'বাদ দিলাম');
+  static const medUndo = AppString('med.undo', en: 'Undo', bn: 'ফিরিয়ে নিন');
+  static const medStateUpcoming = AppString(
+    'med.state.upcoming',
+    en: 'Later',
+    bn: 'পরে',
+  );
+  static const medStateDue = AppString(
+    'med.state.due',
+    en: 'Time to take it',
+    bn: 'এখন খাওয়ার সময়',
+  );
+  static const medStateTaken = AppString(
+    'med.state.taken',
+    en: 'Taken',
+    bn: 'খাওয়া হয়েছে',
+  );
+  static const medStateSkipped = AppString(
+    'med.state.skipped',
+    en: 'Skipped',
+    bn: 'বাদ দেওয়া হয়েছে',
+  );
+  static const medStateMissed = AppString(
+    'med.state.missed',
+    en: 'Missed',
+    bn: 'মিস হয়েছে',
+  );
+  static const medFoodAny = AppString(
+    'med.food.any',
+    en: 'Any time',
+    bn: 'যেকোনো সময়',
+  );
+  static const medFoodBefore = AppString(
+    'med.food.before',
+    en: 'Before food',
+    bn: 'খাবারের আগে',
+  );
+  static const medFoodAfter = AppString(
+    'med.food.after',
+    en: 'After food',
+    bn: 'খাবারের পরে',
+  );
+  static const medAdherence = AppString(
+    'med.adherence',
+    en: 'Last 30 days',
+    bn: 'গত ৩০ দিন',
+  );
+  static const medAdherenceValue = AppString(
+    'med.adherenceValue',
+    en: '@percent% taken',
+    bn: '@percent% খাওয়া হয়েছে',
+  );
+  static const medAdherenceDetail = AppString(
+    'med.adherenceDetail',
+    en: '@taken taken · @skipped skipped · @missed missed',
+    bn: '@taken খেয়েছি · @skipped বাদ · @missed মিস',
+  );
+  static const medAdherenceNone = AppString(
+    'med.adherenceNone',
+    en: 'Not enough yet to show.',
+    bn: 'দেখানোর মতো যথেষ্ট তথ্য এখনো নেই।',
+  );
+  static const medFormAdd = AppString(
+    'med.form.add',
+    en: 'Add medicine',
+    bn: 'ওষুধ যোগ করুন',
+  );
+  static const medFormEdit = AppString(
+    'med.form.edit',
+    en: 'Change medicine',
+    bn: 'ওষুধ পরিবর্তন',
+  );
+  static const medFieldName = AppString(
+    'med.field.name',
+    en: 'Medicine name',
+    bn: 'ওষুধের নাম',
+  );
+  static const medFieldDose = AppString(
+    'med.field.dose',
+    en: 'Dose (optional)',
+    bn: 'পরিমাণ (ঐচ্ছিক)',
+  );
+  static const medHintDose = AppString(
+    'med.hint.dose',
+    en: 'e.g. 1 tablet',
+    bn: 'যেমন ১টি ট্যাবলেট',
+  );
+  static const medFieldTimes = AppString(
+    'med.field.times',
+    en: 'When do you take it?',
+    bn: 'কখন খান?',
+  );
+  static const medMorning = AppString(
+    'med.time.morning',
+    en: 'Morning',
+    bn: 'সকাল',
+  );
+  static const medNoon = AppString('med.time.noon', en: 'Noon', bn: 'দুপুর');
+  static const medNight = AppString('med.time.night', en: 'Night', bn: 'রাত');
+  static const medAddTime = AppString(
+    'med.addTime',
+    en: 'Add a time',
+    bn: 'সময় যোগ করুন',
+  );
+  static const medFieldFood = AppString(
+    'med.field.food',
+    en: 'With food?',
+    bn: 'খাবারের সাথে?',
+  );
+  static const medFieldStart = AppString(
+    'med.field.start',
+    en: 'First day',
+    bn: 'প্রথম দিন',
+  );
+  static const medFieldDays = AppString(
+    'med.field.days',
+    en: 'For how many days? (optional)',
+    bn: 'কত দিন খাবেন? (ঐচ্ছিক)',
+  );
+  static const medHintDays = AppString(
+    'med.hint.days',
+    en: 'e.g. 30, empty means ongoing',
+    bn: 'যেমন ৩০; ফাঁকা মানে চলবে',
+  );
+  static const medFieldRemind = AppString(
+    'med.field.remind',
+    en: 'Remind me',
+    bn: 'আমাকে মনে করিয়ে দিন',
+  );
+  static const medRemindOnNote = AppString(
+    'med.remindNote',
+    en: 'The phone may show a reminder a few minutes late.',
+    bn: 'ফোন রিমাইন্ডার কয়েক মিনিট দেরিতে দেখাতে পারে।',
+  );
+  static const medRemindDenied = AppString(
+    'med.remindDenied',
+    en: 'Notifications are off for LifeOS, so reminders cannot be shown. You can turn them on in the phone\'s settings.',
+    bn: 'LifeOS-এর নোটিফিকেশন বন্ধ, তাই রিমাইন্ডার দেখানো যাচ্ছে না। ফোনের সেটিংসে চালু করতে পারেন।',
+  );
+  static const medErrName = AppString(
+    'med.err.name',
+    en: 'Enter the medicine\'s name.',
+    bn: 'ওষুধের নাম লিখুন।',
+  );
+  static const medErrNameLong = AppString(
+    'med.err.nameLong',
+    en: 'The name can have at most @max characters.',
+    bn: 'নামে সর্বোচ্চ @max অক্ষর।',
+  );
+  static const medErrDoseLong = AppString(
+    'med.err.doseLong',
+    en: 'The dose can have at most @max characters.',
+    bn: 'পরিমাণে সর্বোচ্চ @max অক্ষর।',
+  );
+  static const medErrNoTimes = AppString(
+    'med.err.noTimes',
+    en: 'Choose at least one time.',
+    bn: 'কমপক্ষে একটি সময় বেছে নিন।',
+  );
+  static const medErrTooMany = AppString(
+    'med.err.tooMany',
+    en: 'At most 6 times a day.',
+    bn: 'দিনে সর্বোচ্চ ৬টি সময়।',
+  );
+  static const medErrDays = AppString(
+    'med.err.days',
+    en: 'Enter a whole number of days, 1 or more.',
+    bn: 'দিনের সংখ্যা পূর্ণসংখ্যায় লিখুন, ১ বা বেশি।',
+  );
+  static const medStop = AppString(
+    'med.stop',
+    en: 'Stop this medicine',
+    bn: 'এই ওষুধ বন্ধ করুন',
+  );
+  static const medStopTitle = AppString(
+    'med.stop.title',
+    en: 'Stop this medicine?',
+    bn: 'এই ওষুধ বন্ধ করবেন?',
+  );
+  static const medStopBody = AppString(
+    'med.stop.body',
+    en: 'It will not be planned from today. What you recorded before stays.',
+    bn: 'আজ থেকে এটি আর থাকবে না। আগে যা লিখেছেন তা থাকবে।',
+  );
+  static const medReminderTitle = AppString(
+    'med.reminder.title',
+    en: 'Time for your medicine',
+    bn: 'ওষুধ খাওয়ার সময়',
+  );
+  static const medChannelName = AppString(
+    'med.channel.name',
+    en: 'Medicine reminders',
+    bn: 'ওষুধের রিমাইন্ডার',
+  );
+  static const medChannelDesc = AppString(
+    'med.channel.desc',
+    en: 'Reminders to take your medicine',
+    bn: 'ওষুধ খাওয়ার রিমাইন্ডার',
+  );
+  static const medEnds = AppString(
+    'med.ends',
+    en: 'Until @date',
+    bn: '@date পর্যন্ত',
+  );
+  static const medSummaryToday = AppString(
+    'med.summaryToday',
+    en: '@done of @total taken today',
+    bn: 'আজ @total-এর মধ্যে @done খাওয়া হয়েছে',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -2616,6 +2855,59 @@ abstract class Strings {
     foodTagCaffeine,
     foodTagSpicy,
     foodTagDairy,
+    medTitle,
+    medLinkDesc,
+    medAddLabel,
+    medToday,
+    medNone,
+    medNothingToday,
+    medMine,
+    medTaken,
+    medSkip,
+    medUndo,
+    medStateUpcoming,
+    medStateDue,
+    medStateTaken,
+    medStateSkipped,
+    medStateMissed,
+    medFoodAny,
+    medFoodBefore,
+    medFoodAfter,
+    medAdherence,
+    medAdherenceValue,
+    medAdherenceDetail,
+    medAdherenceNone,
+    medFormAdd,
+    medFormEdit,
+    medFieldName,
+    medFieldDose,
+    medHintDose,
+    medFieldTimes,
+    medMorning,
+    medNoon,
+    medNight,
+    medAddTime,
+    medFieldFood,
+    medFieldStart,
+    medFieldDays,
+    medHintDays,
+    medFieldRemind,
+    medRemindOnNote,
+    medRemindDenied,
+    medErrName,
+    medErrNameLong,
+    medErrDoseLong,
+    medErrNoTimes,
+    medErrTooMany,
+    medErrDays,
+    medStop,
+    medStopTitle,
+    medStopBody,
+    medReminderTitle,
+    medChannelName,
+    medChannelDesc,
+    medEnds,
+    medSummaryToday,
     ...currencyNames,
   ];
 }
