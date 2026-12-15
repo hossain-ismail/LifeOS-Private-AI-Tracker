@@ -8,6 +8,8 @@ import 'package:lifeos/features/time/domain/learning_goal.dart';
 import 'package:lifeos/features/time/presentation/charts/stacked_bar_chart.dart';
 import 'package:lifeos/features/time/presentation/time_reports_page.dart';
 
+import 'package:lifeos/shared/widgets/soft_card.dart';
+
 import '../../support/open_screen.dart';
 import '../finance/fakes.dart';
 import 'fakes.dart';
@@ -26,27 +28,32 @@ void main() {
     Locale locale = const Locale('en', 'US'),
     int? goal,
     Map<String, String> extra = const {},
+    Size size = const Size(411, 914),
+    bool viaTab = true,
   }) async {
     settings = FakeSettingsRepository()..values.addAll(extra);
     if (goal != null) settings.values[LearningGoal.settingKey] = '$goal';
     await openScreen(
       tester,
-      AppRoutes.shell,
+      viaTab ? AppRoutes.shell : AppRoutes.timeReports,
+      size: size,
       phoneLocale: locale,
       timeEntries: FakeTimeRepository.sample(),
       settings: settings,
     );
     await settle(tester);
-    final bn = locale.languageCode == 'bn';
-    await tester.tap(
-      find.descendant(
-        of: find.byType(AppBottomBar),
-        matching: find.text(bn ? 'সময়' : 'Time'),
-      ),
-    );
-    await settle(tester);
-    await tester.tap(find.text(bn ? 'সময়ের রিপোর্ট' : 'Time reports'));
-    await settle(tester);
+    if (viaTab) {
+      final bn = locale.languageCode == 'bn';
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AppBottomBar),
+          matching: find.text(bn ? 'সময়' : 'Time'),
+        ),
+      );
+      await settle(tester);
+      await tester.tap(find.text(bn ? 'সময়ের রিপোর্ট' : 'Time reports'));
+      await settle(tester);
+    }
     expect(find.byType(TimeReportsPage), findsOneWidget);
   }
 
@@ -171,6 +178,24 @@ void main() {
       expect(find.text('Flutter'), findsOneWidget);
       expect(find.text('Code review'), findsOneWidget);
       expect(find.text('Book'), findsOneWidget);
+    });
+
+    testWidgets('the category total sits at the right edge, like its topics', (
+      tester,
+    ) async {
+      // A wide screen leaves room to see where the text sits in its slot.
+      await openReports(tester, size: const Size(600, 960), viaTab: false);
+      await scrollTo(tester, find.text('Book'));
+      // The shortest total, which a misplaced text would show most clearly.
+      final card = find.ancestor(
+        of: find.text('45m · 6%'),
+        matching: find.byType(SoftCard),
+      );
+      final header = tester.getRect(find.text('45m · 6%'));
+      final topic = tester.getRect(
+        find.descendant(of: card, matching: find.text('45m')),
+      );
+      expect(header.right, closeTo(topic.right, 1.0));
     });
 
     testWidgets('the thin bars are as long as the shares they show', (
