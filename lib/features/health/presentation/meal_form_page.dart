@@ -175,6 +175,10 @@ class _Items extends GetView<MealFormController> {
                   for (final item in items)
                     InputChip(
                       label: Text(itemName(item, language)),
+                      labelStyle: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: scheme.onSurface,
+                      ),
                       backgroundColor: scheme.surface,
                       side: BorderSide(color: scheme.outline),
                       deleteButtonTooltipMessage: Strings.foodRemoveItem
