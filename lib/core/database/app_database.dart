@@ -15,8 +15,10 @@ import '../../features/finance/domain/transaction_type.dart';
 import '../../features/health/data/health_dao.dart';
 import '../../features/health/data/health_tables.dart';
 import '../../features/health/data/meal_tables.dart';
+import '../../features/health/data/medicine_tables.dart';
 import '../../features/health/domain/health_record.dart';
 import '../../features/health/domain/meal.dart';
+import '../../features/health/domain/medicine.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/time/data/activity_categories_table.dart';
 import '../../features/time/data/activity_category_dao.dart';
@@ -49,6 +51,8 @@ part 'app_database.g.dart';
     ExerciseRecords,
     Meals,
     MealItems,
+    Medicines,
+    MedicineLogs,
   ],
   daos: [
     UserProfileDao,
@@ -71,7 +75,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -125,6 +129,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(mealItems);
         await m.createIndex(mealsTime);
         await m.createIndex(mealItemsMeal);
+      }
+      // v8 -> v9 (F11): medicines and the answers for their doses.
+      if (from < 9) {
+        await m.createTable(medicines);
+        await m.createTable(medicineLogs);
+        await m.createIndex(medicineLogsDay);
       }
     },
     beforeOpen: (details) async {
