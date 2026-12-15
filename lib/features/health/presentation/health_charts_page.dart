@@ -7,6 +7,7 @@ import '../../../core/layout/scale.dart';
 import '../../../shared/format/current_language.dart';
 import '../../../shared/format/date_text.dart';
 import '../../../shared/format/number_text.dart';
+import '../../../shared/widgets/choice_style.dart';
 import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/segmented_choice.dart';
@@ -67,6 +68,7 @@ class _Controls extends GetView<HealthChartsController> {
     Widget chip<T>(String label, bool selected, VoidCallback onTap) =>
         ChoiceChip(
           label: Text(label),
+          labelStyle: choiceLabelStyle(context, selected: selected),
           selected: selected,
           selectedColor: scheme.primary.withValues(alpha: 0.15),
           backgroundColor: scheme.surface,
