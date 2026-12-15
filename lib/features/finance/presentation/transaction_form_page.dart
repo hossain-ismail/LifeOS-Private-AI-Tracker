@@ -193,7 +193,11 @@ class _AmountSection extends GetView<TransactionFormController> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FieldLabel('${Strings.txFieldAmount.text} (${currency.code})'),
+          FieldLabel(
+            controller.isForeign(currency)
+                ? '${Strings.txFieldAmount.text} (${currency.code})'
+                : Strings.txFieldAmount.text,
+          ),
           Semantics(
             label: Strings.txFieldAmount.text,
             child: Container(
@@ -463,7 +467,9 @@ class _AccountsAndDate extends GetView<TransactionFormController> {
           OptionItem(
             value: a.id,
             title: a.name,
-            subtitle: '${accountTypeLabel(a.type).text} · ${a.currency.code}',
+            subtitle: controller.isForeign(a.currency)
+                ? '${accountTypeLabel(a.type).text} · ${a.currency.code}'
+                : accountTypeLabel(a.type).text,
           ),
       ],
     );
@@ -589,6 +595,7 @@ class _ItemsSection extends GetView<TransactionFormController> {
         final result = await showItemSheet(
           context,
           currency: currency,
+          showCurrency: controller.isForeign(currency),
           existing: index == null ? null : items[index],
         );
         if (result == null) return;

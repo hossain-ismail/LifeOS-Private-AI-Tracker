@@ -29,21 +29,32 @@ class ItemSheetResult {
 Future<ItemSheetResult?> showItemSheet(
   BuildContext context, {
   required Currency currency,
+  bool showCurrency = false,
   TransactionItem? existing,
 }) {
   return showModalBottomSheet<ItemSheetResult>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (sheetContext) =>
-        _ItemSheet(currency: currency, existing: existing),
+    builder: (sheetContext) => _ItemSheet(
+      currency: currency,
+      showCurrency: showCurrency,
+      existing: existing,
+    ),
   );
 }
 
 class _ItemSheet extends StatefulWidget {
-  const _ItemSheet({required this.currency, this.existing});
+  const _ItemSheet({
+    required this.currency,
+    required this.showCurrency,
+    this.existing,
+  });
 
   final Currency currency;
+
+  /// Name the currency in the price label (only when it is not the user's own).
+  final bool showCurrency;
   final TransactionItem? existing;
 
   @override
@@ -260,7 +271,9 @@ class _ItemSheetState extends State<_ItemSheet> {
             ),
             SizedBox(height: 12.w),
             LabeledTextField(
-              label: '${Strings.itemFieldPrice.text} (${widget.currency.code})',
+              label: widget.showCurrency
+                  ? '${Strings.itemFieldPrice.text} (${widget.currency.code})'
+                  : Strings.itemFieldPrice.text,
               hint: Strings.hintOpening.text,
               controller: _price,
               keyboardType: const TextInputType.numberWithOptions(

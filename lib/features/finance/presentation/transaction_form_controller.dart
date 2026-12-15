@@ -216,6 +216,10 @@ class TransactionFormController extends GetxController {
     return null;
   }
 
+  /// True when [c] is not the user's own currency. The currency is named in a
+  /// form only then; for the user's own currency nothing needs saying.
+  bool isForeign(Currency c) => c.code != _context.currency.value.code;
+
   /// The currency the amount is in: the (sending) account's.
   Currency get currency =>
       accountById(accountId.value)?.currency ?? _context.currency.value;

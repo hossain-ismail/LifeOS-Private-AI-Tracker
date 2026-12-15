@@ -53,6 +53,9 @@ class BudgetFormController extends GetxController {
   final RxBool saveFailed = false.obs;
   final RxBool isSaving = false.obs;
 
+  /// True when the budget is in a currency other than the user's own.
+  bool get isForeign => currency.code != _context.currency.value.code;
+
   Currency get currency =>
       editing == null ? _context.currency.value : _editingCurrency;
 
