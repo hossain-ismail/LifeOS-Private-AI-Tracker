@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
+import 'package:lifeos/features/finance/domain/budget.dart';
 import 'package:lifeos/features/finance/domain/item_unit.dart';
+import 'package:lifeos/shared/time/user_clock.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/finance/presentation/money_tab.dart';
 import 'package:lifeos/features/finance/presentation/transaction_form_page.dart';
@@ -27,6 +29,7 @@ void main() {
     Locale locale = const Locale('en', 'US'),
     Size size = phone,
     bool empty = false,
+    FakeBudgetRepository? budgets,
   }) async {
     accounts = FakeAccountRepository.sample();
     txs = empty
@@ -39,6 +42,7 @@ void main() {
       phoneLocale: locale,
       accounts: accounts,
       transactions: txs,
+      budgets: budgets,
     );
     await settle(tester);
     await tester.tap(
@@ -71,6 +75,8 @@ void main() {
       ),
     );
     await settle(tester);
+    await tester.ensureVisible(find.text(text));
+    await tester.pump();
     await tester.tap(find.text(text));
     await settle(tester);
     expect(find.byType(TransactionFormPage), findsOneWidget);
@@ -91,7 +97,12 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Save'),
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     await tester.pump();
     await tester.tap(find.text('Save'));
@@ -488,7 +499,12 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Today, 13 December'),
         300,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       await tester.tap(find.text('Today, 13 December'));
       await settle(tester);
@@ -578,6 +594,115 @@ void main() {
     testWidgets('a new transaction has no delete button', (tester) async {
       await openForm(tester);
       expect(find.bySemanticsLabel('Delete'), findsNothing);
+    });
+  });
+
+  group('budget alerts after saving an expense', () {
+    FakeBudgetRepository foodBudget(int limit) => FakeBudgetRepository([
+      Budget(
+        id: 'bf',
+        categoryId: 'c-food',
+        amountMinor: limit,
+        period: BudgetPeriod.monthly,
+        currencyCode: 'BDT',
+        startDay: const CalendarDay(2026, 12, 1),
+      ),
+    ]);
+
+    /// Any of the two sentences a budget alert uses.
+    final budgetMessage = find.byWidgetPredicate(
+      (w) =>
+          w is Text &&
+          (w.data?.contains('of the budget is used') == true ||
+              w.data?.contains('budget reached') == true),
+    );
+
+    /// Saves a food expense of [amount] and waits for the message to appear.
+    Future<void> saveFood(WidgetTester tester, String amount) async {
+      await tester.enterText(amountBox(), amount);
+      await tapSave(tester);
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+
+    Future<void> afterwards(WidgetTester tester) async {
+      // Let the message show for its five seconds and slide away, frame by
+      // frame (its animation needs frames, not one big jump of time).
+      for (var i = 0; i < 9; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+    }
+
+    testWidgets('crossing 80% says how much is used', (tester) async {
+      // The sample has 450.00 of food this month: 75% of 600.00.
+      await openForm(tester, budgets: foodBudget(60000));
+      await saveFood(tester, '40'); // 490.00 of 600.00 is 81%
+      expect(find.text('Food: 81% of the budget is used'), findsOneWidget);
+      await afterwards(tester);
+    });
+
+    testWidgets('crossing 100% says the budget is reached, with the sums', (
+      tester,
+    ) async {
+      await openForm(tester, budgets: foodBudget(50000));
+      await saveFood(tester, '60'); // 510.00 of 500.00
+      expect(
+        find.text('Food: budget reached (৳510.00 of ৳500.00)'),
+        findsOneWidget,
+      );
+      await afterwards(tester);
+    });
+
+    testWidgets('staying in the same level says nothing again', (tester) async {
+      await openForm(tester, budgets: foodBudget(55000)); // already 81%
+      await saveFood(tester, '10');
+      expect(budgetMessage, findsNothing);
+      await afterwards(tester);
+    });
+
+    testWidgets('an expense that stays under 80% says nothing', (tester) async {
+      await openForm(tester, budgets: foodBudget(600000));
+      await saveFood(tester, '10');
+      expect(budgetMessage, findsNothing);
+      await afterwards(tester);
+    });
+
+    testWidgets('an income says nothing, even where an expense would', (
+      tester,
+    ) async {
+      // A budget on all spending of 800.00: the month's 690.00 is 86%. If a
+      // 90.00 income were wrongly counted as spending, it would look as if
+      // spending had just crossed 80%.
+      final overall = FakeBudgetRepository([
+        Budget(
+          id: 'bt',
+          categoryId: null,
+          amountMinor: 80000,
+          period: BudgetPeriod.monthly,
+          currencyCode: 'BDT',
+          startDay: const CalendarDay(2026, 12, 1),
+        ),
+      ]);
+      await openForm(tester, budgets: overall);
+      await tester.tap(find.text('Income').last);
+      await settle(tester);
+      await saveFood(tester, '90');
+      expect(budgetMessage, findsNothing);
+      await afterwards(tester);
+    });
+
+    testWidgets('a problem checking budgets never stops the expense from '
+        'being saved', (tester) async {
+      final broken = foodBudget(60000);
+      await openForm(tester, budgets: broken);
+      broken.failReads = true; // the lookup breaks after the form opened
+      final before = txs.items.length;
+      await tester.enterText(amountBox(), '40');
+      await tapSave(tester);
+      expect(txs.items.length, before + 1);
+      // The screen closed normally, without a "could not save" message.
+      expect(find.byType(MoneyTab), findsOneWidget);
+      expect(find.text('Could not save. Please try again.'), findsNothing);
+      await afterwards(tester);
     });
   });
 

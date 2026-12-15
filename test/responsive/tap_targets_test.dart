@@ -91,6 +91,7 @@ void main() {
           textScale: scale,
           accounts: accounts,
           transactions: txs,
+          budgets: FakeBudgetRepository.sample(),
         );
         await check('Home');
 
@@ -116,6 +117,7 @@ void main() {
     AppRoutes.accountForm,
     AppRoutes.categories,
     AppRoutes.categoryForm,
+    AppRoutes.budgets,
   ]) {
     testWidgets('every button is at least 48 x 48 · $route · 320 wide', (
       tester,
@@ -126,6 +128,7 @@ void main() {
         size: const Size(320, 568),
         textScale: 2,
         accounts: FakeAccountRepository.sample(),
+        budgets: FakeBudgetRepository.sample(),
       );
       await settle(tester);
       for (final (label, s) in buttons(tester)) {

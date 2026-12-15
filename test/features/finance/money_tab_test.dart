@@ -356,6 +356,8 @@ void main() {
 
     testWidgets('tapping a line opens it to change', (tester) async {
       await openMoney(tester);
+      await tester.ensureVisible(find.text('Lunch'));
+      await tester.pump();
       await tester.tap(find.text('Lunch'));
       await settle(tester);
       expect(find.text('Edit expense'), findsOneWidget);
@@ -363,6 +365,8 @@ void main() {
 
     testWidgets('tapping a transfer opens the transfer', (tester) async {
       await openMoney(tester);
+      await tester.ensureVisible(find.text('bKash → DBBL'));
+      await tester.pump();
       await tester.tap(find.text('bKash → DBBL'));
       await settle(tester);
       expect(find.text('Edit transfer'), findsOneWidget);

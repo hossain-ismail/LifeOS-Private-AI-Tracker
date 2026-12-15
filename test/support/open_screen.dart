@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
+import 'package:lifeos/features/finance/domain/budget_repository.dart';
+import 'package:lifeos/features/finance/domain/budget_use_cases.dart';
 import 'package:lifeos/features/finance/domain/finance_repositories.dart';
 import 'package:lifeos/features/finance/domain/finance_use_cases.dart';
 import 'package:lifeos/features/finance/domain/transaction_repository.dart';
@@ -50,6 +52,7 @@ Future<FakeProfileRepository> openScreen(
   FakeCategoryRepository? categories,
   FakeTransactionRepository? transactions,
   FakeSettingsRepository? settings,
+  FakeBudgetRepository? budgets,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -93,6 +96,15 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
   Get.put(UpdateTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
   Get.put(DeleteTransaction(txRepo));
+  final budgetRepo = budgets ?? FakeBudgetRepository();
+  Get.put<BudgetRepository>(budgetRepo);
+  Get.put(WatchBudgets(budgetRepo));
+  Get.put(WatchCategorySpend(txRepo));
+  Get.put(AddBudget(budgetRepo, categoryRepo));
+  Get.put(UpdateBudgetAmount(budgetRepo));
+  Get.put(DeleteBudget(budgetRepo));
+  Get.put(CheckBudgetAlerts(budgetRepo, txRepo));
+
   final settingsRepo = settings ?? FakeSettingsRepository();
   Get.put<SettingsRepository>(settingsRepo);
   Get.put(WatchWeekStart(settingsRepo));

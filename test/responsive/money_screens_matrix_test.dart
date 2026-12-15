@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/shell/app_side_rail.dart';
+import 'package:lifeos/features/finance/presentation/budget_form_page.dart';
+import 'package:lifeos/features/finance/presentation/budgets_page.dart';
 import 'package:lifeos/features/finance/presentation/money_tab.dart';
 import 'package:lifeos/features/finance/presentation/transaction_form_page.dart';
 
@@ -38,6 +40,7 @@ void main() {
       brightness: brightness,
       accounts: accounts,
       transactions: FakeTransactionRepository.sample(accounts),
+      budgets: FakeBudgetRepository.sample(),
     );
     await settle(tester);
     final nav = find.byType(AppBottomBar).evaluate().isNotEmpty
@@ -55,7 +58,12 @@ void main() {
     await tester.scrollUntilVisible(
       target,
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     await tester.pump();
   }
@@ -126,6 +134,43 @@ void main() {
           await settle(tester);
           expect(find.byType(BottomSheet), findsOneWidget);
           expect(tester.takeException(), isNull, reason: 'product sheet');
+        });
+
+        testWidgets('Budgets and their forms · $label', (tester) async {
+          await openMoney(tester, size.value, scale: scale, bengali: bengali);
+          // The Money tab's budget card opens the Budgets screen.
+          await tester.tap(find.text(bengali ? 'বাজেট' : 'Budget'));
+          await settle(tester);
+          expect(find.byType(BudgetsPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'Budgets screen');
+
+          // Weekly view too.
+          await tester.tap(find.text(bengali ? 'সাপ্তাহিক' : 'Weekly'));
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'weekly');
+          await tester.tap(find.text(bengali ? 'মাসিক' : 'Monthly'));
+          await settle(tester);
+
+          // Add form.
+          await tester.tap(
+            find
+                .bySemanticsLabel(bengali ? 'বাজেট যোগ করুন' : 'Add budget')
+                .first,
+          );
+          await settle(tester);
+          expect(find.byType(BudgetFormPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'add form');
+          await scrollTo(tester, find.text(bengali ? 'সংরক্ষণ করুন' : 'Save'));
+          expect(tester.takeException(), isNull);
+          Get.back<void>();
+          await settle(tester);
+
+          // Change form (with delete).
+          await scrollTo(tester, find.text(bengali ? 'খাবার' : 'Food'));
+          await tester.tap(find.text(bengali ? 'খাবার' : 'Food'));
+          await settle(tester);
+          expect(find.byType(BudgetFormPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'edit form');
         });
 
         testWidgets('Change a transfer · $label', (tester) async {

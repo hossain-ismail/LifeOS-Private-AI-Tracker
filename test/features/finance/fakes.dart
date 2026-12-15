@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:lifeos/core/database/tables/base_columns.dart';
 import 'package:lifeos/features/finance/domain/account.dart';
 import 'package:lifeos/features/finance/domain/account_type.dart';
+import 'package:lifeos/features/finance/domain/budget.dart';
+import 'package:lifeos/features/finance/domain/budget_repository.dart';
 import 'package:lifeos/features/finance/domain/category.dart';
 import 'package:lifeos/features/finance/domain/default_categories.dart';
 import 'package:lifeos/features/finance/domain/finance_repositories.dart';
@@ -12,6 +14,7 @@ import 'package:lifeos/features/finance/domain/transaction_repository.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/profile/domain/currency.dart';
 import 'package:lifeos/features/settings/domain/settings_repository.dart';
+import 'package:lifeos/shared/time/user_clock.dart';
 
 /// Accounts kept in memory, in the order they were added.
 class FakeAccountRepository implements AccountRepository {
@@ -607,5 +610,89 @@ class FakeSettingsRepository implements SettingsRepository {
   Future<void> set(String key, String value) async {
     values[key] = value;
     _changes.add(key);
+  }
+}
+
+/// Budgets kept in memory.
+class FakeBudgetRepository implements BudgetRepository {
+  FakeBudgetRepository([List<Budget>? start]) : _items = [...?start];
+
+  /// A monthly total of 30,000, a Food budget of 550 (the sample spending is
+  /// at 81% of it), a Groceries budget of 100 (over, at 180%) and a weekly
+  /// total of 10,000.
+  factory FakeBudgetRepository.sample() {
+    Budget b(String id, String? category, int amount, BudgetPeriod period) =>
+        Budget(
+          id: id,
+          categoryId: category,
+          amountMinor: amount,
+          period: period,
+          currencyCode: 'BDT',
+          startDay: const CalendarDay(2026, 12, 1),
+        );
+    return FakeBudgetRepository([
+      b('b1', null, 3000000, BudgetPeriod.monthly),
+      b('b2', 'c-food', 55000, BudgetPeriod.monthly),
+      b('b3', 'c-groceries', 10000, BudgetPeriod.monthly),
+      b('b4', null, 1000000, BudgetPeriod.weekly),
+    ]);
+  }
+
+  final List<Budget> _items;
+  final _changes = StreamController<void>.broadcast();
+
+  /// Reading the budgets fails (to test that saving still works).
+  bool failReads = false;
+
+  List<Budget> get items => List.unmodifiable(_items);
+
+  @override
+  Stream<List<Budget>> watchAll() async* {
+    yield items;
+    await for (final _ in _changes.stream) {
+      yield items;
+    }
+  }
+
+  @override
+  Future<List<Budget>> getAll() async {
+    if (failReads) throw StateError('database busy');
+    return items;
+  }
+
+  @override
+  Future<Budget?> byId(String id) async {
+    for (final b in _items) {
+      if (b.id == id) return b;
+    }
+    return null;
+  }
+
+  @override
+  Future<Budget> add(BudgetDraft d) async {
+    final budget = Budget(
+      id: newId(),
+      categoryId: d.categoryId,
+      amountMinor: d.amountMinor,
+      period: d.period,
+      currencyCode: d.currencyCode,
+      startDay: d.startDay,
+    );
+    _items.add(budget);
+    _changes.add(null);
+    return budget;
+  }
+
+  @override
+  Future<void> updateAmount(String id, int amountMinor) async {
+    final i = _items.indexWhere((b) => b.id == id);
+    _items[i] = _items[i].copyWith(amountMinor: amountMinor);
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    _items.removeWhere((b) => b.id == id);
+    _changes.add(null);
   }
 }
