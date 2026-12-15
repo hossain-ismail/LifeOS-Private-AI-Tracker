@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../core/database/app_database.dart';
 import '../profile/domain/profile_use_cases.dart';
+import '../settings/domain/week_start.dart';
 import '../profile/domain/timezone_service.dart';
 import 'data/finance_repositories_impl.dart';
 import 'data/transaction_repository_impl.dart';
@@ -60,6 +61,7 @@ void registerFinanceDependencies(AppDatabase database) {
   Get.put(
     UserContext(
       profile: Get.find<WatchUserProfile>()(),
+      weekStart: Get.find<WatchWeekStart>()(),
       zones: Get.find<TimezoneService>(),
     ),
     permanent: true,

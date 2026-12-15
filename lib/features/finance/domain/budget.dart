@@ -90,11 +90,6 @@ class PeriodRange {
 
 /// Works out the month or week that holds a day.
 abstract class BudgetPeriods {
-  /// The week starts on Saturday where the profile currency is the taka,
-  /// otherwise on Monday.
-  static int weekStartFor(String currencyCode) =>
-      currencyCode == 'BDT' ? DateTime.saturday : DateTime.monday;
-
   static PeriodRange containing(
     BudgetPeriod period,
     CalendarDay day,

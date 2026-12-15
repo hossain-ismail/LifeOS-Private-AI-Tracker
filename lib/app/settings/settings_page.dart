@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../core/layout/scale.dart';
+import '../../features/finance/presentation/user_context.dart';
+import '../../features/settings/domain/week_start.dart';
+import '../../shared/widgets/option_sheet.dart';
 import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/page_header.dart';
 import '../../shared/widgets/soft_card.dart';
@@ -48,6 +51,8 @@ class SettingsPage extends StatelessWidget {
                     trailing: _chevron(scheme),
                     onTap: () => Get.toNamed<void>(AppRoutes.categories),
                   ),
+                  Divider(height: 1, color: scheme.outline),
+                  const _WeekStartRow(),
                 ],
               ),
             ),
@@ -59,4 +64,44 @@ class SettingsPage extends StatelessWidget {
 
   Widget _chevron(ColorScheme scheme) =>
       Icon(Icons.chevron_right, size: 20.w, color: scheme.onSurfaceVariant);
+}
+
+/// "First day of the week": shows the chosen day and lets the user change it.
+class _WeekStartRow extends StatelessWidget {
+  const _WeekStartRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final context0 = Get.find<UserContext>();
+    return Obx(() {
+      final day = context0.weekStart.value;
+      return RowTile(
+        icon: Icons.calendar_today_outlined,
+        color: AppColors.primary,
+        title: Strings.settingsWeekStart.text,
+        subtitle: Strings.settingsWeekStartDesc.text,
+        trailing: Text(
+          Strings.weekdays[day - 1].text,
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w700,
+            color: scheme.onSurface,
+          ),
+        ),
+        onTap: () async {
+          final picked = await showOptionSheet<int>(
+            context,
+            title: Strings.pickWeekStart.text,
+            selected: day,
+            options: [
+              for (final d in WeekStart.choices)
+                OptionItem(value: d, title: Strings.weekdays[d - 1].text),
+            ],
+          );
+          if (picked != null) await Get.find<SetWeekStart>()(picked);
+        },
+      );
+    });
+  }
 }

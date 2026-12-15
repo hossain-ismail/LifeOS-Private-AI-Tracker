@@ -768,6 +768,60 @@ abstract class Strings {
     month12,
   ];
 
+  static const settingsWeekStart = AppString(
+    'settings.weekStart',
+    en: 'First day of the week',
+    bn: 'সপ্তাহের প্রথম দিন',
+  );
+  static const settingsWeekStartDesc = AppString(
+    'settings.weekStart.desc',
+    en: 'Used by weekly budgets',
+    bn: 'সাপ্তাহিক বাজেটে ব্যবহার হয়',
+  );
+  static const pickWeekStart = AppString(
+    'settings.weekStart.pick',
+    en: 'Choose the first day of the week',
+    bn: 'সপ্তাহের প্রথম দিন বেছে নিন',
+  );
+  static const dayMonday = AppString('day.monday', en: 'Monday', bn: 'সোমবার');
+  static const dayTuesday = AppString(
+    'day.tuesday',
+    en: 'Tuesday',
+    bn: 'মঙ্গলবার',
+  );
+  static const dayWednesday = AppString(
+    'day.wednesday',
+    en: 'Wednesday',
+    bn: 'বুধবার',
+  );
+  static const dayThursday = AppString(
+    'day.thursday',
+    en: 'Thursday',
+    bn: 'বৃহস্পতিবার',
+  );
+  static const dayFriday = AppString(
+    'day.friday',
+    en: 'Friday',
+    bn: 'শুক্রবার',
+  );
+  static const daySaturday = AppString(
+    'day.saturday',
+    en: 'Saturday',
+    bn: 'শনিবার',
+  );
+  static const daySunday = AppString('day.sunday', en: 'Sunday', bn: 'রবিবার');
+
+  /// Weekday names, Monday first (index is `DateTime.weekday - 1`).
+  static const List<AppString> weekdays = [
+    dayMonday,
+    dayTuesday,
+    dayWednesday,
+    dayThursday,
+    dayFriday,
+    daySaturday,
+    daySunday,
+  ];
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -1187,6 +1241,16 @@ abstract class Strings {
     month10,
     month11,
     month12,
+    settingsWeekStart,
+    settingsWeekStartDesc,
+    pickWeekStart,
+    dayMonday,
+    dayTuesday,
+    dayWednesday,
+    dayThursday,
+    dayFriday,
+    daySaturday,
+    daySunday,
     ...currencyNames,
   ];
 }
