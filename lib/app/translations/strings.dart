@@ -1987,6 +1987,178 @@ abstract class Strings {
     bn: '@kind, @range: @count টি রেকর্ড। সর্বশেষ @latest, গড় @average, সর্বনিম্ন @low, সর্বোচ্চ @high।',
   );
 
+  // ---- Food log (F22) -----------------------------------------------------
+  static const foodTitle = AppString(
+    'food.title',
+    en: 'Food log',
+    bn: 'খাবারের খাতা',
+  );
+  static const foodLinkDesc = AppString(
+    'food.linkDesc',
+    en: 'Write down what you eat',
+    bn: 'কী খেলেন লিখে রাখুন',
+  );
+  static const foodAddLabel = AppString(
+    'food.add',
+    en: 'Add meal',
+    bn: 'খাবার যোগ করুন',
+  );
+  static const foodEmpty = AppString(
+    'food.empty',
+    en: 'No meals logged yet. Tap + to add what you ate.',
+    bn: 'এখনো কোনো খাবার লেখা হয়নি। কী খেলেন যোগ করতে + চাপুন।',
+  );
+  static const foodFormAdd = AppString(
+    'food.form.add',
+    en: 'Add meal',
+    bn: 'খাবার যোগ করুন',
+  );
+  static const foodFormEdit = AppString(
+    'food.form.edit',
+    en: 'Change meal',
+    bn: 'খাবার পরিবর্তন',
+  );
+  static const foodFieldType = AppString(
+    'food.field.type',
+    en: 'Which meal?',
+    bn: 'কোন বেলা?',
+  );
+  static const foodBreakfast = AppString(
+    'food.type.breakfast',
+    en: 'Breakfast',
+    bn: 'সকালের নাস্তা',
+  );
+  static const foodLunch = AppString(
+    'food.type.lunch',
+    en: 'Lunch',
+    bn: 'দুপুরের খাবার',
+  );
+  static const foodDinner = AppString(
+    'food.type.dinner',
+    en: 'Dinner',
+    bn: 'রাতের খাবার',
+  );
+  static const foodSnack = AppString(
+    'food.type.snack',
+    en: 'Snack',
+    bn: 'হালকা খাবার',
+  );
+  static const foodFieldAmount = AppString(
+    'food.field.amount',
+    en: 'How much?',
+    bn: 'কতটা খেলেন?',
+  );
+  static const foodLittle = AppString(
+    'food.amount.little',
+    en: 'A little',
+    bn: 'অল্প',
+  );
+  static const foodNormal = AppString(
+    'food.amount.normal',
+    en: 'Normal',
+    bn: 'স্বাভাবিক',
+  );
+  static const foodMuch = AppString(
+    'food.amount.much',
+    en: 'A lot',
+    bn: 'বেশি',
+  );
+  static const foodFieldItems = AppString(
+    'food.field.items',
+    en: 'What did you eat?',
+    bn: 'কী কী খেলেন?',
+  );
+  static const foodHintSearch = AppString(
+    'food.hint.search',
+    en: 'Search or type a food',
+    bn: 'খাবার খুঁজুন বা লিখুন',
+  );
+  static const foodAddTyped = AppString(
+    'food.addTyped',
+    en: 'Add "@name"',
+    bn: '"@name" যোগ করুন',
+  );
+  static const foodNoItems = AppString(
+    'food.noItems',
+    en: 'Add at least one food.',
+    bn: 'কমপক্ষে একটি খাবার যোগ করুন।',
+  );
+  static const foodTooMany = AppString(
+    'food.tooMany',
+    en: 'At most 20 foods in one meal.',
+    bn: 'এক বেলায় সর্বোচ্চ ২০টি খাবার।',
+  );
+  static const foodNameLong = AppString(
+    'food.nameLong',
+    en: 'A food name can have at most @max characters.',
+    bn: 'খাবারের নামে সর্বোচ্চ @max অক্ষর।',
+  );
+  static const foodRemoveItem = AppString(
+    'food.removeItem',
+    en: 'Remove @name',
+    bn: '@name বাদ দিন',
+  );
+  static const foodYourFoods = AppString(
+    'food.yourFoods',
+    en: 'Your foods',
+    bn: 'আপনার খাবার',
+  );
+  static const foodDeleteTitle = AppString(
+    'food.delete.title',
+    en: 'Delete this meal?',
+    bn: 'এই খাবার মুছবেন?',
+  );
+  static const foodDeleteBody = AppString(
+    'food.delete.body',
+    en: 'It will be removed from your food log.',
+    bn: 'এটি আপনার খাবারের খাতা থেকে মুছে যাবে।',
+  );
+  static const foodDelete = AppString(
+    'food.delete',
+    en: 'Delete meal',
+    bn: 'খাবার মুছুন',
+  );
+  static const foodTagHighSalt = AppString(
+    'food.tag.highSalt',
+    en: 'Salty',
+    bn: 'লবণাক্ত',
+  );
+  static const foodTagHighSugar = AppString(
+    'food.tag.highSugar',
+    en: 'Sweet',
+    bn: 'মিষ্টি',
+  );
+  static const foodTagHighCarb = AppString(
+    'food.tag.highCarb',
+    en: 'Starchy',
+    bn: 'শর্করাজাতীয়',
+  );
+  static const foodTagFried = AppString(
+    'food.tag.fried',
+    en: 'Fried',
+    bn: 'ভাজা',
+  );
+  static const foodTagRedMeat = AppString(
+    'food.tag.redMeat',
+    en: 'Red meat',
+    bn: 'লাল মাংস',
+  );
+  static const foodTagCaffeine = AppString(
+    'food.tag.caffeine',
+    en: 'Caffeine',
+    bn: 'ক্যাফেইন',
+  );
+  static const foodTagSpicy = AppString(
+    'food.tag.spicy',
+    en: 'Spicy',
+    bn: 'ঝাল',
+  );
+  static const foodTagDairy = AppString(
+    'food.tag.dairy',
+    en: 'Dairy',
+    bn: 'দুগ্ধজাত',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -2410,6 +2582,40 @@ abstract class Strings {
     healthLegendTop,
     healthLegendBottom,
     healthChartSemantics,
+    foodTitle,
+    foodLinkDesc,
+    foodAddLabel,
+    foodEmpty,
+    foodFormAdd,
+    foodFormEdit,
+    foodFieldType,
+    foodBreakfast,
+    foodLunch,
+    foodDinner,
+    foodSnack,
+    foodFieldAmount,
+    foodLittle,
+    foodNormal,
+    foodMuch,
+    foodFieldItems,
+    foodHintSearch,
+    foodAddTyped,
+    foodNoItems,
+    foodTooMany,
+    foodNameLong,
+    foodRemoveItem,
+    foodYourFoods,
+    foodDeleteTitle,
+    foodDeleteBody,
+    foodDelete,
+    foodTagHighSalt,
+    foodTagHighSugar,
+    foodTagHighCarb,
+    foodTagFried,
+    foodTagRedMeat,
+    foodTagCaffeine,
+    foodTagSpicy,
+    foodTagDairy,
     ...currencyNames,
   ];
 }
