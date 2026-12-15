@@ -1,18 +1,21 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
+import '../../../app/translations/strings.dart';
 import '../../../shared/format/current_language.dart';
 import '../../../shared/format/number_text.dart';
 import '../../../shared/time/user_clock.dart';
 import '../../profile/domain/currency.dart';
 import '../domain/account.dart';
 import '../domain/account_type.dart';
+import '../domain/budget_use_cases.dart';
 import '../domain/category.dart';
 import '../domain/finance_rules.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_rules.dart';
 import '../domain/transaction_type.dart';
 import '../domain/transaction_use_cases.dart';
+import 'budget_alert_text.dart';
 import 'user_context.dart';
 
 /// The amounts offered as quick buttons, in whole units of the currency.
@@ -34,7 +37,10 @@ class TransactionFormController extends GetxController {
     this.editing,
     TransactionType? initialType,
     void Function()? onDone,
+    this.checkBudgetAlerts,
+    void Function(List<String> messages)? onBudgetMessages,
   }) : _context = context,
+       _onBudgetMessages = onBudgetMessages ?? _showBudgetSnackbars,
        _onDone = onDone ?? Get.back,
        type =
            (editing?.transaction.type ?? initialType ?? TransactionType.expense)
@@ -49,6 +55,11 @@ class TransactionFormController extends GetxController {
   final Future<List<Category>> Function() loadCategories;
   final UserContext _context;
   final void Function() _onDone;
+
+  /// Tells the user when a new expense pushed a budget past 80% or 100%.
+  /// Optional: without it nothing is checked.
+  final CheckBudgetAlerts? checkBudgetAlerts;
+  final void Function(List<String> messages) _onBudgetMessages;
 
   /// The line being changed, or null when adding.
   final LedgerEntry? editing;
@@ -335,6 +346,7 @@ class TransactionFormController extends GetxController {
     }
 
     isSaving.value = true;
+    var budgetMessages = <String>[];
     try {
       if (isTransfer) {
         if (toAccountId.value == null) {
@@ -372,16 +384,50 @@ class TransactionFormController extends GetxController {
         if (isEditing) {
           await updateTransaction(_editingId!, draft);
         } else {
-          await addTransaction(draft);
+          final saved = await addTransaction(draft);
+          budgetMessages = await _budgetMessages(saved);
         }
       }
       _onDone();
+      if (budgetMessages.isNotEmpty) _onBudgetMessages(budgetMessages);
     } on FinanceException catch (e) {
       _show(e.error);
     } catch (_) {
       saveFailed.value = true;
     } finally {
       isSaving.value = false;
+    }
+  }
+
+  /// The sentences for budgets the just-saved expense pushed to 80% or 100%.
+  /// Saving has already succeeded, so a problem here only means no message.
+  Future<List<String>> _budgetMessages(Transaction saved) async {
+    final check = checkBudgetAlerts;
+    if (check == null || saved.type != TransactionType.expense) return const [];
+    try {
+      final alerts = await check(
+        expense: saved,
+        currencyCode: currency.code,
+        clock: clock,
+        weekStart: _context.weekStart.value,
+      );
+      final language = currentLanguage();
+      return [
+        for (final a in alerts)
+          budgetAlertMessage(a, allCategories.toList(), language),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  static void _showBudgetSnackbars(List<String> messages) {
+    for (final message in messages) {
+      Get.snackbar(
+        Strings.moneyBudgetTitle.text,
+        message,
+        duration: const Duration(seconds: 5),
+      );
     }
   }
 

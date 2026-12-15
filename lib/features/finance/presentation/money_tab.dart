@@ -14,6 +14,9 @@ import '../../../shared/widgets/segmented_choice.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_type.dart';
+import '../domain/budget.dart';
+import 'budgets_controller.dart';
+import 'budgets_page.dart';
 import 'ledger_line.dart';
 import 'money_controller.dart';
 
@@ -35,6 +38,7 @@ class MoneyTab extends GetView<MoneyController> {
               SizedBox(height: 14.w),
               const _BalanceCard(),
               SizedBox(height: 14.w),
+              const _BudgetSummary(),
               const _Filter(),
               const _SearchBox(),
               SizedBox(height: 14.w),
@@ -214,6 +218,55 @@ class _BalanceCard extends GetView<MoneyController> {
             ),
           ],
         ),
+      );
+    });
+  }
+}
+
+/// A small budget card under the balance: how much of this month's (or
+/// week's) overall budget is used, or an invitation to set one. Tap for the
+/// Budgets screen.
+class _BudgetSummary extends StatelessWidget {
+  const _BudgetSummary();
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Get.isRegistered<BudgetsController>()) return const SizedBox.shrink();
+    final controller = Get.find<BudgetsController>();
+    final scheme = Theme.of(context).colorScheme;
+    return Obx(() {
+      if (!controller.loaded.value) return const SizedBox.shrink();
+      final status = controller.summary;
+      void open() => Get.toNamed<void>(AppRoutes.budgets);
+      return Padding(
+        padding: EdgeInsets.only(bottom: 14.w),
+        child: status == null
+            ? InkWell(
+                borderRadius: BorderRadius.circular(18.w),
+                onTap: open,
+                child: SoftCard(
+                  child: RowTile(
+                    icon: Icons.pie_chart_outline,
+                    color: AppColors.money,
+                    title: Strings.moneyBudgetSet.text,
+                    subtitle: Strings.moneyBudgetSetDesc.text,
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      size: 20.w,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              )
+            : BudgetTile(
+                status: status,
+                title: status.budget.period == BudgetPeriod.monthly
+                    ? Strings.moneyBudgetTitle.text
+                    : '${Strings.moneyBudgetTitle.text} · ${Strings.segWeekly.text}',
+                icon: Icons.pie_chart_outline,
+                color: AppColors.money,
+                onTap: open,
+              ),
       );
     });
   }
