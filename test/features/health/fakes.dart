@@ -321,9 +321,13 @@ class FakeReminderScheduler implements ReminderScheduler {
   bool fail = false;
   int asked = 0;
 
+  /// When true, asking turns notifications on (the user taps Allow).
+  bool grantWhenAsked = false;
+
   @override
   Future<bool> requestPermission() async {
     asked++;
+    if (grantWhenAsked) allowed = true;
     return allowed;
   }
 

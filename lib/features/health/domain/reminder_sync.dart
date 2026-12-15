@@ -31,6 +31,7 @@ class ReminderSync {
   List<Reminder>? _planned;
   bool _busy = false;
   bool _again = false;
+  bool _forceNext = false;
 
   void start() {
     _subscription ??= _medicines.listen((list) {
@@ -50,6 +51,9 @@ class ReminderSync {
   /// Plans again from the latest medicines. [force] sends the plan even when
   /// it is the same as the last one (after permission was just given).
   Future<void> resync({bool force = false}) async {
+    // A request that arrives while the phone is busy is remembered, force
+    // included, and done as soon as the current one ends.
+    if (force) _forceNext = true;
     if (_busy) {
       _again = true;
       return;
@@ -58,14 +62,17 @@ class ReminderSync {
     try {
       do {
         _again = false;
+        final forced = _forceNext;
+        _forceNext = false;
         final plan = ReminderPlan.build(
           _latest,
           _today(),
           title: _title,
           body: _body,
         );
-        if (!force && _planned != null && _listEquals(plan, _planned!))
+        if (!forced && _planned != null && _listEquals(plan, _planned!)) {
           continue;
+        }
         try {
           await _scheduler.replaceAll(plan);
           _planned = plan;
@@ -74,7 +81,6 @@ class ReminderSync {
           // next change rather than crash the app.
           _planned = null;
         }
-        force = false;
       } while (_again);
     } finally {
       _busy = false;

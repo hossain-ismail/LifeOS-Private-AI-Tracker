@@ -24,20 +24,17 @@ class MedicinesController extends GetxController {
     required WatchMedicines watchMedicines,
     required WatchDoseLogs watchLogs,
     required AnswerDose answerDose,
-    required StopMedicine stopMedicine,
     required UserContext context,
     ReminderSync? reminders,
   }) : _watchMedicines = watchMedicines,
        _watchLogs = watchLogs,
        _answerDose = answerDose,
-       _stopMedicine = stopMedicine,
        _context = context,
        _reminders = reminders;
 
   final WatchMedicines _watchMedicines;
   final WatchDoseLogs _watchLogs;
   final AnswerDose _answerDose;
-  final StopMedicine _stopMedicine;
   final UserContext _context;
   final ReminderSync? _reminders;
 
@@ -142,8 +139,6 @@ class MedicinesController extends GetxController {
   Future<void> take(Dose d) => _answerDose(d, DoseStatus.taken);
   Future<void> skip(Dose d) => _answerDose(d, DoseStatus.skipped);
   Future<void> undo(Dose d) => _answerDose.clear(d);
-
-  Future<void> stop(Medicine m) => _stopMedicine(m.id, today: clock.today());
 
   @override
   void onClose() {

@@ -12,7 +12,6 @@ MedicinesController makeMedicinesController() => MedicinesController(
   watchMedicines: Get.find<WatchMedicines>(),
   watchLogs: Get.find<WatchDoseLogs>(),
   answerDose: Get.find<AnswerDose>(),
-  stopMedicine: Get.find<StopMedicine>(),
   context: Get.find<UserContext>(),
   reminders: Get.isRegistered<ReminderSync>() ? Get.find<ReminderSync>() : null,
 );

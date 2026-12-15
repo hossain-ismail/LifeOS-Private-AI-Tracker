@@ -103,6 +103,18 @@ void main() {
     expect(scheduler.calls, hasLength(2));
   });
 
+  test(
+    'a forced send is a one-off: the next unchanged one is skipped',
+    () async {
+      medicines.add([med('a')]);
+      await pump();
+      await sync.resync(force: true);
+      await sync.resync();
+      await sync.resync();
+      expect(scheduler.calls, hasLength(2));
+    },
+  );
+
   test('a refusal does not crash, and the next change tries again', () async {
     scheduler.fail = true;
     medicines.add([med('a')]);
@@ -142,6 +154,29 @@ void main() {
       await pump();
       await pump();
       expect(scheduler.calls.last.single.minutesOfDay, 500);
+    },
+  );
+
+  test(
+    'a forced re-send that arrives while the phone is busy is not lost',
+    () async {
+      medicines.add([med('a')]);
+      await pump();
+      scheduler.hold = Completer<void>();
+      medicines.add([
+        med('a', times: const [500]),
+      ]);
+      await pump(); // planning, waiting on the phone
+      final forced = sync.resync(force: true); // arrives during it
+      await pump();
+      scheduler.hold!.complete();
+      scheduler.hold = null;
+      await forced;
+      await pump();
+      await pump();
+      // The change, then the forced send of the same plan once more.
+      expect(scheduler.calls.length, 3);
+      expect(scheduler.calls[1], equals(scheduler.calls[2]));
     },
   );
 
