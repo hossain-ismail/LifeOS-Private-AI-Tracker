@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:lifeos/core/database/tables/base_columns.dart';
 import 'package:lifeos/features/health/domain/health_record.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
+import 'package:lifeos/features/health/domain/meal.dart';
+import 'package:lifeos/features/health/domain/meal_repository.dart';
 
 HealthRecord _withId(HealthRecord r, String id) => switch (r) {
   BpRecord() => BpRecord(
@@ -191,5 +193,117 @@ class FakeHealthRepository implements HealthRepository {
   Future<void> delete(HealthKind kind, String id) async {
     _items.removeWhere((r) => r.id == id && r.kind == kind);
     _changes.add(null);
+  }
+}
+
+/// Meals kept in memory.
+class FakeMealRepository implements MealRepository {
+  FakeMealRepository([List<Meal>? start]) : _items = [...?start];
+
+  /// Today (13 December 2026): breakfast of dal and roti, lunch of biryani
+  /// and a soft drink; yesterday a snack of tea and a thing the user typed.
+  factory FakeMealRepository.sample() {
+    final now = DateTime.utc(2026, 12, 13, 10);
+    Meal m(String id, Duration ago, MealType t, List<MealItem> items) => Meal(
+      id: id,
+      eatenAt: now.subtract(ago),
+      type: t,
+      amount: MealAmount.normal,
+      items: items,
+      note: null,
+    );
+    return FakeMealRepository([
+      m('m1', const Duration(hours: 1), MealType.lunch, const [
+        MealItem(name: 'Biryani', foodKey: 'biryani', tags: {FoodTag.highSalt}),
+        MealItem(
+          name: 'Soft drink',
+          foodKey: 'soft_drink',
+          tags: {FoodTag.highSugar},
+        ),
+      ]),
+      m('m2', const Duration(hours: 5), MealType.breakfast, const [
+        MealItem(name: 'Dal', foodKey: 'dal'),
+        MealItem(name: 'Roti', foodKey: 'roti'),
+      ]),
+      m('m3', const Duration(days: 1, hours: 3), MealType.snack, const [
+        MealItem(name: 'Tea', foodKey: 'tea'),
+        MealItem(name: "Mum's pitha"),
+      ]),
+    ]);
+  }
+
+  final List<Meal> _items;
+  final _changes = StreamController<void>.broadcast();
+  bool failWrites = false;
+
+  List<Meal> get items => List.unmodifiable(_items);
+
+  List<Meal> _range(DateTime from, DateTime to) => [
+    for (final m in _items)
+      if (!m.eatenAt.isBefore(from) && m.eatenAt.isBefore(to)) m,
+  ]..sort((a, b) => b.eatenAt.compareTo(a.eatenAt));
+
+  @override
+  Stream<List<Meal>> watchRange(DateTime from, DateTime to) async* {
+    yield _range(from, to);
+    await for (final _ in _changes.stream) {
+      yield _range(from, to);
+    }
+  }
+
+  @override
+  Future<Meal?> byId(String id) async {
+    for (final m in _items) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  Meal _with(Meal m, String id) => Meal(
+    id: id,
+    eatenAt: m.eatenAt,
+    type: m.type,
+    amount: m.amount,
+    items: m.items,
+    note: m.note,
+  );
+
+  @override
+  Future<Meal> add(Meal meal) async {
+    if (failWrites) throw StateError('database busy');
+    final saved = _with(meal, newId());
+    _items.add(saved);
+    _changes.add(null);
+    return saved;
+  }
+
+  @override
+  Future<void> update(Meal meal) async {
+    if (failWrites) throw StateError('database busy');
+    _items[_items.indexWhere((m) => m.id == meal.id)] = meal;
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    _items.removeWhere((m) => m.id == id);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<List<String>> watchOwnFoods({int limit = 20}) async* {
+    List<String> own() {
+      final seen = <String>{};
+      return [
+        for (final m in _items)
+          for (final i in m.items)
+            if (i.foodKey == null && seen.add(i.name.toLowerCase())) i.name,
+      ].take(limit).toList();
+    }
+
+    yield own();
+    await for (final _ in _changes.stream) {
+      yield own();
+    }
   }
 }

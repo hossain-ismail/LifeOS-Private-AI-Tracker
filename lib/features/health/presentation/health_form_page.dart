@@ -245,8 +245,8 @@ class _TextBox extends GetView<HealthFormController> {
 }
 
 /// A row of chips to pick one value.
-class _Choice<T> extends StatelessWidget {
-  const _Choice({
+class ChoiceRow<T> extends StatelessWidget {
+  const ChoiceRow({
     required this.label,
     required this.options,
     required this.selected,
@@ -296,7 +296,7 @@ class _GlucoseUnitChoice extends GetView<HealthFormController> {
 
   @override
   Widget build(BuildContext context) => Obx(
-    () => _Choice<GlucoseUnit>(
+    () => ChoiceRow<GlucoseUnit>(
       label: Strings.healthFieldUnit.text,
       selected: controller.glucoseUnit.value,
       onChanged: (v) {
@@ -313,7 +313,7 @@ class _GlucoseContextChoice extends GetView<HealthFormController> {
 
   @override
   Widget build(BuildContext context) => Obx(
-    () => _Choice<GlucoseContext>(
+    () => ChoiceRow<GlucoseContext>(
       label: Strings.healthFieldContext.text,
       selected: controller.glucoseContext.value,
       onChanged: (v) => controller.glucoseContext.value = v,
@@ -329,7 +329,7 @@ class _ActivityChoice extends GetView<HealthFormController> {
 
   @override
   Widget build(BuildContext context) => Obx(
-    () => _Choice<Activity>(
+    () => ChoiceRow<Activity>(
       label: Strings.healthFieldActivity.text,
       selected: controller.activity.value,
       onChanged: (v) => controller.activity.value = v,
@@ -343,7 +343,7 @@ class _IntensityChoice extends GetView<HealthFormController> {
 
   @override
   Widget build(BuildContext context) => Obx(
-    () => _Choice<Intensity>(
+    () => ChoiceRow<Intensity>(
       label: Strings.healthFieldIntensity.text,
       selected: controller.intensity.value,
       onChanged: (v) => controller.intensity.value = v,
@@ -353,8 +353,8 @@ class _IntensityChoice extends GetView<HealthFormController> {
 }
 
 /// A box that shows a value and opens a picker when tapped.
-class _PickerBox extends StatelessWidget {
-  const _PickerBox({
+class PickerBox extends StatelessWidget {
+  const PickerBox({
     required this.label,
     required this.value,
     required this.onTap,
@@ -401,7 +401,7 @@ class _PickerBox extends StatelessWidget {
   }
 }
 
-Future<int?> _pickTime(BuildContext context, int current) async {
+Future<int?> pickClockTime(BuildContext context, int current) async {
   final t = await showTimePicker(
     context: context,
     initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
@@ -409,12 +409,11 @@ Future<int?> _pickTime(BuildContext context, int current) async {
   return t == null ? null : t.hour * 60 + t.minute;
 }
 
-Future<CalendarDay?> _pickDay(
-  BuildContext context,
-  HealthFormController c,
-) async {
-  final today = c.clock.today();
-  final current = c.day.value;
+Future<CalendarDay?> pickDayFor(
+  BuildContext context, {
+  required CalendarDay today,
+  required CalendarDay current,
+}) async {
   final picked = await showDatePicker(
     context: context,
     initialDate: DateTime(current.year, current.month, current.day),
@@ -435,36 +434,40 @@ class _WhenFields extends GetView<HealthFormController> {
     final language = currentLanguage();
     return Obx(() {
       final today = controller.clock.today();
-      final dayBox = _PickerBox(
+      final dayBox = PickerBox(
         label: Strings.txFieldDate.text,
         value: DateText.field(controller.day.value, today, language),
         onTap: () async {
-          final d = await _pickDay(context, controller);
+          final d = await pickDayFor(
+            context,
+            today: controller.clock.today(),
+            current: controller.day.value,
+          );
           if (d != null) {
             controller.day.value = d;
             controller.clearError('time');
           }
         },
       );
-      final timeBox = _PickerBox(
+      final timeBox = PickerBox(
         label: Strings.healthFieldTime.text,
         value: clockText(controller.timeMinutes.value, language),
         error: controller.errors['time'],
         onTap: () async {
-          final m = await _pickTime(context, controller.timeMinutes.value);
+          final m = await pickClockTime(context, controller.timeMinutes.value);
           if (m != null) {
             controller.timeMinutes.value = m;
             controller.clearError('time');
           }
         },
       );
-      return _sideBySide(context, dayBox, timeBox);
+      return sideBySide(context, dayBox, timeBox);
     });
   }
 }
 
 /// Side by side when each half is wide enough, one above the other when not.
-Widget _sideBySide(BuildContext context, Widget a, Widget b) {
+Widget sideBySide(BuildContext context, Widget a, Widget b) {
   final half = (ContentWidth.availableWidth(context) - 12) / 2;
   final scale = MediaQuery.textScalerOf(context).scale(1);
   if (half >= 140 * scale) {
@@ -496,20 +499,24 @@ class _SleepFields extends GetView<HealthFormController> {
     final scheme = Theme.of(context).colorScheme;
     return Obx(() {
       final today = controller.clock.today();
-      final dayBox = _PickerBox(
+      final dayBox = PickerBox(
         label: Strings.healthFieldWake.text,
         value: DateText.field(controller.day.value, today, language),
         onTap: () async {
-          final d = await _pickDay(context, controller);
+          final d = await pickDayFor(
+            context,
+            today: controller.clock.today(),
+            current: controller.day.value,
+          );
           if (d != null) controller.day.value = d;
         },
       );
-      final wakeBox = _PickerBox(
+      final wakeBox = PickerBox(
         label: Strings.healthFieldTime.text,
         value: clockText(controller.wakeMinutes.value, language),
         error: controller.errors['time'],
         onTap: () async {
-          final m = await _pickTime(context, controller.wakeMinutes.value);
+          final m = await pickClockTime(context, controller.wakeMinutes.value);
           if (m != null) {
             controller.wakeMinutes.value = m;
             controller.clearError('bed');
@@ -517,12 +524,12 @@ class _SleepFields extends GetView<HealthFormController> {
           }
         },
       );
-      final bedBox = _PickerBox(
+      final bedBox = PickerBox(
         label: Strings.healthFieldBed.text,
         value: clockText(controller.bedMinutes.value, language),
         error: controller.errors['bed'],
         onTap: () async {
-          final m = await _pickTime(context, controller.bedMinutes.value);
+          final m = await pickClockTime(context, controller.bedMinutes.value);
           if (m != null) {
             controller.bedMinutes.value = m;
             controller.clearError('bed');
@@ -535,7 +542,7 @@ class _SleepFields extends GetView<HealthFormController> {
         children: [
           bedBox,
           SizedBox(height: 14.w),
-          _sideBySide(context, dayBox, wakeBox),
+          sideBySide(context, dayBox, wakeBox),
           SizedBox(height: 14.w),
           FieldLabel(Strings.healthFieldQuality.text),
           Wrap(

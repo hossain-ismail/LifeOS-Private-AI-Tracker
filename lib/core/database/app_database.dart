@@ -14,7 +14,9 @@ import '../../features/finance/domain/budget.dart';
 import '../../features/finance/domain/transaction_type.dart';
 import '../../features/health/data/health_dao.dart';
 import '../../features/health/data/health_tables.dart';
+import '../../features/health/data/meal_tables.dart';
 import '../../features/health/domain/health_record.dart';
+import '../../features/health/domain/meal.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/time/data/activity_categories_table.dart';
 import '../../features/time/data/activity_category_dao.dart';
@@ -45,6 +47,8 @@ part 'app_database.g.dart';
     HealthMetrics,
     SleepRecords,
     ExerciseRecords,
+    Meals,
+    MealItems,
   ],
   daos: [
     UserProfileDao,
@@ -67,7 +71,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -114,6 +118,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(healthMetricsTime);
         await m.createIndex(sleepRecordsTime);
         await m.createIndex(exerciseRecordsTime);
+      }
+      // v7 -> v8 (F22, food log): meals and what was in them.
+      if (from < 8) {
+        await m.createTable(meals);
+        await m.createTable(mealItems);
+        await m.createIndex(mealsTime);
+        await m.createIndex(mealItemsMeal);
       }
     },
     beforeOpen: (details) async {

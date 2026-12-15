@@ -16,6 +16,8 @@ import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
+import 'package:lifeos/features/health/domain/meal_repository.dart';
+import 'package:lifeos/features/health/domain/meal_use_cases.dart';
 import 'package:lifeos/features/health/domain/health_use_cases.dart';
 import 'package:lifeos/features/time/domain/learning_goal.dart';
 import 'package:lifeos/features/time/domain/time_repository.dart';
@@ -64,6 +66,7 @@ Future<FakeProfileRepository> openScreen(
   FakeTimeRepository? timeEntries,
   FakeActivityCategoryRepository? activityCategories,
   FakeHealthRepository? health,
+  FakeMealRepository? meals,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -157,6 +160,14 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddHealthRecord(healthRepo, fixedNow));
   Get.put(UpdateHealthRecord(healthRepo, fixedNow));
   Get.put(DeleteHealthRecord(healthRepo));
+
+  final mealRepo = meals ?? FakeMealRepository();
+  Get.put<MealRepository>(mealRepo);
+  Get.put(WatchMeals(mealRepo));
+  Get.put(WatchOwnFoods(mealRepo));
+  Get.put(AddMeal(mealRepo, fixedNow));
+  Get.put(UpdateMeal(mealRepo, fixedNow));
+  Get.put(DeleteMeal(mealRepo));
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();
