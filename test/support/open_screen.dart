@@ -15,10 +15,14 @@ import 'package:lifeos/features/settings/domain/settings_repository.dart';
 import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
+import 'package:lifeos/features/time/domain/time_repository.dart';
+import 'package:lifeos/features/time/domain/time_use_cases.dart';
+import 'package:lifeos/shared/time/user_clock.dart';
 
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../features/finance/fakes.dart';
+import '../features/time/fakes.dart';
 import '../features/profile/fakes.dart';
 import '../app/splash/fake_startup.dart';
 
@@ -53,6 +57,8 @@ Future<FakeProfileRepository> openScreen(
   FakeTransactionRepository? transactions,
   FakeSettingsRepository? settings,
   FakeBudgetRepository? budgets,
+  FakeTimeRepository? timeEntries,
+  FakeActivityCategoryRepository? activityCategories,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -118,6 +124,23 @@ Future<FakeProfileRepository> openScreen(
       now: fixedNow,
     ),
   );
+
+  // The time log, on in-memory repositories.
+  final timeRepo = timeEntries ?? FakeTimeRepository();
+  final activityRepo =
+      activityCategories ?? FakeActivityCategoryRepository.defaults();
+  Get.put<TimeRepository>(timeRepo);
+  Get.put<ActivityCategoryRepository>(activityRepo);
+  CalendarDay timeToday() => Get.find<UserContext>().clock.value.today();
+  Get.put(WatchTimeEntries(timeRepo));
+  Get.put(WatchTopics(timeRepo));
+  Get.put(WatchActivityCategories(activityRepo));
+  Get.put(LoadDay(timeRepo));
+  Get.put(EnsureTimeDefaults(activityRepo));
+  Get.put(AddTimeEntry(timeRepo, activityRepo, timeToday));
+  Get.put(UpdateTimeEntry(timeRepo, activityRepo, timeToday));
+  Get.put(DeleteTimeEntry(timeRepo));
+  Get.put(AddActivityCategory(activityRepo));
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();

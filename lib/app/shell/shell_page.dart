@@ -7,6 +7,8 @@ import 'app_bottom_bar.dart';
 import 'app_side_rail.dart';
 import '../../features/finance/presentation/money_controller.dart';
 import '../../features/finance/presentation/money_tab.dart';
+import '../../features/time/presentation/time_controller.dart';
+import '../../features/time/presentation/time_tab.dart';
 import 'home_tab.dart';
 import 'placeholder_tab.dart';
 import 'shell_tab.dart';
@@ -43,6 +45,8 @@ class ShellPage extends GetView<ShellController> {
                     // objects do (always, in the real app, after startup).
                     ShellTab.money when Get.isRegistered<MoneyController>() =>
                       MoneyTab(key: ValueKey(tab)),
+                    ShellTab.time when Get.isRegistered<TimeController>() =>
+                      TimeTab(key: ValueKey(tab)),
                     _ => PlaceholderTab(key: ValueKey(tab), tab: tab),
                   },
               ],

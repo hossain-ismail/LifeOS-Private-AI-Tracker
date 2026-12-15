@@ -9,11 +9,13 @@ import '../../features/finance/presentation/category_form_page.dart';
 import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
+import '../../features/time/presentation/time_form_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
 import '../bindings/finance_bindings.dart';
 import '../bindings/profile_setup_binding.dart';
 import '../bindings/shell_binding.dart';
 import '../bindings/splash_binding.dart';
+import '../bindings/time_bindings.dart';
 import '../settings/settings_page.dart';
 import '../shell/shell_page.dart';
 import '../splash/splash_page.dart';
@@ -72,6 +74,11 @@ abstract class AppPages {
       name: AppRoutes.budgetForm,
       page: () => const BudgetFormPage(),
       binding: BudgetFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.timeForm,
+      page: () => const TimeFormPage(),
+      binding: TimeFormBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.categoryForm,

@@ -10,6 +10,7 @@ import '../../../shared/format/date_text.dart';
 import '../../../shared/format/number_text.dart';
 import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/page_header.dart';
+import '../../../shared/widgets/round_buttons.dart';
 import '../../../shared/widgets/segmented_choice.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../domain/transaction.dart';
@@ -51,7 +52,8 @@ class MoneyTab extends GetView<MoneyController> {
           PositionedDirectional(
             end: side,
             bottom: 16.w,
-            child: _AddButton(
+            child: AddFab(
+              label: Strings.moneyAddLabel.text,
               onTap: () => Get.toNamed<void>(
                 AppRoutes.transactionForm,
                 arguments: {'type': controller.filter.value},
@@ -79,17 +81,17 @@ class _Header extends GetView<MoneyController> {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _IconAction(
+            RoundIconButton(
               icon: Icons.chevron_left,
               label: Strings.moneyPrevMonth.text,
               onTap: controller.previousMonth,
             ),
-            _IconAction(
+            RoundIconButton(
               icon: Icons.chevron_right,
               label: Strings.moneyNextMonth.text,
               onTap: controller.canGoNext ? controller.nextMonth : null,
             ),
-            _IconAction(
+            RoundIconButton(
               icon: controller.searching.value ? Icons.close : Icons.search,
               label: controller.searching.value
                   ? Strings.moneySearchClose.text
@@ -100,53 +102,6 @@ class _Header extends GetView<MoneyController> {
         ),
       );
     });
-  }
-}
-
-/// A round icon button with a 48 px tap area.
-class _IconAction extends StatelessWidget {
-  const _IconAction({required this.icon, required this.label, this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final enabled = onTap != null;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: label,
-      excludeSemantics: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: 24.w,
-        child: SizedBox(
-          width: tapSize(),
-          height: tapSize(),
-          child: Center(
-            child: Container(
-              width: 36.w,
-              height: 36.w,
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: scheme.outline),
-              ),
-              child: Icon(
-                icon,
-                size: 20.w,
-                color: enabled
-                    ? scheme.onSurface
-                    : scheme.onSurfaceVariant.withValues(alpha: 0.4),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -472,36 +427,6 @@ class _Line extends GetView<MoneyController> {
       onTap: () => Get.toNamed<void>(
         AppRoutes.transactionForm,
         arguments: {'entry': entry},
-      ),
-    );
-  }
-}
-
-class _AddButton extends StatelessWidget {
-  const _AddButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      button: true,
-      label: Strings.moneyAddLabel.text,
-      excludeSemantics: true,
-      child: Material(
-        color: scheme.primary,
-        shape: const CircleBorder(),
-        elevation: 4,
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: tapSize(56),
-            height: tapSize(56),
-            child: Icon(Icons.add, size: 26.w, color: scheme.onPrimary),
-          ),
-        ),
       ),
     );
   }
