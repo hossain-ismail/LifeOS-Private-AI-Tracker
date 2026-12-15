@@ -1,12 +1,15 @@
 import 'package:get/get.dart';
 
+import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
+import '../../features/finance/presentation/budgets_controller.dart';
 import '../../features/finance/presentation/money_controller.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
 import '../shell/shell_controller.dart';
 import '../translations/strings.dart';
+import 'finance_bindings.dart';
 
 /// Says which objects the shell needs. GetX creates them when the page opens
 /// and disposes them when it closes.
@@ -43,6 +46,10 @@ class ShellBinding extends Bindings {
           context: Get.find<UserContext>(),
         ),
       );
+      // Shared by the Money tab's budget card and the Budgets screen.
+      if (Get.isRegistered<WatchBudgets>()) {
+        Get.lazyPut<BudgetsController>(makeBudgetsController);
+      }
     }
   }
 }

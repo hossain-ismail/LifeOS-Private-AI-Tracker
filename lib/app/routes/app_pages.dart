@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../../features/finance/presentation/account_form_page.dart';
 import '../../features/finance/presentation/accounts_page.dart';
+import '../../features/finance/presentation/budget_form_page.dart';
+import '../../features/finance/presentation/budgets_page.dart';
 import '../../features/finance/presentation/categories_page.dart';
 import '../../features/finance/presentation/category_form_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
@@ -54,6 +56,16 @@ abstract class AppPages {
       name: AppRoutes.transactionForm,
       page: () => const TransactionFormPage(),
       binding: TransactionFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.budgets,
+      page: () => const BudgetsPage(),
+      binding: BudgetsBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.budgetForm,
+      page: () => const BudgetFormPage(),
+      binding: BudgetFormBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.categoryForm,
