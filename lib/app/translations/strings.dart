@@ -1492,6 +1492,146 @@ abstract class Strings {
     bn: 'এন্ট্রি মুছুন',
   );
 
+  // ---- Time reports (F09) -------------------------------------------------
+  static const timeReportsTitle = AppString(
+    'time.reports.title',
+    en: 'Time reports',
+    bn: 'সময়ের রিপোর্ট',
+  );
+  static const timeReportsLinkDesc = AppString(
+    'time.reports.linkDesc',
+    en: 'See where your time goes',
+    bn: 'আপনার সময় কোথায় যায় দেখুন',
+  );
+  static const timeReportsPrevWeek = AppString(
+    'time.reports.prevWeek',
+    en: 'Previous week',
+    bn: 'আগের সপ্তাহ',
+  );
+  static const timeReportsNextWeek = AppString(
+    'time.reports.nextWeek',
+    en: 'Next week',
+    bn: 'পরের সপ্তাহ',
+  );
+  static const timeReportsWeekTotal = AppString(
+    'time.reports.weekTotal',
+    en: 'Week total',
+    bn: 'সপ্তাহের মোট',
+  );
+  static const timeReportsDeltaUp = AppString(
+    'time.reports.deltaUp',
+    en: '↑ @percent% vs last week',
+    bn: '↑ গত সপ্তাহের চেয়ে @percent% বেশি',
+  );
+  static const timeReportsDeltaDown = AppString(
+    'time.reports.deltaDown',
+    en: '↓ @percent% vs last week',
+    bn: '↓ গত সপ্তাহের চেয়ে @percent% কম',
+  );
+  static const timeReportsDeltaSame = AppString(
+    'time.reports.deltaSame',
+    en: 'Same as last week',
+    bn: 'গত সপ্তাহের মতোই',
+  );
+  static const timeReportsByDay = AppString(
+    'time.reports.byDay',
+    en: 'Time by day',
+    bn: 'দিন অনুযায়ী সময়',
+  );
+  static const timeReportsByCategory = AppString(
+    'time.reports.byCategory',
+    en: 'By category and topic',
+    bn: 'ক্যাটেগরি ও বিষয় অনুযায়ী',
+  );
+  static const timeReportsNoTopic = AppString(
+    'time.reports.noTopic',
+    en: 'No topic',
+    bn: 'বিষয় নেই',
+  );
+  static const timeReportsEmpty = AppString(
+    'time.reports.empty',
+    en: 'Nothing logged in this week.',
+    bn: 'এই সপ্তাহে কিছু লগ করা নেই।',
+  );
+  static const timeReportsChartSemantics = AppString(
+    'time.reports.chartSemantics',
+    en: 'Time by day: @days. Most: @best.',
+    bn: 'দিন অনুযায়ী সময়: @days। সবচেয়ে বেশি: @best।',
+  );
+  static const timeReportsCategorySemantics = AppString(
+    'time.reports.categorySemantics',
+    en: '@category: @time, @percent%',
+    bn: '@category: @time, শতকরা @percent ভাগ',
+  );
+  static const timeGoalTitle = AppString(
+    'time.goal.title',
+    en: 'Weekly learning goal',
+    bn: 'সাপ্তাহিক শেখার লক্ষ্য',
+  );
+  static const timeGoalSet = AppString(
+    'time.goal.set',
+    en: 'Set a weekly goal',
+    bn: 'সাপ্তাহিক লক্ষ্য ঠিক করুন',
+  );
+  static const timeGoalSetDesc = AppString(
+    'time.goal.setDesc',
+    en: 'How long do you want to learn each week?',
+    bn: 'প্রতি সপ্তাহে কতক্ষণ শিখতে চান?',
+  );
+  static const timeGoalProgress = AppString(
+    'time.goal.progress',
+    en: '@done of @goal · @percent%',
+    bn: '@goal-এর মধ্যে @done · @percent%',
+  );
+  static const timeGoalLeft = AppString(
+    'time.goal.left',
+    en: '@time left',
+    bn: 'আর @time বাকি',
+  );
+  static const timeGoalMet = AppString(
+    'time.goal.met',
+    en: 'Goal reached',
+    bn: 'লক্ষ্য পূরণ হয়েছে',
+  );
+  static const timeGoalField = AppString(
+    'time.goal.field',
+    en: 'Time per week',
+    bn: 'সপ্তাহে কত সময়',
+  );
+  static const timeGoalHint = AppString(
+    'time.goal.hint',
+    en: 'e.g. 10h',
+    bn: 'যেমন 10h',
+  );
+  static const timeGoalRemove = AppString(
+    'time.goal.remove',
+    en: 'Remove goal',
+    bn: 'লক্ষ্য মুছুন',
+  );
+  static const timeGoalErrTooLong = AppString(
+    'time.goal.errTooLong',
+    en: 'A week has only 168 hours.',
+    bn: 'এক সপ্তাহে মাত্র ১৬৮ ঘণ্টা।',
+  );
+  static const dayShortSat = AppString('day.short.sat', en: 'Sat', bn: 'শনি');
+  static const dayShortSun = AppString('day.short.sun', en: 'Sun', bn: 'রবি');
+  static const dayShortMon = AppString('day.short.mon', en: 'Mon', bn: 'সোম');
+  static const dayShortTue = AppString('day.short.tue', en: 'Tue', bn: 'মঙ্গল');
+  static const dayShortWed = AppString('day.short.wed', en: 'Wed', bn: 'বুধ');
+  static const dayShortThu = AppString('day.short.thu', en: 'Thu', bn: 'বৃহ');
+  static const dayShortFri = AppString('day.short.fri', en: 'Fri', bn: 'শুক্র');
+
+  /// Short weekday names, Monday first (index is `DateTime.weekday - 1`).
+  static const List<AppString> weekdaysShort = [
+    dayShortMon,
+    dayShortTue,
+    dayShortWed,
+    dayShortThu,
+    dayShortFri,
+    dayShortSat,
+    dayShortSun,
+  ];
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -1813,6 +1953,37 @@ abstract class Strings {
     timeDeleteTitle,
     timeDeleteBody,
     timeDelete,
+    timeReportsTitle,
+    timeReportsLinkDesc,
+    timeReportsPrevWeek,
+    timeReportsNextWeek,
+    timeReportsWeekTotal,
+    timeReportsDeltaUp,
+    timeReportsDeltaDown,
+    timeReportsDeltaSame,
+    timeReportsByDay,
+    timeReportsByCategory,
+    timeReportsNoTopic,
+    timeReportsEmpty,
+    timeReportsChartSemantics,
+    timeReportsCategorySemantics,
+    timeGoalTitle,
+    timeGoalSet,
+    timeGoalSetDesc,
+    timeGoalProgress,
+    timeGoalLeft,
+    timeGoalMet,
+    timeGoalField,
+    timeGoalHint,
+    timeGoalRemove,
+    timeGoalErrTooLong,
+    dayShortSat,
+    dayShortSun,
+    dayShortMon,
+    dayShortTue,
+    dayShortWed,
+    dayShortThu,
+    dayShortFri,
     ...currencyNames,
   ];
 }
