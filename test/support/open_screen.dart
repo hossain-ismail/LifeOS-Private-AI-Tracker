@@ -15,6 +15,7 @@ import 'package:lifeos/features/settings/domain/settings_repository.dart';
 import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
+import 'package:lifeos/features/time/domain/learning_goal.dart';
 import 'package:lifeos/features/time/domain/time_repository.dart';
 import 'package:lifeos/features/time/domain/time_use_cases.dart';
 import 'package:lifeos/shared/time/user_clock.dart';
@@ -141,6 +142,8 @@ Future<FakeProfileRepository> openScreen(
   Get.put(UpdateTimeEntry(timeRepo, activityRepo, timeToday));
   Get.put(DeleteTimeEntry(timeRepo));
   Get.put(AddActivityCategory(activityRepo));
+  Get.put(WatchLearningGoal(settingsRepo));
+  Get.put(SetLearningGoal(settingsRepo));
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();

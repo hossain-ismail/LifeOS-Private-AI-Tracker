@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 import '../../core/database/app_database.dart';
 import '../../shared/time/user_clock.dart';
 import '../finance/presentation/user_context.dart';
+import '../settings/domain/settings_repository.dart';
 import 'data/time_repository_impl.dart';
+import 'domain/learning_goal.dart';
 import 'domain/time_repository.dart';
 import 'domain/time_use_cases.dart';
 
@@ -30,4 +32,9 @@ void registerTimeDependencies(AppDatabase database) {
   Get.put(UpdateTimeEntry(entries, categories, today), permanent: true);
   Get.put(DeleteTimeEntry(entries), permanent: true);
   Get.put(AddActivityCategory(categories), permanent: true);
+
+  // The weekly learning goal is a small setting (settings come first).
+  final settings = Get.find<SettingsRepository>();
+  Get.put(WatchLearningGoal(settings), permanent: true);
+  Get.put(SetLearningGoal(settings), permanent: true);
 }

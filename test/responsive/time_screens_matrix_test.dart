@@ -7,6 +7,10 @@ import 'package:lifeos/app/shell/app_side_rail.dart';
 import 'package:lifeos/features/time/presentation/time_form_page.dart';
 import 'package:lifeos/features/time/presentation/time_tab.dart';
 
+import 'package:lifeos/features/time/domain/learning_goal.dart';
+import 'package:lifeos/features/time/presentation/time_reports_page.dart';
+
+import '../features/finance/fakes.dart';
 import '../features/time/fakes.dart';
 import '../support/open_screen.dart';
 
@@ -147,6 +151,62 @@ void main() {
           );
           await settle(tester);
           expect(tester.takeException(), isNull, reason: 'delete dialog');
+        });
+
+        testWidgets('Time reports · $label', (tester) async {
+          await openScreen(
+            tester,
+            AppRoutes.timeReports,
+            size: size.value,
+            textScale: scale,
+            phoneLocale: bengali
+                ? const Locale('bn', 'BD')
+                : const Locale('en', 'US'),
+            timeEntries: FakeTimeRepository.sample(),
+            settings: FakeSettingsRepository()
+              ..values[LearningGoal.settingKey] = '600',
+          );
+          await settle(tester);
+          expect(find.byType(TimeReportsPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'reports');
+
+          // The buttons a person taps are at least 48 high and wide.
+          for (final name
+              in bengali
+                  ? ['আগের সপ্তাহ', 'পরের সপ্তাহ']
+                  : ['Previous week', 'Next week']) {
+            final rect = tester.getRect(find.bySemanticsLabel(name).first);
+            expect(rect.height, greaterThanOrEqualTo(47.9), reason: name);
+            expect(rect.width, greaterThanOrEqualTo(47.9), reason: name);
+          }
+
+          // Down to the goal, and its question.
+          final goal = find.text(
+            bengali ? 'সাপ্তাহিক শেখার লক্ষ্য' : 'Weekly learning goal',
+          );
+          await scrollTo(tester, goal);
+          expect(tester.takeException(), isNull, reason: 'goal card');
+          await tester.tap(goal);
+          await settle(tester);
+          expect(find.byType(AlertDialog), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'goal dialog');
+          await tester.enterText(find.byType(TextField).last, '999h');
+          await tester.tap(find.byType(FilledButton).last);
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'goal error');
+          await tester.tap(find.byType(TextButton).last);
+          await settle(tester);
+
+          // An earlier week, then an empty one.
+          await tester.drag(find.byType(ListView).last, const Offset(0, 4000));
+          await settle(tester);
+          for (var i = 0; i < 3; i++) {
+            await tester.tap(
+              find.bySemanticsLabel(bengali ? 'আগের সপ্তাহ' : 'Previous week'),
+            );
+            await settle(tester);
+            expect(tester.takeException(), isNull, reason: 'week back $i');
+          }
         });
 
         testWidgets('The same-topic and 24-hour questions · $label', (

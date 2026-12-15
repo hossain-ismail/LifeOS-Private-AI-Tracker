@@ -35,6 +35,7 @@ class TimeTab extends GetView<TimeController> {
               SizedBox(height: 14.w),
               const _SummaryCard(),
               SizedBox(height: 14.w),
+              const _ReportsLink(),
               const _Sections(),
             ],
           ),
@@ -155,6 +156,36 @@ class _SummaryCard extends GetView<TimeController> {
         ),
       );
     });
+  }
+}
+
+/// A card that opens the weekly reports.
+class _ReportsLink extends StatelessWidget {
+  const _ReportsLink();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 14.w),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18.w),
+        onTap: () => Get.toNamed<void>(AppRoutes.timeReports),
+        child: SoftCard(
+          child: RowTile(
+            icon: Icons.bar_chart_rounded,
+            color: AppColors.indigo,
+            title: Strings.timeReportsTitle.text,
+            subtitle: Strings.timeReportsLinkDesc.text,
+            trailing: Icon(
+              Icons.chevron_right,
+              size: 20.w,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
