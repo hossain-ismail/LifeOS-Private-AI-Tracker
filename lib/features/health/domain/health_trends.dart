@@ -26,6 +26,7 @@ class TrendPoint {
 class TrendStats {
   const TrendStats({
     required this.count,
+    required this.sum,
     required this.latest,
     required this.average,
     required this.lowest,
@@ -33,10 +34,26 @@ class TrendStats {
   });
 
   final int count;
+
+  /// All the values added up; kept so a rounded average is worked out from
+  /// the exact mean, not from an average that was already rounded.
+  final int sum;
   final int latest;
   final int average;
   final int lowest;
   final int highest;
+
+  /// The same numbers with the average rounded (half up) to a whole unit, for
+  /// measurements that are always whole, like mmHg or beats per minute.
+  TrendStats wholeAverage() => TrendStats(
+    count: count,
+    sum: sum,
+    latest: latest,
+    // Rounded half up to a whole unit (a multiple of 100), from the exact mean.
+    average: (sum * 2 + 100 * count) ~/ (200 * count) * 100,
+    lowest: lowest,
+    highest: highest,
+  );
 
   /// Null when there are no points.
   static TrendStats? of(List<TrendPoint> points) {
@@ -53,6 +70,7 @@ class TrendStats {
     final n = sorted.length;
     return TrendStats(
       count: n,
+      sum: sum,
       latest: sorted.last.valueX100,
       // Rounded half up, in whole hundredths.
       average: (sum * 2 + n) ~/ (2 * n),

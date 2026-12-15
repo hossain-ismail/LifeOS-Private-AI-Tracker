@@ -184,6 +184,18 @@ void main() {
       expect(s.latest, 100);
     });
 
+    test('whole-number kinds round the average to a whole unit', () {
+      // 78.33 -> 78, 78.5 -> 79, 78.49 -> 78 (in hundredths).
+      expect(
+        TrendStats.of(pts([7800, 7800, 7900]))!.wholeAverage().average,
+        7800,
+      );
+      expect(TrendStats.of(pts([7800, 7900]))!.wholeAverage().average, 7900);
+      expect(TrendStats.of(pts([7800, 7899]))!.wholeAverage().average, 7800);
+      final s = TrendStats.of(pts([7800, 8000, 7500]))!.wholeAverage();
+      expect([s.count, s.latest, s.lowest, s.highest], [3, 7500, 7500, 8000]);
+    });
+
     test('the average is rounded half up', () {
       expect(TrendStats.of(pts([100, 101]))!.average, 101); // 100.5
       expect(TrendStats.of(pts([100, 100, 101]))!.average, 100); // 100.33
