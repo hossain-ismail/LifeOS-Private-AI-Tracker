@@ -20,4 +20,6 @@ abstract class AppRoutes {
   static const String healthCharts = '/health/charts';
   static const String meals = '/health/meals';
   static const String mealForm = '/health/meals/form';
+  static const String medicines = '/health/medicines';
+  static const String medicineForm = '/health/medicines/form';
 }

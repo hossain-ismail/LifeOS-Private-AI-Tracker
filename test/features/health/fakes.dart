@@ -5,6 +5,10 @@ import 'package:lifeos/features/health/domain/health_record.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
 import 'package:lifeos/features/health/domain/meal.dart';
 import 'package:lifeos/features/health/domain/meal_repository.dart';
+import 'package:lifeos/features/health/domain/medicine.dart';
+import 'package:lifeos/features/health/domain/medicine_repository.dart';
+import 'package:lifeos/features/health/domain/reminders.dart';
+import 'package:lifeos/shared/time/user_clock.dart';
 
 HealthRecord _withId(HealthRecord r, String id) => switch (r) {
   BpRecord() => BpRecord(
@@ -305,5 +309,215 @@ class FakeMealRepository implements MealRepository {
     await for (final _ in _changes.stream) {
       yield own();
     }
+  }
+}
+
+class FakeReminderScheduler implements ReminderScheduler {
+  final List<List<Reminder>> calls = [];
+
+  /// When set, `replaceAll` waits for it (a slow phone).
+  Completer<void>? hold;
+  bool allowed = true;
+  bool fail = false;
+  int asked = 0;
+
+  /// When true, asking turns notifications on (the user taps Allow).
+  bool grantWhenAsked = false;
+
+  @override
+  Future<bool> requestPermission() async {
+    asked++;
+    if (grantWhenAsked) allowed = true;
+    return allowed;
+  }
+
+  @override
+  Future<bool> isAllowed() async => allowed;
+
+  @override
+  Future<void> replaceAll(List<Reminder> reminders) async {
+    if (fail) throw StateError('refused');
+    final wait = hold;
+    if (wait != null) await wait.future;
+    calls.add(reminders);
+  }
+}
+
+/// Medicines and their answers kept in memory.
+class FakeMedicineRepository implements MedicineRepository {
+  FakeMedicineRepository([List<Medicine>? start, List<DoseLog>? logs])
+    : _medicines = [...?start],
+      _logs = [...?logs];
+
+  /// Napa 08:00 and 21:00 after food, ongoing; Antacid 14:00 for 30 days.
+  /// Both started 10 days before 13 December 2026.
+  factory FakeMedicineRepository.sample() {
+    const today = CalendarDay(2026, 12, 13);
+    return FakeMedicineRepository([
+      Medicine(
+        id: 'm1',
+        name: 'Napa',
+        dose: '1 tablet',
+        times: const [480, 1260],
+        food: FoodRelation.after,
+        startDay: today.addDays(-10),
+        endDay: null,
+        remind: true,
+      ),
+      Medicine(
+        id: 'm2',
+        name: 'Antacid',
+        dose: '',
+        times: const [840],
+        food: FoodRelation.before,
+        startDay: today.addDays(-10),
+        endDay: today.addDays(19),
+        remind: false,
+      ),
+    ]);
+  }
+
+  final List<Medicine> _medicines;
+  final List<DoseLog> _logs;
+  final _changes = StreamController<void>.broadcast();
+  bool failWrites = false;
+
+  List<Medicine> get medicines => List.unmodifiable(_medicines);
+  List<DoseLog> get logs => List.unmodifiable(_logs);
+
+  @override
+  Stream<List<Medicine>> watchAll() async* {
+    yield medicines;
+    await for (final _ in _changes.stream) {
+      yield medicines;
+    }
+  }
+
+  @override
+  Future<List<Medicine>> getAll() async => medicines;
+
+  @override
+  Future<Medicine?> byId(String id) async {
+    for (final m in _medicines) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  @override
+  Future<Medicine> add(MedicineDraft d) async {
+    if (failWrites) throw StateError('database busy');
+    final m = Medicine(
+      id: newId(),
+      name: d.name,
+      dose: d.dose,
+      times: d.times,
+      food: d.food,
+      startDay: d.startDay,
+      endDay: d.endDay,
+      remind: d.remind,
+    );
+    _medicines.add(m);
+    _changes.add(null);
+    return m;
+  }
+
+  void _replace(String id, Medicine Function(Medicine) f) {
+    final i = _medicines.indexWhere((m) => m.id == id);
+    _medicines[i] = f(_medicines[i]);
+    _changes.add(null);
+  }
+
+  Medicine _copy(
+    Medicine m, {
+    String? name,
+    String? dose,
+    List<int>? times,
+    FoodRelation? food,
+    CalendarDay? endDay,
+    bool setEnd = false,
+    bool? remind,
+  }) => Medicine(
+    id: m.id,
+    name: name ?? m.name,
+    dose: dose ?? m.dose,
+    times: times ?? m.times,
+    food: food ?? m.food,
+    startDay: m.startDay,
+    endDay: setEnd ? endDay : m.endDay,
+    remind: remind ?? m.remind,
+  );
+
+  @override
+  Future<void> setEndDay(String id, CalendarDay? endDay) async =>
+      _replace(id, (m) => _copy(m, endDay: endDay, setEnd: true));
+
+  @override
+  Future<void> updateDetails(
+    String id, {
+    required String name,
+    required String dose,
+    required FoodRelation food,
+    required bool remind,
+  }) async => _replace(
+    id,
+    (m) => _copy(m, name: name, dose: dose, food: food, remind: remind),
+  );
+
+  @override
+  Future<void> updateSchedule(
+    String id, {
+    required List<int> times,
+    required CalendarDay? endDay,
+  }) async =>
+      _replace(id, (m) => _copy(m, times: times, endDay: endDay, setEnd: true));
+
+  @override
+  Future<void> delete(String id) async {
+    _medicines.removeWhere((m) => m.id == id);
+    _logs.removeWhere((l) => l.medicineId == id);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<List<DoseLog>> watchLogs(CalendarDay from, CalendarDay to) async* {
+    List<DoseLog> range() => [
+      for (final l in _logs)
+        if (l.day.compareTo(from) >= 0 && l.day.compareTo(to) <= 0) l,
+    ];
+    yield range();
+    await for (final _ in _changes.stream) {
+      yield range();
+    }
+  }
+
+  @override
+  Future<void> setLog(
+    String medicineId,
+    CalendarDay day,
+    int slot,
+    DoseStatus status,
+  ) async {
+    _logs.removeWhere(
+      (l) => l.medicineId == medicineId && l.day == day && l.slot == slot,
+    );
+    _logs.add(
+      DoseLog(
+        id: newId(),
+        medicineId: medicineId,
+        day: day,
+        slot: slot,
+        status: status,
+      ),
+    );
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> clearLog(String medicineId, CalendarDay day, int slot) async {
+    _logs.removeWhere(
+      (l) => l.medicineId == medicineId && l.day == day && l.slot == slot,
+    );
+    _changes.add(null);
   }
 }

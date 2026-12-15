@@ -17,6 +17,7 @@ import '../../profile/domain/app_language.dart';
 import '../../../shared/time/user_clock.dart';
 import '../domain/health_record.dart';
 import 'health_controller.dart';
+import 'medicines_controller.dart';
 import 'health_labels.dart';
 
 /// The order the kinds are offered and shown in.
@@ -75,6 +76,7 @@ class HealthTab extends GetView<HealthController> {
               SizedBox(height: 14.w),
               const _ChartsLink(),
               const _FoodLink(),
+              const _MedicinesLink(),
               const _Recent(),
               SizedBox(height: 8.w),
               Text(
@@ -155,6 +157,48 @@ class _FoodLink extends StatelessWidget {
               color: scheme.onSurfaceVariant,
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A card that opens the medicines: how many of today's doses are taken.
+class _MedicinesLink extends StatelessWidget {
+  const _MedicinesLink();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final controller = Get.isRegistered<MedicinesController>()
+        ? Get.find<MedicinesController>()
+        : null;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 14.w),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18.w),
+        onTap: () => Get.toNamed<void>(AppRoutes.medicines),
+        child: SoftCard(
+          child: Obx(() {
+            final summary = controller?.todaySummary;
+            final language = currentLanguage();
+            return RowTile(
+              icon: Icons.medication_outlined,
+              color: AppColors.indigo,
+              title: Strings.medTitle.text,
+              subtitle: summary == null
+                  ? Strings.medLinkDesc.text
+                  : Strings.medSummaryToday.withParams({
+                      'done': NumberText.digits('${summary.done}', language),
+                      'total': NumberText.digits('${summary.total}', language),
+                    }),
+              trailing: Icon(
+                Icons.chevron_right,
+                size: 20.w,
+                color: scheme.onSurfaceVariant,
+              ),
+            );
+          }),
         ),
       ),
     );
