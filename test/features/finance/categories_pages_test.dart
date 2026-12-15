@@ -197,7 +197,7 @@ void main() {
       tester,
     ) async {
       await openScreen(tester, AppRoutes.shell);
-      await tester.pump();
+      await settle(tester);
       expect(find.byType(ShellPage), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('Settings'));
       await settle(tester);

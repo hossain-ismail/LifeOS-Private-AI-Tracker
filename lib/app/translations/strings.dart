@@ -2412,6 +2412,80 @@ abstract class Strings {
     bn: 'আজ @total-এর মধ্যে @done খাওয়া হয়েছে',
   );
 
+  // ---- Home dashboard (F13) -----------------------------------------------
+  static const homeGoodMorning = AppString(
+    'home.greeting.morning',
+    en: 'Good morning',
+    bn: 'শুভ সকাল',
+  );
+  static const homeGoodAfternoon = AppString(
+    'home.greeting.afternoon',
+    en: 'Good afternoon',
+    bn: 'শুভ অপরাহ্ন',
+  );
+  static const homeGoodEvening = AppString(
+    'home.greeting.evening',
+    en: 'Good evening',
+    bn: 'শুভ সন্ধ্যা',
+  );
+  static const homeGoodNight = AppString(
+    'home.greeting.night',
+    en: 'Good night',
+    bn: 'শুভ রাত্রি',
+  );
+  static const homeSpentToday = AppString(
+    'home.spentToday',
+    en: 'Spent today',
+    bn: 'আজ খরচ',
+  );
+  static const homeNothingSpent = AppString(
+    'home.nothingSpent',
+    en: 'Nothing spent yet',
+    bn: 'এখনো কিছু খরচ হয়নি',
+  );
+  static const homeLoggedToday = AppString(
+    'home.loggedToday',
+    en: 'Time logged today',
+    bn: 'আজ লগ করা সময়',
+  );
+  static const homeNothingLogged = AppString(
+    'home.nothingLogged',
+    en: 'Nothing logged yet',
+    bn: 'এখনো কিছু লগ হয়নি',
+  );
+  static const homeLastSleep = AppString(
+    'home.lastSleep',
+    en: 'Last night\'s sleep',
+    bn: 'গত রাতের ঘুম',
+  );
+  static const homeNoSleep = AppString(
+    'home.noSleep',
+    en: 'Add last night\'s sleep',
+    bn: 'গত রাতের ঘুম যোগ করুন',
+  );
+  static const homeMedicinesLeft = AppString(
+    'home.medicinesLeft',
+    en: 'Medicines today',
+    bn: 'আজকের ওষুধ',
+  );
+  static const homeQuickAdd = AppString(
+    'home.quickAdd',
+    en: 'Add something',
+    bn: 'কিছু যোগ করুন',
+  );
+  static const homeAddExpense = AppString(
+    'home.addExpense',
+    en: 'Expense',
+    bn: 'খরচ',
+  );
+  static const homeLogTime = AppString('home.logTime', en: 'Time', bn: 'সময়');
+  static const homeAddRecord = AppString(
+    'home.addRecord',
+    en: 'Health',
+    bn: 'স্বাস্থ্য',
+  );
+  static const homeAddMeal = AppString('home.addMeal', en: 'Meal', bn: 'খাবার');
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -2925,6 +2999,22 @@ abstract class Strings {
     medChannelDesc,
     medEnds,
     medSummaryToday,
+    homeGoodMorning,
+    homeGoodAfternoon,
+    homeGoodEvening,
+    homeGoodNight,
+    homeSpentToday,
+    homeNothingSpent,
+    homeLoggedToday,
+    homeNothingLogged,
+    homeLastSleep,
+    homeNoSleep,
+    homeMedicinesLeft,
+    homeQuickAdd,
+    homeAddExpense,
+    homeLogTime,
+    homeAddRecord,
+    homeAddMeal,
     ...currencyNames,
   ];
 }

@@ -15,6 +15,7 @@ import '../../features/time/domain/time_use_cases.dart';
 import '../../features/time/presentation/time_controller.dart';
 import '../shell/shell_controller.dart';
 import '../translations/strings.dart';
+import '../../features/dashboard/presentation/dashboard_controller.dart';
 import 'finance_bindings.dart';
 import 'health_bindings.dart';
 import 'medicine_bindings.dart';
@@ -82,6 +83,25 @@ class ShellBinding extends Bindings {
         // here: the screen's own controller refreshes while it is open.
         Get.lazyPut<MedicinesController>(makeMedicinesController);
       }
+    }
+
+    // The Home dashboard, once the other features' objects exist. Each card
+    // uses what is registered; the rest stay empty.
+    if (Get.isRegistered<UserContext>()) {
+      Get.lazyPut<DashboardController>(
+        () => DashboardController(
+          context: Get.find<UserContext>(),
+          watchTotals: Get.isRegistered<WatchPeriodTotals>()
+              ? Get.find<WatchPeriodTotals>()
+              : null,
+          watchTime: Get.isRegistered<WatchTimeEntries>()
+              ? Get.find<WatchTimeEntries>()
+              : null,
+          watchLatest: Get.isRegistered<WatchLatestHealth>()
+              ? Get.find<WatchLatestHealth>()
+              : null,
+        ),
+      );
     }
   }
 }
