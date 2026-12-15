@@ -9,6 +9,8 @@ import 'package:lifeos/features/finance/domain/transaction_repository.dart';
 import 'package:lifeos/features/finance/domain/transaction_use_cases.dart';
 import 'package:lifeos/features/finance/presentation/user_context.dart';
 import 'package:lifeos/features/profile/data/timezone_service_impl.dart';
+import 'package:lifeos/features/settings/domain/settings_repository.dart';
+import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 
@@ -47,6 +49,7 @@ Future<FakeProfileRepository> openScreen(
   FakeAccountRepository? accounts,
   FakeCategoryRepository? categories,
   FakeTransactionRepository? transactions,
+  FakeSettingsRepository? settings,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -90,8 +93,13 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
   Get.put(UpdateTransfer(txRepo, accountRepo, categoryRepo, fixedNow));
   Get.put(DeleteTransaction(txRepo));
+  final settingsRepo = settings ?? FakeSettingsRepository();
+  Get.put<SettingsRepository>(settingsRepo);
+  Get.put(WatchWeekStart(settingsRepo));
+  Get.put(SetWeekStart(settingsRepo));
   Get.put(
     UserContext(
+      weekStart: WatchWeekStart(settingsRepo)(),
       profile: Stream.value(repo.saved ?? UserProfile.defaults()),
       zones: FakeTimezones(),
       now: fixedNow,

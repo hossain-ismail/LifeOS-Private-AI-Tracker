@@ -11,6 +11,7 @@ import 'package:lifeos/features/finance/domain/transaction.dart';
 import 'package:lifeos/features/finance/domain/transaction_repository.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/profile/domain/currency.dart';
+import 'package:lifeos/features/settings/domain/settings_repository.dart';
 
 /// Accounts kept in memory, in the order they were added.
 class FakeAccountRepository implements AccountRepository {
@@ -545,5 +546,28 @@ class FakeTransactionRepository implements TransactionRepository {
     await for (final _ in _changes.stream) {
       yield _totals(fromUtc, toUtc);
     }
+  }
+}
+
+/// Settings kept in memory, announcing changes like the real ones.
+class FakeSettingsRepository implements SettingsRepository {
+  final Map<String, String> values = {};
+  final _changes = StreamController<String>.broadcast();
+
+  @override
+  Future<String?> get(String key) async => values[key];
+
+  @override
+  Stream<String?> watch(String key) async* {
+    yield values[key];
+    await for (final changed in _changes.stream) {
+      if (changed == key) yield values[key];
+    }
+  }
+
+  @override
+  Future<void> set(String key, String value) async {
+    values[key] = value;
+    _changes.add(key);
   }
 }
