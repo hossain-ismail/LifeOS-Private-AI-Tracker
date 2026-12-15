@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:lifeos/app/routes/app_routes.dart';
+import 'package:lifeos/app/shell/app_bottom_bar.dart';
+import 'package:lifeos/app/shell/app_side_rail.dart';
+import 'package:lifeos/features/health/presentation/health_form_page.dart';
+import 'package:lifeos/features/health/presentation/health_tab.dart';
+
+import '../features/health/fakes.dart';
+import '../support/open_screen.dart';
+
+/// The Health tab and the form for every kind of record, at every size, at
+/// normal and double text, in both languages, light and dark. A layout
+/// overflow is an exception, so "no exception" means it fits.
+void main() {
+  tearDown(Get.reset);
+
+  Future<void> settle(WidgetTester tester) async =>
+      tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+  Future<void> openHealth(
+    WidgetTester tester,
+    Size size, {
+    required double scale,
+    required bool bengali,
+    Brightness brightness = Brightness.light,
+  }) async {
+    await openScreen(
+      tester,
+      AppRoutes.shell,
+      size: size,
+      textScale: scale,
+      phoneLocale: bengali
+          ? const Locale('bn', 'BD')
+          : const Locale('en', 'US'),
+      brightness: brightness,
+      health: FakeHealthRepository.sample(),
+    );
+    await settle(tester);
+    final nav = find.byType(AppBottomBar).evaluate().isNotEmpty
+        ? find.byType(AppBottomBar)
+        : find.byType(AppSideRail);
+    await tester.tap(
+      find.descendant(
+        of: nav,
+        matching: find.text(bengali ? 'স্বাস্থ্য' : 'Health'),
+      ),
+    );
+    await settle(tester);
+    expect(find.byType(HealthTab), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'Health tab');
+  }
+
+  Future<void> scrollTo(WidgetTester tester, Finder target) async {
+    await tester.scrollUntilVisible(
+      target,
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.ensureVisible(target);
+    await settle(tester);
+  }
+
+  const kindsEn = [
+    'Blood pressure',
+    'Blood sugar',
+    'Weight',
+    'Heart rate',
+    'Sleep',
+    'Exercise',
+    'Height',
+  ];
+  const kindsBn = [
+    'রক্তচাপ',
+    'রক্তে শর্করা',
+    'ওজন',
+    'হৃৎস্পন্দন',
+    'ঘুম',
+    'ব্যায়াম',
+    'উচ্চতা',
+  ];
+
+  for (final size in testScreenSizes.entries) {
+    for (final scale in [1.0, 2.0]) {
+      for (final bengali in [false, true]) {
+        final label =
+            '${size.key} · text ×$scale · ${bengali ? 'বাংলা' : 'English'}';
+
+        testWidgets('Health tab · $label', (tester) async {
+          await openHealth(tester, size.value, scale: scale, bengali: bengali);
+          final add = tester.getRect(
+            find
+                .bySemanticsLabel(
+                  bengali ? 'স্বাস্থ্য রেকর্ড যোগ করুন' : 'Add health record',
+                )
+                .first,
+          );
+          expect(add.height, greaterThanOrEqualTo(47.9));
+          expect(add.width, greaterThanOrEqualTo(47.9));
+          // All the way down the list.
+          await scrollTo(
+            tester,
+            find.textContaining(bengali ? 'চিকিৎসা পরামর্শ' : 'medical advice'),
+          );
+          expect(tester.takeException(), isNull, reason: 'bottom of the tab');
+        });
+
+        testWidgets('Every form · $label', (tester) async {
+          await openHealth(tester, size.value, scale: scale, bengali: bengali);
+          final names = bengali ? kindsBn : kindsEn;
+          for (final name in names) {
+            await tester.tap(
+              find.bySemanticsLabel(
+                bengali ? 'স্বাস্থ্য রেকর্ড যোগ করুন' : 'Add health record',
+              ),
+            );
+            await settle(tester);
+            // The sheet scrolls on a small screen: bring the item into view.
+            final item = find.descendant(
+              of: find.byType(ListTile),
+              matching: find.text(name),
+            );
+            await tester.scrollUntilVisible(
+              item,
+              80,
+              scrollable: find
+                  .descendant(
+                    of: find.byType(BottomSheet),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            );
+            await tester.ensureVisible(item);
+            await settle(tester);
+            await tester.tap(item);
+            await settle(tester);
+            expect(find.byType(HealthFormPage), findsOneWidget, reason: name);
+            expect(tester.takeException(), isNull, reason: '$name form');
+
+            final save = find.text(bengali ? 'সংরক্ষণ করুন' : 'Save');
+            await scrollTo(tester, save);
+            expect(
+              (Offset.zero & size.value).contains(tester.getRect(save).center),
+              isTrue,
+              reason: '$name: Save is on the screen after scrolling',
+            );
+            // Pressing Save on an empty form shows the error lines.
+            await tester.tap(save);
+            await settle(tester);
+            expect(tester.takeException(), isNull, reason: '$name errors');
+            Get.back<void>();
+            await settle(tester);
+          }
+        });
+
+        testWidgets('Change a record and the delete question · $label', (
+          tester,
+        ) async {
+          await openHealth(tester, size.value, scale: scale, bengali: bengali);
+          await tester.tap(
+            find
+                .bySemanticsLabel(
+                  RegExp(bengali ? '^রক্তচাপ: ' : '^Blood pressure: '),
+                )
+                .first,
+          );
+          await settle(tester);
+          expect(find.byType(HealthFormPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'edit form');
+          final del = find.text(bengali ? 'রেকর্ড মুছুন' : 'Delete record');
+          await scrollTo(tester, del);
+          await tester.tap(del);
+          await settle(tester);
+          expect(find.byType(AlertDialog), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'delete dialog');
+        });
+      }
+    }
+  }
+
+  for (final size in [
+    testScreenSizes['small phone 320x568']!,
+    testScreenSizes['phone sideways 914x411']!,
+    testScreenSizes['10-inch tablet 820x1180']!,
+  ]) {
+    testWidgets(
+      'dark · ${size.width.toInt()}x${size.height.toInt()} · text ×2 · বাংলা',
+      (tester) async {
+        await openHealth(
+          tester,
+          size,
+          scale: 2,
+          bengali: true,
+          brightness: Brightness.dark,
+        );
+        await tester.tap(find.bySemanticsLabel('স্বাস্থ্য রেকর্ড যোগ করুন'));
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+}
