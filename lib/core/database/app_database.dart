@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../features/finance/data/account_dao.dart';
+import '../../features/settings/data/app_settings_dao.dart';
 import '../../features/finance/data/accounts_table.dart';
 import '../../features/finance/data/categories_table.dart';
 import '../../features/finance/data/category_dao.dart';
@@ -27,7 +28,13 @@ part 'app_database.g.dart';
     Transactions,
     TransactionItems,
   ],
-  daos: [UserProfileDao, AccountDao, CategoryDao, TransactionDao],
+  daos: [
+    UserProfileDao,
+    AccountDao,
+    CategoryDao,
+    TransactionDao,
+    AppSettingsDao,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
