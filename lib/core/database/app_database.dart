@@ -13,6 +13,10 @@ import '../../features/finance/domain/account_type.dart';
 import '../../features/finance/domain/budget.dart';
 import '../../features/finance/domain/transaction_type.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
+import '../../features/time/data/activity_categories_table.dart';
+import '../../features/time/data/activity_category_dao.dart';
+import '../../features/time/data/time_entries_table.dart';
+import '../../features/time/data/time_entry_dao.dart';
 import '../../features/profile/domain/app_module.dart';
 import '../../features/profile/data/user_profile_dao.dart';
 import '../../features/profile/data/user_profiles_table.dart';
@@ -31,6 +35,8 @@ part 'app_database.g.dart';
     Transactions,
     TransactionItems,
     Budgets,
+    ActivityCategories,
+    TimeEntries,
   ],
   daos: [
     UserProfileDao,
@@ -39,6 +45,8 @@ part 'app_database.g.dart';
     TransactionDao,
     AppSettingsDao,
     BudgetDao,
+    ActivityCategoryDao,
+    TimeEntryDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -50,7 +58,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +86,12 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         await m.createTable(budgets);
         await m.createIndex(budgetsTarget);
+      }
+      // v5 -> v6 (F08): the time log.
+      if (from < 6) {
+        await m.createTable(activityCategories);
+        await m.createTable(timeEntries);
+        await m.createIndex(timeEntriesDay);
       }
     },
     beforeOpen: (details) async {
