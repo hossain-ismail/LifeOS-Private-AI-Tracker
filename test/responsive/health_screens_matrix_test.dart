@@ -9,6 +9,9 @@ import 'package:lifeos/features/health/presentation/health_charts_page.dart';
 import 'package:lifeos/features/health/presentation/health_form_page.dart';
 import 'package:lifeos/features/health/presentation/health_tab.dart';
 
+import 'package:lifeos/features/health/presentation/meal_form_page.dart';
+import 'package:lifeos/features/health/presentation/meals_page.dart';
+
 import '../features/health/fakes.dart';
 import '../support/open_screen.dart';
 
@@ -222,6 +225,84 @@ void main() {
           await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
           await settle(tester);
           expect(tester.takeException(), isNull, reason: 'bottom');
+        });
+
+        testWidgets('Food log and meal form · $label', (tester) async {
+          await openScreen(
+            tester,
+            AppRoutes.meals,
+            size: size.value,
+            textScale: scale,
+            phoneLocale: bengali
+                ? const Locale('bn', 'BD')
+                : const Locale('en', 'US'),
+            meals: FakeMealRepository.sample(),
+          );
+          await settle(tester);
+          expect(find.byType(MealsPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'food log');
+          final add = tester.getRect(
+            find
+                .bySemanticsLabel(bengali ? 'খাবার যোগ করুন' : 'Add meal')
+                .first,
+          );
+          expect(add.height, greaterThanOrEqualTo(47.9));
+          expect(add.width, greaterThanOrEqualTo(47.9));
+
+          await tester.tap(
+            find.bySemanticsLabel(bengali ? 'খাবার যোগ করুন' : 'Add meal'),
+          );
+          await settle(tester);
+          expect(find.byType(MealFormPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'form');
+          // Several foods, so the chips wrap.
+          final box = find.byWidgetPredicate(
+            (w) =>
+                w is TextField &&
+                w.decoration?.hintText ==
+                    (bengali
+                        ? 'খাবার খুঁজুন বা লিখুন'
+                        : 'Search or type a food'),
+          );
+          for (final food
+              in bengali
+                  ? ['বিরিয়ানি', 'কোমল পানীয়', 'আচার']
+                  : ['Biryani', 'Soft drink', 'Pickle']) {
+            await scrollTo(tester, box);
+            await tester.enterText(box, food.substring(0, 3));
+            await tester.pump();
+            final chip = find.widgetWithText(ActionChip, food).first;
+            await scrollTo(tester, chip);
+            await tester.tap(chip);
+            await tester.pump();
+          }
+          await scrollTo(tester, box);
+          await tester.enterText(box, 'Left-over curry from last night');
+          await tester.pump();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'chips and suggestions',
+          );
+          final save = find.text(bengali ? 'সংরক্ষণ করুন' : 'Save');
+          await scrollTo(tester, save);
+          expect(
+            (Offset.zero & size.value).contains(tester.getRect(save).center),
+            isTrue,
+            reason: 'Save is on the screen after scrolling',
+          );
+          // An empty form shows its error.
+          Get.back<void>();
+          await settle(tester);
+          await tester.tap(
+            find.bySemanticsLabel(bengali ? 'খাবার যোগ করুন' : 'Add meal'),
+          );
+          await settle(tester);
+          final save2 = find.text(bengali ? 'সংরক্ষণ করুন' : 'Save');
+          await scrollTo(tester, save2);
+          await tester.tap(save2);
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'errors');
         });
 
         testWidgets('Change a record and the delete question · $label', (
