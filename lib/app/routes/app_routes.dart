@@ -15,4 +15,5 @@ abstract class AppRoutes {
   static const String budgets = '/budgets';
   static const String budgetForm = '/budgets/form';
   static const String timeForm = '/time/form';
+  static const String timeReports = '/time/reports';
 }

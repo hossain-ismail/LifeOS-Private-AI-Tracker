@@ -4,7 +4,9 @@ import '../../features/finance/presentation/user_context.dart';
 import '../../features/time/domain/time_entry.dart';
 import '../../features/time/domain/time_use_cases.dart';
 import '../../features/time/presentation/time_controller.dart';
+import '../../features/time/domain/learning_goal.dart';
 import '../../features/time/presentation/time_form_controller.dart';
+import '../../features/time/presentation/time_reports_controller.dart';
 import '../../shared/time/user_clock.dart';
 
 TimeController makeTimeController() => TimeController(
@@ -34,6 +36,22 @@ class TimeFormBinding extends Bindings {
         initialDay: map['day'] is CalendarDay
             ? map['day'] as CalendarDay
             : null,
+      ),
+    );
+  }
+}
+
+/// The reports screen gets a fresh controller each time it opens.
+class TimeReportsBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<TimeReportsController>(
+      () => TimeReportsController(
+        watchEntries: Get.find<WatchTimeEntries>(),
+        watchCategories: Get.find<WatchActivityCategories>(),
+        watchGoal: Get.find<WatchLearningGoal>(),
+        setGoal: Get.find<SetLearningGoal>(),
+        context: Get.find<UserContext>(),
       ),
     );
   }

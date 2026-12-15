@@ -10,6 +10,7 @@ import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/time/presentation/time_form_page.dart';
+import '../../features/time/presentation/time_reports_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
 import '../bindings/finance_bindings.dart';
 import '../bindings/profile_setup_binding.dart';
@@ -79,6 +80,11 @@ abstract class AppPages {
       name: AppRoutes.timeForm,
       page: () => const TimeFormPage(),
       binding: TimeFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.timeReports,
+      page: () => const TimeReportsPage(),
+      binding: TimeReportsBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.categoryForm,
