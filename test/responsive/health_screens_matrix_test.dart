@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/shell/app_side_rail.dart';
+import 'package:lifeos/features/health/domain/health_record.dart';
+import 'package:lifeos/features/health/presentation/health_charts_page.dart';
 import 'package:lifeos/features/health/presentation/health_form_page.dart';
 import 'package:lifeos/features/health/presentation/health_tab.dart';
 
@@ -157,6 +159,69 @@ void main() {
             Get.back<void>();
             await settle(tester);
           }
+        });
+
+        testWidgets('Health charts · $label', (tester) async {
+          DateTime d(int day, [int h = 8]) => DateTime.utc(2026, 12, day, h);
+          await openScreen(
+            tester,
+            AppRoutes.healthCharts,
+            size: size.value,
+            textScale: scale,
+            phoneLocale: bengali
+                ? const Locale('bn', 'BD')
+                : const Locale('en', 'US'),
+            health: FakeHealthRepository([
+              for (var i = 1; i <= 12; i++)
+                BpRecord(
+                  id: 'b$i',
+                  recordedAt: d(i),
+                  note: null,
+                  systolic: 110 + i,
+                  diastolic: 70 + i ~/ 2,
+                ),
+              for (var i = 1; i <= 6; i++)
+                GlucoseRecord(
+                  id: 'g$i',
+                  recordedAt: d(i * 2),
+                  note: null,
+                  valueX100: 9000 + i * 150,
+                  unit: GlucoseUnit.mgdl,
+                  context: GlucoseContext.fasting,
+                ),
+              MetricRecord(
+                id: 'w1',
+                recordedAt: d(3),
+                note: null,
+                metric: HealthKind.weight,
+                valueX100: 7250,
+              ),
+            ]),
+          );
+          await settle(tester);
+          expect(find.byType(HealthChartsPage), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'charts');
+
+          final names = bengali
+              ? ['রক্তে শর্করা', 'ওজন', 'হৃৎস্পন্দন', 'রক্তচাপ']
+              : ['Blood sugar', 'Weight', 'Heart rate', 'Blood pressure'];
+          for (final name in names) {
+            await tester.tap(find.text(name).first);
+            await settle(tester);
+            expect(tester.takeException(), isNull, reason: name);
+          }
+          for (final range
+              in bengali
+                  ? ['৭ দিন', '৯০ দিন', '১ বছর']
+                  : ['7 days', '90 days', '1 year']) {
+            await tester.tap(find.text(range));
+            await settle(tester);
+            expect(tester.takeException(), isNull, reason: range);
+          }
+          // Down to the numbers under the chart.
+          await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
+          await settle(tester);
+          expect(tester.takeException(), isNull, reason: 'bottom');
         });
 
         testWidgets('Change a record and the delete question · $label', (
