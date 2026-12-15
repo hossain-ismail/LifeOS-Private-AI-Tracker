@@ -3,11 +3,14 @@ import 'package:drift/drift.dart';
 import '../../features/finance/data/account_dao.dart';
 import '../../features/settings/data/app_settings_dao.dart';
 import '../../features/finance/data/accounts_table.dart';
+import '../../features/finance/data/budget_dao.dart';
+import '../../features/finance/data/budgets_table.dart';
 import '../../features/finance/data/categories_table.dart';
 import '../../features/finance/data/category_dao.dart';
 import '../../features/finance/data/transaction_dao.dart';
 import '../../features/finance/data/transactions_table.dart';
 import '../../features/finance/domain/account_type.dart';
+import '../../features/finance/domain/budget.dart';
 import '../../features/finance/domain/transaction_type.dart';
 import '../../features/profile/data/app_module_set_converter.dart';
 import '../../features/profile/domain/app_module.dart';
@@ -27,6 +30,7 @@ part 'app_database.g.dart';
     Categories,
     Transactions,
     TransactionItems,
+    Budgets,
   ],
   daos: [
     UserProfileDao,
@@ -34,6 +38,7 @@ part 'app_database.g.dart';
     CategoryDao,
     TransactionDao,
     AppSettingsDao,
+    BudgetDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -45,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -68,6 +73,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(transactionsTime);
         await m.createIndex(transactionsGroup);
         await m.createIndex(transactionItemsTx);
+      }
+      // v4 -> v5 (F06): budgets.
+      if (from < 5) {
+        await m.createTable(budgets);
+        await m.createIndex(budgetsTarget);
       }
     },
     beforeOpen: (details) async {
