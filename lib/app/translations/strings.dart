@@ -968,6 +968,98 @@ abstract class Strings {
     bn: '@name: বাজেটের সীমায় পৌঁছেছে (@limit-এর মধ্যে @spent)',
   );
 
+  static const reportsTitle = AppString(
+    'reports.title',
+    en: 'Reports',
+    bn: 'রিপোর্ট',
+  );
+  static const reportsLinkDesc = AppString(
+    'reports.link.desc',
+    en: 'See where your money goes',
+    bn: 'আপনার টাকা কোথায় যায় দেখুন',
+  );
+  static const segSpending = AppString(
+    'segment.spending',
+    en: 'Spending',
+    bn: 'খরচ',
+  );
+  static const segSavings = AppString(
+    'segment.savings',
+    en: 'Savings',
+    bn: 'জমা',
+  );
+  static const reportTotalSpent = AppString(
+    'report.totalSpent',
+    en: 'total spent',
+    bn: 'মোট খরচ',
+  );
+  static const reportTotalIncome = AppString(
+    'report.totalIncome',
+    en: 'total income',
+    bn: 'মোট আয়',
+  );
+  static const reportOther = AppString(
+    'report.other',
+    en: 'Other',
+    bn: 'অন্যান্য',
+  );
+  static const reportNoData = AppString(
+    'report.noData',
+    en: 'No data for this month.',
+    bn: 'এই মাসের কোনো তথ্য নেই।',
+  );
+  static const reportMonthlySpending = AppString(
+    'report.monthly.spending',
+    en: 'Monthly spending',
+    bn: 'মাসিক খরচ',
+  );
+  static const reportMonthlyIncome = AppString(
+    'report.monthly.income',
+    en: 'Monthly income',
+    bn: 'মাসিক আয়',
+  );
+  static const reportMonthlySavings = AppString(
+    'report.monthly.savings',
+    en: 'Monthly savings',
+    bn: 'মাসিক জমা',
+  );
+  static const reportDeltaUp = AppString(
+    'report.delta.up',
+    en: '↑ @percent% vs @month',
+    bn: '↑ @month-এর চেয়ে @percent% বেশি',
+  );
+  static const reportDeltaDown = AppString(
+    'report.delta.down',
+    en: '↓ @percent% vs @month',
+    bn: '↓ @month-এর চেয়ে @percent% কম',
+  );
+  static const reportDeltaSame = AppString(
+    'report.delta.same',
+    en: 'Same as @month',
+    bn: '@month-এর সমান',
+  );
+  static const reportSaved = AppString('report.saved', en: 'Saved', bn: 'জমা');
+  static const reportKept = AppString(
+    'report.kept',
+    en: 'You kept @percent% of your income',
+    bn: 'আয়ের @percent% আপনি জমিয়েছেন',
+  );
+  static const reportOverspent = AppString(
+    'report.overspent',
+    en: 'You spent more than you earned',
+    bn: 'আয়ের চেয়ে বেশি খরচ হয়েছে',
+  );
+  static const reportDonutSemantics = AppString(
+    'report.donut.semantics',
+    en: '@kind: total @total. Biggest: @name, @percent%.',
+    bn: '@kind: মোট @total। সবচেয়ে বড়: @name, @percent%।',
+  );
+  static const reportBarSemantics = AppString(
+    'report.bar.semantics',
+    en: '@title, last six months: @list',
+    bn: '@title, গত ছয় মাস: @list',
+  );
+
   // ---- Welcome (S01) ------------------------------------------------------
   static const welcomeTitle = AppString(
     'welcome.title',
@@ -1426,6 +1518,25 @@ abstract class Strings {
     moneyBudgetSetDesc,
     budgetAlertWarning,
     budgetAlertOver,
+    reportsTitle,
+    reportsLinkDesc,
+    segSpending,
+    segSavings,
+    reportTotalSpent,
+    reportTotalIncome,
+    reportOther,
+    reportNoData,
+    reportMonthlySpending,
+    reportMonthlyIncome,
+    reportMonthlySavings,
+    reportDeltaUp,
+    reportDeltaDown,
+    reportDeltaSame,
+    reportSaved,
+    reportKept,
+    reportOverspent,
+    reportDonutSemantics,
+    reportBarSemantics,
     ...currencyNames,
   ];
 }
