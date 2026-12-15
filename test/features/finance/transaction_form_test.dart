@@ -9,6 +9,7 @@ import 'package:lifeos/shared/time/user_clock.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/finance/presentation/money_tab.dart';
 import 'package:lifeos/features/finance/presentation/transaction_form_page.dart';
+import 'package:lifeos/shared/widgets/soft_card.dart';
 
 import '../../support/open_screen.dart';
 import 'fakes.dart';
@@ -144,7 +145,7 @@ void main() {
       await openForm(tester);
       await tester.tap(find.text('500'));
       await tester.pump();
-      expect(tester.widget<TextField>(amountBox()).controller!.text, '500.00');
+      expect(tester.widget<TextField>(amountBox()).controller!.text, '500');
       await tapSave(tester);
       expect(txs.items.last.amountMinor, 50000);
     });
@@ -356,8 +357,18 @@ void main() {
       await openForm(tester);
       await addEggs(tester);
       expect(find.text('Eggs'), findsOneWidget);
-      expect(find.text('2 hali · ৳12.50 / pcs'), findsOneWidget);
-      expect(find.text('৳100.00'), findsOneWidget);
+      expect(find.text('2 hali · 12.50 / pcs'), findsOneWidget);
+      // The product's price (the quick button "100" is a different widget).
+      expect(
+        find.descendant(
+          of: find.ancestor(
+            of: find.text('Eggs'),
+            matching: find.byType(RowTile),
+          ),
+          matching: find.text('100'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('are saved with the expense', (tester) async {
@@ -379,7 +390,7 @@ void main() {
       await tester.enterText(amountBox(), '200');
       await addEggs(tester);
       expect(
-        find.text('The items add up to ৳100.00, but the total is ৳200.00.'),
+        find.text('The items add up to 100, but the total is 200.'),
         findsOneWidget,
       );
       await tapSave(tester);
@@ -466,7 +477,7 @@ void main() {
   group('changing a transaction', () {
     testWidgets('the form starts with what is saved', (tester) async {
       await openLine(tester, 'Lunch');
-      expect(tester.widget<TextField>(amountBox()).controller!.text, '250.00');
+      expect(tester.widget<TextField>(amountBox()).controller!.text, '250');
       final note = tester.widget<TextField>(find.byType(TextField).last);
       expect(note.controller!.text, 'Lunch');
       expect(find.text('Today, 13 December'), findsOneWidget);
@@ -482,7 +493,7 @@ void main() {
       final after = txs.items.firstWhere((t) => t.id == 't1');
       expect(after.amountMinor, 30000);
       expect(after.occurredAt, before);
-      expect(find.text('−৳300.00'), findsOneWidget);
+      expect(find.text('−300'), findsOneWidget);
     });
 
     testWidgets('changing only the note keeps the time of day', (tester) async {
@@ -536,7 +547,7 @@ void main() {
 
     testWidgets('a transfer\'s amount changes on both rows', (tester) async {
       await openLine(tester, 'bKash → DBBL');
-      expect(tester.widget<TextField>(amountBox()).controller!.text, '2000.00');
+      expect(tester.widget<TextField>(amountBox()).controller!.text, '2000');
       await tester.enterText(amountBox(), '500');
       await tapSave(tester);
       final rows = txs.items.where((t) => t.transferGroupId == 'g1').toList();
@@ -549,7 +560,7 @@ void main() {
       await openLine(tester, 'Groceries');
       expect(find.text('Eggs'), findsOneWidget);
       expect(find.text('Onion'), findsOneWidget);
-      expect(find.text('2 hali · ৳12.50 / pcs'), findsOneWidget);
+      expect(find.text('2 hali · 12.50 / pcs'), findsOneWidget);
     });
   });
 
@@ -645,10 +656,7 @@ void main() {
     ) async {
       await openForm(tester, budgets: foodBudget(50000));
       await saveFood(tester, '60'); // 510.00 of 500.00
-      expect(
-        find.text('Food: budget reached (৳510.00 of ৳500.00)'),
-        findsOneWidget,
-      );
+      expect(find.text('Food: budget reached (510 of 500)'), findsOneWidget);
       await afterwards(tester);
     });
 

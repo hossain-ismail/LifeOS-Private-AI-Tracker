@@ -42,16 +42,16 @@ void main() {
       expect(find.byType(AccountsPage), findsOneWidget);
       expect(find.text('bKash'), findsOneWidget);
       expect(find.text('Mobile banking'), findsOneWidget);
-      expect(find.text('৳8,420.00'), findsOneWidget);
+      expect(find.text('8,420'), findsOneWidget);
       expect(find.text('DBBL'), findsOneWidget);
-      expect(find.text('৳31,000.00'), findsOneWidget);
+      expect(find.text('31,000'), findsOneWidget);
     });
 
     testWidgets('even a short balance sits at the right edge of its row', (
       tester,
     ) async {
       await openAccounts(tester);
-      // "Old wallet" has ৳0.00, a short text that does not fill its space.
+      // "Old wallet" has 0, a short text that does not fill its space.
       final row = tester.getRect(
         find
             .ancestor(
@@ -60,7 +60,7 @@ void main() {
             )
             .first,
       );
-      final amount = tester.getRect(find.text('৳0.00'));
+      final amount = tester.getRect(find.text('0'));
       // The row has 14 of padding at each side.
       expect(amount.right, closeTo(row.right - 14, 1.5));
     });
@@ -71,8 +71,8 @@ void main() {
       await openAccounts(tester);
       // 8,420 + 31,000 taka; the dollars are listed apart.
       expect(find.text('Total · BDT accounts'), findsOneWidget);
-      expect(find.text('৳39,420.00'), findsOneWidget);
-      expect(find.text(r'Also: $120.00'), findsOneWidget);
+      expect(find.text('39,420'), findsOneWidget);
+      expect(find.text('Also: 120 USD'), findsOneWidget);
     });
 
     testWidgets('an archived account is in its own section and not in the '
@@ -91,9 +91,9 @@ void main() {
     testWidgets('Bengali: words and digits', (tester) async {
       await openAccounts(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('মোবাইল ব্যাংকিং'), findsOneWidget);
-      expect(find.text('৳৮,৪২০.০০'), findsOneWidget);
+      expect(find.text('৮,৪২০'), findsOneWidget);
       expect(find.text('মোট · BDT অ্যাকাউন্ট'), findsOneWidget);
-      expect(find.text(r'এছাড়াও: $১২০.০০'), findsOneWidget);
+      expect(find.text('এছাড়াও: ১২০ USD'), findsOneWidget);
     });
 
     testWidgets('the live list changes when an account is added elsewhere', (
@@ -138,7 +138,7 @@ void main() {
       expect(saved.currency, Currencies.bdt);
       expect(find.byType(AccountsPage), findsOneWidget);
       expect(find.text('City Bank'), findsOneWidget);
-      expect(find.text('৳1,234.50'), findsOneWidget);
+      expect(find.text('1,234.50'), findsOneWidget);
     });
 
     testWidgets('an empty opening balance means zero', (tester) async {
@@ -295,7 +295,7 @@ void main() {
       final name = tester.widget<TextField>(find.byType(TextField).at(0));
       final opening = tester.widget<TextField>(find.byType(TextField).at(1));
       expect(name.controller!.text, 'bKash');
-      expect(opening.controller!.text, '8420.00');
+      expect(opening.controller!.text, '8420');
     });
 
     testWidgets('a new name and opening balance are saved', (tester) async {
@@ -309,7 +309,7 @@ void main() {
       final saved = repo.items.firstWhere((a) => a.id == 'a1');
       expect(saved.name, 'bKash personal');
       expect(saved.openingBalanceMinor, 900000);
-      expect(find.text('৳9,000.00'), findsOneWidget);
+      expect(find.text('9,000'), findsOneWidget);
     });
 
     testWidgets('saving a change to an archived account keeps it archived', (
@@ -354,7 +354,7 @@ void main() {
       expect(repo.items.firstWhere((a) => a.id == 'a2').archived, isTrue);
       expect(find.byType(AccountsPage), findsOneWidget);
       // Its money no longer counts in the total.
-      expect(find.text('৳8,420.00'), findsNWidgets(2));
+      expect(find.text('8,420'), findsNWidgets(2));
       expect(find.text('Total · BDT accounts'), findsOneWidget);
     });
 

@@ -75,24 +75,24 @@ void main() {
       await openBudgets(tester);
       expect(find.text('December 2026'), findsOneWidget);
       expect(find.text('Total budget'), findsOneWidget);
-      expect(find.text('৳690.00 / ৳30,000.00'), findsOneWidget);
+      expect(find.text('690 / 30,000'), findsOneWidget);
       expect(find.text('2% used'), findsOneWidget);
-      expect(find.text('৳29,310.00 left'), findsOneWidget);
+      expect(find.text('29,310 left'), findsOneWidget);
       expect(
-        find.text('Day 13 of 31 · on pace for about ৳1,645.38'),
+        find.text('Day 13 of 31 · on pace for about 1,645.38'),
         findsOneWidget,
       );
     });
 
     testWidgets('a category budget past 80% and one past 100%', (tester) async {
       await openBudgets(tester);
-      expect(find.text('৳450.00 / ৳550.00'), findsOneWidget);
+      expect(find.text('450 / 550'), findsOneWidget);
       expect(find.text('81% used'), findsOneWidget);
-      expect(find.text('৳100.00 left'), findsOneWidget);
+      expect(find.text('100 left'), findsOneWidget);
 
-      expect(find.text('৳180.00 / ৳100.00'), findsOneWidget);
+      expect(find.text('180 / 100'), findsOneWidget);
       expect(find.text('180% used'), findsOneWidget);
-      expect(find.text('৳80.00 over'), findsOneWidget);
+      expect(find.text('80 over'), findsOneWidget);
     });
 
     testWidgets('the fullest budget comes first', (tester) async {
@@ -113,8 +113,8 @@ void main() {
       await openBudgets(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('ডিসেম্বর ২০২৬'), findsOneWidget);
       expect(find.text('মোট বাজেট'), findsOneWidget);
-      expect(find.text('৳৬৯০.০০ / ৳৩০,০০০.০০'), findsOneWidget);
-      expect(find.text('৳২৯,৩১০.০০ বাকি'), findsOneWidget);
+      expect(find.text('৬৯০ / ৩০,০০০'), findsOneWidget);
+      expect(find.text('২৯,৩১০ বাকি'), findsOneWidget);
       expect(find.text('২% খরচ হয়েছে'), findsOneWidget);
     });
 
@@ -134,7 +134,7 @@ void main() {
       await tester.tap(find.text('Weekly'));
       await settle(tester);
       expect(find.text('12 December – 18 December'), findsOneWidget);
-      expect(find.text('৳690.00 / ৳10,000.00'), findsOneWidget);
+      expect(find.text('690 / 10,000'), findsOneWidget);
       expect(
         find.text('Day 2 of 7'),
         findsOneWidget,
@@ -201,7 +201,7 @@ void main() {
       expect(saved.currencyCode, 'BDT');
       expect(saved.startDay, const CalendarDay(2026, 12, 13));
       expect(find.text('Total budget'), findsOneWidget);
-      expect(find.text('৳690.00 / ৳30,000.00'), findsOneWidget);
+      expect(find.text('690 / 30,000'), findsOneWidget);
     });
 
     testWidgets('a category budget', (tester) async {
@@ -219,7 +219,7 @@ void main() {
       await tapVisible(tester, find.text('Save'));
       expect(budgets.items.single.categoryId, 'c-transport');
       expect(budgets.items.single.amountMinor, 20050);
-      expect(find.text('৳60.00 / ৳200.50'), findsOneWidget);
+      expect(find.text('60 / 200.50'), findsOneWidget);
     });
 
     testWidgets('what already has a monthly budget is not offered again', (
@@ -285,7 +285,7 @@ void main() {
       expect(find.text('Edit budget'), findsOneWidget);
       expect(
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        '550.00',
+        '550',
       );
       expect(
         find.textContaining('Only the limit can be changed'),
@@ -301,7 +301,7 @@ void main() {
       await tester.enterText(find.byType(TextField), '600');
       await tapVisible(tester, find.text('Save'));
       expect(budgets.items.firstWhere((b) => b.id == 'b2').amountMinor, 60000);
-      expect(find.text('৳450.00 / ৳600.00'), findsOneWidget);
+      expect(find.text('450 / 600'), findsOneWidget);
       expect(find.text('75% used'), findsOneWidget);
     });
 
@@ -326,7 +326,7 @@ void main() {
       await tester.tap(find.text('Delete').last);
       await settle(tester);
       expect(budgets.items.any((b) => b.id == 'b2'), isFalse);
-      expect(find.text('৳450.00 / ৳550.00'), findsNothing);
+      expect(find.text('450 / 550'), findsNothing);
       expect(txs.items.length, 9, reason: 'no transaction was touched');
     });
   });
@@ -357,7 +357,7 @@ void main() {
     testWidgets('shows this month\'s overall budget', (tester) async {
       await openMoney(tester, FakeBudgetRepository.sample());
       expect(find.text('Budget'), findsOneWidget);
-      expect(find.text('৳690.00 / ৳30,000.00'), findsOneWidget);
+      expect(find.text('690 / 30,000'), findsOneWidget);
     });
 
     testWidgets('falls back to the weekly one when there is no monthly '
@@ -367,7 +367,7 @@ void main() {
       ]);
       await openMoney(tester, only);
       expect(find.text('Budget · Weekly'), findsOneWidget);
-      expect(find.text('৳690.00 / ৳10,000.00'), findsOneWidget);
+      expect(find.text('690 / 10,000'), findsOneWidget);
     });
 
     testWidgets('invites you to set one when there is none', (tester) async {

@@ -100,7 +100,7 @@ void main() {
       await openAt(tester, cardEnd + 100);
 
       expect(resultShown('Expense'), isTrue);
-      expect(find.text('৳250 · Food · Today'), findsOneWidget);
+      expect(find.text('250 · Food · Today'), findsOneWidget);
     });
 
     testWidgets('and stays for a while', (tester) async {
@@ -156,7 +156,7 @@ void main() {
 
       expect(typedText(tester), 'দুপুরে ২৫০ টাকা খরচ');
       expect(find.text('খরচ'), findsOneWidget);
-      expect(find.text('৳২৫০ · খাবার · আজ'), findsOneWidget);
+      expect(find.text('২৫০ · খাবার · আজ'), findsOneWidget);
       expect(find.text('উদাহরণ'), findsOneWidget);
     });
 
