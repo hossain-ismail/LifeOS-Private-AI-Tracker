@@ -224,8 +224,8 @@ void main() {
                 w is TextField &&
                 w.decoration?.hintText ==
                     (bengali
-                        ? 'যেমন Kotlin (ঐচ্ছিক)'
-                        : 'e.g. Kotlin (optional)'),
+                        ? 'কী নিয়ে (ঐচ্ছিক)'
+                        : 'What it was about (optional)'),
           );
           await scrollTo(tester, topic);
           await tester.enterText(topic, 'Kotlin');

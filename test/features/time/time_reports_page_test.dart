@@ -109,7 +109,7 @@ void main() {
       await openReports(tester);
       // Names appear in the legend and in the breakdown below it.
       expect(find.text('Learning'), findsNWidgets(2));
-      expect(find.text('Side project'), findsNothing);
+      expect(find.text('Chores'), findsNothing);
       expect(find.text('Other'), findsNothing);
     });
 

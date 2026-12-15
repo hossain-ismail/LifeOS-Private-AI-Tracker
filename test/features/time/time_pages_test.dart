@@ -81,7 +81,7 @@ void main() {
         w.decoration?.hintText ==
             switch (label) {
               'How long' => 'e.g. 1h 30m or 90 min',
-              'Topic' => 'e.g. Kotlin (optional)',
+              'Topic' => 'What it was about (optional)',
               _ => 'Optional',
             },
   );
@@ -106,8 +106,8 @@ void main() {
       await openTime(tester);
       expect(find.text('Learning'), findsOneWidget);
       expect(find.text('6h'), findsOneWidget); // 5h + 1h
-      expect(find.text('Coding'), findsOneWidget);
-      expect(find.text('Office work'), findsWidgets);
+      expect(find.text('Hobby'), findsOneWidget);
+      expect(find.text('Work'), findsWidgets);
       expect(find.text('Kotlin'), findsOneWidget);
       expect(find.text('5h'), findsOneWidget);
       expect(find.text('Coroutines'), findsOneWidget);
@@ -278,7 +278,7 @@ void main() {
       await openTime(tester);
       await openForm(tester);
       await tester.enterText(field('How long'), '1h 30m');
-      await tester.tap(find.text('Coding'));
+      await tester.tap(find.text('Hobby'));
       await tester.pump();
       await tester.enterText(field('Topic'), '  Drift   migrations ');
       await scrollTo(tester, field('Note'));
@@ -286,7 +286,7 @@ void main() {
       await save(tester);
       final saved = repo.items.first;
       expect(saved.minutes, 90);
-      expect(saved.categoryId, 'k-coding');
+      expect(saved.categoryId, 'k-hobby');
       expect(saved.topic, 'Drift migrations');
       expect(saved.note, 'schema v6');
       expect(saved.day, const CalendarDay(2026, 12, 13));
@@ -403,7 +403,7 @@ void main() {
       await openTime(tester);
       await openForm(tester);
       await tester.enterText(field('How long'), '1h');
-      await tester.tap(find.text('Coding'));
+      await tester.tap(find.text('Hobby'));
       await tester.pump();
       await tester.enterText(field('Topic'), 'Kotlin');
       await save(tester);
@@ -426,7 +426,7 @@ void main() {
     testWidgets('no topic is never "the same"', (tester) async {
       await openTime(tester);
       await openForm(tester);
-      await tester.tap(find.text('Office work').last);
+      await tester.tap(find.text('Work').last);
       await tester.pump();
       await tester.enterText(field('How long'), '1h');
       await save(tester);
