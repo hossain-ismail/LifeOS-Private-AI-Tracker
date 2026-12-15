@@ -21,10 +21,9 @@ class ActivityCategoryDao extends DatabaseAccessor<AppDatabase>
   Future<List<ActivityCategoryRow>> all() => _alive.get();
   Stream<List<ActivityCategoryRow>> watchAll() => _alive.watch();
 
-  Future<ActivityCategoryRow?> byId(String id) =>
-      (select(activityCategories)
-            ..where((c) => c.id.equals(id) & c.deletedAt.isNull()))
-          .getSingleOrNull();
+  Future<ActivityCategoryRow?> byId(String id) => (select(
+    activityCategories,
+  )..where((c) => c.id.equals(id) & c.deletedAt.isNull())).getSingleOrNull();
 
   Future<int> nextSortOrder() async {
     final maxOrder = activityCategories.sortOrder.max();

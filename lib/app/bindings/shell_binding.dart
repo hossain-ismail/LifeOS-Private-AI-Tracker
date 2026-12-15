@@ -7,9 +7,12 @@ import '../../features/finance/presentation/budgets_controller.dart';
 import '../../features/finance/presentation/money_controller.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
+import '../../features/time/domain/time_use_cases.dart';
+import '../../features/time/presentation/time_controller.dart';
 import '../shell/shell_controller.dart';
 import '../translations/strings.dart';
 import 'finance_bindings.dart';
+import 'time_bindings.dart';
 
 /// Says which objects the shell needs. GetX creates them when the page opens
 /// and disposes them when it closes.
@@ -25,10 +28,16 @@ class ShellBinding extends Bindings {
             : null,
         // The first time: the Cash account and the built-in categories.
         prepareFinance: Get.isRegistered<EnsureFinanceDefaults>()
-            ? (profile) => Get.find<EnsureFinanceDefaults>()(
-                cashName: Strings.cashAccount.text,
-                currency: profile.currency,
-              )
+            ? (profile) async {
+                await Get.find<EnsureFinanceDefaults>()(
+                  cashName: Strings.cashAccount.text,
+                  currency: profile.currency,
+                );
+                // The time log's starting categories (once ever).
+                if (Get.isRegistered<EnsureTimeDefaults>()) {
+                  await Get.find<EnsureTimeDefaults>()();
+                }
+              }
             : null,
       ),
     );
@@ -50,6 +59,12 @@ class ShellBinding extends Bindings {
       if (Get.isRegistered<WatchBudgets>()) {
         Get.lazyPut<BudgetsController>(makeBudgetsController);
       }
+    }
+
+    // The Time tab's state, once the time-log objects exist.
+    if (Get.isRegistered<WatchTimeEntries>() &&
+        Get.isRegistered<UserContext>()) {
+      Get.lazyPut<TimeController>(makeTimeController);
     }
   }
 }

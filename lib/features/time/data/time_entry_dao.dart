@@ -32,10 +32,9 @@ class TimeEntryDao extends DatabaseAccessor<AppDatabase>
   Future<List<TimeEntryRow>> range(String from, String to) =>
       _between(from, to).get();
 
-  Future<TimeEntryRow?> byId(String id) =>
-      (select(timeEntries)
-            ..where((e) => e.id.equals(id) & e.deletedAt.isNull()))
-          .getSingleOrNull();
+  Future<TimeEntryRow?> byId(String id) => (select(
+    timeEntries,
+  )..where((e) => e.id.equals(id) & e.deletedAt.isNull())).getSingleOrNull();
 
   Future<void> insertRow(TimeEntriesCompanion row) =>
       into(timeEntries).insert(row);

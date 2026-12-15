@@ -84,8 +84,7 @@ class TimeRepositoryImpl implements TimeRepository {
   Future<void> delete(String id) => _dao.softDelete(id);
 
   @override
-  Stream<List<String>> watchTopics({int limit = 30}) =>
-      _dao.watchTopics(limit);
+  Stream<List<String>> watchTopics({int limit = 30}) => _dao.watchTopics(limit);
 }
 
 /// The setting that remembers the starting categories were added.
