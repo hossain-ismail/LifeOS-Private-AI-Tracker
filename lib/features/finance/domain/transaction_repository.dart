@@ -36,4 +36,16 @@ abstract class TransactionRepository {
     required DateTime fromUtc,
     required DateTime toUtc,
   });
+
+  /// What expenses added up to per category and currency in
+  /// `fromUtc <= when < toUtc`. Income and transfers are left out.
+  Stream<List<CategorySpend>> watchSpendByCategory({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  });
+
+  Future<List<CategorySpend>> spendByCategory({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  });
 }

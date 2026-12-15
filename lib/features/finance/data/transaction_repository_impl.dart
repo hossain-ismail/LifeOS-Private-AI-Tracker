@@ -195,4 +195,27 @@ class TransactionRepositoryImpl implements TransactionRepository {
             ),
         },
       );
+
+  List<CategorySpend> _spends(
+    List<({String? category, String code, int spent})> rows,
+  ) => [
+    for (final r in rows)
+      CategorySpend(
+        categoryId: r.category,
+        currencyCode: r.code,
+        spentMinor: r.spent,
+      ),
+  ];
+
+  @override
+  Stream<List<CategorySpend>> watchSpendByCategory({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) => _dao.watchSpend(fromUtc, toUtc).map(_spends);
+
+  @override
+  Future<List<CategorySpend>> spendByCategory({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) async => _spends(await _dao.spend(fromUtc, toUtc));
 }

@@ -174,4 +174,49 @@ class TransactionDao extends DatabaseAccessor<AppDatabase>
       },
     );
   }
+
+  static const _spendSql =
+      'SELECT t.category_id AS category, a.currency_code AS code, '
+      'SUM(t.amount_minor) AS spent '
+      'FROM transactions t JOIN accounts a ON a.id = t.account_id '
+      "WHERE t.deleted_at IS NULL AND t.type = 'expense' "
+      'AND t.occurred_at >= ? AND t.occurred_at < ? '
+      'GROUP BY t.category_id, a.currency_code';
+
+  List<Variable<String>> _range(DateTime from, DateTime to) => [
+    Variable<String>(_time.toSql(from)),
+    Variable<String>(_time.toSql(to)),
+  ];
+
+  List<({String? category, String code, int spent})> _spend(
+    List<QueryRow> rows,
+  ) => [
+    for (final r in rows)
+      (
+        category: r.readNullable<String>('category'),
+        code: r.read<String>('code'),
+        spent: r.read<int>('spent'),
+      ),
+  ];
+
+  /// Expense totals per category and currency in a period.
+  Stream<List<({String? category, String code, int spent})>> watchSpend(
+    DateTime from,
+    DateTime to,
+  ) => customSelect(
+    _spendSql,
+    variables: _range(from, to),
+    readsFrom: {transactions, db.accounts},
+  ).watch().map(_spend);
+
+  Future<List<({String? category, String code, int spent})>> spend(
+    DateTime from,
+    DateTime to,
+  ) async => _spend(
+    await customSelect(
+      _spendSql,
+      variables: _range(from, to),
+      readsFrom: {transactions, db.accounts},
+    ).get(),
+  );
 }

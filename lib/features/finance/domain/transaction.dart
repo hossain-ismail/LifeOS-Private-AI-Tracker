@@ -133,6 +133,20 @@ class PeriodTotals {
   static const zero = PeriodTotals(incomeMinor: 0, expenseMinor: 0);
 }
 
+/// How much was spent on one category, in one currency, in a period.
+/// [categoryId] is null for the (damaged) case of an expense without one.
+class CategorySpend {
+  const CategorySpend({
+    required this.categoryId,
+    required this.currencyCode,
+    required this.spentMinor,
+  });
+
+  final String? categoryId;
+  final String currencyCode;
+  final int spentMinor;
+}
+
 /// One line of the money list. An expense or an income is one entry; the two
 /// rows of a transfer are joined into one entry.
 class LedgerEntry {
