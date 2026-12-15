@@ -144,14 +144,73 @@ void main() {
       expect(find.text('Total · BDT accounts'), findsOneWidget);
     });
 
-    testWidgets('the amount field and the limit say which currency they are '
-        'in', (tester) async {
+    testWidgets('the add forms show no hard-coded currency for the user\'s '
+        'own money', (tester) async {
       await open(tester, AppRoutes.shell, viaMoney: true);
       await tester.tap(find.bySemanticsLabel('Add transaction'));
       await settle(tester);
-      expect(find.text('Amount (BDT)'), findsOneWidget);
-      // No symbol next to the number being typed.
+      expect(find.text('Amount'), findsOneWidget);
+      expect(allText(tester).contains('BDT'), isFalse, reason: allText(tester));
       expect(find.text('৳'), findsNothing);
+
+      // The account list does not say BDT either (only the dollar one says USD).
+      await tester.ensureVisible(find.text('bKash').first);
+      await tester.pump();
+      await tester.tap(find.text('bKash').first);
+      await settle(tester);
+      expect(allText(tester).contains('BDT'), isFalse, reason: allText(tester));
+      expect(
+        allText(tester).contains('USD'),
+        isTrue,
+        reason: 'the dollar account',
+      );
+    });
+
+    testWidgets('choosing a dollar account names the currency in the label', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.shell, viaMoney: true);
+      await tester.tap(find.bySemanticsLabel('Add transaction'));
+      await settle(tester);
+      await tester.ensureVisible(find.text('bKash').first);
+      await tester.pump();
+      await tester.tap(find.text('bKash').first);
+      await settle(tester);
+      await tester.tap(find.text('PayPal').last);
+      await settle(tester);
+      expect(find.text('Amount (USD)'), findsOneWidget);
+    });
+
+    testWidgets('the budget form does not name a currency either', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.budgets);
+      await tester.tap(find.text('Add budget').last);
+      await settle(tester);
+      expect(find.text('Limit'), findsOneWidget);
+      expect(allText(tester).contains('BDT'), isFalse, reason: allText(tester));
+    });
+
+    testWidgets('the product sheet price label has no currency', (
+      tester,
+    ) async {
+      await open(tester, AppRoutes.shell, viaMoney: true);
+      await tester.tap(find.bySemanticsLabel('Add transaction'));
+      await settle(tester);
+      await tester.scrollUntilVisible(
+        find.text('+ Add'),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.tap(find.text('+ Add'));
+      await settle(tester);
+      expect(find.text('Price'), findsOneWidget);
+      expect(allText(tester).contains('BDT'), isFalse, reason: allText(tester));
     });
   });
 
