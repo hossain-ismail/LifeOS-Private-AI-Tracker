@@ -13,6 +13,10 @@ String activityLabel(ActivityCategory c) {
   if (own != null) return own;
   return switch (c.systemKey) {
     'learning' => Strings.timeCatLearning.text,
+    'work' => Strings.timeCatWork.text,
+    'household' => Strings.timeCatHousehold.text,
+    'hobby' => Strings.timeCatHobby.text,
+    // Older built-in categories (an earlier version seeded them).
     'coding' => Strings.timeCatCoding.text,
     'office_work' => Strings.timeCatOfficeWork.text,
     'reading' => Strings.timeCatReading.text,
@@ -27,6 +31,8 @@ const _icons = <String, IconData>{
   'business_center': Icons.business_center_outlined,
   'menu_book': Icons.menu_book_outlined,
   'rocket_launch': Icons.rocket_launch_outlined,
+  'home': Icons.home_outlined,
+  'palette': Icons.palette_outlined,
   'more_horiz': Icons.more_horiz,
   'fitness_center': Icons.fitness_center,
 };
