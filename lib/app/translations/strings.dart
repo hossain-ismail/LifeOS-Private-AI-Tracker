@@ -1915,6 +1915,78 @@ abstract class Strings {
     bn: 'রেকর্ড মুছুন',
   );
 
+  // ---- Health charts (F12) ------------------------------------------------
+  static const healthChartsTitle = AppString(
+    'health.charts.title',
+    en: 'Health charts',
+    bn: 'স্বাস্থ্যের চার্ট',
+  );
+  static const healthChartsLinkDesc = AppString(
+    'health.charts.linkDesc',
+    en: 'See your trends over time',
+    bn: 'সময়ের সাথে আপনার প্রবণতা দেখুন',
+  );
+  static const healthRangeWeek = AppString(
+    'health.range.week',
+    en: '7 days',
+    bn: '৭ দিন',
+  );
+  static const healthRangeMonth = AppString(
+    'health.range.month',
+    en: '30 days',
+    bn: '৩০ দিন',
+  );
+  static const healthRangeQuarter = AppString(
+    'health.range.quarter',
+    en: '90 days',
+    bn: '৯০ দিন',
+  );
+  static const healthRangeYear = AppString(
+    'health.range.year',
+    en: '1 year',
+    bn: '১ বছর',
+  );
+  static const healthChartsEmpty = AppString(
+    'health.charts.empty',
+    en: 'No records in this period yet.',
+    bn: 'এই সময়ে এখনো কোনো রেকর্ড নেই।',
+  );
+  static const healthStatAverage = AppString(
+    'health.stat.average',
+    en: 'Average',
+    bn: 'গড়',
+  );
+  static const healthStatLowest = AppString(
+    'health.stat.lowest',
+    en: 'Lowest',
+    bn: 'সর্বনিম্ন',
+  );
+  static const healthStatHighest = AppString(
+    'health.stat.highest',
+    en: 'Highest',
+    bn: 'সর্বোচ্চ',
+  );
+  static const healthStatCount = AppString(
+    'health.stat.count',
+    en: 'Records',
+    bn: 'রেকর্ড',
+  );
+  static const healthLegendTop = AppString(
+    'health.legend.top',
+    en: 'Top number',
+    bn: 'উপরের সংখ্যা',
+  );
+  static const healthLegendBottom = AppString(
+    'health.legend.bottom',
+    en: 'Bottom number',
+    bn: 'নিচের সংখ্যা',
+  );
+  static const healthChartSemantics = AppString(
+    'health.chart.semantics',
+    en: '@kind, @range: @count records. Latest @latest, average @average, lowest @low, highest @high.',
+    bn: '@kind, @range: @count টি রেকর্ড। সর্বশেষ @latest, গড় @average, সর্বনিম্ন @low, সর্বোচ্চ @high।',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -2324,6 +2396,20 @@ abstract class Strings {
     healthDeleteTitle,
     healthDeleteBody,
     healthDelete,
+    healthChartsTitle,
+    healthChartsLinkDesc,
+    healthRangeWeek,
+    healthRangeMonth,
+    healthRangeQuarter,
+    healthRangeYear,
+    healthChartsEmpty,
+    healthStatAverage,
+    healthStatLowest,
+    healthStatHighest,
+    healthStatCount,
+    healthLegendTop,
+    healthLegendBottom,
+    healthChartSemantics,
     ...currencyNames,
   ];
 }

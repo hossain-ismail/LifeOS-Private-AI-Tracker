@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/health/domain/health_record.dart';
 import '../../features/health/domain/health_use_cases.dart';
+import '../../features/health/presentation/health_charts_controller.dart';
 import '../../features/health/presentation/health_controller.dart';
 import '../../features/health/presentation/health_form_controller.dart';
 
@@ -33,6 +34,24 @@ class HealthFormBinding extends Bindings {
         updateRecord: Get.find<UpdateHealthRecord>(),
         deleteRecord: Get.find<DeleteHealthRecord>(),
         context: Get.find<UserContext>(),
+      ),
+    );
+  }
+}
+
+/// The charts screen gets a fresh controller each time it opens.
+class HealthChartsBinding extends Bindings {
+  @override
+  void dependencies() {
+    final arguments = Get.arguments;
+    final kind = arguments is Map && arguments['kind'] is HealthKind
+        ? arguments['kind'] as HealthKind
+        : HealthKind.bp;
+    Get.lazyPut<HealthChartsController>(
+      () => HealthChartsController(
+        watchRecords: Get.find<WatchHealthRecords>(),
+        context: Get.find<UserContext>(),
+        initialKind: kind,
       ),
     );
   }

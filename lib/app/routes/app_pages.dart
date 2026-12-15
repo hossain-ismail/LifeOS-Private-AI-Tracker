@@ -8,6 +8,7 @@ import '../../features/finance/presentation/categories_page.dart';
 import '../../features/finance/presentation/category_form_page.dart';
 import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
+import '../../features/health/presentation/health_charts_page.dart';
 import '../../features/health/presentation/health_form_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/time/presentation/time_form_page.dart';
@@ -92,6 +93,11 @@ abstract class AppPages {
       name: AppRoutes.healthForm,
       page: () => const HealthFormPage(),
       binding: HealthFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.healthCharts,
+      page: () => const HealthChartsPage(),
+      binding: HealthChartsBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.categoryForm,

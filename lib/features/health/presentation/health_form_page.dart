@@ -7,6 +7,7 @@ import '../../../shared/format/current_language.dart';
 import '../../../shared/format/date_text.dart';
 import '../../../shared/format/number_text.dart';
 import '../../../shared/time/user_clock.dart';
+import '../../../shared/widgets/choice_style.dart';
 import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/form_parts.dart';
 import '../../../shared/widgets/page_header.dart';
@@ -271,6 +272,10 @@ class _Choice<T> extends StatelessWidget {
             for (final (value, text) in options)
               ChoiceChip(
                 label: Text(text),
+                labelStyle: choiceLabelStyle(
+                  context,
+                  selected: value == selected,
+                ),
                 selected: value == selected,
                 selectedColor: scheme.primary.withValues(alpha: 0.15),
                 backgroundColor: scheme.surface,
@@ -540,6 +545,7 @@ class _SleepFields extends GetView<HealthFormController> {
               for (var i = 1; i <= 5; i++)
                 ChoiceChip(
                   label: Text(NumberText.digits('$i', language)),
+                  labelStyle: choiceLabelStyle(context, selected: q == i),
                   selected: q == i,
                   selectedColor: scheme.primary.withValues(alpha: 0.15),
                   backgroundColor: scheme.surface,

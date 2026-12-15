@@ -17,4 +17,5 @@ abstract class AppRoutes {
   static const String timeForm = '/time/form';
   static const String timeReports = '/time/reports';
   static const String healthForm = '/health/form';
+  static const String healthCharts = '/health/charts';
 }

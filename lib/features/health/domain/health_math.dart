@@ -50,6 +50,14 @@ abstract class HealthMath {
     return (numerator * 2 + denominator) ~/ (2 * denominator);
   }
 
+  /// Glucose in hundredths of [unit], converting from the unit it was typed in.
+  static int glucoseIn(GlucoseRecord r, GlucoseUnit unit) {
+    if (r.unit == unit) return r.valueX100;
+    final mg = glucoseMgDlX100(r);
+    // mg/dL to mmol/L: divide by 18.016, rounded half up.
+    return unit == GlucoseUnit.mgdl ? mg : (mg * 1000 + 9008) ~/ 18016;
+  }
+
   /// Glucose in hundredths of mg/dL, whatever unit it was typed in (1 mmol/L
   /// is 18.016 mg/dL), so records in different units can be compared.
   static int glucoseMgDlX100(GlucoseRecord r) => r.unit == GlucoseUnit.mgdl
