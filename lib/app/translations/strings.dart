@@ -1116,18 +1116,18 @@ abstract class Strings {
   );
   static const demoTimeInput = AppString(
     'demo.time.input',
-    en: 'Kotlin 2 hours',
-    bn: 'কোটলিন ২ ঘণ্টা',
+    en: 'Reading 2 hours',
+    bn: 'পড়া ২ ঘণ্টা',
   );
   static const demoTimeTitle = AppString(
     'demo.time.title',
-    en: 'Learning',
-    bn: 'শেখা',
+    en: 'Reading',
+    bn: 'পড়া',
   );
   static const demoTimeDetail = AppString(
     'demo.time.detail',
-    en: 'Kotlin · 2h',
-    bn: 'কোটলিন · ২ ঘণ্টা',
+    en: 'A book · 2h',
+    bn: 'একটি বই · ২ ঘণ্টা',
   );
 
   // ---- Profile setup (S02) ------------------------------------------------
@@ -1328,8 +1328,8 @@ abstract class Strings {
   );
   static const timeHintTopic = AppString(
     'time.hint.topic',
-    en: 'e.g. Kotlin (optional)',
-    bn: 'যেমন Kotlin (ঐচ্ছিক)',
+    en: 'What it was about (optional)',
+    bn: 'কী নিয়ে (ঐচ্ছিক)',
   );
   static const timeSuggestions = AppString(
     'time.suggestions',
@@ -1356,6 +1356,20 @@ abstract class Strings {
     en: 'Learning',
     bn: 'শেখা',
   );
+  static const timeCatWork = AppString('time.cat.work', en: 'Work', bn: 'কাজ');
+  static const timeCatHobby = AppString(
+    'time.cat.hobby',
+    en: 'Hobby',
+    bn: 'শখ',
+  );
+  static const timeCatHousehold = AppString(
+    'time.cat.household',
+    en: 'Chores',
+    bn: 'ঘরের কাজ',
+  );
+
+  /// Older built-in categories. New users no longer get them, but anyone who
+  /// already has one keeps its name.
   static const timeCatCoding = AppString(
     'time.cat.coding',
     en: 'Coding',
@@ -2692,6 +2706,9 @@ abstract class Strings {
     timeNewCategoryTitle,
     timeCategoryName,
     timeCatLearning,
+    timeCatWork,
+    timeCatHobby,
+    timeCatHousehold,
     timeCatCoding,
     timeCatOfficeWork,
     timeCatReading,

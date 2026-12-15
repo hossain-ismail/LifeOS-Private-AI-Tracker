@@ -118,7 +118,7 @@ void main() {
   });
 
   group('the loop', () {
-    testWidgets('moves on to Blood pressure, then Learning, then Money', (
+    testWidgets('moves on to Blood pressure, then Reading, then Money', (
       tester,
     ) async {
       await openAt(tester, 0);
@@ -134,7 +134,7 @@ void main() {
 
       await expectExample('Spent 250 on lunch', 'Expense');
       await expectExample('BP 120/80', 'Blood pressure');
-      await expectExample('Kotlin 2 hours', 'Learning');
+      await expectExample('Reading 2 hours', 'Reading');
       await expectExample('Spent 250 on lunch', 'Expense'); // round again
     });
 

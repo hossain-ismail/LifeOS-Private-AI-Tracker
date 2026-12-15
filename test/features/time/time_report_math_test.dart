@@ -9,7 +9,7 @@ import '../finance/fakes.dart';
 
 // A week starting on Saturday 12 December 2026: 12 .. 18 December.
 const first = CalendarDay(2026, 12, 12);
-const order = ['learning', 'coding', 'work', 'other'];
+const order = ['learning', 'hobby', 'work', 'other'];
 
 TimeEntry entry(
   int dayOffset,
@@ -49,7 +49,7 @@ void main() {
   group('days', () {
     test('minutes add up per day and per category, in stacking order', () {
       final r = report([
-        entry(0, 'coding', 30),
+        entry(0, 'hobby', 30),
         entry(0, 'learning', 60, topic: 'Kotlin'),
         entry(0, 'learning', 45, topic: 'Flutter'),
         entry(3, 'work', 120),
@@ -57,7 +57,7 @@ void main() {
       final d0 = r.days[0];
       expect(d0.total, 135);
       // Stacking order is the given order, not the order the lines came in.
-      expect(d0.segments.map((s) => s.categoryId), ['learning', 'coding']);
+      expect(d0.segments.map((s) => s.categoryId), ['learning', 'hobby']);
       expect(d0.segments.map((s) => s.minutes), [105, 30]);
       expect(r.days[3].segments.single.minutes, 120);
       expect(r.days[1].total, 0);
@@ -85,7 +85,7 @@ void main() {
       final r = report([
         entry(2, 'learning', 50),
         entry(4, 'learning', 90),
-        entry(5, 'coding', 90),
+        entry(5, 'hobby', 90),
       ]);
       expect(r.busiestDay!.day, first.addDays(4));
     });
@@ -96,14 +96,14 @@ void main() {
       entry(0, 'learning', 180, topic: 'Kotlin'),
       entry(1, 'learning', 120, topic: 'kotlin'),
       entry(1, 'learning', 60, topic: 'Flutter'),
-      entry(2, 'coding', 90),
+      entry(2, 'hobby', 90),
       entry(3, 'work', 90),
     ]);
 
     test('biggest first; equal ones in the stacking order', () {
       expect(r.categories.map((c) => c.categoryId), [
         'learning',
-        'coding',
+        'hobby',
         'work',
       ]);
       expect(r.categories.map((c) => c.minutes), [360, 90, 90]);
@@ -118,7 +118,7 @@ void main() {
     test('a third each is 34 + 33 + 33, never 99', () {
       final third = report([
         entry(0, 'learning', 10),
-        entry(0, 'coding', 10),
+        entry(0, 'hobby', 10),
         entry(0, 'work', 10),
       ]);
       expect(third.categories.map((c) => c.percent), [34, 33, 33]);
@@ -161,12 +161,9 @@ void main() {
       final r = report([entry(0, 'learning', 130), entry(-3, 'learning', 100)]);
       expect(r.previousTotal, 100);
       expect(r.changePercent, 30);
-      final down = report([entry(0, 'learning', 60), entry(-1, 'coding', 100)]);
+      final down = report([entry(0, 'learning', 60), entry(-1, 'hobby', 100)]);
       expect(down.changePercent, -40);
-      final same = report([
-        entry(0, 'learning', 100),
-        entry(-7, 'coding', 100),
-      ]);
+      final same = report([entry(0, 'learning', 100), entry(-7, 'hobby', 100)]);
       expect(same.changePercent, 0);
     });
 

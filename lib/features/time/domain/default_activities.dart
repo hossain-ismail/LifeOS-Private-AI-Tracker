@@ -7,15 +7,17 @@ class DefaultActivity {
   final int colorValue;
 }
 
-/// The categories every new user starts with, in order. The words come from
+/// The categories every new user starts with, in order: things anyone does,
+/// whatever their job. (Older installs may also have Coding, Office work and
+/// Side project from an earlier version; those keep their names.) The words come from
 /// the translations by key, so they follow the app language.
 abstract class DefaultActivities {
   static const List<DefaultActivity> all = [
     DefaultActivity('learning', 'school', 0xFF0F766E),
-    DefaultActivity('coding', 'code', 0xFF4F5BD5),
-    DefaultActivity('office_work', 'business_center', 0xFFB7791F),
+    DefaultActivity('work', 'business_center', 0xFF4F5BD5),
     DefaultActivity('reading', 'menu_book', 0xFF7C3AED),
-    DefaultActivity('side_project', 'rocket_launch', 0xFFC2185B),
+    DefaultActivity('household', 'home', 0xFFB7791F),
+    DefaultActivity('hobby', 'palette', 0xFFC2185B),
     DefaultActivity('other_time', 'more_horiz', 0xFF6B7A73),
   ];
 

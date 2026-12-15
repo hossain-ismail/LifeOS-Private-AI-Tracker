@@ -101,8 +101,8 @@ class FakeTimeRepository implements TimeRepository {
     return FakeTimeRepository([
       e('t1', 'learning', 'Kotlin', 300, today, note: 'Coroutines'),
       e('t2', 'learning', 'Flutter', 60, today),
-      e('t3', 'coding', 'Code review', 90, today),
-      e('t4', 'office_work', '', 240, today),
+      e('t3', 'hobby', 'Code review', 90, today),
+      e('t4', 'work', '', 240, today),
       e('t5', 'reading', 'Book', 45, today.addDays(-1)),
       e('t6', 'learning', 'Dart', 120, today.addDays(-2)),
     ]);
