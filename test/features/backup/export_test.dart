@@ -217,6 +217,49 @@ void main() {
     ]);
   });
 
+  testWidgets('health rows are in time order, whatever their kind', (
+    tester,
+  ) async {
+    BpRecord bp(int day) => BpRecord(
+      id: 'b$day',
+      recordedAt: DateTime.utc(2026, 12, day, 3),
+      note: null,
+      systolic: 120,
+      diastolic: 80,
+    );
+    await open(tester, health: FakeHealthRepository([bp(12), bp(8), bp(10)]));
+    final health = await rows(tester, SheetKind.health);
+    expect(health.skip(1).map((r) => r.first), [
+      '2026-12-08',
+      '2026-12-10',
+      '2026-12-12',
+    ]);
+  });
+
+  testWidgets('an archived account keeps its name', (tester) async {
+    final accounts = FakeAccountRepository.sample();
+    await open(
+      tester,
+      accounts: accounts,
+      transactions: FakeTransactionRepository(accounts, [
+        Transaction(
+          id: 'old',
+          type: TransactionType.expense,
+          accountId: 'a4',
+          categoryId: null,
+          amountMinor: 100,
+          direction: null,
+          occurredAt: DateTime.utc(2026, 12, 1, 6),
+          note: null,
+          transferGroupId: null,
+          source: TransactionSource.manual,
+          items: const [],
+        ),
+      ]),
+    );
+    expect((await rows(tester, SheetKind.money))[1][3], 'Old wallet');
+  });
+
   testWidgets('a row on the screen saves that sheet', (tester) async {
     final accounts = FakeAccountRepository.sample();
     await open(
