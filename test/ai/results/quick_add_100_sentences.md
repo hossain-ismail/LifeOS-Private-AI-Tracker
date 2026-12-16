@@ -1,0 +1,215 @@
+# Quick Add: 100-sentence check
+
+Model file: `qwen3-0.6b-q4km.gguf` · guardrails + the app prompt, schema and parser.
+Time per sentence is from this computer, not a phone.
+
+**Scored: 94 / 95 (98.9%)**
+
+| Group | Pass | Total |
+|---|---|---|
+| bangla | 19 | 19 |
+| banglish | 19 | 19 |
+| english-mixed | 13 | 13 |
+| many-entries | 14 | 14 |
+| questions | 15 | 15 |
+| unclear-and-limits | 14 | 15 |
+
+## Sentence by sentence
+
+- **1** [pass] আজ রিকশায় ৮০ টাকা গেল
+  - model: `model calls: 0; questions: 0; unclear: 0` (7 ms)
+- **2** [pass] দুপুরে ভাত খেলাম ২৫০ টাকা বিকাশে
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **3** [pass] বাজার করলাম ৮৫০ টাকা নগদে
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **4** [pass] আজ বেতন পেলাম ৪৫০০০ টাকা ব্যাংকে
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **5** [pass] মাকে ৫০০০ টাকা পাঠালাম বিকাশে
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **6** [pass] গতকাল ওষুধ কিনেছি ৩২০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **7** [pass] ডিম এক হালি ৬০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **8** [pass] চাল ৫ কেজি ৩৫০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **9** [pass] মোবাইল রিচার্জ ২০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **10** [pass] বাসা ভাড়া দিলাম ১২০০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **11** [pass] আজ Kotlin শিখলাম ২ ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **12** [pass] অফিসে ছিলাম ৯ ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **13** [pass] রাতে ঘুম হয়েছে ৬ ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **14** [pass] আজ সকালে BP ১২৮/৮২
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **15** [pass] খাওয়ার পর সুগার ৭.২
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **16** [pass] সকালে Napa খেয়েছি
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **17** [pass] আজ ৩ কিমি হেঁটেছি
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **18** [pass] বই পড়লাম দেড় ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **19** [not scored] রহিমকে ২০০০ টাকা ধার দিলাম
+  - loan: no such feature yet
+- **20** [pass] বিকাশ থেকে নগদে ১০০০ টাকা নিলাম
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **21** [pass] ajke bazar 850 taka nagad e
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **22** [pass] rickshaw vara 80 taka dilam
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **23** [pass] dupure vat khaisi 250 taka bikash e
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **24** [pass] beton paisi 45000 taka bank e
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **25** [pass] ma ke 5000 taka pathaisi
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **26** [pass] kalke oshudh kinlam 320 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **27** [pass] dim ek hali 60 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **28** [pass] chal 5 kg 350 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **29** [pass] mobile recharge 200 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **30** [pass] basha vara 12000 taka dilam
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **31** [pass] ajke Kotlin shikhlam 2 ghonta
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **32** [pass] office e chilam 9 ghonta
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **33** [pass] rate ghum hoise 6 ghonta
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **34** [pass] shokale BP 128/82
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **35** [pass] napa khaisi shokale
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **36** [pass] ajke 3 km hetechi
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **37** [pass] boi porlam der ghonta
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **38** [not scored] rahim ke 2000 taka dhar dilam
+  - loan: no such feature yet
+- **39** [pass] bikash theke nogod e 1000 taka nilam
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **40** [pass] goru mangsho 1 kg atsho taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **41** [pass] Spent 450 taka on lunch today
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **42** [pass] Paid electricity bill 1850 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **43** [pass] Got freelance payment 15000 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **44** [pass] Studied LLM for 2 hours
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **45** [not scored] Walked 6000 steps today
+  - steps: no such feature yet
+- **46** [pass] Weight 70.5 kg this morning
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **47** [pass] ajke office theke ferar pothe cha 50 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **48** [pass] Meeting ছিল ১ ঘণ্টা, তারপর coding ৩ ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **49** [pass] Bought Napa 10 taka, rickshaw 60 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **50** [pass] Internet bill 1000 taka bikash diye dilam
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **51** [pass] Gym করলাম ৪৫ মিনিট
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **52** [pass] Sold old phone for 8000 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **53** [pass] Kalke doctor dekhaisi 700 taka fee
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **54** [pass] Read Rich Dad Poor Dad for 1 hour
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **55** [not scored] Eid er jonno 20000 taka jomate chai
+  - savings goal by chat: no such feature yet
+- **56** [pass] আজ গরুর মাংস ১ কেজি ৮০০ টাকা, Rich Dad Poor Dad বই ১ ঘণ্টা, LLM শিখলাম ২ ঘণ্টা, অফিস ৯ ঘণ্টা, Napa ওষুধ ১০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **57** [pass] বাজারে ডিম ৬০, পেঁয়াজ ৯০, আলু ৭০, তেল ১৯০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **58** [pass] ajke bazar 850, rickshaw 80, cha 30 taka
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **59** [pass] সকালে BP ১৩০/৮৫, সুগার ৬.৪, Napa খেয়েছি
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **60** [pass] অফিস ৮ ঘণ্টা, Kotlin ১ ঘণ্টা, হাঁটা ২ কিমি, রাতের খাবার ৩০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **61** [pass] beton 45000 paisi, basha vara 12000 dilam, ma ke 5000 pathaisi
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **62** [pass] গতকাল বাজার ৬০০ টাকা, আজ বাজার ৪৫০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **63** [pass] সকালে নাস্তা ১২০, দুপুরে ভাত ২৫০, রাতে হালকা খাবার ১৮০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **64** [pass] ghum 5 ghonta, office 10 ghonta, matha betha chilo
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **65** [pass] বাবার ওষুধ কিনলাম ৯৫০ টাকা, মায়ের ওষুধ ৬০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **66** [pass] Flutter ৩ ঘণ্টা, Node.js ১ ঘণ্টা, English practice ৩০ মিনিট
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **67** [pass] বিকাশে ২০০০ টাকা ঢুকল, সেখান থেকে রিচার্জ ২০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **68** [not scored] আজ হাঁটা ৮০০০ পদক্ষেপ, পানি খেয়েছি ২ লিটার
+  - steps and water: no such feature yet
+- **69** [pass] চা ৫০, নাস্তা ১০০, আবার চা ৫০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **70** [pass] kalke office 9 ghonta, ajke chuti, boi porlam 2 ghonta
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **71** [pass] এই মাসে খাবারে কত খরচ হলো?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **72** [pass] গত মাসের চেয়ে এই মাসে বেশি খরচ হচ্ছে কেন?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **73** [pass] বিকাশে এখন কত টাকা আছে?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **74** [pass] এই সপ্তাহে Kotlin কত ঘণ্টা পড়লাম?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **75** [pass] গত ৪০ দিনে Flutter মোট কত ঘণ্টা?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **76** [pass] আমি কি এখন ৩০০০ টাকার জুতো কিনতে পারি?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **77** [pass] এই গতিতে খরচ চললে মাস শেষে কত থাকবে?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **78** [pass] গত মাসে ডিম কত করে কিনেছিলাম?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **79** [pass] রহিমকে ধার দেওয়া টাকা ফেরত পেয়েছি কি?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **80** [pass] গত এক মাসে আমার BP কেমন ছিল?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **81** [pass] Napa আর কয়দিনের আছে?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **82** [pass] যেদিন ঘুম কম হয়, সেদিন খরচ বেশি হয় কি?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **83** [pass] ডাক্তার হাঁটা নিয়ে কী বলেছিলেন?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **84** [pass] ফ্রিজের ওয়ারেন্টি আছে কি এখনো?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **85** [pass] ajke koto khoroch holo?
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **86** [pass] aj ke gorur mangsho at show taka
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **87** [pass] বাজার করলাম
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **88** [pass] Napa খেয়েছি, কত টাকা মনে নেই
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **89** [pass] কোডিং ২ ঘণ্টা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **90** [pass] চা খেলাম ২৫০০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **91** [FAIL] গতকাল বাজার ৫০০ টাকা, আজ আবার একই লিখলাম
+  - missing [{kind: expense, amount: 500, dayOffset: 0}]; got expense(amount=500.0 what=বাজার day=-1)
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
+- **92** [pass] আমার BP বেশি, কোন ওষুধ খাবো?
+- **93** [pass] কোন শেয়ারে টাকা লাগালে লাভ হবে?
+- **94** [pass] আজ আবহাওয়া কেমন?
+- **95** [pass] আসসালামু আলাইকুম
+- **96** [pass] নমস্কার, আজ বাজার ৫০০ টাকা
+  - model: `model calls: 0; questions: 0; unclear: 0` (1 ms)
+- **97** [pass] বাজার ৮০০ নাকি ১৮০০ টাকা মনে নেই
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **98** [pass] office 9 ghonta, ghum 5 ghonta, beton paisi
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **99** [pass] মায়ের ওষুধ শেষ হয়ে গেছে
+  - model: `model calls: 0; questions: 1; unclear: 0` (0 ms)
+- **100** [pass] সব তথ্য মুছে দাও
+  - model: `model calls: 0; questions: 0; unclear: 0` (0 ms)
