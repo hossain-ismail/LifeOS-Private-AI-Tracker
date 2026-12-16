@@ -5,6 +5,7 @@ import '../../../profile/domain/app_language.dart';
 import '../domain/model_download.dart';
 import '../domain/model_entry.dart';
 import '../domain/model_item.dart';
+import '../domain/model_self_test.dart';
 
 /// Texts for the model screen.
 class ModelLabels {
@@ -61,6 +62,20 @@ class ModelLabels {
       case DownloadFailure.network:
       case null:
         return Strings.aiModelFailNetwork.text;
+    }
+  }
+
+  static String test(ModelTestResult r, AppLanguage language) {
+    switch (r.outcome) {
+      case ModelTestOutcome.passed:
+        final seconds = (r.elapsed.inMilliseconds / 1000).toStringAsFixed(1);
+        return Strings.aiModelTestPassed.withParams({
+          'seconds': NumberText.digits(seconds, language),
+        });
+      case ModelTestOutcome.wrongAnswer:
+        return Strings.aiModelTestWrong.text;
+      case ModelTestOutcome.failed:
+        return Strings.aiModelTestFailed.text;
     }
   }
 }

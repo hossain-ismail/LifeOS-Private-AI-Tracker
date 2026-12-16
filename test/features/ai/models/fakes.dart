@@ -96,6 +96,12 @@ class FakeLlmEngine implements LlmEngine {
   int unloads = 0;
   final List<String> loads = [];
 
+  /// What complete() returns, and an optional gate to hold it back.
+  String answer = '{"amount":250}';
+  bool failComplete = false;
+  Completer<void>? completeGate;
+  final List<LlmRequest> requests = [];
+
   @override
   bool get isLoaded => loadedNow;
 
@@ -108,7 +114,12 @@ class FakeLlmEngine implements LlmEngine {
   }
 
   @override
-  Future<String> complete(LlmRequest request) async => '{}';
+  Future<String> complete(LlmRequest request) async {
+    requests.add(request);
+    if (completeGate != null) await completeGate!.future;
+    if (failComplete) throw const LlmEngineException('boom');
+    return answer;
+  }
 
   @override
   Future<void> unload() async {

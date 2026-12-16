@@ -2787,6 +2787,31 @@ abstract class Strings {
   );
   static const aiUnitMb = AppString('aiModels.unitMb', en: 'MB', bn: 'এমবি');
   static const aiUnitGb = AppString('aiModels.unitGb', en: 'GB', bn: 'জিবি');
+  static const aiModelTest = AppString(
+    'aiModels.test',
+    en: 'Test the model',
+    bn: 'মডেল পরীক্ষা করুন',
+  );
+  static const aiModelTesting = AppString(
+    'aiModels.testing',
+    en: 'Testing…',
+    bn: 'পরীক্ষা চলছে…',
+  );
+  static const aiModelTestPassed = AppString(
+    'aiModels.testPassed',
+    en: 'Works: it answered in @seconds seconds',
+    bn: 'কাজ করছে: @seconds সেকেন্ডে উত্তর দিয়েছে',
+  );
+  static const aiModelTestWrong = AppString(
+    'aiModels.testWrong',
+    en: 'It answered, but not correctly. Try another model.',
+    bn: 'উত্তর দিয়েছে, কিন্তু ঠিক হয়নি। অন্য মডেল চেষ্টা করুন।',
+  );
+  static const aiModelTestFailed = AppString(
+    'aiModels.testFailed',
+    en: 'The test could not run on this phone.',
+    bn: 'এই ফোনে পরীক্ষাটি চালানো যায়নি।',
+  );
 
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
@@ -3379,6 +3404,11 @@ abstract class Strings {
     aiModelDeleteBody,
     aiUnitMb,
     aiUnitGb,
+    aiModelTest,
+    aiModelTesting,
+    aiModelTestPassed,
+    aiModelTestWrong,
+    aiModelTestFailed,
     ...currencyNames,
   ];
 }

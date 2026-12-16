@@ -10,6 +10,7 @@ import '../domain/model_advisor.dart';
 import '../domain/model_catalog.dart';
 import '../domain/model_download.dart';
 import '../domain/model_item.dart';
+import '../domain/model_self_test.dart';
 import '../domain/model_store.dart';
 
 /// Drives the model screen: shows every model with what this phone can do,
@@ -23,7 +24,8 @@ class ModelManagerController extends GetxController {
     required this.engine,
     required this.settings,
     this.advisor = const ModelAdvisor(),
-  });
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
 
   /// Saved choice: the id of the model the user wants to use.
   static const String selectedKey = 'ai_selected_model_id';
@@ -35,6 +37,7 @@ class ModelManagerController extends GetxController {
   final LlmEngine engine;
   final SettingsRepository settings;
   final ModelAdvisor advisor;
+  final DateTime Function() _now;
 
   final RxList<ModelItem> items = <ModelItem>[].obs;
   final Rxn<DeviceProfile> device = Rxn<DeviceProfile>();
@@ -43,6 +46,10 @@ class ModelManagerController extends GetxController {
   /// Set when the selected model could not be loaded.
   final RxnString loadError = RxnString();
   final RxBool ready = false.obs;
+
+  /// The last self-test of the loaded model, and whether one is running.
+  final Rxn<ModelTestResult> testResult = Rxn<ModelTestResult>();
+  final RxBool testing = false.obs;
 
   final Map<String, CancelToken> _tokens = {};
   final Map<String, Future<void>> _running = {};
@@ -213,6 +220,7 @@ class ModelManagerController extends GetxController {
     _tokens[id]?.cancel();
     await _running[id];
     if (_selectedId == id) {
+      testResult.value = null;
       if (engine.isLoaded) await engine.unload();
       loaded.value = false;
       _selectedId = null;
@@ -228,6 +236,7 @@ class ModelManagerController extends GetxController {
     final item = _item(id);
     if (item == null || !item.isReady) return;
     loadError.value = null;
+    testResult.value = null;
     final path = await store.pathOf(item.entry);
     if (path == null) {
       await reload();
@@ -248,10 +257,28 @@ class ModelManagerController extends GetxController {
 
   /// Stops using the model and frees its memory.
   Future<void> unselect() async {
+    testResult.value = null;
     if (engine.isLoaded) await engine.unload();
     loaded.value = false;
     _selectedId = null;
     await settings.set(selectedKey, '');
     await reload();
+  }
+
+  /// Asks the loaded model a small fixed question and times the answer.
+  Future<void> runSelfTest() async {
+    if (testing.value || !engine.isLoaded) return;
+    testing.value = true;
+    testResult.value = null;
+    final start = _now();
+    ModelTestOutcome outcome;
+    try {
+      final answer = await engine.complete(ModelSelfTest.request);
+      outcome = ModelSelfTest.judge(answer);
+    } on LlmEngineException {
+      outcome = ModelTestOutcome.failed;
+    }
+    testResult.value = ModelTestResult(outcome, _now().difference(start));
+    testing.value = false;
   }
 }

@@ -11,6 +11,7 @@ import '../../../../shared/widgets/page_header.dart';
 import '../../../../shared/widgets/soft_card.dart';
 import '../domain/model_advisor.dart';
 import '../domain/model_item.dart';
+import '../domain/model_self_test.dart';
 import 'model_labels.dart';
 import 'model_manager_controller.dart';
 
@@ -198,6 +199,7 @@ class _ModelCard extends GetView<ModelManagerController> {
             ),
           ],
           _FitNote(item: item),
+          if (item.isSelected && loaded) const _SelfTest(),
           SizedBox(height: 10.w),
           _Actions(item: item, loaded: loaded),
         ],
@@ -229,6 +231,49 @@ class _Badge extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// The "Test the model" line of the model in use.
+class _SelfTest extends GetView<ModelManagerController> {
+  const _SelfTest();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Obx(() {
+      final testing = controller.testing.value;
+      final result = controller.testResult.value;
+      final language = currentLanguage();
+      final String? line = testing
+          ? Strings.aiModelTesting.text
+          : result == null
+          ? null
+          : ModelLabels.test(result, language);
+      final bad = result != null && result.outcome != ModelTestOutcome.passed;
+      return Padding(
+        padding: EdgeInsets.only(top: 8.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (line != null)
+              Text(
+                line,
+                style: TextStyle(
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w700,
+                  color: bad ? scheme.error : scheme.onSurface,
+                ),
+              ),
+            if (line != null) SizedBox(height: 6.w),
+            _Button(
+              label: Strings.aiModelTest.text,
+              onTap: testing ? null : controller.runSelfTest,
+            ),
+          ],
+        ),
+      );
+    });
   }
 }
 

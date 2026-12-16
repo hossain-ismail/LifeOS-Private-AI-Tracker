@@ -269,6 +269,84 @@ void main() {
     expect(find.text('AI model'), findsNothing);
   });
 
+  testWidgets('the model in use can be tested and shows how long it took', (
+    tester,
+  ) async {
+    final f = AiModelFakes();
+    f.store.installed.add('qwen3-0.6b-q4km');
+    await open(tester, fakes: f);
+    // No test button until a model is in use.
+    expect(text('Test the model'), findsNothing);
+
+    await tester.tap(text('Use this model'));
+    await settle(tester);
+    expect(text('Test the model'), findsOneWidget);
+
+    f.engine.completeGate = Completer<void>();
+    await tester.tap(text('Test the model'));
+    await tester.pump();
+    await tester.pump();
+    expect(text('Testing…'), findsOneWidget);
+    expect(
+      tester
+          .widget<OutlinedButton>(
+            find.widgetWithText(OutlinedButton, 'Test the model'),
+          )
+          .onPressed,
+      isNull,
+    );
+
+    f.engine.completeGate!.complete();
+    await settle(tester);
+    expect(
+      find.textContaining(RegExp(r'Works: it answered in \d+\.\d seconds')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a wrong test answer tells the user to try another model', (
+    tester,
+  ) async {
+    final f = AiModelFakes();
+    f.store.installed.add('qwen3-0.6b-q4km');
+    f.engine.answer = 'hello';
+    await open(tester, fakes: f);
+    await tester.tap(text('Use this model'));
+    await settle(tester);
+    await tester.tap(text('Test the model'));
+    await settle(tester);
+    expect(find.textContaining('not correctly'), findsOneWidget);
+  });
+
+  testWidgets('a failed test says so in plain words', (tester) async {
+    final f = AiModelFakes();
+    f.store.installed.add('qwen3-0.6b-q4km');
+    f.engine.failComplete = true;
+    await open(tester, fakes: f);
+    await tester.tap(text('Use this model'));
+    await settle(tester);
+    await tester.tap(text('Test the model'));
+    await settle(tester);
+    expect(find.textContaining('could not run on this phone'), findsOneWidget);
+    expect(find.textContaining('boom'), findsNothing);
+  });
+
+  testWidgets('Bengali test result uses Bengali digits', (tester) async {
+    final f = AiModelFakes();
+    f.store.installed.add('qwen3-0.6b-q4km');
+    await open(tester, fakes: f, bengali: true);
+    await tester.tap(text('এই মডেল ব্যবহার করুন'));
+    await settle(tester);
+    await tester.tap(text('মডেল পরীক্ষা করুন'));
+    await settle(tester);
+    expect(find.textContaining('সেকেন্ডে উত্তর দিয়েছে'), findsOneWidget);
+    final line = tester.widget<Text>(
+      find.textContaining('সেকেন্ডে উত্তর দিয়েছে'),
+    );
+    expect(line.data, isNot(contains(RegExp('[0-9]'))));
+    expect(line.data, contains(RegExp('[০-৯]')));
+  });
+
   testWidgets('the controller reflects a model that is already loaded', (
     tester,
   ) async {
