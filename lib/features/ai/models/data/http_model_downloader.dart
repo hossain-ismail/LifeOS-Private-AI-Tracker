@@ -28,14 +28,6 @@ class HttpModelDownloader implements ModelDownloader {
   File partFile(ModelEntry m) => File('${directory.path}/${m.fileName}.part');
   File finalFile(ModelEntry m) => File('${directory.path}/${m.fileName}');
 
-  /// Bytes of a stopped download that can be resumed (0 if none).
-  int partialBytes(ModelEntry m) {
-    final f = partFile(m);
-    if (!f.existsSync()) return 0;
-    final n = f.lengthSync();
-    return n > m.sizeBytes ? 0 : n;
-  }
-
   @override
   Future<String?> download(
     ModelEntry model, {

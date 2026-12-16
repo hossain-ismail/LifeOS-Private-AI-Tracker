@@ -10,9 +10,16 @@ import 'package:lifeos/features/ai/models/presentation/model_manager_controller.
 import 'package:lifeos/features/ai/models/presentation/models_page.dart';
 
 import '../../../support/open_screen.dart';
+import '../../finance/fakes.dart';
 import 'fakes.dart';
 
 const _mb = 1024 * 1024;
+
+Future<FakeSettingsRepository> _savedChoice() async {
+  final s = FakeSettingsRepository();
+  await s.set(ModelManagerController.selectedKey, 'qwen3-0.6b-q4km');
+  return s;
+}
 
 void main() {
   tearDown(Get.reset);
@@ -379,6 +386,25 @@ void main() {
     );
     expect(line.data, isNot(contains(RegExp('[0-9]'))));
     expect(line.data, contains(RegExp('[০-৯]')));
+  });
+
+  testWidgets('a saved choice that is not loaded does not say "In use"', (
+    tester,
+  ) async {
+    final f = AiModelFakes();
+    f.store.installed.add('qwen3-0.6b-q4km');
+    // The choice was saved earlier, but the app was restarted: nothing loaded.
+    await openScreen(
+      tester,
+      AppRoutes.aiModels,
+      aiModels: f,
+      settings: await _savedChoice(),
+    );
+    await settle(tester);
+    expect(f.engine.isLoaded, isFalse);
+    expect(text('In use'), findsNothing);
+    expect(text('Use this model'), findsOneWidget);
+    expect(text('Test the model'), findsNothing);
   });
 
   testWidgets('the controller reflects a model that is already loaded', (

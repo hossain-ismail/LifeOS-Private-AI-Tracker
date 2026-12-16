@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/features/ai/models/data/http_model_downloader.dart';
+import 'package:lifeos/features/ai/models/data/local_model_store.dart';
 import 'package:lifeos/features/ai/models/domain/model_download.dart';
 import 'package:lifeos/features/ai/models/domain/model_entry.dart';
 
@@ -132,7 +133,7 @@ void main() {
     File('${dir.path}/test-model.gguf.part')
         .writeAsBytesSync(body.sublist(0, 120000));
     final d = downloader();
-    expect(d.partialBytes(m), 120000);
+    expect(await LocalModelStore(dir).partialBytes(m), 120000);
     final first = <int>[];
     final path = await d.download(
       m,
@@ -220,7 +221,7 @@ void main() {
           ),
         ),
       );
-      final kept = d.partialBytes(m);
+      final kept = await LocalModelStore(dir).partialBytes(m);
       expect(kept, greaterThan(0));
       expect(kept, lessThan(body.length));
       expect(d.finalFile(m).existsSync(), isFalse);
@@ -260,8 +261,9 @@ void main() {
         },
       );
       expect(result, isNull);
-      expect(d.partialBytes(m), greaterThan(100000));
-      expect(d.partialBytes(m), lessThan(body.length));
+      final left = await LocalModelStore(dir).partialBytes(m);
+      expect(left, greaterThan(100000));
+      expect(left, lessThan(body.length));
       expect(d.finalFile(m).existsSync(), isFalse);
 
       final path = await d.download(m);
@@ -295,7 +297,7 @@ void main() {
       File('${dir.path}/test-model.gguf.part')
           .writeAsBytesSync(Uint8List(body.length + 10));
       final d = downloader();
-      expect(d.partialBytes(m), 0);
+      expect(await LocalModelStore(dir).partialBytes(m), 0);
       final path = await d.download(m);
       expect(File(path!).readAsBytesSync(), body);
       expect(server.rangeHeaders.single, isNull);
@@ -328,6 +330,42 @@ void main() {
       ),
     );
     expect(dir.listSync(), isEmpty);
+  });
+
+  test(
+    'says "checking" once, after the last byte and before it finishes',
+    () async {
+      final m = _entry(body, server.url());
+      final events = <String>[];
+      final path = await downloader().download(
+        m,
+        onProgress: (p) {
+          if (p.receivedBytes == body.length) events.add('last byte');
+        },
+        onVerifying: () => events.add('verifying'),
+      );
+      expect(path, isNotNull);
+      expect(events, ['last byte', 'verifying']);
+    },
+  );
+
+  test('cancel at the very last chunk still counts as cancelled', () async {
+    final m = _entry(body, server.url());
+    final cancel = CancelToken();
+    final d = downloader();
+    final result = await d.download(
+      m,
+      cancel: cancel,
+      onProgress: (p) {
+        if (p.receivedBytes == body.length) cancel.cancel();
+      },
+    );
+    expect(result, isNull);
+    expect(d.finalFile(m).existsSync(), isFalse);
+    // All bytes are kept for the next try, which only has to check them.
+    expect(await LocalModelStore(dir).partialBytes(m), body.length);
+    final path = await d.download(m);
+    expect(File(path!).readAsBytesSync(), body);
   });
 
   test('creates the folder when it does not exist', () async {

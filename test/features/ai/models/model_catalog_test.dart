@@ -62,7 +62,9 @@ void main() {
     rejects('a plain http url', [_model(url: 'http://example.com/a.gguf')]);
     rejects('a zero RAM requirement', [_model(ram: 0)]);
     rejects('a bad id', [_model(id: 'Bad Id')]);
-    rejects('a duplicate id', [_model(), _model()]);
+    rejects('a duplicate id', [_model(), _model(isDefault: false)]);
+    rejects('a hash one character short', [_model(sha: _sha.substring(1))]);
+    rejects('a hash one character long', [_model(sha: '${_sha}a')]);
     rejects('no default model', [_model(isDefault: false)]);
     rejects('two default models', [_model(), _model(id: 'b')]);
 
