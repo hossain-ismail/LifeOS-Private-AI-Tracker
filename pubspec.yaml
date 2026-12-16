@@ -75,6 +75,7 @@ flutter:
     - assets/images/
     - assets/guardrails/
     - assets/i18n/
+    - assets/models/
 
   fonts:
     - family: Inter
