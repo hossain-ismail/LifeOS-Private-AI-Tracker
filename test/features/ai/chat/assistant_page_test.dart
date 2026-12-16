@@ -219,6 +219,7 @@ void main() {
       'what about last week?',
       'and transport?',
       'গত মাসে?',
+      'this year?',
     ]) {
       await chat().send('how much did I spend this month?');
       await chat().send(q);
@@ -226,7 +227,14 @@ void main() {
       final m = chat().messages.last;
       expect(m.showExamples, isFalse, reason: '$q -> ${m.text}');
       expect(m.addText, isNull, reason: '$q -> ${m.text}');
+      if (q == 'this year?') expect(m.text, contains('this year'));
       expect(m.text, isNot(contains('250 this month')), reason: q);
+      expect(m.lines, isEmpty, reason: q);
+      expect(
+        chat().messages.last.text,
+        isNot(contains('I can help')),
+        reason: q,
+      );
     }
   });
 }
