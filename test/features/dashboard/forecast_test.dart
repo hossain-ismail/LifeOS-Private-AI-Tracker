@@ -185,6 +185,15 @@ void main() {
                   .painter!
               as BarPainter;
       expect(painter.striped, isTrue);
+      // Every other bar is solid.
+      for (final other in tester.widgetList<CustomPaint>(
+        find.descendant(
+          of: find.byKey(const ValueKey('bar')),
+          matching: find.byType(CustomPaint),
+        ),
+      )) {
+        expect((other.painter! as BarPainter).striped, isFalse);
+      }
       // The estimate is the tallest.
       for (final bar in find.byKey(const ValueKey('bar')).evaluate()) {
         expect(bar.size!.height, lessThan(tester.getSize(estimate).height));
