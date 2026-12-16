@@ -37,8 +37,10 @@ void main() {
 
   Finder mic() => find.byIcon(Icons.mic);
   Finder stopIcon() => find.byIcon(Icons.stop);
-  String box(WidgetTester t) =>
-      t.widget<TextField>(find.byType(TextField).first).controller!.text;
+  String box(WidgetTester t) => t
+      .widget<TextField>(find.byKey(const Key('quick_input')))
+      .controller!
+      .text;
 
   /// Taps the microphone and accepts the first-time explanation.
   Future<void> startListening(WidgetTester t) async {
@@ -91,7 +93,7 @@ void main() {
     'what is heard appears in the box, after what was typed, and nothing is sent',
     (t) async {
       await open(t);
-      await t.enterText(find.byType(TextField).first, 'lunch 250 taka');
+      await t.enterText(find.byKey(const Key('quick_input')), 'lunch 250 taka');
       await startListening(t);
       engine.hear('rickshaw');
       engine.hear('rickshaw 80');
@@ -107,7 +109,9 @@ void main() {
     await startListening(t);
     engine.hear('lunch 250');
     await t.pump();
-    final c = t.widget<TextField>(find.byType(TextField).first).controller!;
+    final c = t
+        .widget<TextField>(find.byKey(const Key('quick_input')))
+        .controller!;
     expect(c.selection.isCollapsed, isTrue);
     expect(c.selection.baseOffset, 'lunch 250'.length);
   });
