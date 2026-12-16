@@ -7,6 +7,7 @@ import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
+import 'package:lifeos/features/ai/voice/domain/speech_engine.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
 import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
@@ -49,6 +50,7 @@ import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../features/ai/models/fakes.dart';
 import '../features/finance/fakes.dart';
+import '../features/ai/voice/fakes.dart';
 import '../features/documents/fakes.dart';
 import '../features/goals/fakes.dart';
 import '../features/health/fakes.dart';
@@ -97,6 +99,7 @@ Future<FakeProfileRepository> openScreen(
   FakeDocumentRepository? documents,
   AiModelFakes? aiModels,
   bool quickAdd = false,
+  FakeSpeechEngine? voice,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -268,6 +271,7 @@ Future<FakeProfileRepository> openScreen(
         AskLexicon.parse(File('assets/ask/lexicon.json').readAsStringSync()),
       ),
     );
+    if (voice != null) Get.put<SpeechEngine>(voice);
     Get.put<GuardrailPipeline>(GuardrailPipeline(guard));
     Get.put<QuickLexicon>(lexicon);
     Get.put<QuickAddService>(
