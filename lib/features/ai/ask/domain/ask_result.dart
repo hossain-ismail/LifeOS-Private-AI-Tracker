@@ -1,0 +1,257 @@
+import '../../../../shared/time/user_clock.dart';
+import '../../../finance/domain/account.dart';
+import '../../../finance/domain/category.dart';
+import '../../../finance/domain/transaction.dart';
+import '../../../health/domain/health_record.dart';
+import '../../../time/domain/time_entry.dart';
+import 'ask_period.dart';
+import 'ask_query.dart';
+
+/// What running a question on the user's data gave. Every number in here was
+/// computed by Dart from the user's own records.
+sealed class AskResult {
+  const AskResult({required this.query, required this.range});
+
+  final AskQuery query;
+  final DayRange range;
+}
+
+/// A total of money (expenses, incomes or transfers) in a period.
+class MoneyTotal extends AskResult {
+  const MoneyTotal({
+    required super.query,
+    required super.range,
+    required this.amountMinor,
+    required this.count,
+    this.compareMinor,
+    this.compareRange,
+  });
+
+  final int amountMinor;
+  final int count;
+  final int? compareMinor;
+  final DayRange? compareRange;
+}
+
+/// An average per day (or week, month) of money.
+class MoneyAverage extends AskResult {
+  const MoneyAverage({
+    required super.query,
+    required super.range,
+    required this.averageMinor,
+    required this.per,
+    required this.count,
+  });
+
+  final int averageMinor;
+  final AskPer per;
+  final int count;
+}
+
+class CashflowResult extends AskResult {
+  const CashflowResult({
+    required super.query,
+    required super.range,
+    required this.incomeMinor,
+    required this.expenseMinor,
+  });
+
+  final int incomeMinor;
+  final int expenseMinor;
+  int get netMinor => incomeMinor - expenseMinor;
+
+  /// Whole percent of the income that was spent; null with no income.
+  int? get spentPercent =>
+      incomeMinor <= 0 ? null : (expenseMinor * 100 / incomeMinor).round();
+}
+
+class BreakdownRow {
+  const BreakdownRow({
+    required this.label,
+    required this.value,
+    this.category,
+    this.account,
+    this.day,
+    this.activity,
+  });
+
+  final String label;
+
+  /// Minor units for money, minutes for time.
+  final int value;
+  final Category? category;
+  final Account? account;
+  final CalendarDay? day;
+  final ActivityCategory? activity;
+}
+
+/// Money or time grouped by category, account, day or topic, biggest first.
+class BreakdownResult extends AskResult {
+  const BreakdownResult({
+    required super.query,
+    required super.range,
+    required this.rows,
+    required this.isTime,
+  });
+
+  final List<BreakdownRow> rows;
+  final bool isTime;
+  int get total => rows.fold(0, (a, r) => a + r.value);
+}
+
+class TransactionsResult extends AskResult {
+  const TransactionsResult({
+    required super.query,
+    required super.range,
+    required this.items,
+    required this.categories,
+  });
+
+  final List<Transaction> items;
+  final Map<String, Category> categories;
+}
+
+class BalanceResult extends AskResult {
+  const BalanceResult({
+    required super.query,
+    required super.range,
+    required this.rows,
+  });
+
+  final List<({Account account, int balanceMinor})> rows;
+}
+
+class TimeTotal extends AskResult {
+  const TimeTotal({
+    required super.query,
+    required super.range,
+    required this.minutes,
+    required this.count,
+    this.compareMinutes,
+    this.compareRange,
+  });
+
+  final int minutes;
+  final int count;
+  final int? compareMinutes;
+  final DayRange? compareRange;
+}
+
+class TimeAverage extends AskResult {
+  const TimeAverage({
+    required super.query,
+    required super.range,
+    required this.averageMinutes,
+    required this.per,
+    required this.count,
+  });
+
+  final int averageMinutes;
+  final AskPer per;
+  final int count;
+}
+
+class TimeEntriesResult extends AskResult {
+  const TimeEntriesResult({
+    required super.query,
+    required super.range,
+    required this.entries,
+    required this.activities,
+  });
+
+  final List<TimeEntry> entries;
+  final Map<String, ActivityCategory> activities;
+}
+
+class SleepResult extends AskResult {
+  const SleepResult({
+    required super.query,
+    required super.range,
+    required this.minutes,
+    required this.nights,
+    this.night,
+  });
+
+  /// Total, average per night or the shortest night, by [AskQuery.agg].
+  final int minutes;
+  final int nights;
+
+  /// The day of the shortest night.
+  final CalendarDay? night;
+}
+
+/// A measurement summary: blood pressure (two numbers), sugar, weight...
+class StatResult extends AskResult {
+  const StatResult({
+    required super.query,
+    required super.range,
+    required this.metric,
+    required this.agg,
+    required this.value,
+    this.second,
+    required this.count,
+    this.unit,
+    this.latestAt,
+    this.change,
+  });
+
+  final AskMetric metric;
+  final AskAgg agg;
+
+  /// The number (systolic for blood pressure).
+  final double value;
+
+  /// The diastolic number for blood pressure.
+  final double? second;
+  final int count;
+  final String? unit;
+  final DateTime? latestAt;
+
+  /// For a trend: the last reading minus the first.
+  final double? change;
+}
+
+class ExerciseResult extends AskResult {
+  const ExerciseResult({
+    required super.query,
+    required super.range,
+    required this.minutes,
+    required this.activeDays,
+    required this.distanceKm,
+  });
+
+  final int minutes;
+  final int activeDays;
+  final double distanceKm;
+}
+
+class HealthRecordsResult extends AskResult {
+  const HealthRecordsResult({
+    required super.query,
+    required super.range,
+    required this.records,
+  });
+
+  final List<HealthRecord> records;
+}
+
+/// Nothing is recorded for what was asked.
+class NoRecords extends AskResult {
+  const NoRecords({required super.query, required super.range});
+}
+
+/// A category or account was named that the user does not have.
+class UnknownName extends AskResult {
+  const UnknownName({
+    required super.query,
+    required super.range,
+    required this.name,
+  });
+
+  final String name;
+}
+
+/// Asked about, but the app keeps no such data or cannot answer it yet.
+class UnsupportedResult extends AskResult {
+  const UnsupportedResult({required super.query, required super.range});
+}
