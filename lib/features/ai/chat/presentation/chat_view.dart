@@ -8,7 +8,7 @@ import '../../voice/presentation/voice_bar.dart';
 import '../../voice/presentation/voice_controller.dart';
 import 'chat_controller.dart';
 
-/// The conversation: bubbles, example questions, and the box to write in.
+/// The conversation: three example questions on top, bubbles, and the box.
 class ChatView extends StatefulWidget {
   const ChatView({super.key, required this.onAdd});
 
@@ -60,28 +60,37 @@ class _ChatViewState extends State<ChatView> {
   Widget build(BuildContext context) {
     final side = ContentWidth.sidePadding(context);
     final scheme = Theme.of(context).colorScheme;
+    // One each for money, time and health, always at the top.
     final examples = [
       Strings.chatExampleSpent.text,
-      Strings.chatExampleFood.text,
       Strings.chatExampleWork.text,
       Strings.chatExampleSleep.text,
-      Strings.chatExampleBalance.text,
     ];
-    Widget chips() => Wrap(
-      spacing: 8.w,
-      runSpacing: 8.w,
-      children: [
-        for (final e in examples)
-          ActionChip(
-            label: Text(e),
-            side: BorderSide(color: scheme.outline),
-            backgroundColor: scheme.surface,
-            onPressed: () => _send(e),
-          ),
-      ],
+    // One sideways row, so it never pushes the conversation off screen.
+    final row = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.fromLTRB(side, 4.w, side, 6.w),
+      child: Row(
+        children: [
+          for (final e in examples)
+            Padding(
+              padding: EdgeInsetsDirectional.only(end: 8.w),
+              child: ActionChip(
+                label: Text(e),
+                side: BorderSide(color: scheme.outline),
+                backgroundColor: scheme.surface,
+                onPressed: () => _send(e),
+              ),
+            ),
+        ],
+      ),
     );
+    // On a very short screen (a phone held sideways) there is no room to pin
+    // it: it scrolls with the conversation instead.
+    final pinned = MediaQuery.sizeOf(context).height >= 500;
     return Column(
       children: [
+        if (pinned) row,
         Expanded(
           child: Obx(() {
             final messages = _c.messages.toList();
@@ -91,6 +100,7 @@ class _ChatViewState extends State<ChatView> {
               padding: EdgeInsets.fromLTRB(side, 8.w, side, 12.w),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
+                if (!pinned) row,
                 if (messages.isEmpty) ...[
                   Text(
                     Strings.chatIntro.text,
@@ -100,12 +110,9 @@ class _ChatViewState extends State<ChatView> {
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
-                  SizedBox(height: 14.w),
-                  chips(),
                 ],
                 for (final m in messages) ...[
                   _Bubble(message: m, onAdd: widget.onAdd),
-                  if (m.showExamples) ...[chips(), SizedBox(height: 10.w)],
                 ],
                 if (busy)
                   _Bubble(

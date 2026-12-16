@@ -149,7 +149,7 @@ void main() {
     await open(t);
     await say(t, 'qwxz plmn vrt');
     expect(chat().messages.last.showExamples, isTrue);
-    expect(find.text('How did I sleep last week?'), findsWidgets);
+    expect(find.text('How did I sleep last week?'), findsOneWidget);
   });
 
   testWidgets('Bengali: the tabs and an answer', (t) async {
@@ -179,15 +179,11 @@ void main() {
     await open(t);
     for (final q in [
       'How much did I spend this month?',
-      'How much on food this week?',
       'How long did I work this week?',
       'How did I sleep last week?',
-      'What is my cash balance?',
       'এই মাসে কত খরচ হলো?',
-      'এই সপ্তাহে খাবারে কত খরচ?',
       'এই সপ্তাহে কত ঘণ্টা কাজ করলাম?',
       'গত সপ্তাহে ঘুম কেমন হলো?',
-      'নগদ টাকার ব্যালেন্স কত?',
     ]) {
       await chat().send(q);
       await settle(t);
@@ -236,5 +232,19 @@ void main() {
         reason: q,
       );
     }
+  });
+
+  testWidgets('three examples, one per area, stay on top while talking', (
+    t,
+  ) async {
+    await open(t);
+    expect(find.byType(ActionChip), findsNWidgets(3));
+    final top = t.getTopLeft(find.byType(ActionChip).first).dy;
+    await say(t, 'how much did I spend this month?');
+    await say(t, 'qwxz plmn vrt');
+    expect(find.byType(ActionChip), findsNWidgets(3));
+    expect(t.getTopLeft(find.byType(ActionChip).first).dy, top);
+    final bubble = t.getTopLeft(find.text('qwxz plmn vrt')).dy;
+    expect(top, lessThan(bubble));
   });
 }
