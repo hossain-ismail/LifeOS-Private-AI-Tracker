@@ -724,7 +724,12 @@ void main() {
     });
     test('each activity lists its topics, largest first', () {
       final r = as<BreakdownResult>(
-        run(const AskQuery(tool: AskTool.timeBreakdown)),
+        run(
+          const AskQuery(
+            tool: AskTool.timeBreakdown,
+            period: AskPeriod.allTime,
+          ),
+        ),
       );
       for (final row in r.rows) {
         if (row.parts.isEmpty) continue;
@@ -734,7 +739,7 @@ void main() {
         expect(values.fold(0, (a, b) => a + b), row.value);
       }
       final study = r.rows.singleWhere((e) => e.parts.isNotEmpty);
-      expect(study.parts.map((p) => p.label), contains('Math'));
+      expect(study.parts.map((p) => p.label), ['Math', 'Art']);
     });
     test('latest and longest entries', () {
       var r = as<TimeEntriesResult>(
