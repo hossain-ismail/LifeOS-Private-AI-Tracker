@@ -956,6 +956,132 @@ void main() {
     });
   });
 
+  group('names and edges', () {
+    test('an account is found by part of its name', () {
+      final named = [
+        Account(
+          id: 'a9',
+          name: 'My bKash wallet',
+          type: AccountType.mobile,
+          currency: Currencies.bdt,
+          openingBalanceMinor: 0,
+          archived: false,
+          sortOrder: 0,
+        ),
+      ];
+      final d = AskData(
+        transactions: [
+          tx(TransactionType.expense, 'a9', 'c-food', 700, noon(12, 13)),
+        ],
+        accounts: named,
+        categories: categories,
+        timeEntries: const [],
+        activities: activities,
+        health: const [],
+        clock: clock,
+        weekStart: DateTime.saturday,
+        currency: Currencies.bdt,
+      );
+      expect(
+        as<MoneyTotal>(
+          run(
+            const AskQuery(tool: AskTool.expenseTotal, account: 'bkash'),
+            d: d,
+          ),
+        ).amountMinor,
+        700,
+      );
+    });
+
+    test('"cash" is not guessed when there are two cash accounts', () {
+      final two = [
+        Account(
+          id: 'c1',
+          name: 'Wallet',
+          type: AccountType.cash,
+          currency: Currencies.bdt,
+          openingBalanceMinor: 0,
+          archived: false,
+          sortOrder: 0,
+        ),
+        Account(
+          id: 'c2',
+          name: 'Drawer',
+          type: AccountType.cash,
+          currency: Currencies.bdt,
+          openingBalanceMinor: 0,
+          archived: false,
+          sortOrder: 1,
+        ),
+      ];
+      final d = AskData(
+        transactions: const [],
+        accounts: two,
+        categories: categories,
+        timeEntries: const [],
+        activities: activities,
+        health: const [],
+        clock: clock,
+        weekStart: DateTime.saturday,
+        currency: Currencies.bdt,
+      );
+      expect(
+        run(
+          const AskQuery(tool: AskTool.expenseTotal, account: 'cash'),
+          d: d,
+        ),
+        isA<UnknownName>(),
+      );
+    });
+
+    test('weekend means Friday and Saturday', () {
+      final d = AskData(
+        transactions: const [],
+        accounts: accounts,
+        categories: categories,
+        activities: activities,
+        health: const [],
+        timeEntries: [
+          te('k-work', 60, 12, 11), // Friday
+          te('k-work', 30, 12, 12), // Saturday
+          te('k-work', 15, 12, 10), // Thursday
+          te('k-work', 5, 12, 13), // Sunday
+        ],
+        clock: clock,
+        weekStart: DateTime.saturday,
+        currency: Currencies.bdt,
+      );
+      expect(
+        as<TimeTotal>(
+          run(const AskQuery(tool: AskTool.timeTotal, weekendOnly: true), d: d),
+        ).minutes,
+        90,
+      );
+    });
+
+    test('the share of income spent is rounded, not cut', () {
+      final d = AskData(
+        transactions: [
+          tx(TransactionType.income, 'a1', 'c-salary', 300, noon(12, 2)),
+          tx(TransactionType.expense, 'a1', 'c-food', 200, noon(12, 3)),
+        ],
+        accounts: accounts,
+        categories: categories,
+        timeEntries: const [],
+        activities: activities,
+        health: const [],
+        clock: clock,
+        weekStart: DateTime.saturday,
+        currency: Currencies.bdt,
+      );
+      expect(
+        as<CashflowResult>(run(const AskQuery(tool: AskTool.cashflow), d: d))
+            .spentPercent,
+        67,
+      );
+    });
+  });
+
   test('what is not built yet or not kept is "unsupported"', () {
     for (final t in [
       AskTool.budgetStatus,
