@@ -403,4 +403,17 @@ void main() {
     await settle(t);
     expect(last(), contains('How much is it?'));
   });
+
+  testWidgets('"3 days ago" is saved with that date', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash 3 days ago');
+    final saved = transactions.items.single;
+    expect(saved.amountMinor, 25000);
+    // The screen's clock stands at 13 December 2026.
+    final on = saved.occurredAt.toUtc();
+    expect((on.year, on.month, on.day), (2026, 12, 10));
+    // Three days of records: the forecast can now be made.
+    await say(t, 'how much will be left at month end?');
+    expect(last(), contains('By the end of this month'));
+  });
 }
