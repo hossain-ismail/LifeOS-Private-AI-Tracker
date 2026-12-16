@@ -253,6 +253,49 @@ class AskAnswerFormatter {
     );
   }
 
+  AskAnswer _change(ChangeResult r, String period) {
+    if (r.beforeMinor == 0) {
+      return AskAnswer(
+        Strings.askChangeNothingBefore.withParams({
+          'period': period,
+          'amount': _money(r.nowMinor),
+        }),
+      );
+    }
+    final difference = r.nowMinor - r.beforeMinor;
+    final params = {
+      'period': period,
+      'now': _money(r.nowMinor),
+      'before': _money(r.beforeMinor),
+      'amount': _money(difference.abs()),
+    };
+    final head = difference > 0
+        ? Strings.askChangeMore
+        : difference < 0
+        ? Strings.askChangeLess
+        : Strings.askChangeSame;
+    final biggest = r.biggest;
+    return AskAnswer(head.withParams(params), [
+      if (r.partial) Strings.askChangeSameDays.text,
+      for (final row in r.rows)
+        Strings.askChangeRow.withParams({
+          'name': row.category == null ? '—' : categoryLabel(row.category!),
+          'sign': row.nowMinor > row.beforeMinor ? '+' : '−',
+          'amount': _money((row.nowMinor - row.beforeMinor).abs()),
+          'now': _money(row.nowMinor),
+          'before': _money(row.beforeMinor),
+        }),
+      if (biggest != null && difference > 0)
+        Strings.askChangeBiggest.withParams({
+          'what': [
+            _money(biggest.amountMinor),
+            if (biggest.note != null && biggest.note!.isNotEmpty) biggest.note!,
+            _day(dayOf(biggest.occurredAt)),
+          ].join(' · '),
+        }),
+    ]);
+  }
+
   AskAnswer format(AskResult r) {
     final period = _period(r.query.period, r.range);
     switch (r) {
@@ -264,6 +307,8 @@ class AskAnswerFormatter {
         return _forecast(r);
       case AffordResult():
         return _afford(r);
+      case ChangeResult():
+        return _change(r, period);
       case ItemResult():
         return _item(r, period);
       case UnknownName():

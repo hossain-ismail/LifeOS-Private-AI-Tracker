@@ -57,7 +57,9 @@ class AskService {
   /// ("can I buy shoes for 3000").
   bool isAdvice(String text) {
     final tool = parser.parse(text)?.tool;
-    return tool == AskTool.canAfford || tool == AskTool.monthForecast;
+    return tool == AskTool.canAfford ||
+        tool == AskTool.monthForecast ||
+        tool == AskTool.spendChange;
   }
 
   /// Words that name a whole category, never one thing.

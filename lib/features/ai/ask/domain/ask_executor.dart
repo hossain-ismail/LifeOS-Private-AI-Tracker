@@ -121,6 +121,8 @@ class AskExecutor {
         return _forecast(q, range);
       case AskTool.canAfford:
         return _afford(q, range);
+      case AskTool.spendChange:
+        return _change(q, range);
       case AskTool.itemSpend:
       case AskTool.itemPrice:
         return _item(q, range);
@@ -462,6 +464,95 @@ class AskExecutor {
       range: range,
       totalMinor: bought.fold(0, (sum, b) => sum + b.purchase.amountMinor!),
       bought: bought,
+    );
+  }
+
+  /// The period before [range]: the month or year before for calendar
+  /// periods, else as many days.
+  CalendarDay _startBefore(AskPeriodKind kind, DayRange range) {
+    final s = range.first;
+    final DateTime before;
+    switch (kind) {
+      case AskPeriodKind.thisMonth:
+      case AskPeriodKind.lastMonth:
+        before = DateTime.utc(s.year, s.month - 1);
+      case AskPeriodKind.thisWeek:
+      case AskPeriodKind.lastWeek:
+        return s.addDays(-7);
+      case AskPeriodKind.thisYear:
+      case AskPeriodKind.lastYear:
+        before = DateTime.utc(s.year - 1);
+      default:
+        return s.addDays(-range.days);
+    }
+    return CalendarDay(before.year, before.month, before.day);
+  }
+
+  AskResult _change(AskQuery q, DayRange range) {
+    final today = data.clock.today();
+    final partial =
+        range.first.compareTo(today) <= 0 && range.last.compareTo(today) >= 0;
+    final end = partial ? today : range.last;
+    final start = _startBefore(q.period.kind, range);
+    final lastBefore = range.first.addDays(-1);
+    var endBefore = lastBefore;
+    if (partial) {
+      final sameDay = start.addDays(
+        end.wallStart.difference(range.first.wallStart).inDays,
+      );
+      if (sameDay.compareTo(lastBefore) < 0) endBefore = sameDay;
+    }
+    final now = _filtered(
+      q,
+      DayRange(range.first, end),
+      TransactionType.expense,
+    );
+    if (now.items == null) {
+      return UnknownName(query: q, range: range, name: now.missing!);
+    }
+    final before = _filtered(
+      q,
+      DayRange(start, endBefore),
+      TransactionType.expense,
+    ).items!;
+
+    Map<String?, int> byCategory(List<Transaction> items) {
+      final out = <String?, int>{};
+      for (final t in items) {
+        out[t.categoryId] = (out[t.categoryId] ?? 0) + t.amountMinor;
+      }
+      return out;
+    }
+
+    int total(List<Transaction> items) =>
+        items.fold(0, (a, t) => a + t.amountMinor);
+    final a = byCategory(now.items!);
+    final b = byCategory(before);
+    final difference = total(now.items!) - total(before);
+    final rows =
+        [
+          for (final id in {...a.keys, ...b.keys})
+            if (((a[id] ?? 0) - (b[id] ?? 0)) * difference > 0)
+              (
+                category: data.categories.where((c) => c.id == id).firstOrNull,
+                nowMinor: a[id] ?? 0,
+                beforeMinor: b[id] ?? 0,
+              ),
+        ]..sort(
+          (x, y) => (y.nowMinor - y.beforeMinor).abs().compareTo(
+            (x.nowMinor - x.beforeMinor).abs(),
+          ),
+        );
+    final biggest = [...now.items!]
+      ..sort((x, y) => y.amountMinor.compareTo(x.amountMinor));
+    return ChangeResult(
+      query: q,
+      range: range,
+      nowMinor: total(now.items!),
+      beforeMinor: total(before),
+      partial: partial,
+      rows: rows.take(3).toList(),
+      biggest: biggest.firstOrNull,
     );
   }
 

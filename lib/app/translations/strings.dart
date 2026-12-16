@@ -3623,6 +3623,41 @@ abstract class Strings {
     en: 'I found no purchase of that @period.',
     bn: '@period এমন কিছু কেনার রেকর্ড পাইনি।',
   );
+  static const askChangeMore = AppString(
+    'ask.change.more',
+    en: 'You spent @now @period and @before the time before: @amount more.',
+    bn: '@period খরচ @now, আগেরবার ছিল @before: @amount বেশি।',
+  );
+  static const askChangeLess = AppString(
+    'ask.change.less',
+    en: 'You spent @now @period and @before the time before: @amount less.',
+    bn: '@period খরচ @now, আগেরবার ছিল @before: @amount কম।',
+  );
+  static const askChangeSame = AppString(
+    'ask.change.same',
+    en: 'You spent @now @period, the same as the time before.',
+    bn: '@period খরচ @now, আগেরবারের সমান।',
+  );
+  static const askChangeSameDays = AppString(
+    'ask.change.sameDays',
+    en: 'Both count the same number of days.',
+    bn: 'দুটোতেই সমান সংখ্যক দিন ধরা হয়েছে।',
+  );
+  static const askChangeRow = AppString(
+    'ask.change.row',
+    en: '@name: @sign@amount (@now, was @before)',
+    bn: '@name: @sign@amount (এখন @now, আগে @before)',
+  );
+  static const askChangeBiggest = AppString(
+    'ask.change.biggest',
+    en: 'Biggest single expense: @what',
+    bn: 'সবচেয়ে বড় একক খরচ: @what',
+  );
+  static const askChangeNothingBefore = AppString(
+    'ask.change.nothingBefore',
+    en: 'You spent @amount @period. I have no spending from the time before to compare with.',
+    bn: '@period খরচ @amount। তুলনা করার মতো আগের কোনো খরচ নেই।',
+  );
   static const askUnsupported = AppString(
     'ask.unsupported',
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
@@ -4614,6 +4649,13 @@ abstract class Strings {
     askItemPrices,
     askItemEach,
     askItemNone,
+    askChangeMore,
+    askChangeLess,
+    askChangeSame,
+    askChangeSameDays,
+    askChangeRow,
+    askChangeBiggest,
+    askChangeNothingBefore,
     askUnsupported,
     askNotUnderstood,
     askMetricBp,

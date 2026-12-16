@@ -131,6 +131,21 @@ class AskParser {
       return make(AskTool.canAfford, amount: _price(text));
     }
 
+    // ---- why is it higher? ---------------------------------------------------------
+    if (has('why') &&
+        has('spend_change') &&
+        !['time', 'sleep', 'weight', 'bp', 'glucose', 'water'].any(has)) {
+      // "why more than last month?" is about now, against last month.
+      final about = comparing && period?.kind == AskPeriodKind.lastMonth
+          ? AskPeriod.thisMonth
+          : period ?? AskPeriod.thisMonth;
+      return AskQuery(
+        tool: AskTool.spendChange,
+        period: about,
+        category: _category('expense', tokens, categoryNames),
+      );
+    }
+
     // ---- where the month is heading -----------------------------------------------
     // "last month" asks about the past, not about where this one ends.
     if (has('forecast') &&

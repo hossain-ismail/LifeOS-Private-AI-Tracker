@@ -299,6 +299,31 @@ class ItemResult extends AskResult {
   final List<({CalendarDay day, Purchase purchase})> bought;
 }
 
+/// How spending differs from the period before, and in which categories.
+class ChangeResult extends AskResult {
+  const ChangeResult({
+    required super.query,
+    required super.range,
+    required this.nowMinor,
+    required this.beforeMinor,
+    required this.partial,
+    required this.rows,
+    this.biggest,
+  });
+
+  final int nowMinor;
+  final int beforeMinor;
+
+  /// The period is still running, so only the same number of days is compared.
+  final bool partial;
+
+  /// The categories that moved the same way as the total, biggest first.
+  final List<({Category? category, int nowMinor, int beforeMinor})> rows;
+
+  /// The largest single expense of the period.
+  final Transaction? biggest;
+}
+
 /// Nothing is recorded for what was asked.
 class NoRecords extends AskResult {
   const NoRecords({required super.query, required super.range});
