@@ -78,6 +78,31 @@ void main() {
       expect(out.every((p) => p.length <= 40), isTrue);
       expect(out.join(), 'x' * 100);
     });
+    test('two sentences that fill the limit exactly share a passage', () {
+      // 16 + 1 + 23 = 40 characters.
+      expect(chunker.split('Take rest today. Drink more water daily.'), [
+        'Take rest today. Drink more water daily.',
+      ]);
+    });
+    test('a line already half the limit ends its passage', () {
+      // 29 characters is over half of 40, so the next line starts a new passage.
+      expect(chunker.split('aaaa bbbb cccc dddd eeee ffff\nxx'), [
+        'aaaa bbbb cccc dddd eeee ffff',
+        'xx',
+      ]);
+    });
+    test('Bangla sentences are cut exactly at the দাড়ি', () {
+      expect(
+        const DocumentChunker(maxLength: 30).split(
+          'প্রতিদিন একটি ট্যাবলেট খাবেন। রাতে খাবার পরে। এক সপ্তাহ পর আসবেন।',
+        ),
+        [
+          'প্রতিদিন একটি ট্যাবলেট খাবেন।',
+          'রাতে খাবার পরে।',
+          'এক সপ্তাহ পর আসবেন।',
+        ],
+      );
+    });
     test('every word survives', () {
       const text =
           'Blood pressure 130/85 today.\nSugar fasting 6.5.\n\nRepeat in 3 months. Avoid salt.';
@@ -137,6 +162,21 @@ void main() {
         expect(q, isNot(contains('"5"*')));
       },
     );
+    test('a two-letter word is kept, and searched whole, not as a prefix', () {
+      expect(b.keywords('bp'), ['bp']);
+      final q = b.build('bp')!;
+      expect(q, contains('"bp" '));
+      expect(q, isNot(contains('"bp"*')));
+    });
+    test('a multi-word synonym alone is enough to find its group', () {
+      final lex = DocumentLexicon.parse(
+        '{"stopwords": [], "groups": [["heart attack", "mi"]]}',
+      );
+      final builder = DocumentQueryBuilder(lex);
+      // "heart" and "attack" are not members themselves; only the phrase is.
+      expect(builder.build('heart attack')!, contains('"mi"'));
+      expect(builder.build('heart only')!, isNot(contains('"mi"')));
+    });
     test('the number of terms is limited', () {
       final many = List.generate(40, (i) => 'word$i').join(' ');
       expect(

@@ -240,6 +240,21 @@ void main() {
     },
   );
 
+  testWidgets(
+    'a question the rules do not understand, but in scope, is looked up too',
+    (t) async {
+      await open(t);
+      await addDoc(
+        'Checkup',
+        'Overall health is good, keep walking every day.',
+      );
+      await send(t, 'How is my health?');
+      expect(find.text('This is what your documents say:'), findsOneWidget);
+      expect(find.textContaining('keep walking'), findsOneWidget);
+      expect(find.textContaining('I could not understand'), findsNothing);
+    },
+  );
+
   testWidgets('a Bangla question finds Bangla text', (t) async {
     await open(t, bengali: true);
     await addDoc('ডাঃ করিম', 'প্রতিদিন রাতে একটি ওষুধ খাবেন।');

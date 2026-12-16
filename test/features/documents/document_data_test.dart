@@ -108,11 +108,32 @@ void main() {
     expect(await search('কিছু'), isEmpty);
   });
 
-  test('the best match comes first', () async {
-    await add(draft('A', 'sugar'));
-    await add(draft('B', 'sugar sugar sugar fasting sugar'));
+  test('the best match comes first, even when a weaker one is newer', () async {
+    await add(draft('Strong', 'sugar sugar sugar fasting sugar'));
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+    await add(draft('Weak', 'sugar'));
     final hits = await search('sugar', limit: 2);
-    expect(hits.first.title, 'B');
+    expect(hits.first.title, 'Strong');
+  });
+
+  test('passages are stored in order from zero', () async {
+    await add(
+      draft(
+        'Long',
+        List.generate(
+          12,
+          (i) =>
+              'Line number $i is here and has quite a few words in it to fill space.',
+        ).join('\n'),
+      ),
+    );
+    final rows = await db
+        .customSelect('SELECT position FROM document_chunks ORDER BY rowid')
+        .get();
+    expect([
+      for (final r in rows) int.parse('${r.data['position']}'),
+    ], List.generate(rows.length, (i) => i));
+    expect(rows.length, greaterThan(1));
   });
 
   test('the limit is respected', () async {
