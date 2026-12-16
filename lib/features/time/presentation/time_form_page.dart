@@ -204,34 +204,26 @@ class _DurationSection extends GetView<TimeFormController> {
           FieldLabel(Strings.timeFieldDuration.text),
           Semantics(
             label: Strings.timeFieldDuration.text,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.w),
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                borderRadius: BorderRadius.circular(16.w),
-                border: Border.all(
-                  color: error == null
-                      ? AppColors.fieldBorder(Theme.of(context).brightness)
-                      : AppColors.danger,
-                ),
+            // The duration is the big number of the screen: centred, in the
+            // Time colour, with no box around it (as in the design).
+            child: TextField(
+              controller: controller.durationField,
+              onChanged: controller.setDuration,
+              textInputAction: TextInputAction.done,
+              textAlign: TextAlign.center,
+              cursorColor: AppColors.time,
+              style: TextStyle(
+                fontSize: 36.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+                color: error == null ? AppColors.time : AppColors.danger,
               ),
-              child: TextField(
-                controller: controller.durationField,
-                onChanged: controller.setDuration,
-                textInputAction: TextInputAction.done,
-                cursorColor: scheme.primary,
-                style: TextStyle(
-                  fontSize: 28.sp,
-                  fontWeight: FontWeight.w800,
-                  color: scheme.onSurface,
-                ),
-                decoration: InputDecoration.collapsed(
-                  hintText: Strings.timeHintDuration.text,
-                  hintStyle: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                    color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
-                  ),
+              decoration: InputDecoration.collapsed(
+                hintText: Strings.timeHintDuration.text,
+                hintStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
                 ),
               ),
             ),
