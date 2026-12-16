@@ -72,7 +72,12 @@ class _ChatViewState extends State<ChatView> {
       runSpacing: 8.w,
       children: [
         for (final e in examples)
-          ActionChip(label: Text(e), onPressed: () => _send(e)),
+          ActionChip(
+            label: Text(e),
+            side: BorderSide(color: scheme.outline),
+            backgroundColor: scheme.surface,
+            onPressed: () => _send(e),
+          ),
       ],
     );
     return Column(
