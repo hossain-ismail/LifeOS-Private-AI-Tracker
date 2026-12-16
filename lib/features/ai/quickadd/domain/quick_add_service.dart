@@ -100,7 +100,19 @@ class QuickAddService {
           dropped++;
         }
       }
-      if (kept == 0 && proposal.items.isNotEmpty) unclear.add(clause);
+      // A record the model found but could not finish is a question too.
+      for (final q in proposal.questions) {
+        if (_usesOnlyGivenNumbers(q.item, result.numbers)) {
+          questions.add(
+            IncompleteItem(q.item.copyWith(dayOffset: day), q.missing),
+          );
+          kept++;
+        } else {
+          dropped++;
+        }
+      }
+      final offered = proposal.items.length + proposal.questions.length;
+      if (kept == 0 && offered > 0) unclear.add(clause);
     }
 
     _joinPulse(items, questions);

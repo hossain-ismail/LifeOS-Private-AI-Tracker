@@ -338,10 +338,8 @@ class ClauseParser {
         i >= 0 && i < tokens.length && words.contains(tokens[i]);
     const fromWords = {'from'};
     const afterFrom = {'theke', 'থেকে'};
-    // "from X to Y" -> X is the source; "X theke Y" -> X is the source.
-    if (at(a.value - 1, fromWords) || at(a.value + 1, afterFrom)) {
-      return (a.key, b.key);
-    }
+    // The first account named is the source, unless the second one is the
+    // one "from" points at: "from X to Y", "Y e ... X theke".
     if (at(b.value - 1, fromWords) || at(b.value + 1, afterFrom)) {
       return (b.key, a.key);
     }

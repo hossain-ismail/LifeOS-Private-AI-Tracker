@@ -215,6 +215,32 @@ void main() {
       },
     );
 
+    test(
+      'an incomplete pressure keeps its question and does not lend its pulse',
+      () async {
+        engine.answers.add(
+          '{"items":[{"kind":"bp","systolic":5,"diastolic":7},'
+          '{"kind":"bp","systolic":5,"pulse":7}]}',
+        );
+        final p = await service().understand('mangoes 5 kg 7 kg', context);
+        expect(p.items.single.pulse, isNull);
+        expect(p.questions.single.item.pulse, 7);
+      },
+    );
+
+    test('a record the model could not finish becomes a question, with a safe number', () async {
+      engine.answers.add(
+        '{"items":[{"kind":"time","what":"x","minutes":999}]}',
+      );
+      var p = await service().understand('mangoes 5 kg', context);
+      expect(p.questions, isEmpty);
+      expect(p.unclear, ['mangoes 5 kg']);
+      engine.answers.add('{"items":[{"kind":"expense","what":"mangoes"}]}');
+      p = await service().understand('mangoes 5 kg', context);
+      expect(p.questions.single.missing, [QuickAddField.amount]);
+      expect(p.unclear, isEmpty);
+    });
+
     test('the model is asked about one clause at a time', () async {
       engine.answers.addAll([
         model({'kind': 'expense', 'amount': 5}),

@@ -235,6 +235,13 @@ void main() {
       'systolic': 401,
       'diastolic': 80,
     });
+    drops('a zero pressure', {'kind': 'bp', 'systolic': 0, 'diastolic': 80});
+    drops('a zero pulse', {
+      'kind': 'bp',
+      'systolic': 120,
+      'diastolic': 80,
+      'pulse': 0,
+    });
     drops('an impossible pulse', {
       'kind': 'bp',
       'systolic': 120,

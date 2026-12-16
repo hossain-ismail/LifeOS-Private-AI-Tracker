@@ -52,6 +52,14 @@ void main() {
       expect(c('2000 5.5'), '2000 5.5');
       expect(c('2500 500'), '2500 500');
     });
+    test('a thousand is only joined with a smaller number', () {
+      expect(c('2000 1000'), '2000 1000');
+      expect(c('2000 999'), '2999');
+    });
+    test('half works only after a whole number', () {
+      expect(c('sare 3.5'), 'sare 3.5');
+      expect(c('sare ghonta'), 'sare ghonta');
+    });
     test('digits alone are untouched', () {
       expect(c('lunch 250 taka'), 'lunch 250 taka');
     });
@@ -189,6 +197,32 @@ void main() {
       expect(item('prosab 120/80').kind, QuickAddKind.bp);
       // A date-like or fraction-like pair that is not plausible is not a BP.
       expect(p.parse('lunch 1/2 taka').item?.kind, isNot(QuickAddKind.bp));
+    });
+    test('a pair that cannot be a pressure is not one', () {
+      expect(p.parse('lunch 80/120 taka').item?.kind, isNot(QuickAddKind.bp));
+      expect(p.parse('40/30').item?.kind, isNot(QuickAddKind.bp));
+      expect(p.parse('120/80').item?.kind, QuickAddKind.bp);
+      expect(p.parse('60/30').item?.kind, QuickAddKind.bp);
+    });
+    test('hours written twice are added', () {
+      expect(item('worked 1 hour 2 hours').minutes, 180);
+    });
+    test('a gift or business word with no spending verb is money in', () {
+      expect(item('gift 500 taka').kind, QuickAddKind.income);
+      expect(item('freelance 7000').kind, QuickAddKind.income);
+      expect(item('bought gift 500 taka').kind, QuickAddKind.expense);
+    });
+    test('the price is the number beside the currency word', () {
+      expect(item('bazar 100 400 taka').amount, 400);
+      expect(item('bazar taka 100 400').amount, 100);
+    });
+    test('a transfer names the source by "from" or "theke"', () {
+      var i = item('nagad e 500 bkash theke');
+      expect([i.account, i.toAccount], ['bkash', 'nagad']);
+      i = item('to nagad from bkash 500');
+      expect([i.account, i.toAccount], ['bkash', 'nagad']);
+      i = item('bkash nagad 500');
+      expect([i.account, i.toAccount], ['bkash', 'nagad']);
     });
     test('a lone pulse is an incomplete bp for the service to join', () {
       final i = item('pulse 80');
