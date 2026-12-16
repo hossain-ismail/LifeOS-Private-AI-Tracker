@@ -76,6 +76,9 @@ class StepsController extends GetxController with WidgetsBindingObserver {
       onError: (Object _) {
         problem.value = StepProblem.noSensor;
         _stopListening();
+        // Nothing can be counted, so nothing stays switched on.
+        log.value = log.value.stopWalk().withAutomatic(false);
+        _flush();
       },
     );
   }

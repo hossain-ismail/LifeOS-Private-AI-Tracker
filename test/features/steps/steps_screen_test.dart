@@ -152,6 +152,14 @@ void main() {
     await settle(tester);
     expect(find.text('This phone has no step sensor.'), findsOneWidget);
     expect(sensor.listened, isFalse);
+    final controller = Get.find<StepsController>();
+    expect(controller.log.value.automatic, isFalse);
+    final saved = StepLog.fromJson(await settings.get(StepsController.key));
+    expect(saved.automatic, isFalse);
+    await tapOn(tester, find.text('Start walk'));
+    sensor.fail();
+    await settle(tester);
+    expect(find.text('Stop walk'), findsNothing);
   });
 
   testWidgets('a walk by hand is recorded as exercise', (tester) async {
