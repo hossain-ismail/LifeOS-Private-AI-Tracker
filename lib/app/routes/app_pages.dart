@@ -8,6 +8,8 @@ import '../../features/finance/presentation/categories_page.dart';
 import '../../features/finance/presentation/category_form_page.dart';
 import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
+import '../../features/documents/presentation/document_form_page.dart';
+import '../../features/documents/presentation/documents_page.dart';
 import '../../features/goals/presentation/goal_form_page.dart';
 import '../../features/goals/presentation/goals_page.dart';
 import '../../features/health/presentation/health_charts_page.dart';
@@ -25,6 +27,7 @@ import '../../features/ai/models/presentation/models_page.dart';
 import '../../features/ai/quickadd/presentation/quick_add_page.dart';
 import '../bindings/ai_models_binding.dart';
 import '../bindings/quick_add_binding.dart';
+import '../bindings/documents_bindings.dart';
 import '../bindings/goals_bindings.dart';
 import '../bindings/health_bindings.dart';
 import '../bindings/meal_bindings.dart';
@@ -141,6 +144,16 @@ abstract class AppPages {
       name: AppRoutes.goalForm,
       page: () => const GoalFormPage(),
       binding: GoalFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.documents,
+      page: () => const DocumentsPage(),
+      binding: DocumentsBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.documentForm,
+      page: () => const DocumentFormPage(),
+      binding: DocumentFormBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.quickAdd,

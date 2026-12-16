@@ -213,4 +213,44 @@ void main() {
     );
     expect(a.toString(), contains('Food'));
   });
+
+  group('documents', () {
+    test(
+      'doctor, prescription, report and notes questions search the documents',
+      () {
+        for (final text in [
+          'What did the doctor say about my sugar?',
+          'What does my prescription say?',
+          'Show my report about cholesterol',
+          'What is in my notes about the kidney?',
+          'ডাক্তার ওষুধ নিয়ে কী বলেছেন?',
+          'প্রেসক্রিপশনে কী লেখা আছে?',
+          'রিপোর্টে সুগার কত?',
+          'daktar ki bolechilo?',
+        ]) {
+          expect(q(text)!.tool, AskTool.searchDocuments, reason: text);
+        }
+      },
+    );
+    test('a spending question that mentions a doctor is still about money', () {
+      expect(
+        q('How much did I spend on doctor visits this month?')!.tool,
+        AskTool.expenseTotal,
+      );
+      expect(q('ডাক্তারের পেছনে কত খরচ হয়েছে?')!.tool, AskTool.expenseTotal);
+    });
+    test(
+      'health questions without a document word are not document searches',
+      () {
+        expect(
+          q('What was my latest sugar reading?')!.tool,
+          AskTool.metricStats,
+        );
+        expect(
+          q('How many hours did I sleep last night?')!.tool,
+          AskTool.sleepStats,
+        );
+      },
+    );
+  });
 }

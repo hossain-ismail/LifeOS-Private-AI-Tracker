@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../features/ai/ask/domain/ask_parser.dart';
+import '../../features/documents/domain/document_use_cases.dart';
 import '../../features/ai/guardrails/domain/guardrail_pipeline.dart';
 import '../../features/ai/models/domain/llm_engine.dart';
 import '../../features/ai/quickadd/domain/quick_add_saver.dart';
@@ -35,6 +36,9 @@ QuickAddController makeQuickAddController() => QuickAddController(
   askParser: Get.isRegistered<AskParser>() ? Get.find<AskParser>() : null,
   watchTimeEntries: Get.isRegistered<WatchTimeEntries>()
       ? Get.find<WatchTimeEntries>()
+      : null,
+  searchDocuments: Get.isRegistered<SearchDocuments>()
+      ? Get.find<SearchDocuments>()
       : null,
   watchHealth: Get.isRegistered<WatchHealthRecords>()
       ? Get.find<WatchHealthRecords>()

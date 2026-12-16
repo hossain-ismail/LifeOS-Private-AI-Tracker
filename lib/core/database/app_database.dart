@@ -1,5 +1,8 @@
 import 'package:drift/drift.dart';
 
+import '../../features/documents/data/document_dao.dart';
+import '../../features/documents/data/documents_table.dart';
+import '../../features/documents/domain/document.dart';
 import '../../features/finance/data/account_dao.dart';
 import '../../features/settings/data/app_settings_dao.dart';
 import '../../features/finance/data/accounts_table.dart';
@@ -57,6 +60,7 @@ part 'app_database.g.dart';
     Medicines,
     MedicineLogs,
     Goals,
+    Documents,
   ],
   daos: [
     UserProfileDao,
@@ -69,7 +73,9 @@ part 'app_database.g.dart';
     TimeEntryDao,
     HealthDao,
     GoalDao,
+    DocumentDao,
   ],
+  include: {'../../features/documents/data/document_search.drift'},
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -80,7 +86,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -145,6 +151,11 @@ class AppDatabase extends _$AppDatabase {
       if (from < 10) {
         await m.createTable(goals);
         await m.createIndex(goalsTarget);
+      }
+      // v10 -> v11 (F18): documents and their search index.
+      if (from < 11) {
+        await m.createTable(documents);
+        await m.createTable(documentChunks);
       }
     },
     beforeOpen: (details) async {

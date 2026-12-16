@@ -4,6 +4,7 @@ import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../health/domain/health_record.dart';
 import '../../../time/domain/time_entry.dart';
+import '../../../documents/domain/document.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
 
@@ -254,4 +255,16 @@ class UnknownName extends AskResult {
 /// Asked about, but the app keeps no such data or cannot answer it yet.
 class UnsupportedResult extends AskResult {
   const UnsupportedResult({required super.query, required super.range});
+}
+
+/// What the user's own documents say about the question. The passages are the
+/// user's words, copied; with no hits the answer says nothing was found.
+class DocumentsResult extends AskResult {
+  const DocumentsResult({
+    required super.query,
+    required super.range,
+    required this.hits,
+  });
+
+  final List<DocumentHit> hits;
 }

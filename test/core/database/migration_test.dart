@@ -9,6 +9,7 @@ import 'package:lifeos/core/database/encrypted_database.dart';
 import 'package:lifeos/features/finance/domain/account_type.dart';
 import 'package:lifeos/features/finance/domain/budget.dart';
 import 'package:lifeos/features/finance/domain/transaction_type.dart';
+import 'package:lifeos/features/documents/domain/document.dart';
 import 'package:lifeos/features/goals/domain/goal.dart';
 import 'package:lifeos/features/health/domain/meal.dart';
 import 'package:lifeos/features/health/domain/medicine.dart';
@@ -22,6 +23,7 @@ import '../../generated_migrations/schema_v5.dart' as v5;
 import '../../generated_migrations/schema_v6.dart' as v6;
 import '../../generated_migrations/schema_v7.dart' as v7;
 import '../../generated_migrations/schema_v8.dart' as v8;
+import '../../generated_migrations/schema_v10.dart' as v10;
 import '../../generated_migrations/schema_v9.dart' as v9;
 import '../../support/test_database_key.dart';
 
@@ -51,7 +53,7 @@ void main() {
 
       // Fails if the upgraded schema differs in any way from the latest
       // snapshot.
-      await verifier.migrateAndValidate(db, 10);
+      await verifier.migrateAndValidate(db, 11);
 
       final settings = await db.select(db.appSettings).get();
       expect(settings, hasLength(1), reason: 'old data must survive');
@@ -85,7 +87,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect((await db.select(db.appSettings).get()).single.settingValue, 'bn');
     final profile = (await db.select(db.userProfiles).get()).single;
@@ -129,7 +131,7 @@ void main() {
         );
     expect(await db.select(db.accounts).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
   test(
@@ -158,7 +160,7 @@ void main() {
       expect(settings.single.settingValue, 'BDT');
       expect(await db.select(db.userProfiles).get(), isEmpty);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 10);
+      expect(version.read<int>('user_version'), 11);
     },
   );
 
@@ -184,7 +186,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     final account = (await db.select(db.accounts).get()).single;
     expect(account.name, 'Cash');
@@ -241,7 +243,7 @@ void main() {
         );
     expect(await db.select(db.transactions).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
   test('v4 to v5 keeps transactions and adds an empty budgets table', () async {
@@ -265,7 +267,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect(
       (await db.select(db.transactions).get()).single.amountMinor,
@@ -314,10 +316,10 @@ void main() {
         );
     expect(await db.select(db.budgets).get(), hasLength(1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
-  test('a fresh install creates the same tables as the v10 snapshot', () async {
+  test('a fresh install creates the same tables as the v11 snapshot', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await db.ensureOpen();
@@ -335,6 +337,13 @@ void main() {
       'bp_records',
       'budgets',
       'categories',
+      'document_chunks',
+      'document_chunks_config',
+      'document_chunks_content',
+      'document_chunks_data',
+      'document_chunks_docsize',
+      'document_chunks_idx',
+      'documents',
       'exercise_records',
       'glucose_records',
       'goals',
@@ -382,7 +391,7 @@ void main() {
 
       final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 10);
+      await verifier.migrateAndValidate(db, 11);
 
       expect((await db.select(db.budgets).get()).single.amountMinor, 3000000);
       expect(await db.select(db.activityCategories).get(), isEmpty);
@@ -443,7 +452,7 @@ void main() {
       expect(row.topic, '', reason: 'no topic by default');
       expect(row.source, 'manual');
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 10);
+      expect(version.read<int>('user_version'), 11);
     },
   );
 
@@ -467,7 +476,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect((await db.select(db.timeEntries).get()).single.durationMin, 300);
     for (final empty in [
@@ -525,7 +534,7 @@ void main() {
           );
       expect((await db.select(db.bpRecords).get()).single.systolic, 120);
       final version = await db.customSelect('PRAGMA user_version').getSingle();
-      expect(version.read<int>('user_version'), 10);
+      expect(version.read<int>('user_version'), 11);
     },
   );
 
@@ -542,7 +551,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect((await db.select(db.bpRecords).get()).single.systolic, 120);
     expect(await db.select(db.meals).get(), isEmpty);
@@ -591,7 +600,7 @@ void main() {
         .insert(MealItemsCompanion.insert(mealId: 'm1', name: 'Rice'));
     expect((await db.select(db.mealItems).get()).single.name, 'Rice');
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
   test('v8 to v9 keeps meals and adds empty medicine tables', () async {
@@ -607,7 +616,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect(await db.select(db.meals).get(), hasLength(1));
     expect(await db.select(db.medicines).get(), isEmpty);
@@ -655,7 +664,7 @@ void main() {
     expect(row.times, '480,1260');
     expect(row.remind, isTrue, reason: 'reminders are on by default');
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
   test('v9 to v10 keeps medicines and adds an empty goals table', () async {
@@ -671,7 +680,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 10);
+    await verifier.migrateAndValidate(db, 11);
 
     expect((await db.select(db.medicines).get()).single.name, 'Napa');
     expect(await db.select(db.goals).get(), isEmpty);
@@ -716,10 +725,76 @@ void main() {
         );
     expect((await db.select(db.goals).get()).single.targetValue, 420);
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 10);
+    expect(version.read<int>('user_version'), 11);
   });
 
-  test('the current schema version is 10', () {
-    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 10);
+  test('v10 to v11 keeps goals and adds empty documents and a working search index', () async {
+    final schema = await verifier.schemaAt(10);
+    final oldDb = v10.DatabaseAtV10(schema.newConnection());
+    await oldDb.customStatement(
+      'INSERT INTO goals '
+      '(id, created_at, updated_at, metric, period, target_value, start_date) '
+      "VALUES ('g1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'sleep', 'daily', 420, '2026-12-13')",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 11);
+
+    expect((await db.select(db.goals).get()).single.targetValue, 420);
+    expect(await db.select(db.documents).get(), isEmpty);
+    await db.documentDao.insertWithChunks(
+      DocumentsCompanion.insert(
+        id: const Value('d1'),
+        title: 'Dr Rahman',
+        docType: DocumentType.prescription,
+        body: 'Napa 500 twice daily',
+      ),
+      'd1',
+      ['Napa 500 twice daily'],
+    );
+    expect(await db.documentDao.search('"napa"*', 5), hasLength(1));
+  });
+
+  test('an ENCRYPTED v10 file upgrades to v11 and searches Bangla text', () async {
+    final dir = await Directory.systemTemp.createTemp('lifeos_migration11');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/lifeos.db');
+    final key = randomTestKey();
+
+    final oldDb = v10.DatabaseAtV10(openEncryptedFileDatabase(file, key));
+    await oldDb.customStatement(
+      'INSERT INTO goals '
+      '(id, created_at, updated_at, metric, period, target_value, start_date) '
+      "VALUES ('g1', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', "
+      "'sleep', 'daily', 420, '2026-12-13')",
+    );
+    await oldDb.close();
+
+    final db = AppDatabase(openEncryptedFileDatabase(file, key));
+    addTearDown(db.close);
+    await db.ensureOpen();
+
+    expect((await db.select(db.goals).get()).single.targetValue, 420);
+    await db.documentDao.insertWithChunks(
+      DocumentsCompanion.insert(
+        id: const Value('d1'),
+        title: 'রিপোর্ট',
+        docType: DocumentType.report,
+        body: 'রক্তচাপ ১৩০/৮৫ প্রতিদিন ওষুধ খাবেন',
+      ),
+      'd1',
+      ['রক্তচাপ ১৩০/৮৫ প্রতিদিন ওষুধ খাবেন'],
+    );
+    expect(await db.documentDao.search('"রক্তচাপ"*', 5), hasLength(1));
+    expect(await db.documentDao.search('"ওষুধ"*', 5), hasLength(1));
+    final version = await db.customSelect('PRAGMA user_version').getSingle();
+    expect(version.read<int>('user_version'), 11);
+  });
+
+  test('the current schema version is 11', () {
+    expect(AppDatabase(NativeDatabase.memory()).schemaVersion, 11);
   });
 }

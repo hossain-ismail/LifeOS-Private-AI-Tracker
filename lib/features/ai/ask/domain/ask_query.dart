@@ -23,6 +23,9 @@ enum AskTool {
   medicationAdherence('get_medication_adherence'),
   healthRecords('get_health_records'),
 
+  /// Look in the documents the user saved (prescriptions, reports, notes).
+  searchDocuments('search_documents'),
+
   /// Asked about, but the app keeps no such data (steps, calories...).
   unsupported('unsupported');
 

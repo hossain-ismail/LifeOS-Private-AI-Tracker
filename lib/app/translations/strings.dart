@@ -3297,6 +3297,136 @@ abstract class Strings {
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
     bn: 'এটার উত্তর আমি এখনো দিতে পারি না। আমি আপনার টাকা, সময়, ঘুম, প্রেশার, সুগার, ওজন ও ব্যায়াম নিয়ে সাহায্য করতে পারি।',
   );
+  static const settingsDocuments = AppString(
+    'settings.documents',
+    en: 'My documents',
+    bn: 'আমার ডকুমেন্ট',
+  );
+  static const settingsDocumentsDesc = AppString(
+    'settings.documentsDesc',
+    en: 'Prescriptions, reports and notes you can ask about',
+    bn: 'প্রেসক্রিপশন, রিপোর্ট ও নোট, যা নিয়ে প্রশ্ন করা যায়',
+  );
+  static const documentsAddLabel = AppString(
+    'documents.addLabel',
+    en: 'New document',
+    bn: 'নতুন ডকুমেন্ট',
+  );
+  static const documentsPrivacy = AppString(
+    'documents.privacy',
+    en: 'Stays on this phone, in the encrypted database. Nothing is uploaded.',
+    bn: 'শুধু এই ফোনের এনক্রিপ্টেড ডাটাবেসে থাকে। কিছু আপলোড হয় না।',
+  );
+  static const documentsEmptyTitle = AppString(
+    'documents.emptyTitle',
+    en: 'No documents yet',
+    bn: 'এখনো কোনো ডকুমেন্ট নেই',
+  );
+  static const documentsEmptyBody = AppString(
+    'documents.emptyBody',
+    en: 'Type or paste a prescription, a lab report or a note. Then ask about it in the chat, for example "What did the doctor say about my sugar?".',
+    bn: 'প্রেসক্রিপশন, ল্যাব রিপোর্ট বা নোট লিখুন বা পেস্ট করুন। তারপর চ্যাটে জিজ্ঞেস করুন, যেমন "ডাক্তার সুগার নিয়ে কী বলেছেন?"।',
+  );
+  static const documentTypePrescription = AppString(
+    'document.type.prescription',
+    en: 'Prescription',
+    bn: 'প্রেসক্রিপশন',
+  );
+  static const documentTypeReport = AppString(
+    'document.type.report',
+    en: 'Report',
+    bn: 'রিপোর্ট',
+  );
+  static const documentTypeNote = AppString(
+    'document.type.note',
+    en: 'Note',
+    bn: 'নোট',
+  );
+  static const documentFormAdd = AppString(
+    'document.form.add',
+    en: 'New document',
+    bn: 'নতুন ডকুমেন্ট',
+  );
+  static const documentFormEdit = AppString(
+    'document.form.edit',
+    en: 'Edit document',
+    bn: 'ডকুমেন্ট বদলান',
+  );
+  static const documentFieldType = AppString(
+    'document.field.type',
+    en: 'Kind',
+    bn: 'ধরন',
+  );
+  static const documentFieldTitle = AppString(
+    'document.field.title',
+    en: 'Title',
+    bn: 'শিরোনাম',
+  );
+  static const documentHintTitle = AppString(
+    'document.hint.title',
+    en: 'e.g. Dr Rahman, 12 December',
+    bn: 'যেমন ডাঃ রহমান, ১২ ডিসেম্বর',
+  );
+  static const documentFieldBody = AppString(
+    'document.field.body',
+    en: 'Text',
+    bn: 'লেখা',
+  );
+  static const documentHintBody = AppString(
+    'document.hint.body',
+    en: 'Type or paste the text here',
+    bn: 'এখানে লিখুন বা পেস্ট করুন',
+  );
+  static const documentErrTitleEmpty = AppString(
+    'document.err.titleEmpty',
+    en: 'Give it a title.',
+    bn: 'একটি শিরোনাম দিন।',
+  );
+  static const documentErrTitleLong = AppString(
+    'document.err.titleLong',
+    en: 'The title can have at most @max letters.',
+    bn: 'শিরোনামে সর্বোচ্চ @max অক্ষর থাকতে পারে।',
+  );
+  static const documentErrBodyEmpty = AppString(
+    'document.err.bodyEmpty',
+    en: 'Write or paste some text.',
+    bn: 'কিছু লিখুন বা পেস্ট করুন।',
+  );
+  static const documentErrBodyLong = AppString(
+    'document.err.bodyLong',
+    en: 'The text can have at most @max letters. Split it into two documents.',
+    bn: 'লেখায় সর্বোচ্চ @max অক্ষর থাকতে পারে। দুটি ডকুমেন্টে ভাগ করুন।',
+  );
+  static const documentErrNotFound = AppString(
+    'document.err.notFound',
+    en: 'This document no longer exists.',
+    bn: 'এই ডকুমেন্টটি আর নেই।',
+  );
+  static const documentDeleteTitle = AppString(
+    'document.delete.title',
+    en: 'Delete this document?',
+    bn: 'এই ডকুমেন্ট মুছবেন?',
+  );
+  static const documentDeleteBody = AppString(
+    'document.delete.body',
+    en: 'It is removed from this phone for good, together with its search index. This cannot be undone.',
+    bn: 'এটি সার্চ ইনডেক্সসহ এই ফোন থেকে চিরতরে মুছে যাবে। আর ফেরানো যাবে না।',
+  );
+  static const documentDelete = AppString(
+    'document.delete',
+    en: 'Delete document',
+    bn: 'ডকুমেন্ট মুছুন',
+  );
+  static const askDocsFound = AppString(
+    'ask.docsFound',
+    en: 'This is what your documents say:',
+    bn: 'আপনার ডকুমেন্টে এটা পেয়েছি:',
+  );
+  static const askDocsNone = AppString(
+    'ask.docsNone',
+    en: 'I found nothing about that in your documents.',
+    bn: 'এ বিষয়ে আপনার ডকুমেন্টে কিছু পাইনি।',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -4024,6 +4154,32 @@ abstract class Strings {
     askMetricBp,
     askMetricGlucose,
     askMetricWeight,
+    settingsDocuments,
+    settingsDocumentsDesc,
+    documentsAddLabel,
+    documentsPrivacy,
+    documentsEmptyTitle,
+    documentsEmptyBody,
+    documentTypePrescription,
+    documentTypeReport,
+    documentTypeNote,
+    documentFormAdd,
+    documentFormEdit,
+    documentFieldType,
+    documentFieldTitle,
+    documentHintTitle,
+    documentFieldBody,
+    documentHintBody,
+    documentErrTitleEmpty,
+    documentErrTitleLong,
+    documentErrBodyEmpty,
+    documentErrBodyLong,
+    documentErrNotFound,
+    documentDeleteTitle,
+    documentDeleteBody,
+    documentDelete,
+    askDocsFound,
+    askDocsNone,
     askMetricHeart,
     ...currencyNames,
   ];

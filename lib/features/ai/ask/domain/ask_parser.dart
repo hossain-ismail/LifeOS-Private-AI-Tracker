@@ -119,6 +119,11 @@ class AskParser {
     final lastN = _lastN(tokens);
     final accountsNamed = _accounts(tokens);
 
+    // ---- the user's own documents (a prescription, a report, notes) ---------------
+    if (has('documents') && !has('money')) {
+      return make(AskTool.searchDocuments, fallback: AskPeriod.allTime);
+    }
+
     // ---- medicines: adherence is supported; logs and schedules are not -------------
     final spending =
         has('money') && _category('expense', tokens, categoryNames) != null;
