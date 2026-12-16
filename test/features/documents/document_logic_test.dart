@@ -78,9 +78,9 @@ void main() {
       expect(out.every((p) => p.length <= 40), isTrue);
       expect(out.join(), 'x' * 100);
     });
-    test('two sentences that fill the limit exactly share a passage', () {
+    test('two lines that fill the limit exactly share a passage', () {
       // 16 + 1 + 23 = 40 characters.
-      expect(chunker.split('Take rest today. Drink more water daily.'), [
+      expect(chunker.split('Take rest today.\nDrink more water daily.'), [
         'Take rest today. Drink more water daily.',
       ]);
     });
