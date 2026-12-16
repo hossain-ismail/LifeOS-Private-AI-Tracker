@@ -1,0 +1,435 @@
+import '../../../../app/translations/app_string.dart';
+import '../../../../app/translations/strings.dart';
+import '../../../../shared/format/date_text.dart';
+import '../../../../shared/format/duration_text.dart';
+import '../../../../shared/format/number_text.dart';
+import '../../../../shared/time/user_clock.dart';
+import '../../../finance/domain/category.dart';
+import '../../../finance/domain/report_math.dart';
+import '../../../finance/presentation/finance_labels.dart';
+import '../../../health/domain/health_record.dart';
+import '../../../health/presentation/health_labels.dart';
+import '../../../profile/domain/app_language.dart';
+import '../../../profile/domain/currency.dart';
+import '../../../time/domain/time_entry.dart';
+import '../../../time/presentation/time_labels.dart';
+import '../domain/ask_period.dart';
+import '../domain/ask_query.dart';
+import '../domain/ask_result.dart';
+
+/// The words of an answer: a sentence and, for lists, the lines under it.
+class AskAnswer {
+  const AskAnswer(this.text, [this.lines = const []]);
+
+  final String text;
+  final List<String> lines;
+
+  @override
+  String toString() => [text, ...lines].join('\n');
+}
+
+/// Writes the answer from fixed sentences. Every number comes from the
+/// result (computed by Dart from the user's records); nothing is invented,
+/// and an empty result says so.
+class AskAnswerFormatter {
+  AskAnswerFormatter({
+    required this.language,
+    required this.currency,
+    required this.today,
+    required this.dayOf,
+    required this.categories,
+    required this.activities,
+  });
+
+  final AppLanguage language;
+  final Currency currency;
+  final CalendarDay today;
+  final CalendarDay Function(DateTime utc) dayOf;
+  final List<Category> categories;
+  final List<ActivityCategory> activities;
+
+  String _money(int minor) =>
+      NumberText.money(minor, currency, language: language);
+  String _duration(int minutes) => DurationText.format(minutes, language);
+  String _digits(Object n) => NumberText.digits('$n', language);
+  String _number(double v) =>
+      NumberText.decimal(v, language: language, group: false);
+  String _day(CalendarDay d) => DateText.dayMonth(d, today, language);
+
+  String _period(AskPeriod p, DayRange range) => switch (p.kind) {
+    AskPeriodKind.today => Strings.askPeriodToday.text,
+    AskPeriodKind.yesterday => Strings.askPeriodYesterday.text,
+    AskPeriodKind.lastNight => Strings.askPeriodLastNight.text,
+    AskPeriodKind.thisWeek => Strings.askPeriodThisWeek.text,
+    AskPeriodKind.lastWeek => Strings.askPeriodLastWeek.text,
+    AskPeriodKind.last7Days => Strings.askPeriodLast7.text,
+    AskPeriodKind.last30Days => Strings.askPeriodLast30.text,
+    AskPeriodKind.lastNDays => Strings.askPeriodLastN.withParams({
+      'n': _digits(p.n ?? 1),
+    }),
+    AskPeriodKind.thisMonth => Strings.askPeriodThisMonth.text,
+    AskPeriodKind.lastMonth => Strings.askPeriodLastMonth.text,
+    AskPeriodKind.thisYear => Strings.askPeriodThisYear.text,
+    AskPeriodKind.lastYear => Strings.askPeriodLastYear.text,
+    AskPeriodKind.allTime => Strings.askPeriodAllTime.text,
+    AskPeriodKind.weekday => Strings.askPeriodOnDay.withParams({
+      'day': _day(range.first),
+    }),
+  };
+
+  String _name(String name) {
+    final key = name.toLowerCase();
+    for (final c in categories) {
+      if (c.name?.toLowerCase() == key) return c.name!;
+    }
+    final byKey = {
+      'food': 'food',
+      'groceries': 'groceries',
+      'transport': 'transport',
+      'rent': 'rent',
+      'bills': 'bills',
+      'shopping': 'shopping',
+      'health': 'health',
+      'education': 'education',
+      'entertainment': 'entertainment',
+      'salary': 'salary',
+      'business': 'business',
+      'gift': 'gift',
+    }[key];
+    for (final c in categories) {
+      if (byKey != null && c.systemKey == byKey) return categoryLabel(c);
+    }
+    final act = {
+      'learning': 'learning',
+      'work': 'work',
+      'reading': 'reading',
+      'household': 'household',
+      'hobby': 'hobby',
+    }[key];
+    for (final a in activities) {
+      if (act != null && a.systemKey == act) return activityLabel(a);
+    }
+    return name;
+  }
+
+  AppString _perWord(AskPer per) => switch (per) {
+    AskPer.day => Strings.askPerDay,
+    AskPer.week => Strings.askPerWeek,
+    AskPer.month => Strings.askPerMonth,
+  };
+
+  String _metricName(AskMetric m) => switch (m) {
+    AskMetric.bp => Strings.askMetricBp.text,
+    AskMetric.glucose => Strings.askMetricGlucose.text,
+    AskMetric.weight => Strings.askMetricWeight.text,
+    AskMetric.heartRate => Strings.askMetricHeart.text,
+    _ => m.name,
+  };
+
+  AskAnswer format(AskResult r) {
+    final period = _period(r.query.period, r.range);
+    switch (r) {
+      case UnsupportedResult():
+        return AskAnswer(Strings.askUnsupported.text);
+      case UnknownName():
+        return AskAnswer(Strings.askUnknownName.withParams({'name': r.name}));
+      case NoRecords():
+        return AskAnswer(
+          Strings.askNoRecordsPeriod.withParams({'period': period}),
+        );
+      case MoneyTotal():
+        return _moneyTotal(r, period);
+      case MoneyAverage():
+        return AskAnswer(
+          Strings.askAverageMoney.withParams({
+            'amount': _money(r.averageMinor),
+            'per': _perWord(r.per).text,
+            'period': period,
+          }),
+        );
+      case CashflowResult():
+        final lines = [
+          if (r.spentPercent != null)
+            Strings.askSpentPercent.withParams({
+              'percent': _digits(r.spentPercent!),
+            }),
+        ];
+        return AskAnswer(
+          Strings.askCashflow.withParams({
+            'period': period,
+            'income': _money(r.incomeMinor),
+            'expense': _money(r.expenseMinor),
+            'net': _money(r.netMinor),
+          }),
+          lines,
+        );
+      case BreakdownResult():
+        return _breakdown(r, period);
+      case TransactionsResult():
+        return AskAnswer(
+          Strings.askLatestExpenses.withParams({'period': period}),
+          [
+            for (final t in r.items)
+              [
+                _day(dayOf(t.occurredAt)),
+                if (r.categories[t.categoryId] != null)
+                  categoryLabel(r.categories[t.categoryId]!),
+                _money(t.amountMinor),
+                if (t.note != null && t.note!.isNotEmpty) t.note!,
+              ].join(' · '),
+          ],
+        );
+      case BalanceResult():
+        return AskAnswer(Strings.askBalances.text, [
+          for (final e in r.rows)
+            '${e.account.name} — ${_money(e.balanceMinor)}',
+        ]);
+      case TimeTotal():
+        return _timeTotal(r, period);
+      case TimeAverage():
+        return AskAnswer(
+          Strings.askAverageTime.withParams({
+            'duration': _duration(r.averageMinutes),
+            'per': _perWord(r.per).text,
+            'period': period,
+          }),
+        );
+      case TimeEntriesResult():
+        final header = r.query.sort == AskSort.longest
+            ? Strings.askLongestEntries.withParams({'period': period})
+            : Strings.askLatestEntries.text;
+        return AskAnswer(header, [
+          for (final e in r.entries)
+            [
+              _day(e.day),
+              if (r.activities[e.categoryId] != null)
+                activityLabel(r.activities[e.categoryId]!),
+              if (e.topic.isNotEmpty) e.topic,
+              _duration(e.minutes),
+            ].join(' · '),
+        ]);
+      case SleepResult():
+        return switch (r.query.agg) {
+          AskAgg.avg => AskAnswer(
+            Strings.askSleepAverage.withParams({
+              'duration': _duration(r.minutes),
+              'period': period,
+            }),
+          ),
+          AskAgg.min => AskAnswer(
+            Strings.askSleepShortest.withParams({
+              'period': period,
+              'duration': _duration(r.minutes),
+              'day': _day(r.night!),
+            }),
+          ),
+          _ => AskAnswer(
+            Strings.askSleepTotal.withParams({
+              'duration': _duration(r.minutes),
+              'period': period,
+            }),
+          ),
+        };
+      case StatResult():
+        return _stat(r, period);
+      case ExerciseResult():
+        return AskAnswer(
+          Strings.askExercise.withParams({
+            'duration': _duration(r.minutes),
+            'days': _digits(r.activeDays),
+            'period': period,
+            'distance': r.distanceKm > 0
+                ? Strings.askExerciseDistance.withParams({
+                    'km': _number(r.distanceKm),
+                  })
+                : '',
+          }),
+        );
+      case HealthRecordsResult():
+        final metric = _metricName(r.query.metric ?? AskMetric.bp);
+        return AskAnswer(
+          Strings.askReadings.withParams({'metric': metric, 'period': period}),
+          [for (final x in r.records) _record(x)],
+        );
+    }
+  }
+
+  String _record(HealthRecord x) {
+    final when = _day(dayOf(x.recordedAt));
+    return switch (x) {
+      final BpRecord b =>
+        '${_digits(b.systolic)}/${_digits(b.diastolic)} ($when)',
+      final GlucoseRecord g =>
+        '${_number(g.valueX100 / 100)} ${glucoseUnitText(g.unit)} ($when)',
+      final MetricRecord m => '${_number(m.valueX100 / 100)} ($when)',
+      _ => when,
+    };
+  }
+
+  AskAnswer _moneyTotal(MoneyTotal r, String period) {
+    final isIncome = r.query.tool == AskTool.incomeTotal;
+    final isTransfer = r.query.tool == AskTool.transferTotal;
+    if (r.count == 0 && r.compareMinor == null) {
+      return AskAnswer(
+        Strings.askNoRecordsPeriod.withParams({'period': period}),
+      );
+    }
+    final params = {'amount': _money(r.amountMinor), 'period': period};
+    final String text;
+    if (isTransfer) {
+      text = Strings.askTransferred.withParams(params);
+    } else if (isIncome) {
+      text = Strings.askEarned.withParams(params);
+    } else if (r.query.category != null) {
+      text = Strings.askSpentOn.withParams({
+        ...params,
+        'name': _name(r.query.category!),
+      });
+    } else {
+      text = Strings.askSpent.withParams(params);
+    }
+    final lines = <String>[];
+    if (r.compareMinor != null) {
+      final diff = r.amountMinor - r.compareMinor!;
+      final other = _period(r.query.compareTo!, r.compareRange!);
+      final p = {
+        'amount': _money(diff.abs()),
+        'other': other,
+        'was': _money(r.compareMinor!),
+      };
+      lines.add(
+        diff > 0
+            ? Strings.askMore.withParams(p)
+            : diff < 0
+            ? Strings.askLess.withParams(p)
+            : Strings.askSame.withParams(p),
+      );
+    }
+    return AskAnswer(text, lines);
+  }
+
+  AskAnswer _timeTotal(TimeTotal r, String period) {
+    if (r.count == 0 && r.compareMinutes == null) {
+      return AskAnswer(
+        Strings.askNoRecordsPeriod.withParams({'period': period}),
+      );
+    }
+    final params = {'duration': _duration(r.minutes), 'period': period};
+    final text = r.query.category != null
+        ? Strings.askTrackedOn.withParams({
+            ...params,
+            'name': _name(r.query.category!),
+          })
+        : Strings.askTracked.withParams(params);
+    final lines = <String>[];
+    if (r.compareMinutes != null) {
+      final diff = r.minutes - r.compareMinutes!;
+      final other = _period(r.query.compareTo!, r.compareRange!);
+      final p = {
+        'duration': _duration(diff.abs()),
+        'other': other,
+        'was': _duration(r.compareMinutes!),
+      };
+      lines.add(
+        diff > 0
+            ? Strings.askTrackedMore.withParams(p)
+            : diff < 0
+            ? Strings.askTrackedLess.withParams(p)
+            : Strings.askSame.withParams({
+                'other': other,
+                'was': _duration(r.compareMinutes!),
+              }),
+      );
+    }
+    return AskAnswer(text, lines);
+  }
+
+  AskAnswer _breakdown(BreakdownResult r, String period) {
+    final title = (r.isTime ? Strings.askWhereTime : Strings.askWhereMoney)
+        .withParams({'period': period});
+    final shares = Percentages.split([for (final row in r.rows) row.value]);
+    String label(BreakdownRow row) {
+      if (row.category != null) return categoryLabel(row.category!);
+      if (row.activity != null) return activityLabel(row.activity!);
+      if (row.day != null) return _day(row.day!);
+      return row.label.isEmpty ? '—' : row.label;
+    }
+
+    return AskAnswer(title, [
+      for (var i = 0; i < r.rows.length; i++)
+        '${label(r.rows[i])} — ${r.isTime ? _duration(r.rows[i].value) : _money(r.rows[i].value)} (${_digits(shares[i])}%)',
+    ]);
+  }
+
+  AskAnswer _stat(StatResult r, String period) {
+    final metric = _metricName(r.metric);
+    String value() {
+      if (r.metric == AskMetric.bp) {
+        if (r.agg == AskAgg.count) return _digits(r.count);
+        return '${_number(r.value)}/${_number(r.second ?? 0)}';
+      }
+      return '${_number(r.value)}${r.unit == null ? '' : ' ${r.unit}'}';
+    }
+
+    final date = r.latestAt == null ? '' : _day(dayOf(r.latestAt!));
+    switch (r.agg) {
+      case AskAgg.avg:
+        return AskAnswer(
+          Strings.askStatAverage.withParams({
+            'metric': metric,
+            'period': period,
+            'value': value(),
+          }),
+        );
+      case AskAgg.max:
+        return AskAnswer(
+          Strings.askStatHighest.withParams({
+            'metric': metric,
+            'period': period,
+            'value': value(),
+            'date': date,
+          }),
+        );
+      case AskAgg.min:
+        return AskAnswer(
+          Strings.askStatLowest.withParams({
+            'metric': metric,
+            'period': period,
+            'value': value(),
+            'date': date,
+          }),
+        );
+      case AskAgg.count:
+        return AskAnswer(
+          Strings.askStatCount.withParams({
+            'metric': metric,
+            'n': _digits(r.count),
+            'period': period,
+          }),
+        );
+      case AskAgg.trend:
+        final c = r.change ?? 0;
+        final p = {
+          'metric': metric,
+          'change': _number(c.abs()),
+          'period': period,
+          'value': value(),
+        };
+        return AskAnswer(
+          c > 0
+              ? Strings.askStatChangeUp.withParams(p)
+              : c < 0
+              ? Strings.askStatChangeDown.withParams(p)
+              : Strings.askStatChangeNone.withParams(p),
+        );
+      default:
+        return AskAnswer(
+          Strings.askStatLatest.withParams({
+            'metric': metric,
+            'value': value(),
+            'date': date,
+          }),
+        );
+    }
+  }
+}
