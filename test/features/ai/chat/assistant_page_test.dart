@@ -247,4 +247,42 @@ void main() {
     final bubble = t.getTopLeft(find.text('qwxz plmn vrt')).dy;
     expect(top, lessThan(bubble));
   });
+
+  testWidgets('month end: too soon to say with one day of records', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash');
+    await say(t, 'how much will be left at month end?');
+    expect(last(), contains('at least 3 days'));
+  });
+
+  testWidgets('month end: a forecast from a few days of spending', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash porshu');
+    await say(t, 'how much will be left at month end?');
+    expect(last(), contains('By the end of this month'));
+    expect(last(), contains('Spent so far'));
+    expect(last(), contains('Days left'));
+  });
+
+  testWidgets('every way of asking for the forecast gets past the guardrail', (
+    t,
+  ) async {
+    await open(t);
+    for (final q in [
+      'how much will be left at month end?',
+      'month end forecast',
+      'at this rate how much will I spend?',
+      'এই গতিতে খরচ চললে মাস শেষে কত থাকবে?',
+      'মাসের শেষে কত টাকা থাকবে?',
+      'mas sheshe koto thakbe?',
+    ]) {
+      await chat().send(q);
+      await settle(t);
+      expect(
+        chat().messages.last.text,
+        anyOf(contains('at least 3 days'), contains('অন্তত ৩ দিনের')),
+        reason: q,
+      );
+    }
+  });
 }

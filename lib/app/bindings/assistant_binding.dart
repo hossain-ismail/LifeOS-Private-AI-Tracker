@@ -6,6 +6,7 @@ import '../../features/ai/chat/presentation/chat_controller.dart';
 import '../../features/ai/guardrails/domain/guardrail_pipeline.dart';
 import '../../features/ai/quickadd/domain/quick_lexicon.dart';
 import '../../features/documents/domain/document_use_cases.dart';
+import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
 import '../../features/finance/presentation/user_context.dart';
@@ -29,6 +30,9 @@ ChatController makeChatController() => ChatController(
               : null,
           watchHealth: Get.isRegistered<WatchHealthRecords>()
               ? Get.find<WatchHealthRecords>()
+              : null,
+          watchBudgets: Get.isRegistered<WatchBudgets>()
+              ? Get.find<WatchBudgets>()
               : null,
           searchDocuments: Get.isRegistered<SearchDocuments>()
               ? Get.find<SearchDocuments>()

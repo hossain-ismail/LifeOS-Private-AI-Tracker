@@ -3503,6 +3503,56 @@ abstract class Strings {
     en: 'You have nothing called “@name” in your records. Check the name, or add it first.',
     bn: 'আপনার রেকর্ডে “@name” নামে কিছু নেই। নামটি দেখুন, অথবা আগে যোগ করুন।',
   );
+  static const askForecast = AppString(
+    'ask.forecast',
+    en: 'By the end of this month you will have spent about @amount.',
+    bn: 'এই মাসের শেষে আপনার মোট খরচ হবে আনুমানিক @amount।',
+  );
+  static const askForecastSpent = AppString(
+    'ask.forecast.spent',
+    en: 'Spent so far: @amount.',
+    bn: 'এখন পর্যন্ত খরচ: @amount।',
+  );
+  static const askForecastPace = AppString(
+    'ask.forecast.pace',
+    en: 'Your usual day: @amount. Days left: @days.',
+    bn: 'দিনে সাধারণত খরচ: @amount। বাকি আছে @days দিন।',
+  );
+  static const askForecastOneOffs = AppString(
+    'ask.forecast.oneOffs',
+    en: 'Big one-time payments left out of the daily figure: @n.',
+    bn: 'দৈনিক হিসাবে ধরা হয়নি এমন বড় এককালীন খরচ: @n টি।',
+  );
+  static const askForecastLeft = AppString(
+    'ask.forecast.left',
+    en: 'Money left in your accounts then: about @amount.',
+    bn: 'তখন আপনার অ্যাকাউন্টগুলোতে থাকবে আনুমানিক @amount।',
+  );
+  static const askForecastShort = AppString(
+    'ask.forecast.short',
+    en: 'At this pace you would be @amount short.',
+    bn: 'এই গতিতে চললে @amount কম পড়বে।',
+  );
+  static const askForecastNoBalance = AppString(
+    'ask.forecast.noBalance',
+    en: 'Add your account balances to see how much will be left.',
+    bn: 'কত থাকবে দেখতে অ্যাকাউন্টের ব্যালেন্স যোগ করুন।',
+  );
+  static const askForecastOverBudget = AppString(
+    'ask.forecast.overBudget',
+    en: 'Your monthly budget is @budget: about @amount over.',
+    bn: 'মাসিক বাজেট @budget: আনুমানিক @amount বেশি হবে।',
+  );
+  static const askForecastUnderBudget = AppString(
+    'ask.forecast.underBudget',
+    en: 'Your monthly budget is @budget: about @amount to spare.',
+    bn: 'মাসিক বাজেট @budget: আনুমানিক @amount বেঁচে যাবে।',
+  );
+  static const askForecastTooSoon = AppString(
+    'ask.forecast.tooSoon',
+    en: 'I need at least 3 days of spending records before I can forecast.',
+    bn: 'আগাম হিসাব করতে অন্তত ৩ দিনের খরচের রেকর্ড লাগবে।',
+  );
   static const askUnsupported = AppString(
     'ask.unsupported',
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
@@ -4470,6 +4520,16 @@ abstract class Strings {
     askExerciseDistance,
     askReadings,
     askUnknownName,
+    askForecast,
+    askForecastSpent,
+    askForecastPace,
+    askForecastOneOffs,
+    askForecastLeft,
+    askForecastShort,
+    askForecastNoBalance,
+    askForecastOverBudget,
+    askForecastUnderBudget,
+    askForecastTooSoon,
     askUnsupported,
     askNotUnderstood,
     askMetricBp,

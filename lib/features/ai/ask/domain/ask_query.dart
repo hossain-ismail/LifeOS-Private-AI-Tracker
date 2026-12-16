@@ -21,6 +21,9 @@ enum AskTool {
   metricStats('get_metric_stats'),
   exerciseSummary('get_exercise_summary'),
   medicationAdherence('get_medication_adherence'),
+
+  /// Where this month's spending is heading.
+  monthForecast('get_month_forecast'),
   healthRecords('get_health_records'),
 
   /// Look in the documents the user saved (prescriptions, reports, notes).

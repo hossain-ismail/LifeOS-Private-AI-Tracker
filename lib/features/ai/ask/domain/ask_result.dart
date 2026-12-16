@@ -7,6 +7,7 @@ import '../../../time/domain/time_entry.dart';
 import '../../../documents/domain/document.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
+import 'month_forecast.dart';
 
 /// What running a question on the user's data gave. Every number in here was
 /// computed by Dart from the user's own records.
@@ -234,6 +235,26 @@ class HealthRecordsResult extends AskResult {
   });
 
   final List<HealthRecord> records;
+}
+
+/// Where this month is heading.
+class ForecastResult extends AskResult {
+  const ForecastResult({
+    required super.query,
+    required super.range,
+    required this.forecast,
+    this.leftMinor,
+    this.budgetMinor,
+  });
+
+  /// Null when there are not enough records yet.
+  final MonthForecast? forecast;
+
+  /// Money in the accounts at month end, or null with no balance to go by.
+  final int? leftMinor;
+
+  /// The monthly budget for all spending, or null when there is none.
+  final int? budgetMinor;
 }
 
 /// Nothing is recorded for what was asked.
