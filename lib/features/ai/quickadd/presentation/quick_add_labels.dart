@@ -1,5 +1,6 @@
 import '../../../../app/translations/app_string.dart';
 import '../../../../app/translations/strings.dart';
+import '../../../../shared/format/current_language.dart';
 import '../../../../shared/format/duration_text.dart';
 import '../../../../shared/format/number_text.dart';
 import '../../../finance/presentation/finance_labels.dart';
@@ -31,7 +32,9 @@ class QuickAddLabels {
   static String day(int offset) {
     if (offset == 0) return Strings.moneyToday.text;
     if (offset == -1) return Strings.moneyYesterday.text;
-    return Strings.quickDaysAgo.withParams({'n': '${-offset}'});
+    return Strings.quickDaysAgo.withParams({
+      'n': NumberText.digits('${-offset}', currentLanguage()),
+    });
   }
 
   static AppString problem(CardProblem p) => switch (p) {

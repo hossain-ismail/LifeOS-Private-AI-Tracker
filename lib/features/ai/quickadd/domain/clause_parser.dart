@@ -56,14 +56,17 @@ class ClauseParser {
 
   /// [clause] is already normalised (digits as 0-9) and lower case.
   ClauseResult parse(String clause, {List<String> accountNames = const []}) {
-    final text = _prepare(NumberWords.convert(clause));
+    // Taken out before the numbers are read: the "2" of "2 weeks ago" is
+    // neither a price nor part of one ("5000 2" would be read as 5002).
+    final dated = _ago(clause);
+    final text = _prepare(NumberWords.convert(dated.rest));
     final matches = _tokenRe.allMatches(text).toList();
     final tokens = [for (final m in matches) m[0]!];
     final numbers = [
       for (final t in tokens)
         if (_isNum.hasMatch(t)) double.parse(t),
     ];
-    final day = _day(tokens);
+    final day = dated.day ?? _day(tokens);
 
     bool has(String list) =>
         PhraseMatcher.containsAny(tokens, lexicon.list(list));
@@ -377,11 +380,6 @@ class ClauseParser {
         tokens[i + 1],
       ], lexicon.list('day_words'));
       if (!dayWord) continue;
-      // "3 days ago" is one day in the past, not a range.
-      if (i + 2 < tokens.length &&
-          (tokens[i + 2] == 'ago' || tokens[i + 2] == 'আগে')) {
-        continue;
-      }
       final cue =
           i > 0 &&
           PhraseMatcher.containsAny([
@@ -442,6 +440,45 @@ class ClauseParser {
           'nd',
           'rd',
         }.contains(w);
+  }
+
+  static final RegExp _dayBefore = RegExp(r'\b(?:the )?day before yesterday\b');
+  static final RegExp _agoRe = RegExp(
+    '(?<![\\p{L}\\p{M}\\d.])'
+    '(\\d+|an?|${_countWords.keys.join('|')})\\s*'
+    '(days?|din|দিনের|দিন|weeks?|সপ্তাহ|soptaho|shoptaho|hopta)\\s+'
+    '(?:ago|back|before|আগেই|আগে|age)'
+    '(?![\\p{L}\\p{M}])',
+    unicode: true,
+  );
+  static const Set<String> _weekWords = {
+    'week',
+    'weeks',
+    'সপ্তাহ',
+    'soptaho',
+    'shoptaho',
+    'hopta',
+  };
+
+  /// Older than this is more likely a slip than a date.
+  static const int _oldestDays = 3650;
+
+  /// The day a clause names by counting back ("3 days ago", "a week ago",
+  /// "the day before yesterday"), and the clause without those words.
+  ({int? day, String rest}) _ago(String clause) {
+    if (_dayBefore.hasMatch(clause)) {
+      return (day: -2, rest: clause.replaceFirst(_dayBefore, ' '));
+    }
+    final m = _agoRe.firstMatch(clause);
+    if (m == null) return (day: null, rest: clause);
+    final word = m[1]!;
+    final count = word == 'a' || word == 'an'
+        ? 1
+        : _countWords[word] ?? int.tryParse(word);
+    if (count == null) return (day: null, rest: clause);
+    final days = count * (_weekWords.contains(m[2]) ? 7 : 1);
+    if (days > _oldestDays) return (day: null, rest: clause);
+    return (day: -days, rest: clause.replaceRange(m.start, m.end, ' '));
   }
 
   int? _day(List<String> tokens) {
