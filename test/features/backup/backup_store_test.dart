@@ -99,8 +99,16 @@ void main() {
 
   test('what was on the phone is replaced, not mixed in', () async {
     await account(to, 'old');
+    // Something that points at the account being removed.
+    await run(
+      to,
+      'INSERT INTO transactions (id, created_at, updated_at, account_id, '
+      "type, amount_minor, occurred_at) VALUES ('t-old', $at, 'old', "
+      "'expense', 5, '2026-12-01T00:00:00.000Z')",
+    );
     await transfer(BackupStoreImpl(from), BackupStoreImpl(to));
     expect(await column(to, 'SELECT id FROM accounts'), ['a1']);
+    expect(await column(to, 'SELECT id FROM transactions'), ['t1']);
   });
 
   test('the PIN and the model stay with their own phone', () async {
