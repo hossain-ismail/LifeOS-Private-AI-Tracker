@@ -196,4 +196,37 @@ void main() {
       expect(m.addText, isNull, reason: '$q -> ${m.text}');
     }
   });
+
+  testWidgets('an empty message is ignored', (t) async {
+    await open(t);
+    await chat().send('   ');
+    await settle(t);
+    expect(chat().messages, isEmpty);
+  });
+
+  testWidgets('half a record ("lunch") is offered to Add too', (t) async {
+    await open(t);
+    await chat().send('lunch');
+    await settle(t);
+    expect(chat().messages.last.addText, 'lunch');
+  });
+
+  testWidgets('short follow-ups are understood after a question', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash');
+    for (final q in [
+      'and yesterday?',
+      'what about last week?',
+      'and transport?',
+      'গত মাসে?',
+    ]) {
+      await chat().send('how much did I spend this month?');
+      await chat().send(q);
+      await settle(t);
+      final m = chat().messages.last;
+      expect(m.showExamples, isFalse, reason: '$q -> ${m.text}');
+      expect(m.addText, isNull, reason: '$q -> ${m.text}');
+      expect(m.text, isNot(contains('250 this month')), reason: q);
+    }
+  });
 }
