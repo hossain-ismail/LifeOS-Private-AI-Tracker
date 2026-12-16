@@ -135,6 +135,41 @@ class AskAnswerFormatter {
     ]);
   }
 
+  AskAnswer _forecast(ForecastResult r) {
+    final f = r.forecast;
+    if (f == null) return AskAnswer(Strings.askForecastTooSoon.text);
+    final left = r.leftMinor;
+    final budget = r.budgetMinor;
+    return AskAnswer(
+      Strings.askForecast.withParams({'amount': _money(f.projectedMinor)}),
+      [
+        Strings.askForecastSpent.withParams({'amount': _money(f.spentMinor)}),
+        Strings.askForecastPace.withParams({
+          'amount': _money(f.perDayMinor),
+          'days': _digits(f.daysLeft),
+        }),
+        if (f.oneOffs > 0)
+          Strings.askForecastOneOffs.withParams({'n': _digits(f.oneOffs)}),
+        if (left == null)
+          Strings.askForecastNoBalance.text
+        else if (left >= 0)
+          Strings.askForecastLeft.withParams({'amount': _money(left)})
+        else
+          Strings.askForecastShort.withParams({'amount': _money(-left)}),
+        if (budget != null && f.projectedMinor > budget)
+          Strings.askForecastOverBudget.withParams({
+            'budget': _money(budget),
+            'amount': _money(f.projectedMinor - budget),
+          }),
+        if (budget != null && f.projectedMinor <= budget)
+          Strings.askForecastUnderBudget.withParams({
+            'budget': _money(budget),
+            'amount': _money(budget - f.projectedMinor),
+          }),
+      ],
+    );
+  }
+
   AskAnswer format(AskResult r) {
     final period = _period(r.query.period, r.range);
     switch (r) {
@@ -142,6 +177,8 @@ class AskAnswerFormatter {
         return documents(r.hits);
       case UnsupportedResult():
         return AskAnswer(Strings.askUnsupported.text);
+      case ForecastResult():
+        return _forecast(r);
       case UnknownName():
         return AskAnswer(Strings.askUnknownName.withParams({'name': r.name}));
       case NoRecords():

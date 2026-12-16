@@ -2,6 +2,7 @@ import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
 import '../../../finance/domain/account.dart';
 import '../../../finance/domain/account_type.dart';
+import '../../../finance/domain/budget.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_type.dart';
@@ -11,6 +12,7 @@ import '../../../time/domain/time_entry.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
 import 'ask_result.dart';
+import 'month_forecast.dart';
 
 /// The user's records, as plain lists, for answering a question.
 class AskData {
@@ -25,6 +27,7 @@ class AskData {
     required this.weekStart,
     required this.currency,
     this.documentHits = const [],
+    this.budgets = const [],
   });
 
   final List<Transaction> transactions;
@@ -36,6 +39,8 @@ class AskData {
   final UserClock clock;
   final int weekStart;
   final Currency currency;
+
+  final List<Budget> budgets;
 
   /// Passages already found in the user's documents for this question.
   final List<DocumentHit> documentHits;
@@ -109,6 +114,8 @@ class AskExecutor {
         return _records(q, range);
       case AskTool.searchDocuments:
         return DocumentsResult(query: q, range: range, hits: data.documentHits);
+      case AskTool.monthForecast:
+        return _forecast(q, range);
       case AskTool.budgetStatus:
       case AskTool.goalProgress:
       case AskTool.medicationAdherence:
@@ -365,6 +372,42 @@ class AskExecutor {
     return rows.isEmpty
         ? NoRecords(query: q, range: range)
         : BalanceResult(query: q, range: range, rows: rows);
+  }
+
+  AskResult _forecast(AskQuery q, DayRange range) {
+    final today = data.clock.today();
+    final forecast = MonthForecast.of([
+      for (final t in data.transactions)
+        if (t.type == TransactionType.expense)
+          (day: data.clock.dayOf(t.occurredAt), amountMinor: t.amountMinor),
+    ], today);
+    if (forecast == null) {
+      return ForecastResult(query: q, range: range, forecast: null);
+    }
+    var balance = 0;
+    for (final a in data.accounts) {
+      if (a.archived || a.currency.code != data.currency.code) continue;
+      balance += a.openingBalanceMinor;
+      for (final t in data.transactions) {
+        if (t.accountId == a.id) balance += t.balanceEffect;
+      }
+    }
+    final budget = data.budgets
+        .where(
+          (b) =>
+              b.isTotal &&
+              b.period == BudgetPeriod.monthly &&
+              b.currencyCode == data.currency.code,
+        )
+        .firstOrNull;
+    return ForecastResult(
+      query: q,
+      range: range,
+      forecast: forecast,
+      // With no money on record, "what will be left" would be made up.
+      leftMinor: balance > 0 ? balance - forecast.stillToSpendMinor : null,
+      budgetMinor: budget?.amountMinor,
+    );
   }
 
   // -------------------------------------------------------------------- time

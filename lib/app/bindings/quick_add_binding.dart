@@ -13,6 +13,7 @@ import '../../features/ai/quickadd/domain/quick_add_saver.dart';
 import '../../features/ai/quickadd/domain/quick_add_service.dart';
 import '../../features/ai/quickadd/domain/quick_lexicon.dart';
 import '../../features/ai/quickadd/presentation/quick_add_controller.dart';
+import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
 import '../../features/finance/presentation/user_context.dart';
@@ -41,6 +42,9 @@ QuickAddController makeQuickAddController() => QuickAddController(
   askParser: Get.isRegistered<AskParser>() ? Get.find<AskParser>() : null,
   watchTimeEntries: Get.isRegistered<WatchTimeEntries>()
       ? Get.find<WatchTimeEntries>()
+      : null,
+  watchBudgets: Get.isRegistered<WatchBudgets>()
+      ? Get.find<WatchBudgets>()
       : null,
   searchDocuments: Get.isRegistered<SearchDocuments>()
       ? Get.find<SearchDocuments>()

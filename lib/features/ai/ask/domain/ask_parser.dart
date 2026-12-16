@@ -124,6 +124,15 @@ class AskParser {
       return make(AskTool.searchDocuments, fallback: AskPeriod.allTime);
     }
 
+    // ---- where the month is heading -----------------------------------------------
+    // "last month" asks about the past, not about where this one ends.
+    if (has('forecast') &&
+        !has('time') &&
+        !has('sleep') &&
+        period?.kind != AskPeriodKind.lastMonth) {
+      return make(AskTool.monthForecast);
+    }
+
     // ---- medicines: adherence is supported; logs and schedules are not -------------
     final spending =
         has('money') && _category('expense', tokens, categoryNames) != null;
@@ -370,8 +379,10 @@ class AskParser {
             AskTool.timeBreakdown => AskTool.timeTotal,
             _ => previous.tool,
           };
+    // "and last month?" after a forecast asks what was spent then.
+    final past = tool == AskTool.monthForecast && period != AskPeriod.thisMonth;
     return AskQuery(
-      tool: tool,
+      tool: past ? AskTool.expenseTotal : tool,
       period: period ?? previous.period,
       category: category ?? previous.category,
       account: account ?? previous.account,

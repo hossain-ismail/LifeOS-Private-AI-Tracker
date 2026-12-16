@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../finance/domain/budget_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
 import '../../../finance/presentation/user_context.dart';
@@ -71,6 +72,7 @@ class QuickAddController extends GetxController {
     required this.saver,
     required this.context,
     this.askParser,
+    this.watchBudgets,
     this.watchTimeEntries,
     this.watchHealth,
     this.searchDocuments,
@@ -95,6 +97,9 @@ class QuickAddController extends GetxController {
 
   /// Looks in the documents the user saved. Null: no documents feature.
   final SearchDocuments? searchDocuments;
+
+  /// For the forecast ("how much will be left?").
+  final WatchBudgets? watchBudgets;
 
   /// How far back a repeat or an odd amount is looked for.
   static const int historyDays = 60;
@@ -253,6 +258,7 @@ class QuickAddController extends GetxController {
       watchTimeEntries: watchTimeEntries,
       watchHealth: watchHealth,
       searchDocuments: searchDocuments,
+      watchBudgets: watchBudgets,
     ).answer(text);
     if (reply == null) return false;
     askAnswer.value = reply.answer;

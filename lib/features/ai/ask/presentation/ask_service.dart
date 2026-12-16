@@ -2,6 +2,7 @@ import '../../../../shared/format/current_language.dart';
 import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
 import '../../../documents/domain/document_use_cases.dart';
+import '../../../finance/domain/budget_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
 import '../../../finance/presentation/user_context.dart';
@@ -36,6 +37,7 @@ class AskService {
     this.watchTimeEntries,
     this.watchHealth,
     this.searchDocuments,
+    this.watchBudgets,
   });
 
   final AskParser parser;
@@ -47,6 +49,7 @@ class AskService {
   final WatchTimeEntries? watchTimeEntries;
   final WatchHealthRecords? watchHealth;
   final SearchDocuments? searchDocuments;
+  final WatchBudgets? watchBudgets;
 
   /// Null when [text] is not a question the rules understand. With
   /// [previous], a short follow-up ("and last month?") is understood too.
@@ -97,6 +100,7 @@ class AskService {
         weekStart: context.weekStart.value,
         currency: context.currency.value,
         documentHits: hits,
+        budgets: watchBudgets == null ? const [] : await watchBudgets!().first,
       ),
     ).run(query);
     final formatted = AskAnswerFormatter(
