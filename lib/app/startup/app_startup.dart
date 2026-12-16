@@ -10,6 +10,7 @@ import '../../features/finance/finance_dependencies.dart';
 import '../../features/ai/models/ai_models_dependencies.dart';
 import '../../features/ai/quickadd/quick_add_dependencies.dart';
 import '../../features/ai/voice/voice_dependencies.dart';
+import '../../features/steps/steps_dependencies.dart';
 import '../../features/documents/documents_dependencies.dart';
 import '../../features/goals/goals_dependencies.dart';
 import '../../features/health/health_dependencies.dart';
@@ -75,6 +76,7 @@ class AppStartup {
       await registerAiModelDependencies();
       await registerQuickAddDependencies();
       registerVoiceDependencies();
+      registerStepsDependencies();
     } catch (_) {}
   }
 }
