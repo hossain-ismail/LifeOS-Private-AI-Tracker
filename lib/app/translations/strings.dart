@@ -3558,6 +3558,11 @@ abstract class Strings {
     en: 'How much is it? For example: can I afford 3000?',
     bn: 'দাম কত? যেমন: আমি কি ৩০০০ টাকার জিনিস কিনতে পারি?',
   );
+  static const askAffordNoBalance = AppString(
+    'ask.afford.noBalance',
+    en: 'Add your account balances so I can tell whether you can afford it.',
+    bn: 'কিনতে পারবেন কিনা বলার জন্য অ্যাকাউন্টের ব্যালেন্স যোগ করুন।',
+  );
   static const askAffordNo = AppString(
     'ask.afford.no',
     en: 'Not now: your accounts hold only @have.',
@@ -4636,6 +4641,7 @@ abstract class Strings {
     askForecastUnderBudget,
     askForecastTooSoon,
     askAffordNoPrice,
+    askAffordNoBalance,
     askAffordNo,
     askAffordTight,
     askAffordNow,
