@@ -232,6 +232,25 @@ void main() {
       expect(c.cards.single.card.source.amount, 250);
     });
 
+    test(
+      'a new message clears the old reply, questions and unclear notes',
+      () async {
+        await c.submit('hello');
+        expect(c.reply.value, isNotNull);
+        await c.submit('lunch 250');
+        expect(c.reply.value, isNull);
+        expect(c.showTopics.value, isFalse);
+        await c.submit('bazar korlam');
+        expect(c.questions.length, 1);
+        await c.submit('lunch 250');
+        expect(c.questions, isEmpty);
+        await c.submit('mangoes 5 kg');
+        expect(c.unclear.length, 1);
+        await c.submit('lunch 250');
+        expect(c.unclear, isEmpty);
+      },
+    );
+
     test('a new message replaces the old results', () async {
       await c.submit('lunch 250');
       await c.submit('rickshaw 80');
@@ -359,6 +378,7 @@ void main() {
       await c.submit('bazar korlam');
       c.answer(0, QuickAddField.minutes, number: 5);
       expect(c.questions.length, 1);
+      expect(c.questions.single.item.minutes, isNull);
       c.answer(7, QuickAddField.amount, number: 5);
       expect(c.questions.length, 1);
       expect(c.cards, isEmpty);
