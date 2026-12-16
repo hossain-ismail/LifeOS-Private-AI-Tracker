@@ -9,6 +9,7 @@ import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
 import 'package:lifeos/features/ai/voice/domain/speech_engine.dart';
 import 'package:lifeos/features/steps/domain/step_source.dart';
+import 'package:lifeos/features/settings/domain/change_currency.dart';
 import 'package:lifeos/features/settings/theme_setting.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
@@ -103,6 +104,7 @@ Future<FakeProfileRepository> openScreen(
   bool quickAdd = false,
   FakeSpeechEngine? voice,
   StepSource? steps,
+  ChangeCurrency? changeCurrency,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -161,6 +163,7 @@ Future<FakeProfileRepository> openScreen(
   if (steps != null) Get.put<StepSource>(steps);
   Get.put(WatchWeekStart(settingsRepo));
   Get.put(SetWeekStart(settingsRepo));
+  if (changeCurrency != null) Get.put<ChangeCurrency>(changeCurrency);
   Get.put(ThemeSetting(settingsRepo));
   Get.put(
     UserContext(

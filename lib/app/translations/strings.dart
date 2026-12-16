@@ -2876,6 +2876,36 @@ abstract class Strings {
   );
   static const themeLight = AppString('theme.light', en: 'Light', bn: 'লাইট');
   static const themeDark = AppString('theme.dark', en: 'Dark', bn: 'ডার্ক');
+  static const settingsCurrency = AppString(
+    'settings.currency',
+    en: 'Currency',
+    bn: 'মুদ্রা',
+  );
+  static const settingsCurrencyDesc = AppString(
+    'settings.currency.desc',
+    en: 'Shown with every amount',
+    bn: 'প্রতিটি অঙ্কের সাথে দেখায়',
+  );
+  static const currencyChangeTitle = AppString(
+    'currency.change.title',
+    en: 'Change to @code?',
+    bn: '@code-এ বদলাবেন?',
+  );
+  static const currencyChangeBody = AppString(
+    'currency.change.body',
+    en: 'Amounts are not converted: @from will show as @to. Accounts you kept in another currency stay as they are.',
+    bn: 'অঙ্ক রূপান্তর হবে না: @from দেখাবে @to হিসেবে। অন্য মুদ্রার অ্যাকাউন্ট যেমন আছে তেমনই থাকবে।',
+  );
+  static const currencyChangeRounds = AppString(
+    'currency.change.rounds',
+    en: 'This currency has no smaller unit, so fractions will be rounded off. Changing back will not restore them.',
+    bn: 'এই মুদ্রায় ভগ্নাংশ নেই, তাই দশমিক অংশ গোল করা হবে। আবার বদলালেও তা ফিরবে না।',
+  );
+  static const currencyChangeConfirm = AppString(
+    'currency.change.confirm',
+    en: 'Change',
+    bn: 'বদলান',
+  );
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4822,6 +4852,12 @@ abstract class Strings {
     themeSystem,
     themeLight,
     themeDark,
+    settingsCurrency,
+    settingsCurrencyDesc,
+    currencyChangeTitle,
+    currencyChangeBody,
+    currencyChangeRounds,
+    currencyChangeConfirm,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,
