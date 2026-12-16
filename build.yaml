@@ -6,3 +6,7 @@ targets:
           databases:
             app_database: lib/core/database/app_database.dart
           schema_dir: drift_schemas/
+          sql:
+            dialect: sqlite
+            options:
+              modules: [fts5]

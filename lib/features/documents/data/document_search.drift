@@ -1,0 +1,11 @@
+-- The search index: one row per passage of a document. Only `content` is
+-- searched; document_id and position just say where the passage came from.
+-- The tokenizer keeps Bangla vowel signs inside words, so a word is not
+-- broken into pieces. A document and its rows here are always written and
+-- deleted together, in one transaction.
+CREATE VIRTUAL TABLE document_chunks USING fts5(
+  document_id UNINDEXED,
+  position UNINDEXED,
+  content,
+  tokenize = "unicode61 remove_diacritics 0 tokenchars 'ঁংঃ়ািীুূৃেৈোৌ্ৗ'"
+);
