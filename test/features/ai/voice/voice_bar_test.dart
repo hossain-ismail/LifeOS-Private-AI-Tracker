@@ -102,6 +102,16 @@ void main() {
     },
   );
 
+  testWidgets('the cursor stays at the end of what was heard', (t) async {
+    await open(t);
+    await startListening(t);
+    engine.hear('lunch 250');
+    await t.pump();
+    final c = t.widget<TextField>(find.byType(TextField).first).controller!;
+    expect(c.selection.isCollapsed, isTrue);
+    expect(c.selection.baseOffset, 'lunch 250'.length);
+  });
+
   testWidgets(
     'stopping keeps the words so they can be edited, then Add works on them',
     (t) async {
