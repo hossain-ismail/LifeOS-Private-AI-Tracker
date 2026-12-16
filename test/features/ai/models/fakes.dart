@@ -43,6 +43,9 @@ class FakeModelDownloader implements ModelDownloader {
   /// Completed when the test lets the current download carry on.
   Completer<void>? gate;
 
+  /// Holds the download in its "checking the file" step.
+  Completer<void>? verifyGate;
+
   /// What to do once the gate opens: 'ok', or a failure name.
   String outcome = 'ok';
 
@@ -67,6 +70,7 @@ class FakeModelDownloader implements ModelDownloader {
       case 'ok':
         onProgress?.call(DownloadProgress(model.sizeBytes, model.sizeBytes));
         onVerifying?.call();
+        if (verifyGate != null) await verifyGate!.future;
         store.partial.remove(model.id);
         store.installed.add(model.id);
         return '/models/${model.fileName}';

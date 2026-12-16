@@ -57,7 +57,41 @@ void main() {
     expect(text('Not downloaded'), findsNWidgets(2));
     expect(text('Download'), findsNWidgets(2));
     expect(find.textContaining("Could not check"), findsNothing);
+    // A model that was never started has nothing to delete.
+    expect(text('Delete'), findsNothing);
   });
+
+  testWidgets('a paused download offers Resume and Delete', (tester) async {
+    final f = AiModelFakes();
+    f.store.partial['qwen3-0.6b-q4km'] = 200 * _mb;
+    await open(tester, fakes: f);
+    expect(find.textContaining('Paused at'), findsOneWidget);
+    expect(text('Resume'), findsOneWidget);
+    expect(text('Delete'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets(
+    'while the file is checked there is no percentage and no button',
+    (tester) async {
+      final f = AiModelFakes();
+      f.downloader.verifyGate = Completer<void>();
+      await open(tester, fakes: f);
+      await tester.tap(text('Download').first);
+      await tester.pump();
+      await tester.pump();
+      expect(text('Checking the file…'), findsOneWidget);
+      final bar = tester.widget<LinearProgressIndicator>(
+        find.byType(LinearProgressIndicator),
+      );
+      expect(bar.value, isNull);
+      expect(text('Pause'), findsNothing);
+      expect(find.textContaining('Downloading'), findsNothing);
+      f.downloader.verifyGate!.complete();
+      await settle(tester);
+      expect(text('Downloaded'), findsOneWidget);
+    },
+  );
 
   testWidgets('Bengali shows Bengali digits and units', (tester) async {
     await open(tester, bengali: true);
