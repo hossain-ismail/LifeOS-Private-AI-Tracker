@@ -51,8 +51,15 @@ class _Files implements BackupFiles {
   bool cancel = false;
   Uint8List? toPick;
 
+  String? savedType;
+
   @override
-  Future<bool> save(String name, Uint8List bytes) async {
+  Future<bool> save(
+    String name,
+    Uint8List bytes, {
+    String mimeType = 'application/octet-stream',
+  }) async {
+    savedType = mimeType;
     if (cancel) return false;
     savedName = name;
     saved = bytes;
@@ -132,8 +139,8 @@ void main() {
 
   testWidgets('reached from Settings', (tester) async {
     await open(tester, route: AppRoutes.settings);
-    await tester.scrollUntilVisible(find.text('Backup and restore'), 200);
-    await tester.tap(find.text('Backup and restore'));
+    await tester.scrollUntilVisible(find.text('Backup and export'), 200);
+    await tester.tap(find.text('Backup and export'));
     await tester.pumpAndSettle();
     expect(find.text('You have not saved a backup yet.'), findsOneWidget);
   });
@@ -332,6 +339,13 @@ void main() {
         await tester.tap(find.text(save));
         await tester.pumpAndSettle();
         expect(find.byType(AlertDialog), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // The export rows further down fit too.
+        Navigator.of(tester.element(find.byType(AlertDialog))).pop();
+        await tester.pumpAndSettle();
+        final health = code == 'en' ? 'Health' : 'স্বাস্থ্য';
+        await tester.scrollUntilVisible(find.text(health), 100);
         expect(tester.takeException(), isNull);
       });
     }

@@ -11,8 +11,17 @@ class PickerBackupFiles implements BackupFiles {
   static const int maxBytes = 200 * 1024 * 1024;
 
   @override
-  Future<bool> save(String name, Uint8List bytes) async =>
-      await FilePicker.saveFile(fileName: name, bytes: bytes) != null;
+  Future<bool> save(
+    String name,
+    Uint8List bytes, {
+    String mimeType = 'application/octet-stream',
+  }) async =>
+      await FilePicker.saveFile(
+        fileName: name,
+        bytes: bytes,
+        mimeType: mimeType,
+      ) !=
+      null;
 
   @override
   Future<Uint8List?> pick() async {
