@@ -98,6 +98,28 @@ class ProposedItem {
     timeOfDay: timeOfDay,
   );
 
+  /// This record with one missing field filled in by the user.
+  ProposedItem fill(QuickAddField field, {num? number, String? text}) =>
+      ProposedItem(
+        kind: kind,
+        amount: field == QuickAddField.amount ? number?.toDouble() : amount,
+        what: field == QuickAddField.what ? text : what,
+        category: category,
+        account: field == QuickAddField.account ? text : account,
+        toAccount: field == QuickAddField.toAccount ? text : toAccount,
+        minutes: field == QuickAddField.minutes ? number?.toInt() : minutes,
+        systolic: field == QuickAddField.systolic ? number?.toInt() : systolic,
+        diastolic: field == QuickAddField.diastolic
+            ? number?.toInt()
+            : diastolic,
+        pulse: pulse,
+        value: field == QuickAddField.value ? number?.toDouble() : value,
+        km: km,
+        context: context,
+        dayOffset: dayOffset,
+        timeOfDay: timeOfDay,
+      );
+
   /// Fields this kind needs that the model did not give.
   List<QuickAddField> get missing {
     bool none(Object? v) => v == null || (v is String && v.trim().isEmpty);

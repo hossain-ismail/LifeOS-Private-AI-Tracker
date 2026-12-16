@@ -16,13 +16,17 @@ import 'segmenter.dart';
 /// 3. Whatever the model returns must use numbers that are in the user's own
 ///    text; anything else is dropped. Nothing is ever saved from here.
 class QuickAddService {
-  QuickAddService({required this.lexicon, this.engine})
+  QuickAddService({required this.lexicon, this.engine, this.ensureModel})
     : _clauses = ClauseParser(lexicon);
 
   final QuickLexicon lexicon;
 
   /// Null when no model is installed: the rules still work.
   final LlmEngine? engine;
+
+  /// Asked once, only when a clause needs the model, so the model is never
+  /// loaded for a message the rules understood.
+  final Future<bool> Function()? ensureModel;
   final ClauseParser _clauses;
 
   /// How many clauses went to the model in the last call (for the eval).
@@ -60,7 +64,7 @@ class QuickAddService {
     }
 
     for (final clause in Segmenter.split(cleaned)) {
-      final result = _clauses.parse(clause);
+      final result = _clauses.parse(clause, accountNames: context.accounts);
       final day = result.day ?? carriedDay;
       if (result.day != null) carriedDay = result.day!;
 
@@ -72,6 +76,9 @@ class QuickAddService {
       if (result.numbers.isEmpty) continue;
 
       final model = engine;
+      if (model != null && !model.isLoaded && ensureModel != null) {
+        await ensureModel!();
+      }
       if (model == null || !model.isLoaded) {
         unclear.add(clause);
         continue;

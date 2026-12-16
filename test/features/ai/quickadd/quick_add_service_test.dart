@@ -110,6 +110,60 @@ void main() {
     );
   });
 
+  group('the user\'s own account names', () {
+    Future<List<ProposedItem>> run(String text, List<String> names) async =>
+        (await service(
+          withEngine: false,
+        ).understand(text, QuickAddContext(accounts: names))).items;
+
+    test('an account with its own name is recognised', () async {
+      final i = (await run('rocket e 500 taka dilam', [
+        'Cash',
+        'Rocket',
+      ])).single;
+      expect(
+        [i.kind, i.account, i.amount, i.what],
+        [QuickAddKind.expense, 'rocket', 500.0, isNull],
+      );
+    });
+    test(
+      'a transfer between a known account and one of the user\'s own',
+      () async {
+        final i = (await run('moved 500 from bkash to rocket', [
+          'bKash',
+          'Rocket',
+        ])).single;
+        expect(
+          [i.kind, i.account, i.toAccount],
+          [QuickAddKind.transfer, 'bkash', 'rocket'],
+        );
+      },
+    );
+    test('a name of several words', () async {
+      final i = (await run('city bank theke bkash e 900 taka nilam', [
+        'City Bank',
+        'bKash',
+      ])).single;
+      expect(
+        [i.kind, i.account, i.toAccount],
+        [QuickAddKind.transfer, 'city bank', 'bkash'],
+      );
+    });
+    test('the user\'s bKash account is not counted twice', () async {
+      final i = (await run('bkash e 500 taka dilam', ['bKash', 'Cash'])).single;
+      expect(i.kind, QuickAddKind.expense);
+      expect(i.account, 'bkash');
+    });
+    test('a name that is not in the message changes nothing', () async {
+      final i = (await run('lunch 250', ['Rocket'])).single;
+      expect(i.account, isNull);
+    });
+    test('without names the rules still know the common ones', () async {
+      final i = (await run('bikash e 500 taka dilam', const [])).single;
+      expect(i.account, 'bkash');
+    });
+  });
+
   group('the model, only for a clause with numbers the rules cannot place', () {
     // "5 kg" has a number, but it is a quantity, not a price.
     const clause = 'mangoes 5 kg';

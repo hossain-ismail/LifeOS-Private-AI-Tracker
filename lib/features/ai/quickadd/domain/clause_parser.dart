@@ -38,7 +38,7 @@ class ClauseParser {
   static final RegExp _clock = RegExp(r'(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b');
 
   /// [clause] is already normalised (digits as 0-9) and lower case.
-  ClauseResult parse(String clause) {
+  ClauseResult parse(String clause, {List<String> accountNames = const []}) {
     final text = NumberWords.convert(clause);
     final tokens = [for (final m in _tokenRe.allMatches(text)) m[0]!];
     final numbers = [
@@ -130,7 +130,10 @@ class ClauseParser {
         ? null
         : ((hours ?? 0) * 60).round() + (minutes ?? 0).round();
 
-    final account = _accounts(tokens);
+    final extra = [for (final n in accountNames) PhraseMatcher.parse(n)]
+        .where((p) => p.isNotEmpty)
+        .toList();
+    final account = _accounts(tokens, extra);
     String? category(String kind) => _category(kind, tokens);
 
     // ---- sleep ----------------------------------------------------------------
@@ -206,7 +209,7 @@ class ClauseParser {
       return done(
         ProposedItem(
           kind: QuickAddKind.time,
-          what: _what(tokens, usedUnit),
+          what: _what(tokens, usedUnit, extra),
           category: category('time'),
           minutes: totalMinutes,
         ),
@@ -242,7 +245,7 @@ class ClauseParser {
       ProposedItem(
         kind: kind,
         amount: money.amount,
-        what: _what(tokens, usedUnit),
+        what: _what(tokens, usedUnit, extra),
         category: category(isIncome ? 'income' : 'expense'),
         account: accounts.isEmpty ? null : accounts.first.key,
       ),
@@ -310,7 +313,10 @@ class ClauseParser {
   }
 
   /// Accounts named in the clause, in order, as canonical keys.
-  List<MapEntry<String, int>> _accounts(List<String> tokens) {
+  List<MapEntry<String, int>> _accounts(
+    List<String> tokens,
+    List<List<String>> extra,
+  ) {
     final found = <MapEntry<String, int>>[];
     for (var i = 0; i < tokens.length; i++) {
       for (final e in lexicon.accounts.entries) {
@@ -321,6 +327,24 @@ class ClauseParser {
           if (hit && !found.any((f) => f.key == e.key)) {
             found.add(MapEntry(e.key, i));
           }
+        }
+      }
+    }
+    // The user's own account names ("Rocket", "City Bank"), unless the same
+    // name is already one of the known words found above.
+    for (final name in extra) {
+      final joined = name.join(' ');
+      if (lexicon.accounts.values.any((forms) => forms.contains(joined))) {
+        continue;
+      }
+      for (var i = 0; i < tokens.length; i++) {
+        final length = PhraseMatcher.matchAt(tokens, i, name);
+        if (length > 0 && !found.any((f) => f.key == joined)) {
+          // The user's longer name ("city bank") replaces the known word
+          // ("bank") it covers.
+          found.removeWhere((f) => f.value >= i && f.value < i + length);
+          found.add(MapEntry(joined, i));
+          found.sort((a, b) => a.value.compareTo(b.value));
         }
       }
     }
@@ -410,7 +434,11 @@ class ClauseParser {
 
   /// A few words that say what it was: what is left after the numbers, units,
   /// accounts, days and filler words are taken out.
-  String? _what(List<String> tokens, Set<int> usedUnit) {
+  String? _what(
+    List<String> tokens,
+    Set<int> usedUnit,
+    List<List<String>> extraAccounts,
+  ) {
     final skip = <List<String>>[
       ...lexicon.list('currency'),
       ...lexicon.list('hour_units'),
@@ -427,8 +455,10 @@ class ClauseParser {
     final accountForms = {
       for (final forms in lexicon.accounts.values) ...forms,
     };
+    final extraWords = {for (final p in extraAccounts) ...p};
     final words = <String>[];
     for (final t in tokens) {
+      if (extraWords.contains(t)) continue;
       if (_isNum.hasMatch(t)) continue;
       if (PhraseMatcher.containsAny([t], skip)) continue;
       if (accountForms.any(
