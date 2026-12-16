@@ -105,14 +105,21 @@ class _SummaryCard extends GetView<TimeController> {
             '${Strings.timeDayTotal.text}: $day. ${Strings.timeWeekTotal.text}: $week',
         child: ExcludeSemantics(
           child: Container(
-            padding: EdgeInsets.all(16.w),
+            padding: EdgeInsets.all(22.w),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20.w),
+              borderRadius: BorderRadius.circular(26.w),
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [AppColors.indigo, Color(0xFF353F9E)],
+                colors: [AppColors.indigo, Color(0xFF2E3796)],
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.indigo.withValues(alpha: 0.3),
+                  blurRadius: 34.w,
+                  offset: Offset(0, 18.w),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
