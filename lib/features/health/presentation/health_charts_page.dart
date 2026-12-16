@@ -76,26 +76,42 @@ class _Controls extends GetView<HealthChartsController> {
           onSelected: (_) => onTap(),
         );
 
+    // As in the design: the measurement is a segmented control, the period
+    // is a row of pills in the measurement's colour.
+    final tone = kindColor(kind);
+    Widget pill(String label, bool selected, VoidCallback onTap) => ChoiceChip(
+      label: Text(label),
+      labelStyle: choiceLabelStyle(
+        context,
+        selected: selected,
+      ).copyWith(color: selected ? Colors.white : scheme.onSurface),
+      selected: selected,
+      selectedColor: tone,
+      backgroundColor: scheme.surface,
+      side: BorderSide(color: selected ? tone : scheme.outline),
+      onSelected: (_) => onTap(),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SegmentedChoice<HealthKind>(
+          selected: kind,
+          onChanged: controller.setKind,
+          options: [for (final k in chartKinds) (k, kindLabel(k).text)],
+        ),
+        SizedBox(height: 12.w),
         Wrap(
           spacing: 8.w,
           runSpacing: 6.w,
           children: [
-            for (final k in chartKinds)
-              chip<HealthKind>(
-                kindLabel(k).text,
-                k == kind,
-                () => controller.setKind(k),
+            for (final r in TrendRange.values)
+              pill(
+                _rangeLabel(r),
+                r == controller.range.value,
+                () => controller.setRange(r),
               ),
           ],
-        ),
-        SizedBox(height: 12.w),
-        SegmentedChoice<TrendRange>(
-          selected: controller.range.value,
-          onChanged: controller.setRange,
-          options: [for (final r in TrendRange.values) (r, _rangeLabel(r))],
         ),
         if (kind == HealthKind.glucose) ...[
           SizedBox(height: 12.w),
