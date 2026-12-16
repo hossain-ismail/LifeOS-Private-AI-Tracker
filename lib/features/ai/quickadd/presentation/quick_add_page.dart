@@ -41,9 +41,23 @@ class _QuickAddPageState extends State<QuickAddPage> {
     super.dispose();
   }
 
+  /// The message just sent. It leaves the box and is shown faded as the hint,
+  /// so pressing Add again cannot send it twice by accident. It is forgotten
+  /// when the screen closes.
+  String _previous = '';
+
   Future<void> _send() async {
     FocusScope.of(context).unfocus();
-    await _c.submit(_text.text);
+    final message = _text.text;
+    if (message.trim().isEmpty) {
+      await _c.submit(message);
+      return;
+    }
+    setState(() {
+      _previous = message.trim();
+      _text.clear();
+    });
+    await _c.submit(message);
   }
 
   @override
@@ -74,7 +88,10 @@ class _QuickAddPageState extends State<QuickAddPage> {
               textInputAction: TextInputAction.newline,
               style: TextStyle(fontSize: 15.sp),
               decoration: InputDecoration(
-                hintText: Strings.quickHint.text,
+                hintText: _previous.isEmpty
+                    ? Strings.quickHint.text
+                    : _previous,
+                hintMaxLines: 4,
                 filled: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16.w),
