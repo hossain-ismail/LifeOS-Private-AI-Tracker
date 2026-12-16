@@ -24,6 +24,8 @@ void main() {
       expect(c('দুই হাজার টাকা'), '2000 টাকা');
       expect(c('tin sho taka'), '300 taka');
       expect(c('dui hajar'), '2000');
+      expect(c('dosh hajar'), '10000');
+      expect(c('dosh sho'), '1000');
     });
     test('a digit and a multiplier', () {
       expect(c('5 hajar'), '5000');
@@ -287,8 +289,8 @@ void main() {
     test('what keeps up to four useful words', () {
       expect(item('rickshaw 80 taka').what, 'rickshaw');
       expect(
-        (item('a b c d e f 10 taka').what ?? '').split(' ').length,
-        lessThanOrEqualTo(4),
+        item('rice dal fish soup salad 10 taka').what,
+        'rice dal fish soup',
       );
     });
   });
