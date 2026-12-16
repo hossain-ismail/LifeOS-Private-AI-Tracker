@@ -94,6 +94,9 @@ class QuickAddController extends GetxController {
   final RxBool searched = false.obs;
   final Rx<ChatLanguage> language = ChatLanguage.english.obs;
 
+  /// The user's data as of the last message (for the pickers on a card).
+  ResolveData? get data => _resolver?.data;
+
   final List<ChatLanguage> _recent = [];
   QuickAddResolver? _resolver;
 

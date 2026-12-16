@@ -130,7 +130,7 @@ void main() {
       expect(d.type, TransactionType.expense);
       expect(d.source.name, 'aiChat');
       expect(d.occurredAt, now);
-      expect([c.accountName, c.categoryName], ['bKash', 'food']);
+      expect([c.accountName, c.category!.systemKey], ['bKash', 'food']);
     });
 
     test('an income uses an income category', () {

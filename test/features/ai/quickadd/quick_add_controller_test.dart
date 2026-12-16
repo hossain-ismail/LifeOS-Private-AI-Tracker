@@ -272,7 +272,7 @@ void main() {
     test('a different category can be chosen', () async {
       await c.submit('bazar 500');
       c.chooseCategory(0, 'c-rent');
-      expect(c.cards.single.card.categoryName, 'rent');
+      expect(c.cards.single.card.category!.systemKey, 'rent');
       await c.save(0);
       expect(transactions.items.single.categoryId, 'c-rent');
     });

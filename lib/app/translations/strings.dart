@@ -2823,6 +2823,208 @@ abstract class Strings {
     bn: 'এটি @size। ওয়াই-ফাই না থাকলে আপনার মোবাইল ডেটা খরচ হবে।',
   );
 
+  // ---- Quick add (F16) -------------------------------------------------------
+  static const quickTitle = AppString(
+    'quick.title',
+    en: 'Quick add',
+    bn: 'দ্রুত যোগ',
+  );
+  static const quickIntro = AppString(
+    'quick.intro',
+    en: 'Write what you did in your own words. Nothing is saved until you press Save.',
+    bn: 'আপনি কী করেছেন নিজের ভাষায় লিখুন। সেভ চাপার আগে কিছুই সেভ হয় না।',
+  );
+  static const quickHint = AppString(
+    'quick.hint',
+    en: 'Lunch 250 taka, studied 2 hours, BP 120/80',
+    bn: 'দুপুরে ভাত ২৫০ টাকা, ২ ঘণ্টা পড়েছি, BP ১২০/৮০',
+  );
+  static const quickSend = AppString('quick.send', en: 'Add', bn: 'যোগ করুন');
+  static const quickWorking = AppString(
+    'quick.working',
+    en: 'Reading your message…',
+    bn: 'আপনার লেখা পড়া হচ্ছে…',
+  );
+  static const quickNothing = AppString(
+    'quick.nothing',
+    en: 'I could not find anything to save. Try: lunch 250, studied 2 hours.',
+    bn: 'সেভ করার মতো কিছু পাইনি। এভাবে লিখুন: দুপুরে খাবার ২৫০, ২ ঘণ্টা পড়া।',
+  );
+  static const quickUnclear = AppString(
+    'quick.unclear',
+    en: 'I could not understand: @text',
+    bn: 'বুঝতে পারিনি: @text',
+  );
+  static const quickModelNote = AppString(
+    'quick.modelNote',
+    en: 'Simple messages work without the AI model. For harder ones you can download it.',
+    bn: 'সহজ লেখা এআই মডেল ছাড়াই কাজ করে। কঠিন লেখার জন্য মডেল ডাউনলোড করতে পারেন।',
+  );
+  static const quickKindExpense = AppString(
+    'quick.kindExpense',
+    en: 'Expense',
+    bn: 'খরচ',
+  );
+  static const quickKindIncome = AppString(
+    'quick.kindIncome',
+    en: 'Income',
+    bn: 'আয়',
+  );
+  static const quickKindTransfer = AppString(
+    'quick.kindTransfer',
+    en: 'Transfer',
+    bn: 'স্থানান্তর',
+  );
+  static const quickKindTime = AppString(
+    'quick.kindTime',
+    en: 'Time',
+    bn: 'সময়',
+  );
+  static const quickKindMedicine = AppString(
+    'quick.kindMedicine',
+    en: 'Medicine taken',
+    bn: 'ওষুধ খাওয়া',
+  );
+  static const quickSave = AppString('quick.save', en: 'Save', bn: 'সেভ করুন');
+  static const quickSaveAll = AppString(
+    'quick.saveAll',
+    en: 'Save all',
+    bn: 'সব সেভ করুন',
+  );
+  static const quickRemove = AppString(
+    'quick.remove',
+    en: 'Remove',
+    bn: 'বাদ দিন',
+  );
+  static const quickSaved = AppString(
+    'quick.saved',
+    en: 'Saved',
+    bn: 'সেভ হয়েছে',
+  );
+  static const quickSaving = AppString(
+    'quick.saving',
+    en: 'Saving…',
+    bn: 'সেভ হচ্ছে…',
+  );
+  static const quickSaveFailed = AppString(
+    'quick.saveFailed',
+    en: 'Could not save this. Check the details and try again.',
+    bn: 'এটা সেভ করা যায়নি। তথ্য দেখে আবার চেষ্টা করুন।',
+  );
+  static const quickWarnLarge = AppString(
+    'quick.warnLarge',
+    en: 'This amount is unusually large. Check it before saving.',
+    bn: 'এই অঙ্কটা অস্বাভাবিক বড়। সেভ করার আগে দেখে নিন।',
+  );
+  static const quickWarnRepeat = AppString(
+    'quick.warnRepeat',
+    en: 'You already saved the same amount for this day. Is this a repeat?',
+    bn: 'এই দিনে একই অঙ্ক আগেই সেভ করেছেন। এটা কি আবার লেখা হচ্ছে?',
+  );
+  static const quickProbUnknownAccount = AppString(
+    'quick.probUnknownAccount',
+    en: 'No account of yours has that name. Choose one.',
+    bn: 'এই নামে আপনার কোনো অ্যাকাউন্ট নেই। একটি বেছে নিন।',
+  );
+  static const quickProbNeedsAccount = AppString(
+    'quick.probNeedsAccount',
+    en: 'Add an account first.',
+    bn: 'আগে একটি অ্যাকাউন্ট যোগ করুন।',
+  );
+  static const quickProbSameAccount = AppString(
+    'quick.probSameAccount',
+    en: 'Choose two different accounts.',
+    bn: 'দুটি আলাদা অ্যাকাউন্ট বেছে নিন।',
+  );
+  static const quickProbNeedsMinutes = AppString(
+    'quick.probNeedsMinutes',
+    en: 'How many minutes did it take?',
+    bn: 'কত মিনিট লেগেছিল?',
+  );
+  static const quickProbBadAmount = AppString(
+    'quick.probBadAmount',
+    en: 'The amount is too small.',
+    bn: 'অঙ্কটা খুব ছোট।',
+  );
+  static const quickProbUnknownMedicine = AppString(
+    'quick.probUnknownMedicine',
+    en: 'That medicine is not in your medicines. Add it there first.',
+    bn: 'ওষুধটি আপনার ওষুধের তালিকায় নেই। আগে সেখানে যোগ করুন।',
+  );
+  static const quickProbNoSlot = AppString(
+    'quick.probNoSlot',
+    en: 'This medicine has no times set.',
+    bn: 'এই ওষুধের কোনো সময় ঠিক করা নেই।',
+  );
+  static const quickProbNoCategory = AppString(
+    'quick.probNoCategory',
+    en: 'No category is available for this.',
+    bn: 'এর জন্য কোনো ক্যাটাগরি নেই।',
+  );
+  static const quickChooseAccount = AppString(
+    'quick.chooseAccount',
+    en: 'Choose account',
+    bn: 'অ্যাকাউন্ট বেছে নিন',
+  );
+  static const quickChooseToAccount = AppString(
+    'quick.chooseToAccount',
+    en: 'Choose the account it goes to',
+    bn: 'যে অ্যাকাউন্টে যাবে সেটি বেছে নিন',
+  );
+  static const quickMinutesLabel = AppString(
+    'quick.minutesLabel',
+    en: 'Minutes',
+    bn: 'মিনিট',
+  );
+  static const quickAskAmount = AppString(
+    'quick.askAmount',
+    en: 'How much was it?',
+    bn: 'কত টাকা ছিল?',
+  );
+  static const quickAskMinutes = AppString(
+    'quick.askMinutes',
+    en: 'How long (minutes)?',
+    bn: 'কতক্ষণ (মিনিট)?',
+  );
+  static const quickAskValue = AppString(
+    'quick.askValue',
+    en: 'What was the number?',
+    bn: 'সংখ্যাটা কত ছিল?',
+  );
+  static const quickAskSystolic = AppString(
+    'quick.askSystolic',
+    en: 'Upper number?',
+    bn: 'ওপরের সংখ্যা?',
+  );
+  static const quickAskDiastolic = AppString(
+    'quick.askDiastolic',
+    en: 'Lower number?',
+    bn: 'নিচের সংখ্যা?',
+  );
+  static const quickAskWhat = AppString(
+    'quick.askWhat',
+    en: 'What was it?',
+    bn: 'কী ছিল?',
+  );
+  static const quickAskAccount = AppString(
+    'quick.askAccount',
+    en: 'Which account?',
+    bn: 'কোন অ্যাকাউন্ট?',
+  );
+  static const quickAnswer = AppString('quick.answer', en: 'OK', bn: 'ঠিক আছে');
+  static const quickDaysAgo = AppString(
+    'quick.daysAgo',
+    en: '@n days ago',
+    bn: '@n দিন আগে',
+  );
+  static const quickUnitKm = AppString('quick.unitKm', en: 'km', bn: 'কিমি');
+  static const quickUnitBpm = AppString(
+    'quick.unitBpm',
+    en: 'bpm',
+    bn: 'বিপিএম',
+  );
+  static const quickPulse = AppString('quick.pulse', en: 'pulse', bn: 'পালস');
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -3421,6 +3623,50 @@ abstract class Strings {
     aiModelTestFailed,
     aiModelConfirmTitle,
     aiModelConfirmBody,
+    quickTitle,
+    quickIntro,
+    quickHint,
+    quickSend,
+    quickWorking,
+    quickNothing,
+    quickUnclear,
+    quickModelNote,
+    quickKindExpense,
+    quickKindIncome,
+    quickKindTransfer,
+    quickKindTime,
+    quickKindMedicine,
+    quickSave,
+    quickSaveAll,
+    quickRemove,
+    quickSaved,
+    quickSaving,
+    quickSaveFailed,
+    quickWarnLarge,
+    quickWarnRepeat,
+    quickProbUnknownAccount,
+    quickProbNeedsAccount,
+    quickProbSameAccount,
+    quickProbNeedsMinutes,
+    quickProbBadAmount,
+    quickProbUnknownMedicine,
+    quickProbNoSlot,
+    quickProbNoCategory,
+    quickChooseAccount,
+    quickChooseToAccount,
+    quickMinutesLabel,
+    quickAskAmount,
+    quickAskMinutes,
+    quickAskValue,
+    quickAskSystolic,
+    quickAskDiastolic,
+    quickAskWhat,
+    quickAskAccount,
+    quickAnswer,
+    quickDaysAgo,
+    quickUnitKm,
+    quickUnitBpm,
+    quickPulse,
     ...currencyNames,
   ];
 }

@@ -209,8 +209,6 @@ class QuickAddResolver {
     return null;
   }
 
-  String _label(Category c) => c.name ?? c.systemKey ?? '';
-
   Category? _category(ProposedItem i, CategoryType type, CardChoices choices) {
     final all = data.categories
         .where((c) => c.type == type && !c.archived)
@@ -331,7 +329,7 @@ class QuickAddResolver {
         source: item,
         draft: null,
         problems: problems,
-        categoryName: category == null ? null : _label(category),
+        category: category,
       );
     }
     return QuickAddCard(
@@ -349,7 +347,7 @@ class QuickAddResolver {
       ),
       warnings: _moneyWarnings(minor, type, category.id, day),
       accountName: account.name,
-      categoryName: _label(category),
+      category: category,
     );
   }
 
@@ -419,7 +417,7 @@ class QuickAddResolver {
           day: _day(item),
         ),
       ),
-      categoryName: category.name ?? category.systemKey,
+      activity: category,
     );
   }
 

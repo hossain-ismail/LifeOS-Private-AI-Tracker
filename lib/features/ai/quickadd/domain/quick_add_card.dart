@@ -1,3 +1,4 @@
+import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../health/domain/health_record.dart';
 import '../../../health/domain/medicine_rules.dart';
@@ -74,7 +75,8 @@ class QuickAddCard {
     this.warnings = const [],
     this.accountName,
     this.toAccountName,
-    this.categoryName,
+    this.category,
+    this.activity,
   });
 
   final ProposedItem source;
@@ -87,7 +89,8 @@ class QuickAddCard {
   /// The user's own names, for showing on the card.
   final String? accountName;
   final String? toAccountName;
-  final String? categoryName;
+  final Category? category;
+  final ActivityCategory? activity;
 
   bool get canSave => draft != null && problems.isEmpty;
 }
