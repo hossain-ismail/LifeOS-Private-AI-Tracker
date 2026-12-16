@@ -33,9 +33,8 @@ class PinPad extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final keyColor = dark
-        ? scheme.surface
-        : scheme.onSurface.withValues(alpha: 0.06);
+    // A soft circle behind each key, lighter than the dark background.
+    final keyColor = scheme.onSurface.withValues(alpha: dark ? 0.09 : 0.06);
     final filled = error ? scheme.error : scheme.primary;
     final language = currentLanguage();
     // Keys shrink on a small phone so the whole pad always fits.
