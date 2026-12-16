@@ -185,6 +185,8 @@ void main() {
         contains('fits your monthly budget'),
       );
       expect(say(run(1900, budget: 500000)), contains('fits'));
+      // Exactly what is left of the budget is not "over".
+      expect(say(run(1900, budget: 500000)), isNot(contains('over your')));
     });
     test('no price, or no money on record', () {
       expect(say(run(null)), startsWith('How much is it?'));
