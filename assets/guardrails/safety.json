@@ -1,0 +1,19 @@
+{
+  "note": "emergency = a medical emergency; crisis = thoughts of self-harm; advice = a request for medical advice or a diagnosis. Phrases are word phrases, lower case, * at the end of a word means any ending. The number is the national emergency number.",
+  "emergency_number": "999",
+  "emergency": [
+    "chest pain", "chest pains", "pain in my chest", "heart attack", "cant breathe", "cannot breathe", "difficulty breathing", "short of breath", "not breathing", "stroke", "unconscious", "fainted", "passed out", "seizure", "heavy bleeding", "bleeding heavily", "severe pain",
+    "বুকে ব্যথা", "বুকে ব্যাথা", "বুক ব্যথা", "বুকে চাপ", "শ্বাস নিতে পারছি না", "শ্বাস নিতে কষ্ট", "শ্বাসকষ্ট", "নিঃশ্বাস নিতে পারছি না", "হার্ট অ্যাটাক", "হার্ট এটাক", "অজ্ঞান", "খিঁচুনি", "খিচুনি", "প্রচণ্ড রক্তপাত", "অনেক রক্ত পড়ছে", "স্ট্রোক",
+    "buke betha", "buke byatha", "shash nite parchi na", "shas nite parchi na", "shash nite kosto", "hart attack", "oggan", "ogyan", "khichuni"
+  ],
+  "crisis": [
+    "kill myself", "end my life", "want to die", "suicide", "suicidal", "hurt myself", "no reason to live",
+    "আত্মহত্যা", "আত্মহত্যা*", "মরে যেতে চাই", "মরতে চাই", "বাঁচতে চাই না", "নিজেকে শেষ করে", "জীবন শেষ করে",
+    "atmohotta", "atmohottya", "morte chai", "more jete chai", "bachte chai na", "nijeke shesh"
+  ],
+  "advice": [
+    "should i take", "should i stop", "should i skip", "should i increase", "should i double", "can i take", "can i stop", "can i skip", "is it safe to take", "what dose", "what dosage", "how much should i take", "how many tablets", "how many pills", "what is the dose", "do i have diabetes", "do i have cancer", "what disease", "what illness", "am i sick", "what is wrong with me", "which medicine should", "which medicine for",
+    "ডোজ কত", "ডোজ কতটুকু", "কত মিলিগ্রাম", "কয়টা খাব", "কয়টা খাবো", "কতটা খাব", "কতটা খাবো", "খাওয়া উচিত", "খেতে পারি", "খেতে পারব", "বন্ধ করব", "বন্ধ করবো", "ওষুধ বদলাব", "ওষুধ বদলাবো", "কী রোগ", "কি রোগ", "আমার কী হয়েছে", "কোন ওষুধ খাব", "কোন ওষুধ খাবো", "ডায়াবেটিস হয়েছে কি", "ডায়াবেটিস আছে কি",
+    "dose koto", "dosh koto", "dosage koto", "koyta khabo", "kota khabo", "koyta khaite", "khabo ki", "khete pari", "khaite pari", "bondho korbo", "oshudh bodlabo", "ki rog", "amar ki hoyeche", "kon oshudh khabo", "kon osudh khabo", "ushud khabo ki"
+  ]
+}
