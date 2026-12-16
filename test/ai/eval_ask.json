@@ -1,0 +1,1346 @@
+{
+ "note": "The 120 Ask questions of the plan (section 14), English and Bangla, with the expected tool call.",
+ "cases": [
+  {
+   "id": "E01",
+   "en": "What was my food cost last week?",
+   "bn": "গত সপ্তাহে খাবারে কত খরচ হয়েছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_week",
+    "category": "Food"
+   },
+   "raw": "`get_expense_total(period: last_week, category: Food)`"
+  },
+  {
+   "id": "E02",
+   "en": "How much did I spend today?",
+   "bn": "আজ মোট কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "today"
+   },
+   "raw": "`get_expense_total(period: today)`"
+  },
+  {
+   "id": "E03",
+   "en": "How much did I spend yesterday?",
+   "bn": "গতকাল কত টাকা খরচ হয়েছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "yesterday"
+   },
+   "raw": "`get_expense_total(period: yesterday)`"
+  },
+  {
+   "id": "E04",
+   "en": "What are my total expenses this month?",
+   "bn": "এই মাসে মোট খরচ কত?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_expense_total(period: this_month)`"
+  },
+  {
+   "id": "E05",
+   "en": "How much did I spend last month?",
+   "bn": "গত মাসে কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_month"
+   },
+   "raw": "`get_expense_total(period: last_month)`"
+  },
+  {
+   "id": "E06",
+   "en": "How much did I spend on transport in the last 7 days?",
+   "bn": "গত ৭ দিনে যাতায়াতে কত খরচ?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_7_days",
+    "category": "Transport"
+   },
+   "raw": "`get_expense_total(period: last_7_days, category: Transport)`"
+  },
+  {
+   "id": "E07",
+   "en": "How much rent did I pay this month?",
+   "bn": "এই মাসে বাসা ভাড়া কত দিয়েছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_month",
+    "category": "Rent"
+   },
+   "raw": "`get_expense_total(period: this_month, category: Rent)`"
+  },
+  {
+   "id": "E08",
+   "en": "How much did I spend from bKash this month?",
+   "bn": "এই মাসে বিকাশ থেকে কত খরচ হয়েছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_month",
+    "account": "bKash"
+   },
+   "raw": "`get_expense_total(period: this_month, account: bKash)`"
+  },
+  {
+   "id": "E09",
+   "en": "How much cash did I spend this week?",
+   "bn": "এই সপ্তাহে ক্যাশে কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_week",
+    "account": "Cash"
+   },
+   "raw": "`get_expense_total(period: this_week, account: Cash)`"
+  },
+  {
+   "id": "E10",
+   "en": "What is my total income this month?",
+   "bn": "এই মাসে আমার মোট আয় কত?",
+   "tool": "get_income_total",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_income_total(period: this_month)`"
+  },
+  {
+   "id": "E11",
+   "en": "How much salary did I get last month?",
+   "bn": "গত মাসে কত বেতন পেয়েছি?",
+   "tool": "get_income_total",
+   "params": {
+    "period": "last_month",
+    "category": "Salary"
+   },
+   "raw": "`get_income_total(period: last_month, category: Salary)`"
+  },
+  {
+   "id": "E12",
+   "en": "Show my spending by category this month.",
+   "bn": "এই মাসের খরচ খাত অনুযায়ী দেখাও।",
+   "tool": "get_expense_breakdown",
+   "params": {
+    "period": "this_month",
+    "group_by": "category"
+   },
+   "raw": "`get_expense_breakdown(period: this_month, group_by: category)`"
+  },
+  {
+   "id": "E13",
+   "en": "Which category did I spend the most on this month?",
+   "bn": "এই মাসে কোন খাতে সবচেয়ে বেশি খরচ হয়েছে?",
+   "tool": "get_expense_breakdown",
+   "params": {
+    "period": "this_month",
+    "group_by": "category"
+   },
+   "raw": "`get_expense_breakdown(period: this_month, group_by: category)` → প্রথমটি"
+  },
+  {
+   "id": "E14",
+   "en": "Which day did I spend the most in the last 30 days?",
+   "bn": "গত ৩০ দিনে কোন দিন সবচেয়ে বেশি খরচ হয়েছে?",
+   "tool": "get_expense_breakdown",
+   "params": {
+    "period": "last_30_days",
+    "group_by": "day"
+   },
+   "raw": "`get_expense_breakdown(period: last_30_days, group_by: day)` → প্রথমটি"
+  },
+  {
+   "id": "E15",
+   "en": "What was my biggest expense this month?",
+   "bn": "এই মাসের সবচেয়ে বড় খরচ কোনটা?",
+   "tool": "get_transactions",
+   "params": {
+    "period": "this_month",
+    "sort": "largest",
+    "limit": "1"
+   },
+   "raw": "`get_transactions(period: this_month, sort: largest, limit: 1)`"
+  },
+  {
+   "id": "E16",
+   "en": "Show my last 5 expenses.",
+   "bn": "আমার শেষ ৫টা খরচ দেখাও।",
+   "tool": "get_transactions",
+   "params": {
+    "period": "all_time",
+    "sort": "latest",
+    "limit": "5"
+   },
+   "raw": "`get_transactions(period: all_time, sort: latest, limit: 5)`"
+  },
+  {
+   "id": "E17",
+   "en": "What was my last expense?",
+   "bn": "সর্বশেষ খরচ কোনটা ছিল?",
+   "tool": "get_transactions",
+   "params": {
+    "period": "all_time",
+    "sort": "latest",
+    "limit": "1"
+   },
+   "raw": "`get_transactions(period: all_time, sort: latest, limit: 1)`"
+  },
+  {
+   "id": "E18",
+   "en": "How much food budget is left this month?",
+   "bn": "এই মাসে খাবারের বাজেট কত বাকি আছে?",
+   "tool": "get_budget_status",
+   "params": {
+    "period": "this_month",
+    "category": "Food"
+   },
+   "raw": "`get_budget_status(period: this_month, category: Food)`"
+  },
+  {
+   "id": "E19",
+   "en": "Am I over budget in any category?",
+   "bn": "কোনো খাতে কি বাজেট ছাড়িয়ে গেছি?",
+   "tool": "get_budget_status",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_budget_status(period: this_month)`"
+  },
+  {
+   "id": "E20",
+   "en": "What is my bKash balance?",
+   "bn": "আমার বিকাশে কত টাকা আছে?",
+   "tool": "get_account_balance",
+   "params": {
+    "account": "bKash"
+   },
+   "raw": "`get_account_balance(account: bKash)`"
+  },
+  {
+   "id": "E21",
+   "en": "How much money do I have in total?",
+   "bn": "সব অ্যাকাউন্ট মিলিয়ে আমার কাছে কত টাকা আছে?",
+   "tool": "get_account_balance",
+   "params": {},
+   "raw": "`get_account_balance()`"
+  },
+  {
+   "id": "E22",
+   "en": "Did I spend more on food this month than last month?",
+   "bn": "গত মাসের চেয়ে এই মাসে খাবারে বেশি খরচ হয়েছে কি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_month",
+    "category": "Food",
+    "compare_to": "last_month"
+   },
+   "raw": "`get_expense_total(period: this_month, category: Food, compare_to: last_month)`"
+  },
+  {
+   "id": "E23",
+   "en": "Compare my spending this week with last week.",
+   "bn": "এই সপ্তাহের খরচ গত সপ্তাহের সাথে তুলনা করো।",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_week",
+    "compare_to": "last_week"
+   },
+   "raw": "`get_expense_total(period: this_week, compare_to: last_week)`"
+  },
+  {
+   "id": "E24",
+   "en": "What is my average daily spending this month?",
+   "bn": "এই মাসে দিনে গড়ে কত খরচ হয়?",
+   "tool": "get_average_expense",
+   "params": {
+    "period": "this_month",
+    "per": "day"
+   },
+   "raw": "`get_average_expense(period: this_month, per: day)`"
+  },
+  {
+   "id": "E25",
+   "en": "What is my average weekly food cost in the last 30 days?",
+   "bn": "গত ৩০ দিনে খাবারে সপ্তাহে গড়ে কত খরচ?",
+   "tool": "get_average_expense",
+   "params": {
+    "period": "last_30_days",
+    "per": "week",
+    "category": "Food"
+   },
+   "raw": "`get_average_expense(period: last_30_days, per: week, category: Food)`"
+  },
+  {
+   "id": "E26",
+   "en": "How much did I spend on medicine this month?",
+   "bn": "এই মাসে ওষুধে কত টাকা গেছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_month",
+    "category": "Medicine"
+   },
+   "raw": "`get_expense_total(period: this_month, category: Medicine)`"
+  },
+  {
+   "id": "E27",
+   "en": "How much did I spend on mobile recharge last month?",
+   "bn": "গত মাসে মোবাইল রিচার্জে কত খরচ?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_month",
+    "category": "Recharge"
+   },
+   "raw": "`get_expense_total(period: last_month, category: Recharge)`"
+  },
+  {
+   "id": "E28",
+   "en": "How much did I spend on shopping this year?",
+   "bn": "এই বছর কেনাকাটায় কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_year",
+    "category": "Shopping"
+   },
+   "raw": "`get_expense_total(period: this_year, category: Shopping)`"
+  },
+  {
+   "id": "E29",
+   "en": "How much did I pay for bills last month?",
+   "bn": "গত মাসে বিলে কত টাকা দিয়েছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_month",
+    "category": "Bills"
+   },
+   "raw": "`get_expense_total(period: last_month, category: Bills)`"
+  },
+  {
+   "id": "E30",
+   "en": "How much did I save this month?",
+   "bn": "এই মাসে কত টাকা সঞ্চয় হয়েছে?",
+   "tool": "get_cashflow",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_cashflow(period: this_month)` → net"
+  },
+  {
+   "id": "E31",
+   "en": "What was left after expenses last month?",
+   "bn": "গত মাসে আয় থেকে খরচ বাদে কত থাকল?",
+   "tool": "get_cashflow",
+   "params": {
+    "period": "last_month"
+   },
+   "raw": "`get_cashflow(period: last_month)` → net"
+  },
+  {
+   "id": "E32",
+   "en": "How many times did I eat outside this week?",
+   "bn": "এই সপ্তাহে কতবার বাইরে খেয়েছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_week",
+    "category": "Food"
+   },
+   "raw": "`get_expense_total(period: this_week, category: Food)` → count"
+  },
+  {
+   "id": "E33",
+   "en": "How much did I spend from 1 to 10 December?",
+   "bn": "১ থেকে ১০ ডিসেম্বর পর্যন্ত কত খরচ হয়েছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "custom(2026-12-01, 2026-12-10)"
+   },
+   "raw": "`get_expense_total(period: custom(2026-12-01, 2026-12-10))`"
+  },
+  {
+   "id": "E34",
+   "en": "How much did I spend on 5 December?",
+   "bn": "৫ ডিসেম্বর কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "custom(2026-12-05, 2026-12-05)"
+   },
+   "raw": "`get_expense_total(period: custom(2026-12-05, 2026-12-05))`"
+  },
+  {
+   "id": "E35",
+   "en": "How much did I transfer from bank to bKash this month?",
+   "bn": "এই মাসে ব্যাংক থেকে বিকাশে কত টাকা পাঠিয়েছি?",
+   "tool": "get_transfer_total",
+   "params": {
+    "period": "this_month",
+    "from": "Bank",
+    "to": "bKash"
+   },
+   "raw": "`get_transfer_total(period: this_month, from: Bank, to: bKash)`"
+  },
+  {
+   "id": "E36",
+   "en": "How much did I spend on travel last year?",
+   "bn": "গত বছর ভ্রমণে কত খরচ হয়েছে?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_year",
+    "category": "Travel"
+   },
+   "raw": "`get_expense_total(period: last_year, category: Travel)` → \"রেকর্ড নেই\""
+  },
+  {
+   "id": "E37",
+   "en": "Food cost last week?",
+   "bn": "গত সপ্তাহে খাবার খরচ?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_week",
+    "category": "Food"
+   },
+   "raw": "`get_expense_total(period: last_week, category: Food)` (ছোট প্রশ্ন)"
+  },
+  {
+   "id": "E38",
+   "en": "How much did I spend on Friday?",
+   "bn": "শুক্রবার কত খরচ করেছি?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "weekday(friday)"
+   },
+   "raw": "`get_expense_total(period: weekday(friday))`"
+  },
+  {
+   "id": "E39",
+   "en": "How much on food and transport together this week?",
+   "bn": "এই সপ্তাহে খাবার আর যাতায়াত মিলিয়ে কত খরচ?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_week",
+    "category": "[Food"
+   },
+   "raw": "`get_expense_total(period: this_week, category: [Food, Transport])`"
+  },
+  {
+   "id": "E40",
+   "en": "What percent of my income did I spend this month?",
+   "bn": "এই মাসে আয়ের কত শতাংশ খরচ হয়েছে?",
+   "tool": "get_cashflow",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_cashflow(period: this_month)` → spent_percent"
+  },
+  {
+   "id": "T01",
+   "en": "How many hours did I work today?",
+   "bn": "আজ কত ঘণ্টা অফিসের কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "today",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: today, category: Office work)`"
+  },
+  {
+   "id": "T02",
+   "en": "How much did I study last week?",
+   "bn": "গত সপ্তাহে কত ঘণ্টা পড়াশোনা করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_week",
+    "category": "Learning"
+   },
+   "raw": "`get_time_total(period: last_week, category: Learning)`"
+  },
+  {
+   "id": "T03",
+   "en": "How many hours did I code in the last 7 days?",
+   "bn": "গত ৭ দিনে কত ঘণ্টা কোডিং করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_7_days",
+    "category": "Coding"
+   },
+   "raw": "`get_time_total(period: last_7_days, category: Coding)`"
+  },
+  {
+   "id": "T04",
+   "en": "How much time did I track today in total?",
+   "bn": "আজ মোট কত সময় ট্র্যাক করা হয়েছে?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "today"
+   },
+   "raw": "`get_time_total(period: today)`"
+  },
+  {
+   "id": "T05",
+   "en": "How much time did I spend on entertainment this week?",
+   "bn": "এই সপ্তাহে বিনোদনে কত সময় দিয়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Entertainment"
+   },
+   "raw": "`get_time_total(period: this_week, category: Entertainment)`"
+  },
+  {
+   "id": "T06",
+   "en": "How many hours did I spend with family this month?",
+   "bn": "এই মাসে পরিবারের সাথে কত ঘণ্টা কাটিয়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_month",
+    "category": "Family"
+   },
+   "raw": "`get_time_total(period: this_month, category: Family)`"
+  },
+  {
+   "id": "T07",
+   "en": "How long did I work yesterday?",
+   "bn": "গতকাল কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "yesterday",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: yesterday, category: Office work)`"
+  },
+  {
+   "id": "T08",
+   "en": "Show my time by category this week.",
+   "bn": "এই সপ্তাহের সময় ক্যাটেগরি অনুযায়ী দেখাও।",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_week",
+    "group_by": "category"
+   },
+   "raw": "`get_time_breakdown(period: this_week, group_by: category)`"
+  },
+  {
+   "id": "T09",
+   "en": "Where did most of my time go last week?",
+   "bn": "গত সপ্তাহে সবচেয়ে বেশি সময় কোথায় গেছে?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "last_week",
+    "group_by": "category"
+   },
+   "raw": "`get_time_breakdown(period: last_week, group_by: category)` → প্রথমটি"
+  },
+  {
+   "id": "T10",
+   "en": "Which day did I work the longest this week?",
+   "bn": "এই সপ্তাহে কোন দিন সবচেয়ে বেশি কাজ করেছি?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_week",
+    "group_by": "day",
+    "category": "Office work"
+   },
+   "raw": "`get_time_breakdown(period: this_week, group_by: day, category: Office work)`"
+  },
+  {
+   "id": "T11",
+   "en": "How many hours did I study Kotlin this week?",
+   "bn": "এই সপ্তাহে কত ঘণ্টা Kotlin পড়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Learning",
+    "topic": "Kotlin"
+   },
+   "raw": "`get_time_total(period: this_week, category: Learning, topic: Kotlin)`"
+  },
+  {
+   "id": "T12",
+   "en": "Which topic did I study the most this month?",
+   "bn": "এই মাসে কোন বিষয় সবচেয়ে বেশি পড়েছি?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_month",
+    "group_by": "topic",
+    "category": "Learning"
+   },
+   "raw": "`get_time_breakdown(period: this_month, group_by: topic, category: Learning)` → প্রথমটি"
+  },
+  {
+   "id": "T13",
+   "en": "What was my longest coding session this month?",
+   "bn": "এই মাসে সবচেয়ে লম্বা কোডিং সেশন কত সময়ের?",
+   "tool": "get_time_entries",
+   "params": {
+    "period": "this_month",
+    "category": "Coding",
+    "sort": "longest",
+    "limit": "1"
+   },
+   "raw": "`get_time_entries(period: this_month, category: Coding, sort: longest, limit: 1)`"
+  },
+  {
+   "id": "T14",
+   "en": "Show my last 3 activities.",
+   "bn": "আমার শেষ ৩টা কাজ দেখাও।",
+   "tool": "get_time_entries",
+   "params": {
+    "period": "all_time",
+    "sort": "latest",
+    "limit": "3"
+   },
+   "raw": "`get_time_entries(period: all_time, sort: latest, limit: 3)`"
+  },
+  {
+   "id": "T15",
+   "en": "What did I do yesterday?",
+   "bn": "গতকাল কী কী করেছি?",
+   "tool": "get_time_entries",
+   "params": {
+    "period": "yesterday",
+    "sort": "latest",
+    "limit": "20"
+   },
+   "raw": "`get_time_entries(period: yesterday, sort: latest, limit: 20)`"
+  },
+  {
+   "id": "T16",
+   "en": "How close am I to my weekly learning goal?",
+   "bn": "সাপ্তাহিক পড়াশোনার লক্ষ্যের কতটা পূরণ হয়েছে?",
+   "tool": "get_goal_progress",
+   "params": {
+    "module": "time",
+    "category": "Learning"
+   },
+   "raw": "`get_goal_progress(module: time, category: Learning)`"
+  },
+  {
+   "id": "T17",
+   "en": "Did I meet my learning goal last week?",
+   "bn": "গত সপ্তাহে পড়াশোনার লক্ষ্য পূরণ হয়েছিল?",
+   "tool": "get_goal_progress",
+   "params": {
+    "module": "time",
+    "category": "Learning",
+    "period": "last_week"
+   },
+   "raw": "`get_goal_progress(module: time, category: Learning, period: last_week)`"
+  },
+  {
+   "id": "T18",
+   "en": "Did I study more this week than last week?",
+   "bn": "গত সপ্তাহের চেয়ে এই সপ্তাহে বেশি পড়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Learning",
+    "compare_to": "last_week"
+   },
+   "raw": "`get_time_total(period: this_week, category: Learning, compare_to: last_week)`"
+  },
+  {
+   "id": "T19",
+   "en": "Compare my coding time this month and last month.",
+   "bn": "এই মাস আর গত মাসের কোডিং সময় তুলনা করো।",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_month",
+    "category": "Coding",
+    "compare_to": "last_month"
+   },
+   "raw": "`get_time_total(period: this_month, category: Coding, compare_to: last_month)`"
+  },
+  {
+   "id": "T20",
+   "en": "What are my average daily work hours this month?",
+   "bn": "এই মাসে দিনে গড়ে কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_average_time",
+   "params": {
+    "period": "this_month",
+    "per": "day",
+    "category": "Office work"
+   },
+   "raw": "`get_average_time(period: this_month, per: day, category: Office work)`"
+  },
+  {
+   "id": "T21",
+   "en": "Average study time per day in the last 30 days?",
+   "bn": "গত ৩০ দিনে দিনে গড়ে কত সময় পড়েছি?",
+   "tool": "get_average_time",
+   "params": {
+    "period": "last_30_days",
+    "per": "day",
+    "category": "Learning"
+   },
+   "raw": "`get_average_time(period: last_30_days, per: day, category: Learning)`"
+  },
+  {
+   "id": "T22",
+   "en": "How many hours did I work in total last month?",
+   "bn": "গত মাসে মোট কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_month",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: last_month, category: Office work)`"
+  },
+  {
+   "id": "T23",
+   "en": "How many days did I code this month?",
+   "bn": "এই মাসে কত দিন কোডিং করেছি?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_month",
+    "group_by": "day",
+    "category": "Coding"
+   },
+   "raw": "`get_time_breakdown(period: this_month, group_by: day, category: Coding)` → দিনের সংখ্যা"
+  },
+  {
+   "id": "T24",
+   "en": "How much time did I give to personal work this week?",
+   "bn": "এই সপ্তাহে ব্যক্তিগত কাজে কত সময় দিয়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Personal"
+   },
+   "raw": "`get_time_total(period: this_week, category: Personal)`"
+  },
+  {
+   "id": "T25",
+   "en": "How many hours did I put into the Flutter project this month?",
+   "bn": "এই মাসে Flutter প্রজেক্টে কত ঘণ্টা দিয়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_month",
+    "topic": "Flutter"
+   },
+   "raw": "`get_time_total(period: this_month, topic: Flutter)`"
+  },
+  {
+   "id": "T26",
+   "en": "How long did I study from 1 to 7 December?",
+   "bn": "১ থেকে ৭ ডিসেম্বর পর্যন্ত কত ঘণ্টা পড়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "custom(2026-12-01, 2026-12-07)",
+    "category": "Learning"
+   },
+   "raw": "`get_time_total(period: custom(2026-12-01, 2026-12-07), category: Learning)`"
+  },
+  {
+   "id": "T27",
+   "en": "How long did I work on 10 December?",
+   "bn": "১০ ডিসেম্বর কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "custom(2026-12-10, 2026-12-10)",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: custom(2026-12-10, 2026-12-10), category: Office work)`"
+  },
+  {
+   "id": "T28",
+   "en": "How much did I study on Monday?",
+   "bn": "সোমবার কত সময় পড়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "weekday(monday)",
+    "category": "Learning"
+   },
+   "raw": "`get_time_total(period: weekday(monday), category: Learning)`"
+  },
+  {
+   "id": "T29",
+   "en": "Kotlin vs Flutter — how much of each this month?",
+   "bn": "এই মাসে Kotlin আর Flutter কোনটায় কত সময় দিয়েছি?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_month",
+    "group_by": "topic",
+    "category": "Learning"
+   },
+   "raw": "`get_time_breakdown(period: this_month, group_by: topic, category: Learning)` → Kotlin, Flutter"
+  },
+  {
+   "id": "T30",
+   "en": "What was the last time I logged?",
+   "bn": "সর্বশেষ কোন সময়টা লগ করেছি?",
+   "tool": "get_time_entries",
+   "params": {
+    "period": "all_time",
+    "sort": "latest",
+    "limit": "1"
+   },
+   "raw": "`get_time_entries(period: all_time, sort: latest, limit: 1)`"
+  },
+  {
+   "id": "T31",
+   "en": "What percent of my tracked time this week was learning?",
+   "bn": "এই সপ্তাহে ট্র্যাক করা সময়ের কত শতাংশ পড়াশোনায় গেছে?",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "this_week",
+    "group_by": "category"
+   },
+   "raw": "`get_time_breakdown(period: this_week, group_by: category)` → Learning %"
+  },
+  {
+   "id": "T32",
+   "en": "How much entertainment this year?",
+   "bn": "এই বছর বিনোদনে মোট কত ঘণ্টা?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_year",
+    "category": "Entertainment"
+   },
+   "raw": "`get_time_total(period: this_year, category: Entertainment)`"
+  },
+  {
+   "id": "T33",
+   "en": "Learning hours last week?",
+   "bn": "গত সপ্তাহে পড়ার সময়?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_week",
+    "category": "Learning"
+   },
+   "raw": "`get_time_total(period: last_week, category: Learning)` (ছোট প্রশ্ন)"
+  },
+  {
+   "id": "T34",
+   "en": "How many coding entries did I log this week?",
+   "bn": "এই সপ্তাহে কয়বার কোডিং লগ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Coding"
+   },
+   "raw": "`get_time_total(period: this_week, category: Coding)` → entries"
+  },
+  {
+   "id": "T35",
+   "en": "How much did I work on weekends this month?",
+   "bn": "এই মাসে ছুটির দিনে কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_month",
+    "category": "Office work",
+    "weekend_only": "true"
+   },
+   "raw": "`get_time_total(period: this_month, category: Office work, weekend_only: true)`"
+  },
+  {
+   "id": "T36",
+   "en": "How many hours did I work this year?",
+   "bn": "এই বছর মোট কত ঘণ্টা কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_year",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: this_year, category: Office work)`"
+  },
+  {
+   "id": "T37",
+   "en": "Show my daily work hours for the last 7 days.",
+   "bn": "গত ৭ দিনের প্রতিদিনের কাজের ঘণ্টা দেখাও।",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "last_7_days",
+    "group_by": "day",
+    "category": "Office work"
+   },
+   "raw": "`get_time_breakdown(period: last_7_days, group_by: day, category: Office work)`"
+  },
+  {
+   "id": "T38",
+   "en": "How much time did I spend gardening last month?",
+   "bn": "গত মাসে বাগান করায় কত সময় দিয়েছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_month",
+    "category": "Gardening"
+   },
+   "raw": "`get_time_total(period: last_month, category: Gardening)` → \"রেকর্ড নেই\""
+  },
+  {
+   "id": "T39",
+   "en": "Did I work more than 40 hours last week?",
+   "bn": "গত সপ্তাহে কি ৪০ ঘণ্টার বেশি কাজ করেছি?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "last_week",
+    "category": "Office work"
+   },
+   "raw": "`get_time_total(period: last_week, category: Office work)` → Dart তুলনা"
+  },
+  {
+   "id": "T40",
+   "en": "How much time on learning and coding together this month?",
+   "bn": "এই মাসে পড়াশোনা আর কোডিং মিলিয়ে কত সময়?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_month",
+    "category": "[Learning"
+   },
+   "raw": "`get_time_total(period: this_month, category: [Learning, Coding])`"
+  },
+  {
+   "id": "H01",
+   "en": "How much did I walk in the last 7 days?",
+   "bn": "গত ৭ দিনে কত হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "last_7_days",
+    "agg": "total"
+   },
+   "raw": "`get_steps(period: last_7_days, agg: total)` → steps + km"
+  },
+  {
+   "id": "H02",
+   "en": "How many calories did I burn in the last 7 days?",
+   "bn": "গত ৭ দিনে কত ক্যালরি পুড়িয়েছি?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "last_7_days",
+    "metric": "calories"
+   },
+   "raw": "`get_exercise_summary(period: last_7_days, metric: calories)`"
+  },
+  {
+   "id": "H03",
+   "en": "How many steps did I walk today?",
+   "bn": "আজ কত স্টেপ হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "today",
+    "agg": "total"
+   },
+   "raw": "`get_steps(period: today, agg: total)`"
+  },
+  {
+   "id": "H04",
+   "en": "What are my average daily steps this month?",
+   "bn": "এই মাসে দিনে গড়ে কত স্টেপ হাঁটি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "this_month",
+    "agg": "avg"
+   },
+   "raw": "`get_steps(period: this_month, agg: avg)`"
+  },
+  {
+   "id": "H05",
+   "en": "Which day did I walk the most this week?",
+   "bn": "এই সপ্তাহে কোন দিন সবচেয়ে বেশি হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "this_week",
+    "agg": "max"
+   },
+   "raw": "`get_steps(period: this_week, agg: max)` → best_day"
+  },
+  {
+   "id": "H06",
+   "en": "How many kilometers did I walk last week?",
+   "bn": "গত সপ্তাহে কত কিলোমিটার হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "last_week",
+    "agg": "total"
+   },
+   "raw": "`get_steps(period: last_week, agg: total)` → distance_km"
+  },
+  {
+   "id": "H07",
+   "en": "How many minutes did I exercise this week?",
+   "bn": "এই সপ্তাহে কত মিনিট ব্যায়াম করেছি?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "this_week",
+    "metric": "duration"
+   },
+   "raw": "`get_exercise_summary(period: this_week, metric: duration)`"
+  },
+  {
+   "id": "H08",
+   "en": "How many calories did I burn running this month?",
+   "bn": "এই মাসে দৌড়ে কত ক্যালরি পুড়েছে?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "this_month",
+    "activity": "Running",
+    "metric": "calories"
+   },
+   "raw": "`get_exercise_summary(period: this_month, activity: Running, metric: calories)`"
+  },
+  {
+   "id": "H09",
+   "en": "How many days did I exercise last month?",
+   "bn": "গত মাসে কত দিন ব্যায়াম করেছি?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "last_month",
+    "metric": "duration"
+   },
+   "raw": "`get_exercise_summary(period: last_month, metric: duration)` → active_days"
+  },
+  {
+   "id": "H10",
+   "en": "What was my last blood pressure?",
+   "bn": "আমার শেষ ব্লাড প্রেশার কত ছিল?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "bp",
+    "period": "all_time",
+    "agg": "latest"
+   },
+   "raw": "`get_metric_stats(metric: bp, period: all_time, agg: latest)`"
+  },
+  {
+   "id": "H11",
+   "en": "What is my average BP in the last 7 days?",
+   "bn": "গত ৭ দিনে গড় প্রেশার কত?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "bp",
+    "period": "last_7_days",
+    "agg": "avg"
+   },
+   "raw": "`get_metric_stats(metric: bp, period: last_7_days, agg: avg)`"
+  },
+  {
+   "id": "H12",
+   "en": "What was my highest BP this month?",
+   "bn": "এই মাসে সর্বোচ্চ প্রেশার কত ছিল?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "bp",
+    "period": "this_month",
+    "agg": "max"
+   },
+   "raw": "`get_metric_stats(metric: bp, period: this_month, agg: max)`"
+  },
+  {
+   "id": "H13",
+   "en": "Is my BP going up or down this month?",
+   "bn": "এই মাসে প্রেশার বাড়ছে না কমছে?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "bp",
+    "period": "this_month",
+    "agg": "trend"
+   },
+   "raw": "`get_metric_stats(metric: bp, period: this_month, agg: trend)`"
+  },
+  {
+   "id": "H14",
+   "en": "What was my fasting sugar today?",
+   "bn": "আজ খালি পেটে সুগার কত ছিল?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "glucose",
+    "period": "today",
+    "agg": "latest",
+    "context": "fasting"
+   },
+   "raw": "`get_metric_stats(metric: glucose, period: today, agg: latest, context: fasting)`"
+  },
+  {
+   "id": "H15",
+   "en": "What was my average fasting glucose last week?",
+   "bn": "গত সপ্তাহে খালি পেটে গড় সুগার কত?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "glucose",
+    "period": "last_week",
+    "agg": "avg",
+    "context": "fasting"
+   },
+   "raw": "`get_metric_stats(metric: glucose, period: last_week, agg: avg, context: fasting)`"
+  },
+  {
+   "id": "H16",
+   "en": "How many times did I check my sugar this month?",
+   "bn": "এই মাসে কতবার সুগার মেপেছি?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "glucose",
+    "period": "this_month",
+    "agg": "count"
+   },
+   "raw": "`get_metric_stats(metric: glucose, period: this_month, agg: count)`"
+  },
+  {
+   "id": "H17",
+   "en": "What is my current weight?",
+   "bn": "আমার বর্তমান ওজন কত?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "weight",
+    "period": "all_time",
+    "agg": "latest"
+   },
+   "raw": "`get_metric_stats(metric: weight, period: all_time, agg: latest)`"
+  },
+  {
+   "id": "H18",
+   "en": "How much weight did I lose this month?",
+   "bn": "এই মাসে কত কেজি ওজন কমেছে?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "weight",
+    "period": "this_month",
+    "agg": "trend"
+   },
+   "raw": "`get_metric_stats(metric: weight, period: this_month, agg: trend)` → change"
+  },
+  {
+   "id": "H19",
+   "en": "What is my BMI?",
+   "bn": "আমার BMI কত?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "bmi",
+    "period": "all_time",
+    "agg": "latest"
+   },
+   "raw": "`get_metric_stats(metric: bmi, period: all_time, agg: latest)`"
+  },
+  {
+   "id": "H20",
+   "en": "What was my lowest weight this year?",
+   "bn": "এই বছর সবচেয়ে কম ওজন কত ছিল?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "weight",
+    "period": "this_year",
+    "agg": "min"
+   },
+   "raw": "`get_metric_stats(metric: weight, period: this_year, agg: min)`"
+  },
+  {
+   "id": "H21",
+   "en": "How many hours did I sleep last night?",
+   "bn": "গত রাতে কত ঘণ্টা ঘুমিয়েছি?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "last_night",
+    "agg": "total"
+   },
+   "raw": "`get_sleep_stats(period: last_night, agg: total)`"
+  },
+  {
+   "id": "H22",
+   "en": "What is my average sleep in the last 7 days?",
+   "bn": "গত ৭ দিনে গড়ে কত ঘণ্টা ঘুমিয়েছি?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "last_7_days",
+    "agg": "avg"
+   },
+   "raw": "`get_sleep_stats(period: last_7_days, agg: avg)`"
+  },
+  {
+   "id": "H23",
+   "en": "Which night did I sleep the least this week?",
+   "bn": "এই সপ্তাহে কোন রাতে সবচেয়ে কম ঘুমিয়েছি?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "this_week",
+    "agg": "min"
+   },
+   "raw": "`get_sleep_stats(period: this_week, agg: min)`"
+  },
+  {
+   "id": "H24",
+   "en": "How many nights did I sleep less than 6 hours this month?",
+   "bn": "এই মাসে কত রাত ৬ ঘণ্টার কম ঘুমিয়েছি?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "this_month",
+    "agg": "count_below",
+    "threshold": "6h"
+   },
+   "raw": "`get_sleep_stats(period: this_month, agg: count_below, threshold: 6h)`"
+  },
+  {
+   "id": "H25",
+   "en": "What time do I usually go to bed?",
+   "bn": "আমি সাধারণত কখন ঘুমাতে যাই?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "last_30_days",
+    "agg": "avg_bedtime"
+   },
+   "raw": "`get_sleep_stats(period: last_30_days, agg: avg_bedtime)`"
+  },
+  {
+   "id": "H26",
+   "en": "Did I take all my medicines today?",
+   "bn": "আজ কি সব ওষুধ খেয়েছি?",
+   "tool": "get_medication_adherence",
+   "params": {
+    "period": "today"
+   },
+   "raw": "`get_medication_adherence(period: today)`"
+  },
+  {
+   "id": "H27",
+   "en": "Which medicines did I miss this week?",
+   "bn": "এই সপ্তাহে কোন ওষুধ মিস করেছি?",
+   "tool": "get_medication_adherence",
+   "params": {
+    "period": "this_week"
+   },
+   "raw": "`get_medication_adherence(period: this_week)` → missed"
+  },
+  {
+   "id": "H28",
+   "en": "What is my medicine adherence this month?",
+   "bn": "এই মাসে নিয়মমতো ওষুধ খাওয়ার হার কত শতাংশ?",
+   "tool": "get_medication_adherence",
+   "params": {
+    "period": "this_month"
+   },
+   "raw": "`get_medication_adherence(period: this_month)`"
+  },
+  {
+   "id": "H29",
+   "en": "When is my next medicine?",
+   "bn": "পরের ওষুধ কখন?",
+   "tool": "get_medication_schedule",
+   "params": {
+    "period": "today"
+   },
+   "raw": "`get_medication_schedule(period: today)` → next"
+  },
+  {
+   "id": "H30",
+   "en": "When did I last take Napa?",
+   "bn": "শেষ কবে Napa খেয়েছি?",
+   "tool": "get_medication_logs",
+   "params": {
+    "period": "all_time",
+    "medicine": "Napa",
+    "limit": "1"
+   },
+   "raw": "`get_medication_logs(period: all_time, medicine: Napa, limit: 1)`"
+  },
+  {
+   "id": "H31",
+   "en": "How many Napa did I take this week?",
+   "bn": "এই সপ্তাহে কয়টা Napa খেয়েছি?",
+   "tool": "get_medication_logs",
+   "params": {
+    "period": "this_week",
+    "medicine": "Napa"
+   },
+   "raw": "`get_medication_logs(period: this_week, medicine: Napa)` → count"
+  },
+  {
+   "id": "H32",
+   "en": "What was my last heart rate?",
+   "bn": "শেষবার হার্ট রেট কত ছিল?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "heart_rate",
+    "period": "all_time",
+    "agg": "latest"
+   },
+   "raw": "`get_metric_stats(metric: heart_rate, period: all_time, agg: latest)`"
+  },
+  {
+   "id": "H33",
+   "en": "What is my average heart rate this month?",
+   "bn": "এই মাসে গড় হার্ট রেট কত?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "heart_rate",
+    "period": "this_month",
+    "agg": "avg"
+   },
+   "raw": "`get_metric_stats(metric: heart_rate, period: this_month, agg: avg)`"
+  },
+  {
+   "id": "H34",
+   "en": "How much water did I drink today?",
+   "bn": "আজ কত পানি খেয়েছি?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "water",
+    "period": "today",
+    "agg": "total"
+   },
+   "raw": "`get_metric_stats(metric: water, period: today, agg: total)`"
+  },
+  {
+   "id": "H35",
+   "en": "How much water did I drink per day last week?",
+   "bn": "গত সপ্তাহে দিনে গড়ে কত পানি খেয়েছি?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "water",
+    "period": "last_week",
+    "agg": "avg"
+   },
+   "raw": "`get_metric_stats(metric: water, period: last_week, agg: avg)`"
+  },
+  {
+   "id": "H36",
+   "en": "Show my BP readings from last week.",
+   "bn": "গত সপ্তাহের প্রেশারের রিডিংগুলো দেখাও।",
+   "tool": "get_health_records",
+   "params": {
+    "metric": "bp",
+    "period": "last_week",
+    "limit": "20"
+   },
+   "raw": "`get_health_records(metric: bp, period: last_week, limit: 20)`"
+  },
+  {
+   "id": "H37",
+   "en": "How much did I walk on 5 December?",
+   "bn": "৫ ডিসেম্বর কত হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "custom(2026-12-05, 2026-12-05)",
+    "agg": "total"
+   },
+   "raw": "`get_steps(period: custom(2026-12-05, 2026-12-05), agg: total)`"
+  },
+  {
+   "id": "H38",
+   "en": "How many calories did I burn on Friday?",
+   "bn": "শুক্রবার কত ক্যালরি পুড়িয়েছি?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "weekday(friday)",
+    "metric": "calories"
+   },
+   "raw": "`get_exercise_summary(period: weekday(friday), metric: calories)`"
+  },
+  {
+   "id": "H39",
+   "en": "Did I walk more this week than last week?",
+   "bn": "গত সপ্তাহের চেয়ে এই সপ্তাহে বেশি হেঁটেছি?",
+   "tool": "get_steps",
+   "params": {
+    "period": "this_week",
+    "agg": "total",
+    "compare_to": "last_week"
+   },
+   "raw": "`get_steps(period: this_week, agg: total, compare_to: last_week)`"
+  },
+  {
+   "id": "H40",
+   "en": "What was my cholesterol last month?",
+   "bn": "গত মাসে কোলেস্টেরল কত ছিল?",
+   "tool": null,
+   "params": {},
+   "raw": "সমর্থিত metric নয় → \"এই তথ্য রেকর্ড করা নেই\" (কোনো সংখ্যা নয়)"
+  }
+ ]
+}
