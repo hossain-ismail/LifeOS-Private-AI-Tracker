@@ -368,7 +368,11 @@ class _CardTile extends StatelessWidget {
     final language = currentLanguage();
     final saved = state.status == CardStatus.saved;
     final saving = state.status == CardStatus.saving;
-    final details = QuickAddLabels.details(card, language);
+    final details = QuickAddLabels.details(
+      card,
+      language,
+      c.context.clock.value.today(),
+    );
     return Semantics(
       container: true,
       child: SoftCard(
@@ -694,7 +698,7 @@ class _QuestionTileState extends State<_QuestionTile> {
     final known = [
       QuickAddLabels.kind(src.kind),
       if (src.what != null) src.what!,
-      QuickAddLabels.day(src.dayOffset),
+      QuickAddLabels.day(src.dayOffset, c.context.clock.value.today()),
     ].join(' · ');
     return SoftCard(
       padding: EdgeInsets.all(14.w),

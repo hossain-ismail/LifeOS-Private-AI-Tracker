@@ -1,8 +1,10 @@
 import '../../../../app/translations/app_string.dart';
 import '../../../../app/translations/strings.dart';
 import '../../../../shared/format/current_language.dart';
+import '../../../../shared/format/date_text.dart';
 import '../../../../shared/format/duration_text.dart';
 import '../../../../shared/format/number_text.dart';
+import '../../../../shared/time/user_clock.dart';
 import '../../../finance/presentation/finance_labels.dart';
 import '../../../health/domain/health_record.dart';
 import '../../../health/presentation/health_labels.dart';
@@ -29,7 +31,12 @@ class QuickAddLabels {
     QuickAddKind.exercise => kindLabel(HealthKind.exercise).text,
   };
 
-  static String day(int offset) {
+  /// "Today" or "3 days ago"; further back than a week, the date itself, so a
+  /// written date can be checked before saving.
+  static String day(int offset, CalendarDay today) {
+    if (offset < -7) {
+      return DateText.dayMonth(today.addDays(offset), today, currentLanguage());
+    }
     if (offset == 0) return Strings.moneyToday.text;
     if (offset == -1) return Strings.moneyYesterday.text;
     return Strings.quickDaysAgo.withParams({
@@ -117,7 +124,11 @@ class QuickAddLabels {
   }
 
   /// Smaller lines under the headline.
-  static List<String> details(QuickAddCard card, AppLanguage language) {
+  static List<String> details(
+    QuickAddCard card,
+    AppLanguage language,
+    CalendarDay today,
+  ) {
     final d = card.draft;
     final out = <String>[];
     final src = card.source;
@@ -140,7 +151,7 @@ class QuickAddLabels {
       case null:
         if (src.what != null) out.add(src.what!);
     }
-    out.add(day(src.dayOffset));
+    out.add(day(src.dayOffset, today));
     return out;
   }
 }
