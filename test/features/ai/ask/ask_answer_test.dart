@@ -184,26 +184,22 @@ void main() {
   group('English', () {
     setUp(() => useLocale('en'));
 
-    test(
-      'spending: the amount has no symbol and shows decimals only when needed',
-      () {
-        expect(
-          ask(
-            const AskQuery(tool: AskTool.expenseTotal, period: AskPeriod.today),
-          ).text,
-          'You spent 250.50 today.',
-        );
-        expect(
-          ask(
-            const AskQuery(
-              tool: AskTool.expenseTotal,
-              period: AskPeriod.yesterday,
-            ),
-          ).text,
-          'You spent 120 yesterday.',
-        );
-      },
-    );
+    test('spending: the amount has the symbol, decimals only when needed', () {
+      expect(
+        ask(const AskQuery(tool: AskTool.expenseTotal, period: AskPeriod.today))
+            .text,
+        'You spent ৳250.50 today.',
+      );
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.expenseTotal,
+            period: AskPeriod.yesterday,
+          ),
+        ).text,
+        'You spent ৳120 yesterday.',
+      );
+    });
     test('spending on a category uses the category\'s own name', () {
       expect(
         ask(
@@ -213,7 +209,7 @@ void main() {
             period: AskPeriod.thisMonth,
           ),
         ).text,
-        'You spent 250.50 on Food this month.',
+        'You spent ৳250.50 on Food this month.',
       );
     });
     test('comparison line', () {
@@ -225,12 +221,12 @@ void main() {
           compareTo: AskPeriod.lastMonth,
         ),
       );
-      expect(a.lines.single, 'That is 49.50 less than last month (300).');
+      expect(a.lines.single, 'That is ৳49.50 less than last month (৳300).');
     });
     test('income, transfers and nothing recorded', () {
       expect(
         ask(const AskQuery(tool: AskTool.incomeTotal)).text,
-        'You earned 45,000 this month.',
+        'You earned ৳45,000 this month.',
       );
       expect(
         ask(
@@ -253,7 +249,7 @@ void main() {
       final a = ask(const AskQuery(tool: AskTool.cashflow));
       expect(
         a.text,
-        'this month: income 45,000, spending 370.50, left 44,629.50.'
+        'this month: income ৳45,000, spending ৳370.50, left ৳44,629.50.'
             .replaceFirst('this month', 'this month'),
       );
       expect(a.lines.single, 'You spent 1% of your income.');
@@ -401,7 +397,7 @@ void main() {
           period: AskPeriod.allTime,
         ),
       );
-      expect(t.lines.first, '13 December · Food · 250.50 · lunch');
+      expect(t.lines.first, '13 December · Food · ৳250.50 · lunch');
       expect(
         ask(const AskQuery(tool: AskTool.accountBalance)).lines.single,
         startsWith('bKash — '),
@@ -413,14 +409,14 @@ void main() {
         startsWith("I can't answer that yet."),
       );
     });
-    test('no answer ever contains a currency symbol', () {
+    test('amounts carry the symbol, never the currency code', () {
       for (final t in [
         AskTool.expenseTotal,
         AskTool.incomeTotal,
         AskTool.cashflow,
       ]) {
         final s = ask(AskQuery(tool: t)).toString();
-        expect(s, isNot(contains('৳')));
+        expect(s, contains('৳'));
         expect(s, isNot(contains('BDT')));
       }
     });
@@ -435,7 +431,7 @@ void main() {
         const AskQuery(tool: AskTool.expenseTotal, period: AskPeriod.today),
         language: bn,
       );
-      expect(a.text, 'আজ আপনি ২৫০.৫০ খরচ করেছেন।');
+      expect(a.text, 'আজ আপনি ৳২৫০.৫০ খরচ করেছেন।');
       expect(RegExp('[0-9]').hasMatch(a.text), isFalse);
     });
     test('a category and a comparison', () {

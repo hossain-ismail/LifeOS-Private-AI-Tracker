@@ -412,7 +412,6 @@ class _Line extends GetView<MoneyController> {
       accounts: controller.accounts,
       categories: controller.categories,
       language: currentLanguage(),
-      homeCurrencyCode: controller.currency.code,
     );
     final amountColor = switch (line.tone) {
       AmountTone.expense => AppColors.danger,

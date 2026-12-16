@@ -68,7 +68,7 @@ void main() {
       await openReports(tester);
       expect(find.text('December 2026'), findsOneWidget);
       expect(
-        find.text('690'),
+        find.text('৳690'),
         findsOneWidget,
         reason: 'the middle of the donut',
       );
@@ -76,19 +76,19 @@ void main() {
       // 450 / 180 / 60 of 690: 65.2%, 26.1%, 8.7% -> 65 + 26 + 9 = 100.
       expect(find.text('Food'), findsOneWidget);
       expect(find.text('65%'), findsOneWidget);
-      expect(find.text('450'), findsOneWidget);
+      expect(find.text('৳450'), findsOneWidget);
       expect(find.text('Groceries'), findsOneWidget);
       expect(find.text('26%'), findsOneWidget);
-      expect(find.text('180'), findsOneWidget);
+      expect(find.text('৳180'), findsOneWidget);
       expect(find.text('Transport'), findsOneWidget);
       expect(find.text('9%'), findsOneWidget);
-      expect(find.text('60'), findsOneWidget);
+      expect(find.text('৳60'), findsOneWidget);
     });
 
     testWidgets('dollars are not in the taka report', (tester) async {
       await openReports(tester);
       expect(find.textContaining(r'$'), findsNothing);
-      expect(find.text('690'), findsOneWidget);
+      expect(find.text('৳690'), findsOneWidget);
     });
 
     testWidgets('there are two charts: the donut and the six months', (
@@ -157,9 +157,9 @@ void main() {
       );
       expect(find.text('Other'), findsOneWidget);
       expect(
-        find.text('300'),
+        find.text('৳300'),
         findsOneWidget,
-        reason: '200 + 100 gathered... ',
+        reason: '৳200 + ৳100 gathered... ',
       );
     });
   });
@@ -172,7 +172,7 @@ void main() {
       expect(find.text('total income'), findsOneWidget);
       expect(find.text('Salary'), findsOneWidget);
       expect(find.text('100%'), findsOneWidget);
-      expect(find.text('50,000'), findsWidgets);
+      expect(find.text('৳50,000'), findsWidgets);
     });
 
     testWidgets('savings: what was kept, and how much of the income', (
@@ -181,9 +181,9 @@ void main() {
       await openReports(tester);
       await tester.tap(find.text('Savings'));
       await settle(tester);
-      expect(find.text('49,310'), findsOneWidget);
-      expect(find.text('50,000'), findsOneWidget);
-      expect(find.text('690'), findsOneWidget);
+      expect(find.text('৳49,310'), findsOneWidget);
+      expect(find.text('৳50,000'), findsOneWidget);
+      expect(find.text('৳690'), findsOneWidget);
       expect(find.text('You kept 98% of your income'), findsOneWidget);
     });
 
@@ -197,7 +197,7 @@ void main() {
         tester,
         1,
       ); // November: 12,000.00 spent, nothing earned
-      expect(find.text('−12,000'), findsOneWidget);
+      expect(find.text('−৳12,000'), findsOneWidget);
       expect(
         find.textContaining('You kept'),
         findsNothing,
@@ -212,7 +212,7 @@ void main() {
       await goBackMonths(tester, 1);
       expect(find.text('November 2026'), findsOneWidget);
       expect(find.text('Rent'), findsOneWidget);
-      expect(find.text('12,000'), findsWidgets);
+      expect(find.text('৳12,000'), findsWidgets);
     });
 
     testWidgets('a month with nothing says so', (tester) async {
@@ -252,7 +252,7 @@ void main() {
       try {
         await openReports(tester);
         expect(
-          find.bySemanticsLabel('Spending: total 690. Biggest: Food, 65%.'),
+          find.bySemanticsLabel('Spending: total ৳690. Biggest: Food, 65%.'),
           findsOneWidget,
         );
       } finally {
@@ -277,8 +277,8 @@ void main() {
         expect(
           find.bySemanticsLabel(
             RegExp(
-              r'Monthly spending, last six months: July 0, .*'
-              r'November 12,000, December 690',
+              r'Monthly spending, last six months: July ৳0, .*'
+              r'November ৳12,000, December ৳690',
             ),
           ),
           findsOneWidget,
@@ -398,7 +398,7 @@ void main() {
         expect(
           find.bySemanticsLabel(
             RegExp(
-              r'Monthly savings, last six months: .*November 20,000, December 40,000',
+              r'Monthly savings, last six months: .*November ৳20,000, December ৳40,000',
             ),
           ),
           findsOneWidget,
@@ -446,7 +446,7 @@ void main() {
         await settle(tester);
         await scrollToMonths(tester, 'Monthly income');
         expect(
-          find.bySemanticsLabel(RegExp(r'Monthly income, .*December 0')),
+          find.bySemanticsLabel(RegExp(r'Monthly income, .*December ৳0')),
           findsOneWidget,
           reason: 'no taka income this month, whatever the dollars did',
         );
@@ -470,7 +470,7 @@ void main() {
         expect(
           find.bySemanticsLabel(
             RegExp(
-              r'Monthly income, last six months: .*November 40,000, December 50,000',
+              r'Monthly income, last six months: .*November ৳40,000, December ৳50,000',
             ),
           ),
           findsOneWidget,
@@ -490,7 +490,7 @@ void main() {
     testWidgets('Bengali words and digits', (tester) async {
       await openReports(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('ডিসেম্বর ২০২৬'), findsOneWidget);
-      expect(find.text('৬৯০'), findsOneWidget);
+      expect(find.text('৳৬৯০'), findsOneWidget);
       expect(find.text('৬৫%'), findsOneWidget);
       expect(find.text('খাবার'), findsOneWidget);
       expect(find.text('মোট খরচ'), findsOneWidget);
