@@ -118,6 +118,9 @@ class ShellBinding extends Bindings {
           watchHealth: Get.isRegistered<WatchHealthRecords>()
               ? Get.find<WatchHealthRecords>()
               : null,
+          watchCategories: Get.isRegistered<WatchCategories>()
+              ? Get.find<WatchCategories>()
+              : null,
           profile: Get.isRegistered<WatchUserProfile>()
               ? Get.find<WatchUserProfile>()()
               : null,

@@ -19,6 +19,10 @@ import 'package:lifeos/features/profile/domain/app_module.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 import 'package:lifeos/features/time/presentation/time_tab.dart';
 
+import 'package:lifeos/features/goals/domain/goal.dart';
+import 'package:lifeos/features/goals/presentation/goals_page.dart';
+import 'package:lifeos/features/settings/domain/week_start.dart';
+
 import '../../support/open_screen.dart';
 import '../finance/fakes.dart';
 import '../goals/fakes.dart';
@@ -46,6 +50,7 @@ void main() {
     FakeBudgetRepository? budgets,
     Set<AppModule>? modules,
     FakeGoalRepository? goals,
+    FakeSettingsRepository? settings,
     String? name,
   }) async {
     final accountRepo = accounts ?? FakeAccountRepository.sample();
@@ -62,6 +67,7 @@ void main() {
       health: health ?? FakeHealthRepository(),
       medicines: medicines ?? FakeMedicineRepository(),
       goals: goals,
+      settings: settings,
       repository: modules == null && name == null
           ? null
           : (FakeProfileRepository()
@@ -378,6 +384,234 @@ void main() {
       expect(find.byType(AssistantPage), findsOneWidget);
       expect(find.byKey(const Key('quick_input')).hitTestable(), findsOne);
     });
+  });
+
+  group('AI noticed', () {
+    /// 13 December is the second day of a week starting on Saturday, so the
+    /// week used here starts on Monday the 7th.
+    FakeSettingsRepository mondayWeek() =>
+        FakeSettingsRepository()..values[WeekStart.settingKey] = '1';
+
+    FakeTransactionRepository moreFood(FakeAccountRepository accounts) =>
+        FakeTransactionRepository(accounts, [
+          spentOn(accounts, 1, 10000),
+          spentOn(accounts, 8, 30000),
+          spentOn(accounts, 9, 20000),
+        ]);
+
+    Finder line(String start) => find.textContaining(start);
+
+    Future<void> show(WidgetTester tester, Finder finder) async {
+      await tester.scrollUntilVisible(
+        finder,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await settle(tester);
+    }
+
+    testWidgets('a category that rose, and a tap opens Money', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: moreFood(accounts),
+        settings: mondayWeek(),
+      );
+      await show(tester, line('spending is up'));
+      expect(
+        find.text(
+          'Food spending is up this week: ৳500, against ৳100 in the same days '
+          'last week.',
+        ),
+        findsOneWidget,
+      );
+      await tapOn(tester, line('spending is up'));
+      expect(find.byType(MoneyTab).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('a weekly time goal, opening Goals', (tester) async {
+      await openHome(tester, goals: FakeGoalRepository.sample());
+      await show(tester, line('this week, '));
+      expect(line('Learning: '), findsOneWidget);
+      await tapOn(tester, line('Learning: '));
+      expect(find.byType(GoalsPage), findsOneWidget);
+    });
+
+    testWidgets('spending after short nights', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts, [
+          for (var d = 1; d <= 10; d++)
+            spentOn(accounts, d, d <= 5 ? 90000 : 50000),
+        ]),
+        health: FakeHealthRepository([
+          for (var d = 1; d <= 10; d++)
+            SleepRecord(
+              id: 's$d',
+              note: null,
+              startAt: DateTime.utc(2026, 12, d - 1, d <= 5 ? 21 : 18),
+              endAt: DateTime.utc(2026, 12, d, 1),
+            ),
+        ]),
+      );
+      await show(tester, line('After nights under 6 hours'));
+      expect(line('about ৳900 a day, against ৳500'), findsOneWidget);
+      expect(line('does not show that one causes'), findsOneWidget);
+    });
+
+    /// Ten nights, the first five short, with [minor] spent on each day.
+    FakeHealthRepository shortThenLong() => FakeHealthRepository([
+      for (var d = 1; d <= 10; d++)
+        SleepRecord(
+          id: 's$d',
+          note: null,
+          startAt: DateTime.utc(2026, 12, d - 1, d <= 5 ? 21 : 18),
+          endAt: DateTime.utc(2026, 12, d, 1),
+        ),
+    ]);
+
+    FakeTransactionRepository around(
+      FakeAccountRepository accounts, {
+      int extra = 0,
+    }) => FakeTransactionRepository(accounts, [
+      for (var d = 1; d <= 10; d++)
+        spentOn(accounts, d, d <= 5 ? 90000 + (d == 1 ? extra : 0) : 50000),
+    ]);
+
+    testWidgets('the sleep averages are round figures', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: around(accounts, extra: 1700),
+        health: shortThenLong(),
+      );
+      await show(tester, line('After nights under 6 hours'));
+      // 903.40 on average.
+      expect(line('about ৳903 a day'), findsOneWidget);
+    });
+
+    testWidgets('sleep and spending needs Money', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: around(accounts),
+        health: shortThenLong(),
+        modules: {AppModule.time, AppModule.health},
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('After nights'), findsNothing);
+    });
+
+    testWidgets('spending in another currency is not compared', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      Transaction dollars(int day, int minor) => Transaction(
+        id: 'u$day',
+        type: TransactionType.expense,
+        accountId: 'a3',
+        categoryId: 'c-food',
+        amountMinor: minor,
+        direction: null,
+        occurredAt: DateTime.utc(2026, 12, day, 6),
+        note: null,
+        transferGroupId: null,
+        source: TransactionSource.manual,
+        items: const [],
+      );
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts, [
+          dollars(1, 10000),
+          dollars(8, 30000),
+          dollars(9, 20000),
+        ]),
+        settings: mondayWeek(),
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('spending is'), findsNothing);
+    });
+
+    testWidgets('only time goals are mentioned', (tester) async {
+      await openHome(
+        tester,
+        goals: FakeGoalRepository([
+          const Goal(
+            id: 'w',
+            metric: GoalMetric.exercise,
+            period: GoalPeriod.weekly,
+            target: 150,
+            categoryId: null,
+            currencyCode: null,
+            startDay: today,
+          ),
+        ]),
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('this week'), findsNothing);
+    });
+
+    testWidgets('records but no pattern: says so', (tester) async {
+      await openHome(tester);
+      await show(tester, line('Nothing stands out yet'));
+      expect(find.text('AI noticed'), findsOneWidget);
+    });
+
+    testWidgets('nothing recorded: no card at all', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts),
+      );
+      await tester.drag(find.byType(ListView).first, const Offset(0, -2000));
+      await settle(tester);
+      expect(find.text('AI noticed'), findsNothing);
+    });
+
+    testWidgets('without Money, nothing about spending', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: moreFood(accounts),
+        settings: mondayWeek(),
+        modules: {AppModule.time},
+        goals: FakeGoalRepository.sample(),
+      );
+      await show(tester, line('Learning: '));
+      expect(line('spending is'), findsNothing);
+    });
+
+    for (final size in testScreenSizes.values) {
+      testWidgets('fits $size at large text in Bengali', (tester) async {
+        final accounts = FakeAccountRepository.sample();
+        await openScreen(
+          tester,
+          AppRoutes.shell,
+          size: size,
+          textScale: 2,
+          phoneLocale: const Locale('bn', 'BD'),
+          accounts: accounts,
+          transactions: moreFood(accounts),
+          settings: mondayWeek(),
+          goals: FakeGoalRepository.sample(),
+        );
+        await settle(tester);
+        await show(tester, line('খরচ বেড়েছে'));
+        await show(tester, find.byIcon(Icons.flag_outlined));
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   group('only what the user turned on', () {

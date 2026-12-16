@@ -31,6 +31,7 @@ import '../domain/dashboard_math.dart';
 import '../domain/home_brief.dart';
 import 'dashboard_controller.dart';
 import 'forecast_card.dart';
+import 'noticed_card.dart';
 
 /// S04: the Home screen. One sentence about the day, a card per part of life
 /// the user turned on, and a box to write what happened.
@@ -53,6 +54,7 @@ class DashboardView extends GetView<DashboardController> {
           SizedBox(height: 12.w),
           const _Cards(),
           const _Forecast(),
+          const NoticedCard(),
           const _QuickBox(),
         ],
       ),
