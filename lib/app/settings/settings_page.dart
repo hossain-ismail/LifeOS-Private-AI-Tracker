@@ -11,6 +11,9 @@ import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/page_header.dart';
 import '../../shared/widgets/soft_card.dart';
 import '../../features/ai/models/domain/model_catalog.dart';
+import '../../features/app_lock/presentation/app_lock_controller.dart';
+import '../../features/app_lock/presentation/pin_setup_page.dart';
+import '../../shared/widgets/app_toggle.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../translations/strings.dart';
@@ -114,7 +117,17 @@ class SettingsPage extends StatelessWidget {
             ],
             SizedBox(height: 14.w),
             SectionLabel(Strings.settingsSecApp.text),
-            const SoftCard(child: _WeekStartRow()),
+            SoftCard(
+              child: Column(
+                children: [
+                  if (Get.isRegistered<AppLockController>()) ...[
+                    const _AppLockRows(),
+                    Divider(height: 1, color: scheme.outline),
+                  ],
+                  const _WeekStartRow(),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -160,6 +173,50 @@ class _WeekStartRow extends StatelessWidget {
           );
           if (picked != null) await Get.find<SetWeekStart>()(picked);
         },
+      );
+    });
+  }
+}
+
+/// "App lock": a switch, and "Change PIN" when it is on. Turning it on or off
+/// goes through the PIN screens, never straight from the switch.
+class _AppLockRows extends StatelessWidget {
+  const _AppLockRows();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final lock = Get.find<AppLockController>();
+    return Obx(() {
+      final on = lock.enabled.value;
+      void open(PinSetupMode mode) =>
+          Get.toNamed<void>(AppRoutes.pinSetup, arguments: {'mode': mode.name});
+      return Column(
+        children: [
+          RowTile(
+            icon: Icons.lock_outline,
+            color: AppColors.primary,
+            title: Strings.settingsAppLock.text,
+            subtitle: Strings.settingsAppLockDesc.text,
+            trailing: AppToggle(value: on),
+            onTap: () => open(on ? PinSetupMode.disable : PinSetupMode.enable),
+          ),
+          if (on) ...[
+            Divider(height: 1, color: scheme.outline),
+            RowTile(
+              icon: Icons.password,
+              color: AppColors.indigo,
+              title: Strings.settingsChangePin.text,
+              subtitle: Strings.settingsChangePinDesc.text,
+              trailing: Icon(
+                Icons.chevron_right,
+                size: 20.w,
+                color: scheme.onSurfaceVariant,
+              ),
+              onTap: () => open(PinSetupMode.change),
+            ),
+          ],
+        ],
       );
     });
   }

@@ -778,6 +778,126 @@ abstract class Strings {
     en: 'Used by weekly budgets',
     bn: 'সাপ্তাহিক বাজেটে ব্যবহার হয়',
   );
+  static const lockWelcome = AppString(
+    'lock.welcome',
+    en: 'Welcome back',
+    bn: 'ফিরে আসার জন্য স্বাগতম',
+  );
+  static const lockEnterPin = AppString(
+    'lock.enter',
+    en: 'Enter your PIN to unlock',
+    bn: 'খুলতে আপনার পিন দিন',
+  );
+  static const lockWrongPin = AppString(
+    'lock.wrong',
+    en: 'Wrong PIN. @left tries left.',
+    bn: 'ভুল পিন। আর @left বার চেষ্টা করা যাবে।',
+  );
+  static const lockWait = AppString(
+    'lock.wait',
+    en: 'Too many wrong tries. Try again in @time.',
+    bn: 'অনেকবার ভুল হয়েছে। @time পরে আবার চেষ্টা করুন।',
+  );
+  static const lockForgot = AppString(
+    'lock.forgot',
+    en: 'Forgot PIN?',
+    bn: 'পিন ভুলে গেছেন?',
+  );
+  static const lockConfirmReason = AppString(
+    'lock.confirmReason',
+    en: 'Confirm it is you to set a new PIN',
+    bn: 'নতুন পিন দিতে নিশ্চিত করুন যে এটা আপনি',
+  );
+  static const lockNotConfirmed = AppString(
+    'lock.notConfirmed',
+    en: 'Could not confirm it is you. Your PIN was not changed.',
+    bn: 'আপনাকে নিশ্চিত করা যায়নি। পিন বদলানো হয়নি।',
+  );
+  static const lockChooseTitle = AppString(
+    'lock.choose.title',
+    en: 'Choose a PIN',
+    bn: 'একটি পিন বাছুন',
+  );
+  static const lockChooseSub = AppString(
+    'lock.choose.sub',
+    en: '4 digits you will remember',
+    bn: 'মনে রাখতে পারবেন এমন ৪টি সংখ্যা',
+  );
+  static const lockConfirmTitle = AppString(
+    'lock.confirm.title',
+    en: 'Enter it again',
+    bn: 'আবার দিন',
+  );
+  static const lockConfirmSub = AppString(
+    'lock.confirm.sub',
+    en: 'Type the same PIN once more',
+    bn: 'একই পিন আরেকবার লিখুন',
+  );
+  static const lockMismatch = AppString(
+    'lock.mismatch',
+    en: 'The two PINs were different. Try again.',
+    bn: 'দুইটি পিন মেলেনি। আবার চেষ্টা করুন।',
+  );
+  static const lockCurrentTitle = AppString(
+    'lock.current',
+    en: 'Enter your current PIN',
+    bn: 'আপনার বর্তমান পিন দিন',
+  );
+  static const lockDisableTitle = AppString(
+    'lock.disable',
+    en: 'Enter your PIN to turn the lock off',
+    bn: 'লক বন্ধ করতে আপনার পিন দিন',
+  );
+  static const lockNeedPhoneLock = AppString(
+    'lock.needPhoneLock',
+    en: 'First set a screen lock on your phone. LifeOS uses it to reset your PIN if you forget it.',
+    bn: 'আগে আপনার ফোনে স্ক্রিন লক দিন। পিন ভুলে গেলে লাইফওএস সেটি দিয়ে পিন রিসেট করে।',
+  );
+  static const lockIsOn = AppString(
+    'lock.isOn',
+    en: 'App lock is on',
+    bn: 'অ্যাপ লক চালু হয়েছে',
+  );
+  static const lockIsOff = AppString(
+    'lock.isOff',
+    en: 'App lock is off',
+    bn: 'অ্যাপ লক বন্ধ হয়েছে',
+  );
+  static const lockChanged = AppString(
+    'lock.changed',
+    en: 'PIN changed',
+    bn: 'পিন বদলানো হয়েছে',
+  );
+  static const lockDigits = AppString(
+    'lock.digits',
+    en: '@count of 4 digits entered',
+    bn: '৪টির মধ্যে @count টি সংখ্যা দেওয়া হয়েছে',
+  );
+  static const lockDelete = AppString(
+    'lock.delete',
+    en: 'Delete last digit',
+    bn: 'শেষ সংখ্যা মুছুন',
+  );
+  static const settingsAppLock = AppString(
+    'settings.appLock',
+    en: 'App lock',
+    bn: 'অ্যাপ লক',
+  );
+  static const settingsAppLockDesc = AppString(
+    'settings.appLock.desc',
+    en: 'Ask for a PIN when LifeOS opens',
+    bn: 'লাইফওএস খোলার সময় পিন চাইবে',
+  );
+  static const settingsChangePin = AppString(
+    'settings.changePin',
+    en: 'Change PIN',
+    bn: 'পিন বদলান',
+  );
+  static const settingsChangePinDesc = AppString(
+    'settings.changePin.desc',
+    en: 'Choose a new 4 digit PIN',
+    bn: 'নতুন ৪ সংখ্যার পিন বাছুন',
+  );
   static const settingsSecMoney = AppString(
     'settings.sec.money',
     en: 'Money',
@@ -3759,6 +3879,30 @@ abstract class Strings {
     month12,
     settingsWeekStart,
     settingsWeekStartDesc,
+    lockWelcome,
+    lockEnterPin,
+    lockWrongPin,
+    lockWait,
+    lockForgot,
+    lockConfirmReason,
+    lockNotConfirmed,
+    lockChooseTitle,
+    lockChooseSub,
+    lockConfirmTitle,
+    lockConfirmSub,
+    lockMismatch,
+    lockCurrentTitle,
+    lockDisableTitle,
+    lockNeedPhoneLock,
+    lockIsOn,
+    lockIsOff,
+    lockChanged,
+    lockDigits,
+    lockDelete,
+    settingsAppLock,
+    settingsAppLockDesc,
+    settingsChangePin,
+    settingsChangePinDesc,
     settingsSecMoney,
     settingsSecLife,
     settingsSecAssistant,

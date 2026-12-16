@@ -49,6 +49,7 @@ dependencies:
   crypto: ^3.0.8
   llamadart: ^0.30.0
   speech_to_text: ^7.5.0
+  local_auth: ^3.0.4
 
 dev_dependencies:
   flutter_test:

@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../features/app_lock/presentation/lock_page.dart';
+import '../../features/app_lock/presentation/pin_setup_page.dart';
 import '../../features/finance/presentation/account_form_page.dart';
 import '../../features/finance/presentation/accounts_page.dart';
 import '../../features/finance/presentation/budget_form_page.dart';
@@ -48,6 +50,8 @@ abstract class AppPages {
       page: () => const SplashPage(),
       binding: SplashBinding(),
     ),
+    GetPage<void>(name: AppRoutes.lock, page: () => const LockPage()),
+    GetPage<void>(name: AppRoutes.pinSetup, page: () => const PinSetupPage()),
     GetPage<void>(name: AppRoutes.welcome, page: () => const WelcomePage()),
     GetPage<void>(
       name: AppRoutes.profileSetup,

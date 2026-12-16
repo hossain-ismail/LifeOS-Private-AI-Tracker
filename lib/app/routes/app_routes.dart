@@ -2,6 +2,8 @@
 /// never typed twice.
 abstract class AppRoutes {
   static const String splash = '/splash';
+  static const String lock = '/lock';
+  static const String pinSetup = '/lock/setup';
   static const String welcome = '/welcome';
   static const String profileSetup = '/profile-setup';
   static const String shell = '/';
