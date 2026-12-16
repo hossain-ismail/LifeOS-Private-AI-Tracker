@@ -4,10 +4,20 @@ import '../../core/layout/scale.dart';
 
 /// The white rounded box the design puts around lists and groups.
 class SoftCard extends StatelessWidget {
-  const SoftCard({super.key, required this.child, this.padding});
+  const SoftCard({
+    super.key,
+    required this.child,
+    this.padding,
+    this.borderColor,
+    this.borderWidth = 1,
+  });
 
   final Widget child;
   final EdgeInsetsGeometry? padding;
+
+  /// A coloured edge, to mark the card that is selected or in use.
+  final Color? borderColor;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +26,11 @@ class SoftCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: scheme.surface,
-        border: Border.all(color: scheme.outline),
-        borderRadius: BorderRadius.circular(18.w),
+        border: Border.all(
+          color: borderColor ?? scheme.outline,
+          width: borderWidth,
+        ),
+        borderRadius: BorderRadius.circular(borderColor == null ? 18.w : 20.w),
       ),
       child: child,
     );

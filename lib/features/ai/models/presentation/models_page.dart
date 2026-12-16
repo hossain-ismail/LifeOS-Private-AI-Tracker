@@ -133,6 +133,8 @@ class _ModelCard extends GetView<ModelManagerController> {
         item.status == ModelItemStatus.paused;
     return SoftCard(
       padding: EdgeInsets.all(14.w),
+      borderColor: item.isSelected && loaded ? AppColors.ai : null,
+      borderWidth: 1.5,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -165,12 +167,12 @@ class _ModelCard extends GetView<ModelManagerController> {
           ),
           if (item.isRecommended) ...[
             SizedBox(height: 6.w),
-            Text(
-              Strings.aiModelRecommended.text,
-              style: TextStyle(
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w700,
-                color: AppColors.indigo,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _Badge(
+                Strings.aiModelRecommended.text,
+                color: AppColors.ai,
+                flush: true,
               ),
             ),
           ],
@@ -208,18 +210,23 @@ class _ModelCard extends GetView<ModelManagerController> {
   }
 }
 
+/// A small soft pill ("In use", "Recommended"), as in the design.
 class _Badge extends StatelessWidget {
-  const _Badge(this.text);
+  const _Badge(this.text, {this.color, this.flush = false});
   final String text;
+  final Color? color;
+
+  /// No space before it (when it stands on its own line).
+  final bool flush;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final tone = color ?? Theme.of(context).colorScheme.primary;
     return Container(
-      margin: EdgeInsetsDirectional.only(start: 8.w),
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.w),
+      margin: EdgeInsetsDirectional.only(start: flush ? 0 : 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.w),
       decoration: BoxDecoration(
-        color: scheme.primary,
+        color: tone.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(99.w),
       ),
       child: Text(
@@ -227,7 +234,7 @@ class _Badge extends StatelessWidget {
         style: TextStyle(
           fontSize: 11.sp,
           fontWeight: FontWeight.w700,
-          color: scheme.onPrimary,
+          color: tone,
         ),
       ),
     );
