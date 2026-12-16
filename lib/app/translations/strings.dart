@@ -3750,6 +3750,11 @@ abstract class Strings {
     en: 'Where your money went @period:',
     bn: '@period আপনার টাকা কোথায় গেছে:',
   );
+  static const askNoTopic = AppString(
+    'ask.noTopic',
+    en: 'No topic',
+    bn: 'বিষয় লেখা নেই',
+  );
   static const askWhereTime = AppString(
     'ask.whereTime',
     en: 'Where your time went @period:',
@@ -5069,6 +5074,7 @@ abstract class Strings {
     askCashflow,
     askSpentPercent,
     askWhereMoney,
+    askNoTopic,
     askWhereTime,
     askLatestExpenses,
     askBalances,

@@ -722,6 +722,20 @@ void main() {
         isA<NoRecords>(),
       );
     });
+    test('each activity lists its topics, largest first', () {
+      final r = as<BreakdownResult>(
+        run(const AskQuery(tool: AskTool.timeBreakdown)),
+      );
+      for (final row in r.rows) {
+        if (row.parts.isEmpty) continue;
+        final values = [for (final p in row.parts) p.value];
+        expect(values, [...values]..sort((a, b) => b.compareTo(a)));
+        // The topics add up to the activity, time without one included.
+        expect(values.fold(0, (a, b) => a + b), row.value);
+      }
+      final study = r.rows.singleWhere((e) => e.parts.isNotEmpty);
+      expect(study.parts.map((p) => p.label), contains('Math'));
+    });
     test('latest and longest entries', () {
       var r = as<TimeEntriesResult>(
         run(

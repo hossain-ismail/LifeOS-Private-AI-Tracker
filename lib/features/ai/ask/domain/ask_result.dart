@@ -76,6 +76,7 @@ class BreakdownRow {
     this.account,
     this.day,
     this.activity,
+    this.parts = const [],
   });
 
   final String label;
@@ -86,6 +87,10 @@ class BreakdownRow {
   final Account? account;
   final CalendarDay? day;
   final ActivityCategory? activity;
+
+  /// What this row is made of: the topics of an activity, largest first.
+  /// Empty when no topic was ever written.
+  final List<BreakdownRow> parts;
 }
 
 /// Money or time grouped by category, account, day or topic, biggest first.

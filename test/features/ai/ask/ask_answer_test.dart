@@ -5,6 +5,7 @@ import 'package:lifeos/app/translations/app_translations.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_executor.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_period.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_query.dart';
+import 'package:lifeos/features/ai/ask/domain/ask_result.dart';
 import 'package:lifeos/features/ai/ask/presentation/ask_answer.dart';
 import 'package:lifeos/features/finance/domain/account.dart';
 import 'package:lifeos/features/finance/domain/account_type.dart';
@@ -268,6 +269,46 @@ void main() {
           .fold(0, (x, y) => x + y);
       expect(pct, 100);
       expect(a.lines.first, startsWith('Food — '));
+    });
+    test('where the time went lists the topics under each activity', () {
+      final b = ask(const AskQuery(tool: AskTool.timeBreakdown));
+      expect(b.lines, [
+        'Work — 8h (76%)',
+        'Learning — 2h 30m (24%)',
+        '   • Math — 2h 30m',
+      ]);
+    });
+    test('time without a topic says so', () {
+      const range = DayRange(
+        CalendarDay(2026, 12, 1),
+        CalendarDay(2026, 12, 31),
+      );
+      final a =
+          AskAnswerFormatter(
+            language: AppLanguage.english,
+            currency: Currencies.bdt,
+            today: clock.today(),
+            dayOf: clock.dayOf,
+            categories: categories,
+            activities: activities,
+          ).format(
+            const BreakdownResult(
+              query: AskQuery(tool: AskTool.timeBreakdown),
+              range: range,
+              isTime: true,
+              rows: [
+                BreakdownRow(
+                  label: 'x',
+                  value: 90,
+                  parts: [
+                    BreakdownRow(label: 'Math', value: 60),
+                    BreakdownRow(label: '', value: 30),
+                  ],
+                ),
+              ],
+            ),
+          );
+      expect(a.lines.last, '   • No topic — 30m');
     });
     test('time answers', () {
       expect(

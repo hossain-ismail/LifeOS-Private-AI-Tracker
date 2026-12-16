@@ -536,8 +536,12 @@ class AskAnswerFormatter {
     }
 
     return AskAnswer(title, [
-      for (var i = 0; i < r.rows.length; i++)
+      for (var i = 0; i < r.rows.length; i++) ...[
         '${label(r.rows[i])} — ${r.isTime ? _duration(r.rows[i].value) : _money(r.rows[i].value)} (${_digits(shares[i])}%)',
+        for (final part in r.rows[i].parts)
+          '   • ${part.label.isEmpty ? Strings.askNoTopic.text : part.label} — '
+              '${_duration(part.value)}',
+      ],
     ]);
   }
 
