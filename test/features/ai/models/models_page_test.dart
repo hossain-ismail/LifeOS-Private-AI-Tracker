@@ -192,7 +192,13 @@ void main() {
     expect(find.textContaining('It needs 642 MB free.'), findsOneWidget);
     expect(find.textContaining('It needs 962 MB free.'), findsOneWidget);
     expect(text('Recommended for your phone'), findsNothing);
-    await tester.tap(text('Download').first);
+    // The buttons are disabled, so a tap does nothing.
+    for (final b in tester.widgetList<FilledButton>(
+      find.byType(FilledButton),
+    )) {
+      expect(b.onPressed, isNull);
+    }
+    await tester.tap(text('Download').first, warnIfMissed: false);
     await settle(tester);
     expect(f.downloader.started, isEmpty);
   });
@@ -206,6 +212,32 @@ void main() {
     );
     await open(tester, fakes: f);
     expect(find.textContaining('too little memory'), findsNWidgets(2));
+    for (final b in tester.widgetList<FilledButton>(
+      find.byType(FilledButton),
+    )) {
+      expect(b.onPressed, isNull);
+    }
+  });
+
+  testWidgets('the progress bar has a visible track and a primary fill', (
+    tester,
+  ) async {
+    final f = AiModelFakes();
+    f.downloader.gate = Completer<void>();
+    await open(tester, fakes: f);
+    await tester.tap(text('Download').first);
+    await tester.pump();
+    await tester.pump();
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    final scheme = Theme.of(tester.element(find.byType(ModelsPage)))
+        .colorScheme;
+    expect(bar.color, scheme.primary);
+    expect(bar.backgroundColor, isNotNull);
+    expect(bar.backgroundColor, isNot(scheme.primary));
+    f.downloader.gate!.complete();
+    await settle(tester);
   });
 
   testWidgets(

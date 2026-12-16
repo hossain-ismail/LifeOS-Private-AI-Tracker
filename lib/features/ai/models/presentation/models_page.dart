@@ -192,6 +192,8 @@ class _ModelCard extends GetView<ModelManagerController> {
                     ? null
                     : item.progress,
                 minHeight: 8.w,
+                color: scheme.primary,
+                backgroundColor: scheme.outline.withValues(alpha: 0.5),
               ),
             ),
           ],
@@ -275,7 +277,9 @@ class _Actions extends GetView<ModelManagerController> {
       case ModelItemStatus.notDownloaded:
       case ModelItemStatus.failed:
       case ModelItemStatus.paused:
-        final blocked = controller.anyBusy;
+        // Another download is running, or this phone cannot take the model.
+        final blocked =
+            controller.anyBusy || (item.fit != null && !item.fit!.fits);
         children.add(
           _Button(
             label:
