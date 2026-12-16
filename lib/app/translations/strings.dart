@@ -2798,6 +2798,57 @@ abstract class Strings {
     en: 'Turn it on in Health',
     bn: 'স্বাস্থ্য থেকে চালু করুন',
   );
+  static const forecastTitle = AppString(
+    'forecast.title',
+    en: 'AI forecast',
+    bn: 'এআই পূর্বাভাস',
+  );
+  static const forecastSource = AppString(
+    'forecast.source',
+    en: 'from your own data',
+    bn: 'আপনার নিজের তথ্য থেকে',
+  );
+  static const forecastHeadline = AppString(
+    'forecast.headline',
+    en: 'Month-end spending may be about @amount',
+    bn: 'মাস শেষে খরচ হতে পারে প্রায় @amount',
+  );
+  static const forecastUnder = AppString(
+    'forecast.under',
+    en: 'Budget @budget: about @amount may be left.',
+    bn: 'বাজেট @budget: প্রায় @amount বাঁচতে পারে।',
+  );
+  static const forecastOver = AppString(
+    'forecast.over',
+    en: 'Budget @budget: you may go over by about @amount.',
+    bn: 'বাজেট @budget: প্রায় @amount বেশি খরচ হতে পারে।',
+  );
+  static const forecastBasis = AppString(
+    'forecast.basis',
+    en: 'Based on your spending over the last @days days.',
+    bn: 'গত @days দিনের খরচ থেকে হিসাব করা।',
+  );
+  static const forecastOneOffs = AppString(
+    'forecast.oneoffs',
+    en: 'Unusually large payments are not expected to repeat.',
+    bn: 'অস্বাভাবিক বড় খরচ আবার হবে বলে ধরা হয়নি।',
+  );
+  static const forecastByMonth = AppString(
+    'forecast.byMonth',
+    en: 'Spending by month. The striped bar is an estimate.',
+    bn: 'মাস অনুযায়ী খরচ। ডোরাকাটা বারটি অনুমান।',
+  );
+  static const forecastThisMonth = AppString(
+    'forecast.thisMonth',
+    en: 'Spent so far this month, by date. The striped bar is an estimate.',
+    bn: 'এই মাসে এ পর্যন্ত খরচ, তারিখ অনুযায়ী। ডোরাকাটা বারটি অনুমান।',
+  );
+  static const forecastEnd = AppString('forecast.end', en: 'End', bn: 'শেষে');
+  static const forecastEstimate = AppString(
+    'forecast.estimate',
+    en: 'estimate',
+    bn: 'অনুমান',
+  );
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4726,6 +4777,17 @@ abstract class Strings {
     stepsNoSensor,
     stepsOff,
     stepsTurnOn,
+    forecastTitle,
+    forecastSource,
+    forecastHeadline,
+    forecastUnder,
+    forecastOver,
+    forecastBasis,
+    forecastOneOffs,
+    forecastByMonth,
+    forecastThisMonth,
+    forecastEnd,
+    forecastEstimate,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,
