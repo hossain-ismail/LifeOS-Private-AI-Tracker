@@ -2643,6 +2643,41 @@ abstract class Strings {
     en: 'Where did my money go this week?',
     bn: 'এই সপ্তাহে টাকা কোথায় যাচ্ছে?',
   );
+  static const homeNoticedTitle = AppString(
+    'home.noticed.title',
+    en: 'AI noticed',
+    bn: 'এআই যা লক্ষ্য করেছে',
+  );
+  static const homeNoticedNone = AppString(
+    'home.noticed.none',
+    en: 'Nothing stands out yet. Patterns show up after a few weeks of records.',
+    bn: 'এখনও চোখে পড়ার মতো কিছু নেই। কয়েক সপ্তাহের হিসাব জমলে ধরন বোঝা যাবে।',
+  );
+  static const homeNoticedUp = AppString(
+    'home.noticed.up',
+    en: '@category spending is up this week: @now, against @before in the same days last week.',
+    bn: 'এই সপ্তাহে @category খরচ বেড়েছে: @now, গত সপ্তাহের একই দিনগুলোতে ছিল @before।',
+  );
+  static const homeNoticedDown = AppString(
+    'home.noticed.down',
+    en: '@category spending is down this week: @now, against @before in the same days last week.',
+    bn: 'এই সপ্তাহে @category খরচ কমেছে: @now, গত সপ্তাহের একই দিনগুলোতে ছিল @before।',
+  );
+  static const homeNoticedSleep = AppString(
+    'home.noticed.sleep',
+    en: 'After nights under 6 hours you spent about @short a day, against @other after other nights (short nights: @n). This does not show that one causes the other.',
+    bn: '৬ ঘণ্টার কম ঘুমের পরের দিনে গড়ে প্রায় @short খরচ হয়েছে, অন্য দিনে @other (কম ঘুমের রাত: @n)। একটি অন্যটির কারণ, তা এতে প্রমাণ হয় না।',
+  );
+  static const homeNoticedGoalLeft = AppString(
+    'home.noticed.goalLeft',
+    en: '@name: @done of @target this week, @left to go.',
+    bn: '@name: এই সপ্তাহে @target-এর মধ্যে @done হয়েছে, বাকি @left।',
+  );
+  static const homeNoticedGoalMet = AppString(
+    'home.noticed.goalMet',
+    en: '@name: this week\'s goal of @target is reached.',
+    bn: '@name: এই সপ্তাহের @target লক্ষ্য পূরণ হয়েছে।',
+  );
   static const homeCardMoney = AppString(
     'home.card.money',
     en: 'Money · today',
@@ -4803,6 +4838,13 @@ abstract class Strings {
     homeAskWhy,
     homeAskWhere,
     homeAskWeek,
+    homeNoticedTitle,
+    homeNoticedNone,
+    homeNoticedUp,
+    homeNoticedDown,
+    homeNoticedSleep,
+    homeNoticedGoalLeft,
+    homeNoticedGoalMet,
     homeCardMoney,
     homeCardTime,
     homeCardHealth,
