@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lifeos/core/device/device_profile.dart';
 import 'package:lifeos/features/ai/models/domain/model_advisor.dart';
 import 'package:lifeos/features/ai/models/domain/model_catalog.dart';
 

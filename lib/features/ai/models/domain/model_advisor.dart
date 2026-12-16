@@ -1,16 +1,6 @@
+import '../../../../core/device/device_profile.dart';
 import 'model_catalog.dart';
 import 'model_entry.dart';
-
-/// What the phone has: total memory and free storage.
-class DeviceProfile {
-  const DeviceProfile({
-    required this.totalRamBytes,
-    required this.freeStorageBytes,
-  });
-
-  final int totalRamBytes;
-  final int freeStorageBytes;
-}
 
 enum ModelFitProblem { notEnoughStorage, notEnoughRam }
 
