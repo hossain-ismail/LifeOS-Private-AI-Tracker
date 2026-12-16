@@ -15,6 +15,8 @@ import 'package:lifeos/features/settings/domain/settings_repository.dart';
 import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
+import 'package:lifeos/features/goals/domain/goal_repository.dart';
+import 'package:lifeos/features/goals/domain/goal_use_cases.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
 import 'package:lifeos/features/health/domain/meal_repository.dart';
 import 'package:lifeos/features/health/domain/medicine_repository.dart';
@@ -31,6 +33,7 @@ import 'package:lifeos/shared/time/user_clock.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../features/finance/fakes.dart';
+import '../features/goals/fakes.dart';
 import '../features/health/fakes.dart';
 import '../features/time/fakes.dart';
 import '../features/profile/fakes.dart';
@@ -73,6 +76,7 @@ Future<FakeProfileRepository> openScreen(
   FakeMealRepository? meals,
   FakeMedicineRepository? medicines,
   FakeReminderScheduler? reminders,
+  FakeGoalRepository? goals,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -194,6 +198,13 @@ Future<FakeProfileRepository> openScreen(
   )..start();
   Get.put<ReminderSync>(sync);
   addTearDown(sync.stop);
+
+  final goalRepo = goals ?? FakeGoalRepository();
+  Get.put<GoalRepository>(goalRepo);
+  Get.put(WatchGoals(goalRepo));
+  Get.put(AddGoal(goalRepo));
+  Get.put(ChangeGoalTarget(goalRepo));
+  Get.put(DeleteGoal(goalRepo));
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();

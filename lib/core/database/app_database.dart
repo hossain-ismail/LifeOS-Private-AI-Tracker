@@ -12,6 +12,9 @@ import '../../features/finance/data/transactions_table.dart';
 import '../../features/finance/domain/account_type.dart';
 import '../../features/finance/domain/budget.dart';
 import '../../features/finance/domain/transaction_type.dart';
+import '../../features/goals/data/goal_dao.dart';
+import '../../features/goals/data/goals_table.dart';
+import '../../features/goals/domain/goal.dart';
 import '../../features/health/data/health_dao.dart';
 import '../../features/health/data/health_tables.dart';
 import '../../features/health/data/meal_tables.dart';
@@ -53,6 +56,7 @@ part 'app_database.g.dart';
     MealItems,
     Medicines,
     MedicineLogs,
+    Goals,
   ],
   daos: [
     UserProfileDao,
@@ -64,6 +68,7 @@ part 'app_database.g.dart';
     ActivityCategoryDao,
     TimeEntryDao,
     HealthDao,
+    GoalDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -75,7 +80,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step in [migration] whenever a table changes.
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -135,6 +140,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(medicines);
         await m.createTable(medicineLogs);
         await m.createIndex(medicineLogsDay);
+      }
+      // v9 -> v10 (F14): goals.
+      if (from < 10) {
+        await m.createTable(goals);
+        await m.createIndex(goalsTarget);
       }
     },
     beforeOpen: (details) async {

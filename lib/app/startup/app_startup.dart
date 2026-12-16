@@ -7,6 +7,7 @@ import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
 import '../../features/finance/finance_dependencies.dart';
+import '../../features/goals/goals_dependencies.dart';
 import '../../features/health/health_dependencies.dart';
 import '../../features/time/time_dependencies.dart';
 import '../../features/profile/profile_dependencies.dart';
@@ -59,5 +60,6 @@ class AppStartup {
     registerFinanceDependencies(database);
     registerTimeDependencies(database);
     registerHealthDependencies(database);
+    registerGoalsDependencies(database);
   }
 }

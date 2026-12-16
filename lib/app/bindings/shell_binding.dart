@@ -16,7 +16,10 @@ import '../../features/time/presentation/time_controller.dart';
 import '../shell/shell_controller.dart';
 import '../translations/strings.dart';
 import '../../features/dashboard/presentation/dashboard_controller.dart';
+import '../../features/goals/domain/goal_use_cases.dart';
+import '../../features/goals/presentation/goals_controller.dart';
 import 'finance_bindings.dart';
+import 'goals_bindings.dart';
 import 'health_bindings.dart';
 import 'medicine_bindings.dart';
 import 'time_bindings.dart';
@@ -102,6 +105,11 @@ class ShellBinding extends Bindings {
               : null,
         ),
       );
+    }
+
+    // Goals (shared by the Goals screen and the Home card).
+    if (Get.isRegistered<WatchGoals>() && Get.isRegistered<UserContext>()) {
+      Get.lazyPut<GoalsController>(makeGoalsController);
     }
   }
 }

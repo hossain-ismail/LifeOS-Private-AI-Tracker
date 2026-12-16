@@ -16,6 +16,10 @@ import 'package:lifeos/features/time/presentation/time_tab.dart';
 
 import '../../support/open_screen.dart';
 import '../finance/fakes.dart';
+import '../goals/fakes.dart';
+
+import 'package:lifeos/features/goals/presentation/goals_page.dart';
+
 import '../health/fakes.dart';
 import '../profile/fakes.dart';
 import '../time/fakes.dart';
@@ -38,6 +42,7 @@ void main() {
     FakeTransactionRepository? transactions,
     FakeBudgetRepository? budgets,
     Set<AppModule>? modules,
+    FakeGoalRepository? goals,
   }) async {
     final accountRepo = accounts ?? FakeAccountRepository.sample();
     await openScreen(
@@ -51,6 +56,7 @@ void main() {
       timeEntries: time ?? FakeTimeRepository(),
       health: health ?? FakeHealthRepository(),
       medicines: medicines ?? FakeMedicineRepository(),
+      goals: goals,
       repository: modules == null
           ? null
           : (FakeProfileRepository()
@@ -243,6 +249,27 @@ void main() {
       expect(find.text("Last night's sleep"), findsNothing);
       expect(find.text('Medicines today'), findsNothing);
       expect(find.text('Meal'), findsNothing);
+    });
+  });
+
+  group('the goals card', () {
+    testWidgets('no goals: an invitation that opens Goals', (tester) async {
+      await openHome(tester);
+      expect(find.text('Goals'), findsOneWidget);
+      expect(find.text('What you want to reach'), findsOneWidget);
+      await tester.tap(card('Goals'));
+      await settle(tester);
+      expect(find.byType(GoalsPage), findsOneWidget);
+    });
+
+    testWidgets('how many goals are met right now', (tester) async {
+      await openHome(
+        tester,
+        goals: FakeGoalRepository.sample(),
+        time: FakeTimeRepository.sample(),
+        health: FakeHealthRepository.sample(),
+      );
+      expect(find.text('2 of 3 goals met'), findsOneWidget);
     });
   });
 
