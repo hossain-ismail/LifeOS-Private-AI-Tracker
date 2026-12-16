@@ -6,6 +6,9 @@ import 'package:get/get.dart';
 import '../../core/layout/scale.dart';
 import '../../features/finance/presentation/user_context.dart';
 import '../../features/profile/domain/app_language.dart';
+import '../../features/profile/domain/currency.dart';
+import '../../features/settings/domain/change_currency.dart';
+import '../../shared/format/number_text.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
 import '../../shared/format/current_language.dart';
 import '../translations/app_translations.dart';
@@ -47,6 +50,10 @@ class SettingsPage extends StatelessWidget {
             SoftCard(
               child: Column(
                 children: [
+                  if (Get.isRegistered<ChangeCurrency>()) ...[
+                    const _CurrencyRow(),
+                    Divider(height: 1, color: scheme.outline),
+                  ],
                   RowTile(
                     icon: Icons.account_balance_wallet_outlined,
                     color: AppColors.money,
@@ -225,6 +232,80 @@ class _LanguageRow extends StatelessWidget {
           await Get.find<SaveUserProfile>()(profile.copyWith(language: picked));
           await AppTranslations.apply(picked);
         },
+      );
+    });
+  }
+}
+
+/// "Currency": the symbol and currency of the user's money. Asks before
+/// changing, because nothing is converted.
+class _CurrencyRow extends StatelessWidget {
+  const _CurrencyRow();
+
+  Future<void> _pick(BuildContext context, Currency now) async {
+    final picked = await showOptionSheet<Currency>(
+      context,
+      title: Strings.pickCurrency.text,
+      selected: now,
+      options: [
+        for (final c in Currencies.all)
+          OptionItem(
+            value: c,
+            title: '${Strings.currencyName(c).text} (${c.label})',
+          ),
+      ],
+    );
+    if (picked == null || picked == now || !context.mounted) return;
+    final language = currentLanguage();
+    String sample(Currency c) =>
+        NumberText.money(500 * _units(c), c, language: language);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: Text(
+          Strings.currencyChangeTitle.withParams({'code': picked.code}),
+        ),
+        content: Text(
+          [
+            Strings.currencyChangeBody.withParams({
+              'from': sample(now),
+              'to': sample(picked),
+            }),
+            if (picked.minorUnitDigits < now.minorUnitDigits)
+              Strings.currencyChangeRounds.text,
+          ].join('\n\n'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(Strings.cancel.text),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(Strings.currencyChangeConfirm.text),
+          ),
+        ],
+      ),
+    );
+    if (sure == true) await Get.find<ChangeCurrency>()(picked);
+  }
+
+  static int _units(Currency c) => c.minorUnitDigits == 0 ? 1 : 100;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final user = Get.find<UserContext>();
+    return Obx(() {
+      final currency = user.currency.value;
+      return RowTile(
+        icon: Icons.currency_exchange,
+        color: AppColors.money,
+        title: Strings.settingsCurrency.text,
+        subtitle: Strings.settingsCurrencyDesc.text,
+        trailing: _value(scheme, currency.label),
+        onTap: () => _pick(context, currency),
       );
     });
   }
