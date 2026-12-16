@@ -1,10 +1,22 @@
 import 'package:get/get.dart';
 
+import '../../../../shared/format/current_language.dart';
+import '../../../../shared/time/user_clock.dart';
+import '../../../finance/domain/account.dart';
+import '../../../finance/domain/category.dart';
+import '../../../finance/domain/transaction.dart';
+import '../../../health/domain/health_record.dart';
+import '../../../time/domain/time_entry.dart';
+
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
 import '../../../finance/presentation/user_context.dart';
+import '../../../health/domain/health_use_cases.dart';
 import '../../../health/domain/medicine_use_cases.dart';
 import '../../../time/domain/time_use_cases.dart';
+import '../../ask/domain/ask_executor.dart';
+import '../../ask/domain/ask_parser.dart';
+import '../../ask/presentation/ask_answer.dart';
 import '../../guardrails/domain/chat_language.dart';
 import '../../guardrails/domain/guardrail_pipeline.dart';
 import '../../models/domain/llm_engine.dart';
@@ -65,6 +77,9 @@ class QuickAddController extends GetxController {
     required this.watchTransactions,
     required this.saver,
     required this.context,
+    this.askParser,
+    this.watchTimeEntries,
+    this.watchHealth,
   });
 
   final GuardrailPipeline pipeline;
@@ -79,6 +94,11 @@ class QuickAddController extends GetxController {
   final QuickAddSaver saver;
   final UserContext context;
 
+  /// Answers questions about the user's own data (Ask). Null: Quick add only.
+  final AskParser? askParser;
+  final WatchTimeEntries? watchTimeEntries;
+  final WatchHealthRecords? watchHealth;
+
   /// How far back a repeat or an odd amount is looked for.
   static const int historyDays = 60;
 
@@ -92,6 +112,12 @@ class QuickAddController extends GetxController {
   final Rxn<String> reply = Rxn<String>();
   final RxBool showTopics = false.obs;
   final RxBool searched = false.obs;
+
+  /// The answer to a question about the user's data (Ask).
+  final Rxn<AskAnswer> askAnswer = Rxn<AskAnswer>();
+
+  /// A question mark was there, but the question was not understood.
+  final RxBool notUnderstood = false.obs;
   final Rx<ChatLanguage> language = ChatLanguage.english.obs;
 
   /// The user's data as of the last message (for the pickers on a card).
@@ -107,6 +133,8 @@ class QuickAddController extends GetxController {
     reply.value = null;
     showTopics.value = false;
     searched.value = false;
+    askAnswer.value = null;
+    notUnderstood.value = false;
   }
 
   /// Runs a message. Nothing is saved.
@@ -172,6 +200,21 @@ class QuickAddController extends GetxController {
             if (!c.archived && c.name != null) c.name!,
         ],
       );
+      // A question mark means a question about the user's own data (Ask).
+      final isQuestion = message.contains('?') || message.contains('\uFF1F');
+      if (isQuestion) {
+        final done = await _ask(
+          guard.text,
+          accounts,
+          categories,
+          activities,
+          transactions,
+          clock,
+        );
+        if (!done) notUnderstood.value = true;
+        searched.value = true;
+        return;
+      }
       final QuickAddProposal proposal;
       try {
         proposal = await service.understand(guard.text, names);
@@ -185,10 +228,75 @@ class QuickAddController extends GetxController {
       ]);
       questions.assignAll(proposal.questions);
       unclear.assignAll(proposal.unclear);
+      // No entries, but it may still be a clear question without a question mark.
+      if (cards.isEmpty && questions.isEmpty && unclear.isEmpty) {
+        await _ask(
+          guard.text,
+          accounts,
+          categories,
+          activities,
+          transactions,
+          clock,
+        );
+      }
       searched.value = true;
     } finally {
       busy.value = false;
     }
+  }
+
+  /// Answers [text] from the user's own records. False when it is not a
+  /// question the rules understand.
+  Future<bool> _ask(
+    String text,
+    List<Account> accounts,
+    List<Category> categories,
+    List<ActivityCategory> activities,
+    List<Transaction> transactions,
+    UserClock clock,
+  ) async {
+    final parser = askParser;
+    if (parser == null) return false;
+    final query = parser.parse(
+      text,
+      categoryNames: [
+        for (final c in categories)
+          if (c.name != null) c.name!,
+      ],
+    );
+    if (query == null) return false;
+    const from = CalendarDay(2000, 1, 1);
+    final today = clock.today();
+    final entries = watchTimeEntries == null
+        ? <TimeEntry>[]
+        : await watchTimeEntries!(from, today).first;
+    final health = watchHealth == null
+        ? <HealthRecord>[]
+        : await watchHealth!(
+            clock.startOfDay(from),
+            clock.startOfDay(today.addDays(1)),
+          ).first;
+    final data = AskData(
+      transactions: await watchTransactions().first,
+      accounts: accounts,
+      categories: categories,
+      timeEntries: entries,
+      activities: activities,
+      health: health,
+      clock: clock,
+      weekStart: context.weekStart.value,
+      currency: context.currency.value,
+    );
+    final result = AskExecutor(data).run(query);
+    askAnswer.value = AskAnswerFormatter(
+      language: currentLanguage(),
+      currency: context.currency.value,
+      today: today,
+      dayOf: clock.dayOf,
+      categories: categories,
+      activities: activities,
+    ).format(result);
+    return true;
   }
 
   void _replace(int i, CardState s) => cards[i] = s;

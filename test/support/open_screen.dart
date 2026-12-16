@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
+import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
 import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
@@ -240,6 +241,11 @@ Future<FakeProfileRepository> openScreen(
     });
     final lexicon = QuickLexicon.parse(
       File('assets/quickadd/lexicon.json').readAsStringSync(),
+    );
+    Get.put<AskParser>(
+      AskParser(
+        AskLexicon.parse(File('assets/ask/lexicon.json').readAsStringSync()),
+      ),
     );
     Get.put<GuardrailPipeline>(GuardrailPipeline(guard));
     Get.put<QuickLexicon>(lexicon);

@@ -8,6 +8,7 @@ import '../models/domain/llm_engine.dart';
 import '../models/domain/model_catalog.dart';
 import '../models/domain/model_session.dart';
 import '../models/domain/model_store.dart';
+import '../ask/domain/ask_parser.dart';
 import 'domain/quick_add_service.dart';
 import 'domain/quick_lexicon.dart';
 
@@ -26,6 +27,12 @@ Future<void> registerQuickAddDependencies({AssetBundle? bundle}) async {
     store: Get.find<ModelStore>(),
     engine: engine,
     settings: Get.find<SettingsRepository>(),
+  );
+  Get.put<AskParser>(
+    AskParser(
+      AskLexicon.parse(await source.loadString('assets/ask/lexicon.json')),
+    ),
+    permanent: true,
   );
   Get.put<GuardrailPipeline>(GuardrailPipeline(guardrails), permanent: true);
   Get.put<QuickLexicon>(lexicon, permanent: true);

@@ -1,0 +1,748 @@
+import '../../../../shared/time/user_clock.dart';
+import '../../../finance/domain/account.dart';
+import '../../../finance/domain/account_type.dart';
+import '../../../finance/domain/category.dart';
+import '../../../finance/domain/transaction.dart';
+import '../../../finance/domain/transaction_type.dart';
+import '../../../health/domain/health_record.dart';
+import '../../../profile/domain/currency.dart';
+import '../../../time/domain/time_entry.dart';
+import 'ask_period.dart';
+import 'ask_query.dart';
+import 'ask_result.dart';
+
+/// The user's records, as plain lists, for answering a question.
+class AskData {
+  const AskData({
+    required this.transactions,
+    required this.accounts,
+    required this.categories,
+    required this.timeEntries,
+    required this.activities,
+    required this.health,
+    required this.clock,
+    required this.weekStart,
+    required this.currency,
+  });
+
+  final List<Transaction> transactions;
+  final List<Account> accounts;
+  final List<Category> categories;
+  final List<TimeEntry> timeEntries;
+  final List<ActivityCategory> activities;
+  final List<HealthRecord> health;
+  final UserClock clock;
+  final int weekStart;
+  final Currency currency;
+}
+
+/// Runs a parsed question on the user's data. All the arithmetic is here, in
+/// Dart; the model and the rules only chose what to ask.
+class AskExecutor {
+  AskExecutor(this.data)
+    : _periods = PeriodResolver(clock: data.clock, weekStart: data.weekStart);
+
+  final AskData data;
+  final PeriodResolver _periods;
+
+  static const Map<String, String> _expenseKeys = {
+    'Food': 'food',
+    'Groceries': 'groceries',
+    'Transport': 'transport',
+    'Rent': 'rent',
+    'Bills': 'bills',
+    'Shopping': 'shopping',
+    'Health': 'health',
+    'Education': 'education',
+    'Entertainment': 'entertainment',
+    'Salary': 'salary',
+    'Business': 'business',
+    'Gift': 'gift',
+  };
+  static const Map<String, String> _activityKeys = {
+    'Learning': 'learning',
+    'Work': 'work',
+    'Reading': 'reading',
+    'Household': 'household',
+    'Hobby': 'hobby',
+  };
+
+  AskResult run(AskQuery q) {
+    final range = _periods.resolve(q.period);
+    switch (q.tool) {
+      case AskTool.expenseTotal:
+        return _moneyTotal(q, range, TransactionType.expense);
+      case AskTool.incomeTotal:
+        return _moneyTotal(q, range, TransactionType.income);
+      case AskTool.transferTotal:
+        return _transferTotal(q, range);
+      case AskTool.cashflow:
+        return _cashflow(q, range);
+      case AskTool.expenseBreakdown:
+        return _moneyBreakdown(q, range);
+      case AskTool.transactions:
+        return _transactions(q, range);
+      case AskTool.averageExpense:
+        return _moneyAverage(q, range);
+      case AskTool.accountBalance:
+        return _balance(q, range);
+      case AskTool.timeTotal:
+        return _timeTotal(q, range);
+      case AskTool.timeBreakdown:
+        return _timeBreakdown(q, range);
+      case AskTool.timeEntries:
+        return _timeEntries(q, range);
+      case AskTool.averageTime:
+        return _timeAverage(q, range);
+      case AskTool.sleepStats:
+        return _sleep(q, range);
+      case AskTool.metricStats:
+        return _metric(q, range);
+      case AskTool.exerciseSummary:
+        return _exercise(q, range);
+      case AskTool.healthRecords:
+        return _records(q, range);
+      case AskTool.budgetStatus:
+      case AskTool.goalProgress:
+      case AskTool.medicationAdherence:
+      case AskTool.unsupported:
+        return UnsupportedResult(query: q, range: range);
+    }
+  }
+
+  // ------------------------------------------------------------------- names
+
+  static String _norm(String s) => s.trim().toLowerCase();
+
+  /// The user's categories the name stands for, or null when there is none.
+  List<Category>? _categoriesNamed(String name, CategoryType type) {
+    final all = data.categories.where((c) => c.type == type).toList();
+    final key = _expenseKeys[name];
+    final found = [
+      for (final c in all)
+        if ((c.name != null && _norm(c.name!) == _norm(name)) ||
+            (key != null && c.systemKey == key))
+          c,
+    ];
+    return found.isEmpty ? null : found;
+  }
+
+  List<ActivityCategory>? _activitiesNamed(String name) {
+    final key = _activityKeys[name];
+    final found = [
+      for (final c in data.activities)
+        if ((c.name != null && _norm(c.name!) == _norm(name)) ||
+            (key != null && c.systemKey == key))
+          c,
+    ];
+    return found.isEmpty ? null : found;
+  }
+
+  Account? _account(String key) {
+    final k = _norm(key);
+    for (final a in data.accounts) {
+      if (_norm(a.name) == k) return a;
+    }
+    for (final a in data.accounts) {
+      if (_norm(a.name).contains(k)) return a;
+    }
+    final type = k == 'cash'
+        ? AccountType.cash
+        : (k == 'bank' ? AccountType.bank : null);
+    if (type != null) {
+      final same = data.accounts
+          .where((a) => a.type == type && !a.archived)
+          .toList();
+      if (same.length == 1) return same.single;
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------- money
+
+  /// The transactions of [type] in [range] that match the question, or the
+  /// name that did not match.
+  ({List<Transaction>? items, String? missing}) _filtered(
+    AskQuery q,
+    DayRange range,
+    TransactionType type,
+  ) {
+    Set<String>? categoryIds;
+    if (q.category != null) {
+      final cats = _categoriesNamed(
+        q.category!,
+        type == TransactionType.income
+            ? CategoryType.income
+            : CategoryType.expense,
+      );
+      if (cats == null) return (items: null, missing: q.category);
+      categoryIds = {for (final c in cats) c.id};
+    }
+    String? accountId;
+    if (q.account != null) {
+      final a = _account(q.account!);
+      if (a == null) return (items: null, missing: q.account);
+      accountId = a.id;
+    }
+    return (
+      items: [
+        for (final t in data.transactions)
+          if (t.type == type &&
+              range.contains(data.clock.dayOf(t.occurredAt)) &&
+              (categoryIds == null ||
+                  (t.categoryId != null &&
+                      categoryIds.contains(t.categoryId))) &&
+              (accountId == null || t.accountId == accountId))
+            t,
+      ],
+      missing: null,
+    );
+  }
+
+  AskResult _moneyTotal(AskQuery q, DayRange range, TransactionType type) {
+    final f = _filtered(q, range, type);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    final sum = f.items!.fold<int>(0, (a, t) => a + t.amountMinor);
+    int? other;
+    DayRange? otherRange;
+    if (q.compareTo != null) {
+      otherRange = _periods.resolve(q.compareTo!);
+      other = _filtered(
+        q,
+        otherRange,
+        type,
+      ).items!.fold<int>(0, (a, t) => a + t.amountMinor);
+    }
+    return MoneyTotal(
+      query: q,
+      range: range,
+      amountMinor: sum,
+      count: f.items!.length,
+      compareMinor: other,
+      compareRange: otherRange,
+    );
+  }
+
+  AskResult _transferTotal(AskQuery q, DayRange range) {
+    final items = [
+      for (final t in data.transactions)
+        if (t.isTransfer &&
+            t.direction == TransferDirection.outgoing &&
+            range.contains(data.clock.dayOf(t.occurredAt)))
+          t,
+    ];
+    return MoneyTotal(
+      query: q,
+      range: range,
+      amountMinor: items.fold(0, (a, t) => a + t.amountMinor),
+      count: items.length,
+    );
+  }
+
+  AskResult _cashflow(AskQuery q, DayRange range) {
+    int sum(TransactionType type) => data.transactions
+        .where(
+          (t) =>
+              t.type == type && range.contains(data.clock.dayOf(t.occurredAt)),
+        )
+        .fold(0, (a, t) => a + t.amountMinor);
+    return CashflowResult(
+      query: q,
+      range: range,
+      incomeMinor: sum(TransactionType.income),
+      expenseMinor: sum(TransactionType.expense),
+    );
+  }
+
+  AskResult _moneyBreakdown(AskQuery q, DayRange range) {
+    final f = _filtered(q, range, TransactionType.expense);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final group = q.groupBy ?? AskGroup.category;
+    final totals = <Object, int>{};
+    for (final t in f.items!) {
+      final key = switch (group) {
+        AskGroup.day => data.clock.dayOf(t.occurredAt),
+        AskGroup.account => t.accountId,
+        _ => t.categoryId ?? '',
+      };
+      totals[key] = (totals[key] ?? 0) + t.amountMinor;
+    }
+    final rows = <BreakdownRow>[];
+    totals.forEach((key, value) {
+      switch (key) {
+        case final CalendarDay d:
+          rows.add(BreakdownRow(label: d.toString(), value: value, day: d));
+        case final String id when group == AskGroup.account:
+          final a = data.accounts.where((x) => x.id == id).firstOrNull;
+          rows.add(
+            BreakdownRow(label: a?.name ?? id, value: value, account: a),
+          );
+        case final String id:
+          final c = data.categories.where((x) => x.id == id).firstOrNull;
+          rows.add(
+            BreakdownRow(
+              label: c?.name ?? c?.systemKey ?? id,
+              value: value,
+              category: c,
+            ),
+          );
+      }
+    });
+    rows.sort((a, b) => b.value.compareTo(a.value));
+    return BreakdownResult(query: q, range: range, rows: rows, isTime: false);
+  }
+
+  AskResult _transactions(AskQuery q, DayRange range) {
+    final f = _filtered(q, range, TransactionType.expense);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final list = [...f.items!];
+    if (q.sort == AskSort.largest) {
+      list.sort((a, b) => b.amountMinor.compareTo(a.amountMinor));
+    } else {
+      list.sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+    }
+    return TransactionsResult(
+      query: q,
+      range: range,
+      items: list.take(q.limit ?? 5).toList(),
+      categories: {for (final c in data.categories) c.id: c},
+    );
+  }
+
+  AskResult _moneyAverage(AskQuery q, DayRange range) {
+    final f = _filtered(q, range, TransactionType.expense);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final total = f.items!.fold<int>(0, (a, t) => a + t.amountMinor);
+    final per = q.per ?? AskPer.day;
+    final days = range.days;
+    final avg = switch (per) {
+      AskPer.day => total / days,
+      AskPer.week => total * 7 / days,
+      AskPer.month => total * 30 / days,
+    };
+    return MoneyAverage(
+      query: q,
+      range: range,
+      averageMinor: avg.round(),
+      per: per,
+      count: f.items!.length,
+    );
+  }
+
+  AskResult _balance(AskQuery q, DayRange range) {
+    var accounts = data.accounts.where((a) => !a.archived).toList();
+    if (q.account != null) {
+      final a = _account(q.account!);
+      if (a == null)
+        return UnknownName(query: q, range: range, name: q.account!);
+      accounts = [a];
+    }
+    final rows = [
+      for (final a in accounts)
+        (
+          account: a,
+          balanceMinor:
+              a.openingBalanceMinor +
+              data.transactions
+                  .where((t) => t.accountId == a.id)
+                  .fold<int>(0, (s, t) => s + t.balanceEffect),
+        ),
+    ];
+    return rows.isEmpty
+        ? NoRecords(query: q, range: range)
+        : BalanceResult(query: q, range: range, rows: rows);
+  }
+
+  // -------------------------------------------------------------------- time
+
+  ({List<TimeEntry>? items, String? missing}) _entries(
+    AskQuery q,
+    DayRange range,
+  ) {
+    Set<String>? ids;
+    if (q.category != null) {
+      final cats = _activitiesNamed(q.category!);
+      if (cats == null) return (items: null, missing: q.category);
+      ids = {for (final c in cats) c.id};
+    }
+    bool weekend(CalendarDay d) =>
+        d.weekday == DateTime.friday || d.weekday == DateTime.saturday;
+    return (
+      items: [
+        for (final e in data.timeEntries)
+          if (range.contains(e.day) &&
+              (ids == null || ids.contains(e.categoryId)) &&
+              (q.topic == null ||
+                  e.topic.toLowerCase() == q.topic!.toLowerCase()) &&
+              (!q.weekendOnly || weekend(e.day)))
+            e,
+      ],
+      missing: null,
+    );
+  }
+
+  AskResult _timeTotal(AskQuery q, DayRange range) {
+    final f = _entries(q, range);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    int? other;
+    DayRange? otherRange;
+    if (q.compareTo != null) {
+      otherRange = _periods.resolve(q.compareTo!);
+      other = _entries(
+        q,
+        otherRange,
+      ).items!.fold<int>(0, (a, e) => a + e.minutes);
+    }
+    return TimeTotal(
+      query: q,
+      range: range,
+      minutes: f.items!.fold(0, (a, e) => a + e.minutes),
+      count: f.items!.length,
+      compareMinutes: other,
+      compareRange: otherRange,
+    );
+  }
+
+  AskResult _timeBreakdown(AskQuery q, DayRange range) {
+    final f = _entries(q, range);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final group = q.groupBy ?? AskGroup.category;
+    final totals = <Object, int>{};
+    for (final e in f.items!) {
+      final key = switch (group) {
+        AskGroup.day => e.day,
+        AskGroup.topic => e.topic.isEmpty ? '' : e.topic,
+        _ => e.categoryId,
+      };
+      totals[key] = (totals[key] ?? 0) + e.minutes;
+    }
+    final rows = <BreakdownRow>[];
+    totals.forEach((key, value) {
+      switch (key) {
+        case final CalendarDay d:
+          rows.add(BreakdownRow(label: d.toString(), value: value, day: d));
+        case final String s when group == AskGroup.topic:
+          rows.add(BreakdownRow(label: s, value: value));
+        case final String id:
+          final a = data.activities.where((x) => x.id == id).firstOrNull;
+          rows.add(
+            BreakdownRow(
+              label: a?.name ?? a?.systemKey ?? id,
+              value: value,
+              activity: a,
+            ),
+          );
+      }
+    });
+    rows.sort((a, b) => b.value.compareTo(a.value));
+    return BreakdownResult(query: q, range: range, rows: rows, isTime: true);
+  }
+
+  AskResult _timeEntries(AskQuery q, DayRange range) {
+    final f = _entries(q, range);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final list = [...f.items!];
+    if (q.sort == AskSort.longest) {
+      list.sort((a, b) => b.minutes.compareTo(a.minutes));
+    } else {
+      list.sort((a, b) => b.day.compareTo(a.day));
+    }
+    return TimeEntriesResult(
+      query: q,
+      range: range,
+      entries: list.take(q.limit ?? 5).toList(),
+      activities: {for (final a in data.activities) a.id: a},
+    );
+  }
+
+  AskResult _timeAverage(AskQuery q, DayRange range) {
+    final f = _entries(q, range);
+    if (f.items == null)
+      return UnknownName(query: q, range: range, name: f.missing!);
+    if (f.items!.isEmpty) return NoRecords(query: q, range: range);
+    final total = f.items!.fold<int>(0, (a, e) => a + e.minutes);
+    final per = q.per ?? AskPer.day;
+    final days = range.days;
+    final avg = switch (per) {
+      AskPer.day => total / days,
+      AskPer.week => total * 7 / days,
+      AskPer.month => total * 30 / days,
+    };
+    return TimeAverage(
+      query: q,
+      range: range,
+      averageMinutes: avg.round(),
+      per: per,
+      count: f.items!.length,
+    );
+  }
+
+  // ------------------------------------------------------------------ health
+
+  List<T> _health<T extends HealthRecord>(DayRange range) => [
+    for (final r in data.health)
+      if (r is T && range.contains(data.clock.dayOf(r.recordedAt))) r,
+  ]..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+
+  AskResult _sleep(AskQuery q, DayRange range) {
+    final nights = _health<SleepRecord>(range);
+    if (nights.isEmpty) return NoRecords(query: q, range: range);
+    final minutes = nights.map((n) => n.minutes).toList();
+    final total = minutes.fold<int>(0, (a, b) => a + b);
+    switch (q.agg ?? AskAgg.total) {
+      case AskAgg.avg:
+        return SleepResult(
+          query: q,
+          range: range,
+          minutes: (total / nights.length).round(),
+          nights: nights.length,
+        );
+      case AskAgg.min:
+        var shortest = nights.first;
+        for (final n in nights) {
+          if (n.minutes < shortest.minutes) shortest = n;
+        }
+        return SleepResult(
+          query: q,
+          range: range,
+          minutes: shortest.minutes,
+          nights: nights.length,
+          night: data.clock.dayOf(shortest.endAt),
+        );
+      default:
+        return SleepResult(
+          query: q,
+          range: range,
+          minutes: total,
+          nights: nights.length,
+        );
+    }
+  }
+
+  AskResult _metric(AskQuery q, DayRange range) {
+    final metric = q.metric ?? AskMetric.weight;
+    final agg = q.agg ?? AskAgg.latest;
+    switch (metric) {
+      case AskMetric.bp:
+        final list = _health<BpRecord>(range);
+        if (list.isEmpty) return NoRecords(query: q, range: range);
+        return _bpStat(q, range, list, agg);
+      case AskMetric.glucose:
+        var list = _health<GlucoseRecord>(range);
+        if (q.context == 'fasting')
+          list = [
+            for (final g in list)
+              if (g.context == GlucoseContext.fasting) g,
+          ];
+        if (list.isEmpty) return NoRecords(query: q, range: range);
+        final unit = list.last.unit;
+        double conv(GlucoseRecord g) {
+          final v = g.valueX100 / 100;
+          if (g.unit == unit) return v;
+          return unit == GlucoseUnit.mmol ? v / 18 : v * 18;
+        }
+        return _numberStat(q, range, metric, agg, [
+          for (final g in list) (g.recordedAt, conv(g)),
+        ], unit == GlucoseUnit.mmol ? 'mmol/L' : 'mg/dL');
+      case AskMetric.weight:
+        final list = [
+          for (final m in _health<MetricRecord>(range))
+            if (m.metric == HealthKind.weight) m,
+        ];
+        if (list.isEmpty) return NoRecords(query: q, range: range);
+        return _numberStat(q, range, metric, agg, [
+          for (final m in list) (m.recordedAt, m.valueX100 / 100),
+        ], 'kg');
+      case AskMetric.heartRate:
+        final list = [
+          for (final m in _health<MetricRecord>(range))
+            if (m.metric == HealthKind.heartRate) m,
+        ];
+        if (list.isEmpty) return NoRecords(query: q, range: range);
+        return _numberStat(q, range, metric, agg, [
+          for (final m in list) (m.recordedAt, m.valueX100 / 100),
+        ], 'bpm');
+      default:
+        return UnsupportedResult(query: q, range: range);
+    }
+  }
+
+  AskResult _numberStat(
+    AskQuery q,
+    DayRange range,
+    AskMetric metric,
+    AskAgg agg,
+    List<(DateTime, double)> points,
+    String unit,
+  ) {
+    final values = [for (final p in points) p.$2];
+    double value;
+    double? change;
+    switch (agg) {
+      case AskAgg.avg:
+        value = values.fold(0.0, (a, b) => a + b) / values.length;
+      case AskAgg.min:
+        value = values.reduce((a, b) => a < b ? a : b);
+      case AskAgg.max:
+        value = values.reduce((a, b) => a > b ? a : b);
+      case AskAgg.count:
+        value = values.length.toDouble();
+      case AskAgg.trend:
+        change = values.last - values.first;
+        value = values.last;
+      default:
+        value = values.last;
+    }
+    return StatResult(
+      query: q,
+      range: range,
+      metric: metric,
+      agg: agg,
+      value: value,
+      count: values.length,
+      unit: unit,
+      latestAt: points.last.$1,
+      change: change,
+    );
+  }
+
+  AskResult _bpStat(
+    AskQuery q,
+    DayRange range,
+    List<BpRecord> list,
+    AskAgg agg,
+  ) {
+    double mean(Iterable<int> v) => v.fold(0, (a, b) => a + b) / v.length;
+    BpRecord pick(bool Function(BpRecord a, BpRecord b) better) {
+      var best = list.first;
+      for (final r in list) {
+        if (better(r, best)) best = r;
+      }
+      return best;
+    }
+
+    final last = list.last;
+    switch (agg) {
+      case AskAgg.avg:
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: mean(list.map((r) => r.systolic)),
+          second: mean(list.map((r) => r.diastolic)),
+          count: list.length,
+          unit: 'mmHg',
+          latestAt: last.recordedAt,
+        );
+      case AskAgg.max:
+        final r = pick((a, b) => a.systolic > b.systolic);
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: r.systolic.toDouble(),
+          second: r.diastolic.toDouble(),
+          count: list.length,
+          unit: 'mmHg',
+          latestAt: r.recordedAt,
+        );
+      case AskAgg.min:
+        final r = pick((a, b) => a.systolic < b.systolic);
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: r.systolic.toDouble(),
+          second: r.diastolic.toDouble(),
+          count: list.length,
+          unit: 'mmHg',
+          latestAt: r.recordedAt,
+        );
+      case AskAgg.count:
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: list.length.toDouble(),
+          count: list.length,
+          latestAt: last.recordedAt,
+        );
+      case AskAgg.trend:
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: last.systolic.toDouble(),
+          second: last.diastolic.toDouble(),
+          count: list.length,
+          unit: 'mmHg',
+          latestAt: last.recordedAt,
+          change: (last.systolic - list.first.systolic).toDouble(),
+        );
+      default:
+        return StatResult(
+          query: q,
+          range: range,
+          metric: AskMetric.bp,
+          agg: agg,
+          value: last.systolic.toDouble(),
+          second: last.diastolic.toDouble(),
+          count: list.length,
+          unit: 'mmHg',
+          latestAt: last.recordedAt,
+        );
+    }
+  }
+
+  AskResult _exercise(AskQuery q, DayRange range) {
+    final list = _health<ExerciseRecord>(range);
+    if (list.isEmpty) return NoRecords(query: q, range: range);
+    if (q.metric == AskMetric.calories)
+      return UnsupportedResult(query: q, range: range);
+    final days = {for (final r in list) data.clock.dayOf(r.recordedAt)};
+    return ExerciseResult(
+      query: q,
+      range: range,
+      minutes: list.fold(0, (a, r) => a + r.minutes),
+      activeDays: days.length,
+      distanceKm: list.fold(0, (a, r) => a + (r.distanceX100 ?? 0)) / 100,
+    );
+  }
+
+  AskResult _records(AskQuery q, DayRange range) {
+    final kind = switch (q.metric) {
+      AskMetric.bp => HealthKind.bp,
+      AskMetric.glucose => HealthKind.glucose,
+      AskMetric.weight => HealthKind.weight,
+      _ => null,
+    };
+    if (kind == null) return UnsupportedResult(query: q, range: range);
+    final list = [
+      for (final r in data.health)
+        if (r.kind == kind && range.contains(data.clock.dayOf(r.recordedAt))) r,
+    ]..sort((a, b) => b.recordedAt.compareTo(a.recordedAt));
+    if (list.isEmpty) return NoRecords(query: q, range: range);
+    return HealthRecordsResult(
+      query: q,
+      range: range,
+      records: list.take(q.limit ?? 20).toList(),
+    );
+  }
+}

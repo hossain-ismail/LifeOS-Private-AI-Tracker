@@ -126,12 +126,15 @@ class _Results extends StatelessWidget {
     final cards = c.cards.toList();
     final questions = c.questions.toList();
     final unclear = c.unclear.toList();
+    final answer = c.askAnswer.value;
     final nothing =
         c.searched.value &&
         cards.isEmpty &&
         questions.isEmpty &&
         unclear.isEmpty &&
-        reply == null;
+        reply == null &&
+        answer == null &&
+        !c.notUnderstood.value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -147,6 +150,51 @@ class _Results extends StatelessWidget {
                   height: 1.4,
                   color: scheme.onSurface,
                 ),
+              ),
+            ),
+          ),
+        if (answer != null)
+          Padding(
+            padding: EdgeInsets.only(bottom: 12.w),
+            child: SoftCard(
+              padding: EdgeInsets.all(14.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    answer.text,
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w700,
+                      height: 1.4,
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                  for (final line in answer.lines)
+                    Padding(
+                      padding: EdgeInsets.only(top: 6.w),
+                      child: Text(
+                        line,
+                        style: TextStyle(
+                          fontSize: 13.5.sp,
+                          height: 1.35,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (c.notUnderstood.value)
+          Padding(
+            padding: EdgeInsets.only(bottom: 12.w),
+            child: Text(
+              Strings.askNotUnderstood.text,
+              style: TextStyle(
+                fontSize: 13.sp,
+                height: 1.4,
+                color: scheme.onSurfaceVariant,
               ),
             ),
           ),

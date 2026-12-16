@@ -2831,8 +2831,8 @@ abstract class Strings {
   );
   static const quickIntro = AppString(
     'quick.intro',
-    en: 'Write what you did in your own words. Nothing is saved until you press Save.',
-    bn: 'আপনি কী করেছেন নিজের ভাষায় লিখুন। সেভ চাপার আগে কিছুই সেভ হয় না।',
+    en: 'Write what you did, or ask about your money, time and health. Nothing is saved until you press Save.',
+    bn: 'আপনি কী করেছেন লিখুন, অথবা আপনার টাকা, সময় ও স্বাস্থ্য নিয়ে প্রশ্ন করুন। সেভ চাপার আগে কিছুই সেভ হয় না।',
   );
   static const quickHint = AppString(
     'quick.hint',
@@ -3024,6 +3024,304 @@ abstract class Strings {
     bn: 'বিপিএম',
   );
   static const quickPulse = AppString('quick.pulse', en: 'pulse', bn: 'পালস');
+
+  // ---- Ask (F17) ----------------------------------------------------------
+  static const askPeriodToday = AppString(
+    'ask.periodToday',
+    en: 'today',
+    bn: 'আজ',
+  );
+  static const askPeriodYesterday = AppString(
+    'ask.periodYesterday',
+    en: 'yesterday',
+    bn: 'গতকাল',
+  );
+  static const askPeriodLastNight = AppString(
+    'ask.periodLastNight',
+    en: 'last night',
+    bn: 'গত রাতে',
+  );
+  static const askPeriodThisWeek = AppString(
+    'ask.periodThisWeek',
+    en: 'this week',
+    bn: 'এই সপ্তাহে',
+  );
+  static const askPeriodLastWeek = AppString(
+    'ask.periodLastWeek',
+    en: 'last week',
+    bn: 'গত সপ্তাহে',
+  );
+  static const askPeriodLast7 = AppString(
+    'ask.periodLast7',
+    en: 'in the last 7 days',
+    bn: 'গত ৭ দিনে',
+  );
+  static const askPeriodLast30 = AppString(
+    'ask.periodLast30',
+    en: 'in the last 30 days',
+    bn: 'গত ৩০ দিনে',
+  );
+  static const askPeriodLastN = AppString(
+    'ask.periodLastN',
+    en: 'in the last @n days',
+    bn: 'গত @n দিনে',
+  );
+  static const askPeriodThisMonth = AppString(
+    'ask.periodThisMonth',
+    en: 'this month',
+    bn: 'এই মাসে',
+  );
+  static const askPeriodLastMonth = AppString(
+    'ask.periodLastMonth',
+    en: 'last month',
+    bn: 'গত মাসে',
+  );
+  static const askPeriodThisYear = AppString(
+    'ask.periodThisYear',
+    en: 'this year',
+    bn: 'এই বছর',
+  );
+  static const askPeriodLastYear = AppString(
+    'ask.periodLastYear',
+    en: 'last year',
+    bn: 'গত বছর',
+  );
+  static const askPeriodAllTime = AppString(
+    'ask.periodAllTime',
+    en: 'so far',
+    bn: 'এখন পর্যন্ত',
+  );
+  static const askPeriodOnDay = AppString(
+    'ask.periodOnDay',
+    en: 'on @day',
+    bn: '@day-এ',
+  );
+  static const askSpent = AppString(
+    'ask.spent',
+    en: 'You spent @amount @period.',
+    bn: '@period আপনি @amount খরচ করেছেন।',
+  );
+  static const askSpentOn = AppString(
+    'ask.spentOn',
+    en: 'You spent @amount on @name @period.',
+    bn: '@period @name-এ আপনি @amount খরচ করেছেন।',
+  );
+  static const askEarned = AppString(
+    'ask.earned',
+    en: 'You earned @amount @period.',
+    bn: '@period আপনার আয় @amount।',
+  );
+  static const askTransferred = AppString(
+    'ask.transferred',
+    en: 'You moved @amount between your accounts @period.',
+    bn: '@period আপনি অ্যাকাউন্টের মধ্যে @amount সরিয়েছেন।',
+  );
+  static const askNoRecordsPeriod = AppString(
+    'ask.noRecordsPeriod',
+    en: 'I found no records @period.',
+    bn: '@period কোনো রেকর্ড পাইনি।',
+  );
+  static const askMore = AppString(
+    'ask.more',
+    en: 'That is @amount more than @other (@was).',
+    bn: 'এটি @other-এর (@was) চেয়ে @amount বেশি।',
+  );
+  static const askLess = AppString(
+    'ask.less',
+    en: 'That is @amount less than @other (@was).',
+    bn: 'এটি @other-এর (@was) চেয়ে @amount কম।',
+  );
+  static const askSame = AppString(
+    'ask.same',
+    en: 'That is the same as @other (@was).',
+    bn: 'এটি @other-এর (@was) সমান।',
+  );
+  static const askCashflow = AppString(
+    'ask.cashflow',
+    en: '@period: income @income, spending @expense, left @net.',
+    bn: '@period: আয় @income, খরচ @expense, বাকি @net।',
+  );
+  static const askSpentPercent = AppString(
+    'ask.spentPercent',
+    en: 'You spent @percent% of your income.',
+    bn: 'আপনি আয়ের @percent% খরচ করেছেন।',
+  );
+  static const askWhereMoney = AppString(
+    'ask.whereMoney',
+    en: 'Where your money went @period:',
+    bn: '@period আপনার টাকা কোথায় গেছে:',
+  );
+  static const askWhereTime = AppString(
+    'ask.whereTime',
+    en: 'Where your time went @period:',
+    bn: '@period আপনার সময় কোথায় গেছে:',
+  );
+  static const askLatestExpenses = AppString(
+    'ask.latestExpenses',
+    en: 'Your expenses @period:',
+    bn: '@period আপনার খরচ:',
+  );
+  static const askBalances = AppString(
+    'ask.balances',
+    en: 'Your balances:',
+    bn: 'আপনার ব্যালেন্স:',
+  );
+  static const askAverageMoney = AppString(
+    'ask.averageMoney',
+    en: 'You spent @amount @rate on average @period.',
+    bn: '@period গড়ে @rate আপনি @amount খরচ করেছেন।',
+  );
+  static const askPerDay = AppString('ask.perDay', en: 'a day', bn: 'প্রতিদিন');
+  static const askPerWeek = AppString(
+    'ask.perWeek',
+    en: 'a week',
+    bn: 'প্রতি সপ্তাহে',
+  );
+  static const askPerMonth = AppString(
+    'ask.perMonth',
+    en: 'a month',
+    bn: 'প্রতি মাসে',
+  );
+  static const askTracked = AppString(
+    'ask.tracked',
+    en: 'You tracked @duration @period.',
+    bn: '@period আপনি @duration সময় লিখেছেন।',
+  );
+  static const askTrackedOn = AppString(
+    'ask.trackedOn',
+    en: 'You spent @duration on @name @period.',
+    bn: '@period @name-এ আপনি @duration সময় দিয়েছেন।',
+  );
+  static const askTrackedMore = AppString(
+    'ask.trackedMore',
+    en: 'That is @duration more than @other (@was).',
+    bn: 'এটি @other-এর (@was) চেয়ে @duration বেশি।',
+  );
+  static const askTrackedLess = AppString(
+    'ask.trackedLess',
+    en: 'That is @duration less than @other (@was).',
+    bn: 'এটি @other-এর (@was) চেয়ে @duration কম।',
+  );
+  static const askAverageTime = AppString(
+    'ask.averageTime',
+    en: 'You tracked @duration @rate on average @period.',
+    bn: '@period গড়ে @rate আপনি @duration সময় লিখেছেন।',
+  );
+  static const askLongestEntries = AppString(
+    'ask.longestEntries',
+    en: 'Your longest entries @period:',
+    bn: '@period আপনার সবচেয়ে লম্বা এন্ট্রি:',
+  );
+  static const askLatestEntries = AppString(
+    'ask.latestEntries',
+    en: 'Your latest time entries:',
+    bn: 'আপনার সর্বশেষ সময়ের এন্ট্রি:',
+  );
+  static const askSleepTotal = AppString(
+    'ask.sleepTotal',
+    en: 'You slept @duration @period.',
+    bn: '@period আপনি @duration ঘুমিয়েছেন।',
+  );
+  static const askSleepAverage = AppString(
+    'ask.sleepAverage',
+    en: 'You slept @duration a night on average @period.',
+    bn: '@period গড়ে আপনি রাতে @duration ঘুমিয়েছেন।',
+  );
+  static const askSleepShortest = AppString(
+    'ask.sleepShortest',
+    en: 'Your shortest night @period was @duration (@day).',
+    bn: '@period আপনার সবচেয়ে কম ঘুম ছিল @duration (@day)।',
+  );
+  static const askStatLatest = AppString(
+    'ask.statLatest',
+    en: 'Your latest @metric was @value (@date).',
+    bn: 'আপনার সর্বশেষ @metric ছিল @value (@date)।',
+  );
+  static const askStatAverage = AppString(
+    'ask.statAverage',
+    en: 'Your average @metric @period was @value.',
+    bn: '@period আপনার গড় @metric ছিল @value।',
+  );
+  static const askStatHighest = AppString(
+    'ask.statHighest',
+    en: 'Your highest @metric @period was @value (@date).',
+    bn: '@period আপনার সর্বোচ্চ @metric ছিল @value (@date)।',
+  );
+  static const askStatLowest = AppString(
+    'ask.statLowest',
+    en: 'Your lowest @metric @period was @value (@date).',
+    bn: '@period আপনার সর্বনিম্ন @metric ছিল @value (@date)।',
+  );
+  static const askStatCount = AppString(
+    'ask.statCount',
+    en: 'You recorded @metric @n times @period.',
+    bn: '@period আপনি @metric @n বার লিখেছেন।',
+  );
+  static const askStatChangeUp = AppString(
+    'ask.statChangeUp',
+    en: 'Your @metric went up by @change @period (now @value).',
+    bn: '@period আপনার @metric @change বেড়েছে (এখন @value)।',
+  );
+  static const askStatChangeDown = AppString(
+    'ask.statChangeDown',
+    en: 'Your @metric went down by @change @period (now @value).',
+    bn: '@period আপনার @metric @change কমেছে (এখন @value)।',
+  );
+  static const askStatChangeNone = AppString(
+    'ask.statChangeNone',
+    en: 'Your @metric did not change @period (@value).',
+    bn: '@period আপনার @metric বদলায়নি (@value)।',
+  );
+  static const askExercise = AppString(
+    'ask.exercise',
+    en: 'You exercised for @duration on @days days @period@distance.',
+    bn: '@period আপনি @days দিনে মোট @duration ব্যায়াম করেছেন@distance।',
+  );
+  static const askExerciseDistance = AppString(
+    'ask.exerciseDistance',
+    en: ' and covered @km km',
+    bn: ' এবং @km কিমি পথ গেছেন',
+  );
+  static const askReadings = AppString(
+    'ask.readings',
+    en: 'Your @metric readings @period:',
+    bn: '@period আপনার @metric রিডিং:',
+  );
+  static const askUnknownName = AppString(
+    'ask.unknownName',
+    en: 'You have nothing called “@name” in your records. Check the name, or add it first.',
+    bn: 'আপনার রেকর্ডে “@name” নামে কিছু নেই। নামটি দেখুন, অথবা আগে যোগ করুন।',
+  );
+  static const askUnsupported = AppString(
+    'ask.unsupported',
+    en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
+    bn: 'এটার উত্তর আমি এখনো দিতে পারি না। আমি আপনার টাকা, সময়, ঘুম, প্রেশার, সুগার, ওজন ও ব্যায়াম নিয়ে সাহায্য করতে পারি।',
+  );
+  static const askNotUnderstood = AppString(
+    'ask.notUnderstood',
+    en: 'I could not understand that question. Try: How much did I spend on food this month?',
+    bn: 'প্রশ্নটা বুঝতে পারিনি। এভাবে জিজ্ঞেস করুন: এই মাসে খাবারে কত খরচ হয়েছে?',
+  );
+  static const askMetricBp = AppString(
+    'ask.metricBp',
+    en: 'blood pressure',
+    bn: 'রক্তচাপ',
+  );
+  static const askMetricGlucose = AppString(
+    'ask.metricGlucose',
+    en: 'blood sugar',
+    bn: 'রক্তে সুগার',
+  );
+  static const askMetricWeight = AppString(
+    'ask.metricWeight',
+    en: 'weight',
+    bn: 'ওজন',
+  );
+  static const askMetricHeart = AppString(
+    'ask.metricHeart',
+    en: 'heart rate',
+    bn: 'হার্ট রেট',
+  );
 
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
@@ -3667,6 +3965,66 @@ abstract class Strings {
     quickUnitKm,
     quickUnitBpm,
     quickPulse,
+    askPeriodToday,
+    askPeriodYesterday,
+    askPeriodLastNight,
+    askPeriodThisWeek,
+    askPeriodLastWeek,
+    askPeriodLast7,
+    askPeriodLast30,
+    askPeriodLastN,
+    askPeriodThisMonth,
+    askPeriodLastMonth,
+    askPeriodThisYear,
+    askPeriodLastYear,
+    askPeriodAllTime,
+    askPeriodOnDay,
+    askSpent,
+    askSpentOn,
+    askEarned,
+    askTransferred,
+    askNoRecordsPeriod,
+    askMore,
+    askLess,
+    askSame,
+    askCashflow,
+    askSpentPercent,
+    askWhereMoney,
+    askWhereTime,
+    askLatestExpenses,
+    askBalances,
+    askAverageMoney,
+    askPerDay,
+    askPerWeek,
+    askPerMonth,
+    askTracked,
+    askTrackedOn,
+    askTrackedMore,
+    askTrackedLess,
+    askAverageTime,
+    askLongestEntries,
+    askLatestEntries,
+    askSleepTotal,
+    askSleepAverage,
+    askSleepShortest,
+    askStatLatest,
+    askStatAverage,
+    askStatHighest,
+    askStatLowest,
+    askStatCount,
+    askStatChangeUp,
+    askStatChangeDown,
+    askStatChangeNone,
+    askExercise,
+    askExerciseDistance,
+    askReadings,
+    askUnknownName,
+    askUnsupported,
+    askNotUnderstood,
+    askMetricBp,
+    askMetricGlucose,
+    askMetricWeight,
+    askMetricHeart,
     ...currencyNames,
   ];
 }
