@@ -285,4 +285,21 @@ void main() {
       );
     }
   });
+
+  testWidgets('"can I buy ... for 300" is a question, not a purchase', (
+    t,
+  ) async {
+    await open(t);
+    for (final q in [
+      'can i buy shoes for 300',
+      'ami ki 500 takar shirt kinte pari',
+      'আমি কি এখন ৩,০০০ টাকার জুতো কিনতে পারি',
+    ]) {
+      await chat().send(q);
+      await settle(t);
+      expect(chat().messages.last.addText, isNull, reason: q);
+      expect(chat().messages.last.showExamples, isFalse, reason: q);
+    }
+    expect(transactions.items, isEmpty);
+  });
 }

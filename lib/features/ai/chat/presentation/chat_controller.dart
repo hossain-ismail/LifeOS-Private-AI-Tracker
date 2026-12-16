@@ -99,7 +99,10 @@ class ChatController extends GetxController {
     }
     guard as GuardrailContinue;
 
-    final question = message.contains('?') || message.contains('？');
+    final question =
+        message.contains('?') ||
+        message.contains('？') ||
+        (ask?.isAdvice(guard.text) ?? false);
     final entry = question
         ? null
         : await _entries.understand(guard.text, const QuickAddContext());

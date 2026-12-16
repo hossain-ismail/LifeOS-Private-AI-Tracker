@@ -170,6 +170,40 @@ class AskAnswerFormatter {
     );
   }
 
+  AskAnswer _afford(AffordResult r) {
+    final price = r.priceMinor;
+    if (price == null) return AskAnswer(Strings.askAffordNoPrice.text);
+    final have = r.balanceMinor;
+    if (have <= 0) return AskAnswer(Strings.askForecastNoBalance.text);
+    final toCome = r.stillToSpendMinor;
+    final left = have - price - (toCome ?? 0);
+    final String verdict;
+    if (price > have) {
+      verdict = Strings.askAffordNo.withParams({'have': _money(have)});
+    } else if (left < 0) {
+      verdict = Strings.askAffordTight.withParams({'amount': _money(-left)});
+    } else if (toCome == null) {
+      verdict = Strings.askAffordNow.withParams({
+        'amount': _money(have - price),
+      });
+    } else {
+      verdict = Strings.askAffordYes.withParams({'amount': _money(left)});
+    }
+    final room = r.budgetRoomMinor;
+    return AskAnswer(verdict, [
+      if (price <= have)
+        Strings.askAffordHave.withParams({'amount': _money(have)}),
+      if (price <= have && toCome != null)
+        Strings.askAffordToCome.withParams({'amount': _money(toCome)}),
+      if (toCome == null) Strings.askAffordNoPace.text,
+      if (room != null && price > room)
+        Strings.askAffordOverBudget.withParams({
+          'amount': _money(price - room),
+        }),
+      if (room != null && price <= room) Strings.askAffordInBudget.text,
+    ]);
+  }
+
   AskAnswer format(AskResult r) {
     final period = _period(r.query.period, r.range);
     switch (r) {
@@ -179,6 +213,8 @@ class AskAnswerFormatter {
         return AskAnswer(Strings.askUnsupported.text);
       case ForecastResult():
         return _forecast(r);
+      case AffordResult():
+        return _afford(r);
       case UnknownName():
         return AskAnswer(Strings.askUnknownName.withParams({'name': r.name}));
       case NoRecords():
