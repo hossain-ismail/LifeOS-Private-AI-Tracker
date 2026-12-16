@@ -4,10 +4,20 @@ import '../../core/layout/scale.dart';
 
 /// The white rounded box the design puts around lists and groups.
 class SoftCard extends StatelessWidget {
-  const SoftCard({super.key, required this.child, this.padding});
+  const SoftCard({
+    super.key,
+    required this.child,
+    this.padding,
+    this.borderColor,
+    this.borderWidth = 1,
+  });
 
   final Widget child;
   final EdgeInsetsGeometry? padding;
+
+  /// A coloured edge, to mark the card that is selected or in use.
+  final Color? borderColor;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +26,11 @@ class SoftCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: scheme.surface,
-        border: Border.all(color: scheme.outline),
-        borderRadius: BorderRadius.circular(18.w),
+        border: Border.all(
+          color: borderColor ?? scheme.outline,
+          width: borderWidth,
+        ),
+        borderRadius: BorderRadius.circular(20.w),
       ),
       child: child,
     );
@@ -140,6 +153,32 @@ class RowTile extends StatelessWidget {
                 child: content,
               ),
             ),
+    );
+  }
+}
+
+/// The small grey heading above a group of cards (the design's ".lbl").
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: 4.w, top: 4.w, bottom: 8.w),
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 11.5.sp,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
     );
   }
 }

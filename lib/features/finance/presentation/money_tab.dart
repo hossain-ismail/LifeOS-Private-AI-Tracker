@@ -53,6 +53,7 @@ class MoneyTab extends GetView<MoneyController> {
             end: side,
             bottom: 16.w,
             child: AddFab(
+              color: AppColors.money,
               label: Strings.moneyAddLabel.text,
               onTap: () => Get.toNamed<void>(
                 AppRoutes.transactionForm,
@@ -129,14 +130,21 @@ class _BalanceCard extends GetView<MoneyController> {
         ),
       );
       return Container(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.all(22.w),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20.w),
+          borderRadius: BorderRadius.circular(26.w),
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.primary, Color(0xFF145C34)],
+            colors: [Color(0xFF12211C), AppColors.primary],
           ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withValues(alpha: 0.25),
+              blurRadius: 34.w,
+              offset: Offset(0, 18.w),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

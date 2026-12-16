@@ -66,68 +66,123 @@ class _QuickAddPageState extends State<QuickAddPage> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(side, 16.w, side, 32.w),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        child: Column(
           children: [
-            PageHeader(title: Strings.quickTitle.text),
-            SizedBox(height: 10.w),
-            Text(
-              Strings.quickIntro.text,
-              style: TextStyle(
-                fontSize: 13.sp,
-                height: 1.4,
-                color: scheme.onSurfaceVariant,
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(side, 16.w, side, 16.w),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                children: [
+                  PageHeader(title: Strings.quickTitle.text),
+                  SizedBox(height: 10.w),
+                  Text(
+                    Strings.quickIntro.text,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      height: 1.4,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  SizedBox(height: 14.w),
+                  _Results(
+                    controller: _c,
+                    onTopic: (example) => _text.text = example,
+                  ),
+                  SizedBox(height: 12.w),
+                  const _ModelNote(),
+                ],
               ),
             ),
-            SizedBox(height: 12.w),
+            _InputBar(text: _text, previous: _previous, onSend: _send),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The bottom bar of the chat (the design's input bar): a rounded box to
+/// write in, the voice controls, and Add.
+class _InputBar extends StatelessWidget {
+  const _InputBar({
+    required this.text,
+    required this.previous,
+    required this.onSend,
+  });
+
+  final TextEditingController text;
+  final String previous;
+  final Future<void> Function() onSend;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final c = Get.find<QuickAddController>();
+    final side = ContentWidth.sidePadding(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outline)),
+      ),
+      padding: EdgeInsets.fromLTRB(side, 10.w, side, 10.w),
+      // On a small phone, or with large text, the bar scrolls inside itself
+      // instead of pushing the answers off the screen.
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.45,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             TextField(
-              controller: _text,
-              minLines: 2,
-              maxLines: 5,
+              key: const Key('quick_input'),
+              controller: text,
+              minLines: 1,
+              maxLines: 4,
               textInputAction: TextInputAction.newline,
               style: TextStyle(fontSize: 15.sp),
               decoration: InputDecoration(
-                hintText: _previous.isEmpty
-                    ? Strings.quickHint.text
-                    : _previous,
-                hintMaxLines: 4,
+                hintText: previous.isEmpty ? Strings.quickHint.text : previous,
+                hintMaxLines: 2,
                 filled: true,
+                fillColor: scheme.onSurface.withValues(alpha: 0.05),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 16.w,
+                  vertical: 12.w,
+                ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.w),
+                  borderRadius: BorderRadius.circular(18.w),
                   borderSide: BorderSide.none,
                 ),
               ),
             ),
             if (Get.isRegistered<VoiceController>()) ...[
-              SizedBox(height: 10.w),
-              VoiceBar(text: _text),
+              SizedBox(height: 8.w),
+              VoiceBar(text: text),
             ],
-            SizedBox(height: 10.w),
+            SizedBox(height: 8.w),
             Obx(
               () => Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
                     minimumSize: Size(tapSize(), tapSize()),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.w),
+                    ),
                   ),
-                  onPressed: _c.busy.value ? null : _send,
+                  onPressed: c.busy.value ? null : onSend,
                   icon: Icon(Icons.auto_awesome, size: 18.w),
                   label: Text(
-                    _c.busy.value
+                    c.busy.value
                         ? Strings.quickWorking.text
                         : Strings.quickSend.text,
                   ),
                 ),
               ),
             ),
-            SizedBox(height: 14.w),
-            _Results(
-              controller: _c,
-              onTopic: (example) => _text.text = example,
-            ),
-            SizedBox(height: 12.w),
-            const _ModelNote(),
           ],
         ),
       ),

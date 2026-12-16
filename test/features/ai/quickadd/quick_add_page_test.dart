@@ -69,7 +69,7 @@ void main() {
   }
 
   Future<void> send(WidgetTester t, String message) async {
-    await t.enterText(find.byType(TextField).first, message);
+    await t.enterText(find.byKey(const Key('quick_input')), message);
     await tapText(t, 'Add');
     await settle(t);
   }
@@ -143,7 +143,7 @@ void main() {
     expect(text('Money'), findsOneWidget);
     await tapText(t, 'Money');
     await settle(t);
-    final field = t.widget<TextField>(find.byType(TextField).first);
+    final field = t.widget<TextField>(find.byKey(const Key('quick_input')));
     expect(field.controller!.text, contains('food'));
   });
 
@@ -259,7 +259,7 @@ void main() {
     await open(t, bengali: true);
     await addDoc('ডাঃ করিম', 'প্রতিদিন রাতে একটি ওষুধ খাবেন।');
     await t.enterText(
-      find.byType(TextField).first,
+      find.byKey(const Key('quick_input')),
       'ডাক্তার ওষুধ নিয়ে কী বলেছেন?',
     );
     await tapText(t, 'যোগ করুন');
@@ -281,12 +281,18 @@ void main() {
     t,
   ) async {
     await open(t, bengali: true);
-    await t.enterText(find.byType(TextField).first, 'দুপুরে ভাত ২৫০ টাকা');
+    await t.enterText(
+      find.byKey(const Key('quick_input')),
+      'দুপুরে ভাত ২৫০ টাকা',
+    );
     await tapText(t, 'যোগ করুন');
     await settle(t);
     await tapText(t, 'সেভ করুন');
     await settle(t);
-    await t.enterText(find.byType(TextField).first, 'আজ কত খরচ হয়েছে?');
+    await t.enterText(
+      find.byKey(const Key('quick_input')),
+      'আজ কত খরচ হয়েছে?',
+    );
     await tapText(t, 'যোগ করুন');
     await settle(t);
     expect(find.text('আজ আপনি ২৫০ খরচ করেছেন।'), findsOneWidget);
@@ -297,7 +303,7 @@ void main() {
     (t) async {
       await open(t);
       await send(t, 'lunch 250 taka bkash');
-      final field = t.widget<TextField>(find.byType(TextField).first);
+      final field = t.widget<TextField>(find.byKey(const Key('quick_input')));
       expect(field.controller!.text, isEmpty);
       expect(field.decoration!.hintText, 'lunch 250 taka bkash');
       expect(find.text('lunch 250 taka bkash'), findsOneWidget);
@@ -322,8 +328,10 @@ void main() {
     await open(t);
     await send(t, 'lunch 250 taka bkash');
     await send(t, 'rickshaw 80');
-    final hint = () =>
-        t.widget<TextField>(find.byType(TextField).first).decoration!.hintText;
+    final hint = () => t
+        .widget<TextField>(find.byKey(const Key('quick_input')))
+        .decoration!
+        .hintText;
     expect(hint(), 'rickshaw 80');
     await tapText(t, 'Add');
     await settle(t);
@@ -365,7 +373,15 @@ void main() {
     await open(t);
     await send(t, 'bazar korlam');
     expect(text('How much was it?'), findsOneWidget);
-    await t.enterText(find.byType(TextField).last, '450');
+    await t.enterText(
+      find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(TextField),
+          )
+          .last,
+      '450',
+    );
     await tapText(t, 'OK');
     await settle(t);
     expect(text('How much was it?'), findsNothing);
@@ -402,7 +418,10 @@ void main() {
 
   testWidgets('Bengali: Bangla digits in, Bangla texts out', (t) async {
     await open(t, bengali: true);
-    await t.enterText(find.byType(TextField).first, 'দুপুরে ভাত ২৫০ টাকা');
+    await t.enterText(
+      find.byKey(const Key('quick_input')),
+      'দুপুরে ভাত ২৫০ টাকা',
+    );
     await tapText(t, 'যোগ করুন');
     await settle(t);
     expect(text('খরচ'), findsOneWidget);

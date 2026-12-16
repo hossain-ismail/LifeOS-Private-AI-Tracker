@@ -36,7 +36,7 @@ void main() {
       quickAdd: true,
     );
     await settle(t);
-    await t.enterText(find.byType(TextField).first, message);
+    await t.enterText(find.byKey(const Key('quick_input')), message);
     final list = find
         .descendant(
           of: find.byType(ListView),

@@ -484,7 +484,7 @@ class _Months extends GetView<ReportsController> {
     ].join(', ');
 
     final barColor = switch (tab) {
-      ReportTab.spending => AppColors.danger,
+      ReportTab.spending => scheme.primary,
       ReportTab.income => scheme.primary,
       ReportTab.savings => scheme.primary,
     };

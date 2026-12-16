@@ -43,6 +43,7 @@ class MealsPage extends GetView<MealsController> {
               end: side,
               bottom: 16.w,
               child: AddFab(
+                color: AppColors.health,
                 label: Strings.foodAddLabel.text,
                 onTap: openMealForm,
               ),

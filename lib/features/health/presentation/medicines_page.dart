@@ -87,6 +87,7 @@ class _MedicinesPageState extends State<MedicinesPage> {
               end: side,
               bottom: 16.w,
               child: AddFab(
+                color: AppColors.health,
                 label: Strings.medAddLabel.text,
                 onTap: openMedicineForm,
               ),
@@ -192,44 +193,56 @@ class _DoseCard extends GetView<MedicinesController> {
     final state = row.state;
     final answered = state == DoseState.taken || state == DoseState.skipped;
     final color = _stateColor(state, scheme);
+    final taken = state == DoseState.taken;
     return SoftCard(
       padding: EdgeInsets.all(14.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              ToneIcon(
+                icon: taken ? Icons.check : Icons.medication_outlined,
+                color: taken ? scheme.primary : AppColors.health,
+              ),
+              SizedBox(width: 12.w),
               Expanded(
-                child: Text(
-                  medicineLine(m),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
-                    color: scheme.onSurface,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      medicineLine(m),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w700,
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                    SizedBox(height: 2.w),
+                    Text(
+                      '${foodRelationLabel(m.food).text} · ${doseStateLabel(state).text}',
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(width: 8.w),
               Text(
                 clockText(row.dose.slot, language),
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 13.sp,
                   fontWeight: FontWeight.w700,
-                  color: scheme.onSurface,
+                  color: scheme.onSurfaceVariant,
                 ),
               ),
             ],
-          ),
-          SizedBox(height: 4.w),
-          Text(
-            '${foodRelationLabel(m.food).text} · ${doseStateLabel(state).text}',
-            style: TextStyle(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
           ),
           SizedBox(height: 10.w),
           if (answered)
@@ -245,6 +258,9 @@ class _DoseCard extends GetView<MedicinesController> {
               children: [
                 Expanded(
                   child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.health,
+                    ),
                     onPressed: () => controller.take(row.dose),
                     child: Text(Strings.medTaken.text),
                   ),

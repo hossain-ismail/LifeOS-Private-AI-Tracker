@@ -34,6 +34,7 @@ class SettingsPage extends StatelessWidget {
               subtitle: Strings.settingsSubtitle.text,
             ),
             SizedBox(height: 14.w),
+            SectionLabel(Strings.settingsSecMoney.text),
             SoftCard(
               child: Column(
                 children: [
@@ -63,7 +64,14 @@ class SettingsPage extends StatelessWidget {
                     trailing: _chevron(scheme),
                     onTap: () => Get.toNamed<void>(AppRoutes.budgets),
                   ),
-                  Divider(height: 1, color: scheme.outline),
+                ],
+              ),
+            ),
+            SizedBox(height: 14.w),
+            SectionLabel(Strings.settingsSecLife.text),
+            SoftCard(
+              child: Column(
+                children: [
                   RowTile(
                     icon: Icons.flag_outlined,
                     color: AppColors.indigo,
@@ -83,8 +91,15 @@ class SettingsPage extends StatelessWidget {
                       onTap: () => Get.toNamed<void>(AppRoutes.documents),
                     ),
                   ],
-                  if (Get.isRegistered<ModelCatalog>()) ...[
-                    Divider(height: 1, color: scheme.outline),
+                ],
+              ),
+            ),
+            if (Get.isRegistered<ModelCatalog>()) ...[
+              SizedBox(height: 14.w),
+              SectionLabel(Strings.settingsSecAssistant.text),
+              SoftCard(
+                child: Column(
+                  children: [
                     RowTile(
                       icon: Icons.auto_awesome_outlined,
                       color: AppColors.indigo,
@@ -94,11 +109,12 @@ class SettingsPage extends StatelessWidget {
                       onTap: () => Get.toNamed<void>(AppRoutes.aiModels),
                     ),
                   ],
-                  Divider(height: 1, color: scheme.outline),
-                  const _WeekStartRow(),
-                ],
+                ),
               ),
-            ),
+            ],
+            SizedBox(height: 14.w),
+            SectionLabel(Strings.settingsSecApp.text),
+            const SoftCard(child: _WeekStartRow()),
           ],
         ),
       ),

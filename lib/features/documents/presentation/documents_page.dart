@@ -137,36 +137,47 @@ class _Row extends StatelessWidget {
           constraints: BoxConstraints(minHeight: tapSize()),
           child: SoftCard(
             padding: EdgeInsets.all(14.w),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  document.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w800,
-                  ),
+                ToneIcon(
+                  icon: _typeIcon(document.type),
+                  color: _typeColor(document.type),
                 ),
-                SizedBox(height: 2.w),
-                Text(
-                  '${documentTypeLabel(document.type).text} · $when',
-                  style: TextStyle(
-                    fontSize: 11.5.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.indigo,
-                  ),
-                ),
-                SizedBox(height: 6.w),
-                Text(
-                  document.body,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13.sp,
-                    height: 1.4,
-                    color: scheme.onSurfaceVariant,
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        document.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 2.w),
+                      Text(
+                        '${documentTypeLabel(document.type).text} · $when',
+                        style: TextStyle(
+                          fontSize: 11.5.sp,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: 6.w),
+                      Text(
+                        document.body,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5.sp,
+                          height: 1.4,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -177,3 +188,15 @@ class _Row extends StatelessWidget {
     );
   }
 }
+
+IconData _typeIcon(DocumentType t) => switch (t) {
+  DocumentType.prescription => Icons.description_outlined,
+  DocumentType.report => Icons.monitor_heart_outlined,
+  DocumentType.note => Icons.sticky_note_2_outlined,
+};
+
+Color _typeColor(DocumentType t) => switch (t) {
+  DocumentType.prescription => AppColors.health,
+  DocumentType.report => AppColors.indigo,
+  DocumentType.note => AppColors.amber,
+};

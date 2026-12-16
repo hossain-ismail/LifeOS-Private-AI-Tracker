@@ -198,46 +198,33 @@ class _AmountSection extends GetView<TransactionFormController> {
                 ? '${Strings.txFieldAmount.text} (${currency.code})'
                 : Strings.txFieldAmount.text,
           ),
+          // The amount is the big number of the screen, as in the design:
+          // centred, in the module colour, with no box around it.
           Semantics(
             label: Strings.txFieldAmount.text,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.w),
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                borderRadius: BorderRadius.circular(16.w),
-                border: Border.all(
-                  color: error == null
-                      ? AppColors.fieldBorder(Theme.of(context).brightness)
-                      : AppColors.danger,
-                ),
+            child: TextField(
+              controller: controller.amountField,
+              onChanged: controller.setAmount,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: controller.amountField,
-                      onChanged: controller.setAmount,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      textInputAction: TextInputAction.done,
-                      cursorColor: scheme.primary,
-                      style: TextStyle(
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.w800,
-                        color: scheme.onSurface,
-                      ),
-                      decoration: InputDecoration.collapsed(
-                        hintText: Strings.hintOpening.text,
-                        hintStyle: TextStyle(
-                          fontSize: 32.sp,
-                          fontWeight: FontWeight.w800,
-                          color: scheme.onSurfaceVariant.withValues(alpha: 0.5),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+              textInputAction: TextInputAction.done,
+              textAlign: TextAlign.center,
+              cursorColor: AppColors.money,
+              style: TextStyle(
+                fontSize: 44.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -1,
+                color: error == null ? AppColors.money : AppColors.danger,
+              ),
+              decoration: InputDecoration.collapsed(
+                hintText: Strings.hintOpening.text,
+                hintStyle: TextStyle(
+                  fontSize: 44.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1,
+                  color: scheme.onSurfaceVariant.withValues(alpha: 0.4),
+                ),
               ),
             ),
           ),
@@ -321,16 +308,16 @@ class _CategorySection extends GetView<TransactionFormController> {
                         borderRadius: BorderRadius.circular(14.w),
                         onTap: () => controller.setCategory(c.id),
                         child: Container(
-                          constraints: BoxConstraints(minHeight: 76.w),
+                          constraints: BoxConstraints(minHeight: 84.w),
                           padding: EdgeInsets.symmetric(
                             horizontal: 4.w,
                             vertical: 8.w,
                           ),
                           decoration: BoxDecoration(
                             color: c.id == selected
-                                ? Color(c.colorValue).withValues(alpha: 0.12)
+                                ? Color(c.colorValue).withValues(alpha: 0.06)
                                 : scheme.surface,
-                            borderRadius: BorderRadius.circular(14.w),
+                            borderRadius: BorderRadius.circular(18.w),
                             border: Border.all(
                               color: c.id == selected
                                   ? Color(c.colorValue)
@@ -341,12 +328,21 @@ class _CategorySection extends GetView<TransactionFormController> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                categoryIcon(c.iconKey),
-                                size: 22.w,
-                                color: Color(c.colorValue),
+                              Container(
+                                width: 34.w,
+                                height: 34.w,
+                                decoration: BoxDecoration(
+                                  color: Color(c.colorValue)
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(12.w),
+                                ),
+                                child: Icon(
+                                  categoryIcon(c.iconKey),
+                                  size: 19.w,
+                                  color: Color(c.colorValue),
+                                ),
                               ),
-                              SizedBox(height: 4.w),
+                              SizedBox(height: 6.w),
                               _TileLabel(
                                 text: categoryLabel(c),
                                 color: scheme.onSurface,
