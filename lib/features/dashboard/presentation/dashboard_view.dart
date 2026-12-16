@@ -241,7 +241,7 @@ class _Forecast extends GetView<DashboardController> {
       }
       final status = Get.isRegistered<BudgetsController>() ? _budget() : null;
       return Padding(
-        padding: EdgeInsets.only(top: 12.w),
+        padding: EdgeInsets.only(bottom: 12.w),
         child: ForecastCard(
           currency: controller.currency,
           forecast: controller.forecast,

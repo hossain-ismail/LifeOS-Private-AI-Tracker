@@ -200,7 +200,29 @@ void main() {
       }
     });
 
-    testWidgets('against the monthly budget, both ways', (tester) async {
+    testWidgets('a gap between the card and the quick add box', (tester) async {
+      await open(tester, tenDays);
+      final box = find.textContaining('Write or say');
+      await tester.scrollUntilVisible(
+        box,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      final ink = find.ancestor(of: box, matching: find.byType(InkWell)).first;
+      expect(
+        tester.getTopLeft(ink).dy -
+            tester.getBottomLeft(find.byType(ForecastCard)).dy,
+        greaterThanOrEqualTo(8),
+      );
+    });
+
+    testWidgets('against the monthly budget', (tester) async {
       await open(tester, tenDays, budgets: FakeBudgetRepository.sample());
       // The sample's monthly budget is 30,000.
       expect(
