@@ -229,7 +229,7 @@ void main() {
             .toString();
 
     test('plenty left, or short', () {
-      expect(say(left: 50000), contains('about 500.'));
+      expect(say(left: 50000), contains('about ৳500.'));
       expect(say(left: 50000), isNot(contains('short')));
       expect(say(left: -50000), contains('500 short'));
       expect(say(left: 0), isNot(contains('short')));

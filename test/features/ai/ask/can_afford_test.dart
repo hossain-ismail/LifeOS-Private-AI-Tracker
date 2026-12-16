@@ -153,9 +153,9 @@ void main() {
     test('yes, with what would be left at month end', () {
       // 9,000 - 3,000 - 2,100.
       final text = say(run(3000));
-      expect(text, startsWith('Yes. About 3,900 would be left'));
-      expect(text, contains('In your accounts now: 9,000.'));
-      expect(text, contains('until month end: about 2,100.'));
+      expect(text, startsWith('Yes. About ৳3,900 would be left'));
+      expect(text, contains('In your accounts now: ৳9,000.'));
+      expect(text, contains('until month end: about ৳2,100.'));
       expect(text, isNot(contains('budget')));
     });
     test('money now, but not by month end', () {
@@ -165,16 +165,16 @@ void main() {
     });
     test('not enough money', () {
       final text = say(run(9500));
-      expect(text, startsWith('Not now: your accounts hold only 9,000.'));
+      expect(text, startsWith('Not now: your accounts hold only ৳9,000.'));
       expect(text, isNot(contains('In your accounts now')));
     });
     test('the edges: exactly the balance, exactly nothing left', () {
       expect(say(run(9000)), startsWith('You have the money'));
-      expect(say(run(6900)), startsWith('Yes. About 0'));
+      expect(say(run(6900)), startsWith('Yes. About ৳0'));
     });
     test('too few records: the balance only, and it says so', () {
       final text = say(run(3000, transactions: [spent(10, 10000)]));
-      expect(text, startsWith('Yes, you have the money: 6,900'));
+      expect(text, startsWith('Yes, you have the money: ৳6,900'));
       expect(text, contains('usual daily spending yet'));
       expect(text, isNot(contains('until month end')));
     });

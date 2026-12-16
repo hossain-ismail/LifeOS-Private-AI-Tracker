@@ -100,7 +100,7 @@ void main() {
     await open(t);
     await send(t, 'lunch 250 taka bkash');
     expect(text('Expense'), findsOneWidget);
-    expect(text('250'), findsOneWidget);
+    expect(text('৳250'), findsOneWidget);
     expect(find.textContaining('bKash'), findsOneWidget);
     expect(transactions.items, isEmpty);
     expect(text('Save'), findsOneWidget);
@@ -174,7 +174,7 @@ void main() {
     await tapText(t, 'Save');
     await settle(t);
     await send(t, 'How much did I spend today?');
-    expect(find.text('You spent 250 today.'), findsOneWidget);
+    expect(find.text('You spent ৳250 today.'), findsOneWidget);
     expect(text('Save'), findsNothing);
     expect(transactions.items.length, 1);
   });
@@ -189,7 +189,7 @@ void main() {
       find.textContaining('Where your money went this month'),
       findsOneWidget,
     );
-    expect(find.textContaining('Food — 250'), findsOneWidget);
+    expect(find.textContaining('Food — ৳250'), findsOneWidget);
   });
 
   testWidgets(
@@ -296,7 +296,7 @@ void main() {
     );
     await tapText(t, 'যোগ করুন');
     await settle(t);
-    expect(find.text('আজ আপনি ২৫০ খরচ করেছেন।'), findsOneWidget);
+    expect(find.text('আজ আপনি ৳২৫০ খরচ করেছেন।'), findsOneWidget);
   });
 
   testWidgets(
@@ -386,7 +386,7 @@ void main() {
     await tapText(t, 'OK');
     await settle(t);
     expect(text('How much was it?'), findsNothing);
-    expect(text('450'), findsOneWidget);
+    expect(text('৳450'), findsOneWidget);
     await tapText(t, 'Save');
     await settle(t);
     expect(transactions.items.single.amountMinor, 45000);
@@ -426,7 +426,7 @@ void main() {
     await tapText(t, 'যোগ করুন');
     await settle(t);
     expect(text('খরচ'), findsOneWidget);
-    expect(text('২৫০'), findsOneWidget);
+    expect(text('৳২৫০'), findsOneWidget);
     expect(text('সেভ করুন'), findsOneWidget);
   });
 

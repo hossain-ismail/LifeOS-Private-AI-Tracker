@@ -15,7 +15,7 @@ enum Grouping {
 ///
 /// Rule of the app: a number with a fraction is shown with exactly two digits
 /// after the point (250.50, 72.05); a whole number has no point and no zeros
-/// (250, 3). There is never a currency symbol before an amount. Money is kept
+/// (250, 3). Money on screen carries the symbol of its currency. Money is kept
 /// as a whole number of small units (poisha) and formatted with integer
 /// arithmetic, so it is exact.
 abstract class NumberText {
@@ -61,9 +61,9 @@ abstract class NumberText {
     );
   }
 
-  /// An amount kept in small units (poisha), as text with no currency
-  /// symbol: 25050 -> "250.50", 25000 -> "250". Negative amounts show
-  /// "−250.50"; with [showPlus] a positive amount shows "+250.50".
+  /// An amount kept in small units (poisha), with the symbol of [currency]:
+  /// 25050 taka -> "৳250.50", 25000 ringgit -> "RM 250". Negative amounts
+  /// show "−৳250.50"; with [showPlus] a positive amount shows "+৳250.50".
   static String money(
     int minor,
     Currency currency, {
@@ -80,7 +80,10 @@ abstract class NumberText {
     );
     final body = digits(text, language);
     final sign = negative ? '−' : (showPlus && minor > 0 ? '+' : '');
-    return '$sign$body';
+    // A symbol made of letters ("RM", "SAR") needs a space to be read.
+    final symbol = currency.symbol;
+    final gap = RegExp(r'[A-Za-z]$').hasMatch(symbol) ? ' ' : '';
+    return '$sign$symbol$gap$body';
   }
 
   /// Like [money] but with a minus sign in the usual place and no grouping

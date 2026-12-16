@@ -59,16 +59,16 @@ void main() {
       expect(find.text('Total balance'), findsOneWidget);
       // bKash 8,420.00 - 14,630.00 and DBBL 31,000.00 + 51,940.00, in BDT
       // only (dollars and the archived wallet are not in it).
-      expect(find.text('76,730'), findsOneWidget);
-      expect(find.textContaining('↑ Income 50,000'), findsOneWidget);
-      expect(find.textContaining('↓ Spent 690'), findsOneWidget);
+      expect(find.text('৳76,730'), findsOneWidget);
+      expect(find.textContaining('↑ Income ৳50,000'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳690'), findsOneWidget);
     });
 
     testWidgets('dollars are never added to taka', (tester) async {
       await openMoney(tester);
       // A \$12.00 coffee is in the data, but the taka numbers do not move.
-      expect(find.textContaining('↓ Spent 690'), findsOneWidget);
-      expect(find.text('76,730'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳690'), findsOneWidget);
+      expect(find.text('৳76,730'), findsOneWidget);
     });
 
     testWidgets("an archived account's money is not in the total", (
@@ -91,7 +91,7 @@ void main() {
         accounts: accounts,
         transactions: FakeTransactionRepository.sample(accounts),
       );
-      expect(find.text('76,730'), findsOneWidget);
+      expect(find.text('৳76,730'), findsOneWidget);
     });
 
     testWidgets('a transfer is in no one\'s spending or income', (
@@ -99,15 +99,15 @@ void main() {
     ) async {
       await openMoney(tester);
       // The 2,000.00 transfer of yesterday is not in "Spent" or "Income".
-      expect(find.textContaining('↓ Spent 690'), findsOneWidget);
-      expect(find.textContaining('↑ Income 50,000'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳690'), findsOneWidget);
+      expect(find.textContaining('↑ Income ৳50,000'), findsOneWidget);
     });
 
     testWidgets('Bengali: words and digits', (tester) async {
       await openMoney(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('ডিসেম্বর ২০২৬'), findsOneWidget);
       expect(find.text('মোট জমা'), findsOneWidget);
-      expect(find.text('৭৬,৭৩০'), findsOneWidget);
+      expect(find.text('৳৭৬,৭৩০'), findsOneWidget);
     });
   });
 
@@ -119,11 +119,11 @@ void main() {
 
       expect(find.text('Lunch'), findsOneWidget);
       expect(find.text('Food · bKash'), findsNWidgets(2)); // lunch and snack
-      expect(find.text('−250'), findsOneWidget);
+      expect(find.text('−৳250'), findsOneWidget);
       expect(find.text('Bus fare'), findsOneWidget);
-      expect(find.text('−60'), findsOneWidget);
+      expect(find.text('−৳60'), findsOneWidget);
       expect(find.text('Salary'), findsOneWidget);
-      expect(find.text('+50,000'), findsOneWidget);
+      expect(find.text('+৳50,000'), findsOneWidget);
     });
 
     testWidgets('a purchase after midnight in the user\'s zone is under Today, '
@@ -173,7 +173,7 @@ void main() {
       await openMoney(tester);
       expect(find.text('Groceries'), findsOneWidget);
       expect(find.text('2 hali Eggs, 1 kg Onion'), findsOneWidget);
-      expect(find.text('−180'), findsOneWidget);
+      expect(find.text('−৳180'), findsOneWidget);
     });
 
     testWidgets('a transfer is one line, "from → to", and says it is not an '
@@ -181,7 +181,7 @@ void main() {
       await openMoney(tester);
       expect(find.text('bKash → DBBL'), findsOneWidget);
       expect(find.text('Transfer · not an expense'), findsOneWidget);
-      expect(find.text('2,000'), findsOneWidget);
+      expect(find.text('৳2,000'), findsOneWidget);
     });
 
     testWidgets('an empty month says so', (tester) async {
@@ -208,7 +208,7 @@ void main() {
       );
       await settle(tester);
       expect(find.text('Tea'), findsOneWidget);
-      expect(find.text('−99'), findsOneWidget);
+      expect(find.text('−৳99'), findsOneWidget);
     });
   });
 
@@ -250,8 +250,8 @@ void main() {
       expect(find.text('November 2026'), findsOneWidget);
       expect(find.text('Rent'), findsOneWidget);
       expect(find.text('Lunch'), findsNothing);
-      expect(find.textContaining('↓ Spent 12,000'), findsOneWidget);
-      expect(find.textContaining('↑ Income 0'), findsOneWidget);
+      expect(find.textContaining('↓ Spent ৳12,000'), findsOneWidget);
+      expect(find.textContaining('↑ Income ৳0'), findsOneWidget);
     });
 
     testWidgets('you cannot go past the current month', (tester) async {

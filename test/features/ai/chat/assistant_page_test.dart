@@ -311,23 +311,23 @@ void main() {
     await spend(t, 'biscuit 30 bkash');
 
     await say(t, 'how much on rickshaw this year?');
-    expect(last(), contains('You spent 60 on rickshaw this year (1 times)'));
+    expect(last(), contains('You spent ৳60 on rickshaw this year (1 times)'));
 
     await say(t, 'what did eggs cost before?');
     expect(last(), contains('What you paid for egg'));
-    expect(last(), contains('45 · 4 pcs · 11.25 each'));
+    expect(last(), contains('৳45 · 4 pcs · ৳11.25 each'));
 
     // A follow-up about another thing keeps asking for the price.
     await say(t, 'and biscuit?');
     expect(last(), contains('What you paid for biscuit'));
-    expect(last(), contains('30'));
+    expect(last(), contains('৳30'));
 
     // Something never bought: no record, not the total of everything.
     await say(t, 'what did mangoes cost before?');
     expect(last(), contains('no purchase'));
 
     await say(t, 'how much did I spend on biscuit?');
-    expect(last(), contains('You spent 30 on biscuit this month'));
+    expect(last(), contains('You spent ৳30 on biscuit this month'));
     await say(t, 'and last month?');
     expect(last(), contains('no purchase of that last month'));
   });

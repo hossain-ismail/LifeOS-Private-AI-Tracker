@@ -151,7 +151,7 @@ void main() {
         spentOn(accounts, 13, 25000),
       ]);
       await openHome(tester, accounts: accounts, transactions: transactions);
-      expect(find.textContaining('Spent today 250'), findsOneWidget);
+      expect(find.textContaining('Spent today ৳250'), findsOneWidget);
       expect(find.textContaining('A few more days'), findsOneWidget);
       expect(find.text('Why this forecast?'), findsNothing);
     });
@@ -163,7 +163,7 @@ void main() {
       ]);
       await openHome(tester, accounts: accounts, transactions: transactions);
       // 1,000 spent and 18 days left at 100 a day.
-      expect(find.textContaining('may reach about 2,800'), findsOneWidget);
+      expect(find.textContaining('may reach about ৳2,800'), findsOneWidget);
       expect(find.text('Why this forecast?'), findsOneWidget);
     });
 
@@ -191,7 +191,7 @@ void main() {
     testWidgets('spent today, in the user\'s currency only', (tester) async {
       await openHome(tester);
       final card = glance(tester, 'Money · today');
-      expect(card.value, '690');
+      expect(card.value, '৳690');
       expect(card.lines.single, startsWith('This month '));
       expect(card.fraction, isNull);
     });
@@ -227,7 +227,7 @@ void main() {
           at('c', dollars.id, DateTime.utc(2026, 12, 2, 6), 90000),
         ]),
       );
-      expect(glance(tester, 'Money · today').lines.single, 'This month 100');
+      expect(glance(tester, 'Money · today').lines.single, 'This month ৳100');
     });
 
     testWidgets('nothing spent yet says so', (tester) async {

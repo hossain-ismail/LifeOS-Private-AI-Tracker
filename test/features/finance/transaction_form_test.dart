@@ -357,7 +357,7 @@ void main() {
       await openForm(tester);
       await addEggs(tester);
       expect(find.text('Eggs'), findsOneWidget);
-      expect(find.text('2 hali · 12.50 / pcs'), findsOneWidget);
+      expect(find.text('2 hali · ৳12.50 / pcs'), findsOneWidget);
       // The product's price (the quick button "100" is a different widget).
       expect(
         find.descendant(
@@ -365,7 +365,7 @@ void main() {
             of: find.text('Eggs'),
             matching: find.byType(RowTile),
           ),
-          matching: find.text('100'),
+          matching: find.text('৳100'),
         ),
         findsOneWidget,
       );
@@ -390,7 +390,7 @@ void main() {
       await tester.enterText(amountBox(), '200');
       await addEggs(tester);
       expect(
-        find.text('The items add up to 100, but the total is 200.'),
+        find.text('The items add up to ৳100, but the total is ৳200.'),
         findsOneWidget,
       );
       await tapSave(tester);
@@ -493,7 +493,7 @@ void main() {
       final after = txs.items.firstWhere((t) => t.id == 't1');
       expect(after.amountMinor, 30000);
       expect(after.occurredAt, before);
-      expect(find.text('−300'), findsOneWidget);
+      expect(find.text('−৳300'), findsOneWidget);
     });
 
     testWidgets('changing only the note keeps the time of day', (tester) async {
@@ -560,7 +560,7 @@ void main() {
       await openLine(tester, 'Groceries');
       expect(find.text('Eggs'), findsOneWidget);
       expect(find.text('Onion'), findsOneWidget);
-      expect(find.text('2 hali · 12.50 / pcs'), findsOneWidget);
+      expect(find.text('2 hali · ৳12.50 / pcs'), findsOneWidget);
     });
   });
 
@@ -656,7 +656,7 @@ void main() {
     ) async {
       await openForm(tester, budgets: foodBudget(50000));
       await saveFood(tester, '60'); // 510.00 of 500.00
-      expect(find.text('Food: budget reached (510 of 500)'), findsOneWidget);
+      expect(find.text('Food: budget reached (৳510 of ৳500)'), findsOneWidget);
       await afterwards(tester);
     });
 

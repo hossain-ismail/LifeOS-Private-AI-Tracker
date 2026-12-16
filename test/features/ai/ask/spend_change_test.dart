@@ -198,16 +198,16 @@ void main() {
         spent(12, 2, 'A', 30000, 'Shoes'),
         spent(11, 2, 'A', 10000),
       ]);
-      expect(text, contains('300 this month and 100 the time before'));
+      expect(text, contains('৳300 this month and ৳100 the time before'));
       expect(text, contains('200 more'));
-      expect(text, contains('A: +200 (300, was 100)'));
-      expect(text, contains('Biggest single expense: 300 · Shoes'));
+      expect(text, contains('A: +৳200 (৳300, was ৳100)'));
+      expect(text, contains('Biggest single expense: ৳300 · Shoes'));
       expect(text, contains('same number of days'));
     });
     test('less, the same, and nothing to compare with', () {
       final less = say([spent(12, 2, 'A', 100), spent(11, 2, 'A', 300)]);
       expect(less, contains('2 less'));
-      expect(less, contains('A: −2'));
+      expect(less, contains('A: −৳2'));
       expect(less, isNot(contains('Biggest')));
       expect(
         say([spent(12, 2, 'A', 100), spent(11, 2, 'A', 100)]),

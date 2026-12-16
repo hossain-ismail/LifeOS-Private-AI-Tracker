@@ -49,7 +49,8 @@ void main() {
     }
   }
 
-  const symbols = ['৳', r'$', '€', '£', '₹', '¥'];
+  // The sample has taka accounts and one in dollars.
+  const others = ['€', '£', '₹', '¥'];
 
   for (final bengali in [false, true]) {
     final locale = bengali
@@ -63,7 +64,7 @@ void main() {
       'Budgets': (AppRoutes.budgets, false),
       'Reports': (AppRoutes.reports, false),
     }.entries) {
-      testWidgets('${entry.key} · $lang: no currency symbol anywhere', (
+      testWidgets('${entry.key} · $lang: only the accounts\' own symbols', (
         tester,
       ) async {
         await open(
@@ -73,7 +74,8 @@ void main() {
           viaMoney: entry.value.$2,
         );
         final text = allText(tester);
-        for (final symbol in symbols) {
+        expect(text.contains('৳'), isTrue, reason: text);
+        for (final symbol in others) {
           expect(text.contains(symbol), isFalse, reason: '"$symbol" in: $text');
         }
       });
@@ -103,8 +105,8 @@ void main() {
     await open(tester, AppRoutes.shell, viaMoney: true);
     final text = allText(tester);
     expect(text, contains('76,730'), reason: 'a whole total');
-    expect(text, contains('−250'), reason: 'a whole expense');
-    expect(text, contains('+50,000'), reason: 'a whole income');
+    expect(text, contains('−৳250'), reason: 'a whole expense');
+    expect(text, contains('+৳50,000'), reason: 'a whole income');
   });
 
   testWidgets('an amount with a fraction keeps both digits', (tester) async {
@@ -128,7 +130,7 @@ void main() {
     ) async {
       await open(tester, AppRoutes.shell, viaMoney: true);
       final text = allText(tester);
-      expect(text, contains('−12 USD'));
+      expect(text, contains(r'−$12'));
       expect(text, isNot(contains('−250 BDT')));
       expect(
         text,
@@ -140,7 +142,7 @@ void main() {
     testWidgets('the dollar total in Accounts says USD', (tester) async {
       await open(tester, AppRoutes.accounts);
       // $120 opening, less the $12 coffee.
-      expect(find.text('Also: 108 USD'), findsOneWidget);
+      expect(find.text(r'Also: $108'), findsOneWidget);
       expect(find.text('Total · BDT accounts'), findsOneWidget);
     });
 

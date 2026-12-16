@@ -94,75 +94,81 @@ void main() {
     });
   });
 
-  group('NumberText.money: no symbol, no .00', () {
+  group('NumberText.money: the symbol, and no .00', () {
     const bdt = Currencies.bdt;
     test('a whole amount has no point; a fraction has two digits', () {
-      expect(NumberText.money(25050, bdt), '250.50');
-      expect(NumberText.money(25000, bdt), '250');
-      expect(NumberText.money(0, bdt), '0');
-      expect(NumberText.money(5, bdt), '0.05');
-      expect(NumberText.money(100, bdt), '1');
-      expect(NumberText.money(10, bdt), '0.10');
-      expect(NumberText.money(99, bdt), '0.99');
-      expect(NumberText.money(101, bdt), '1.01');
+      expect(NumberText.money(25050, bdt), '৳250.50');
+      expect(NumberText.money(25000, bdt), '৳250');
+      expect(NumberText.money(0, bdt), '৳0');
+      expect(NumberText.money(5, bdt), '৳0.05');
+      expect(NumberText.money(100, bdt), '৳1');
+      expect(NumberText.money(10, bdt), '৳0.10');
+      expect(NumberText.money(99, bdt), '৳0.99');
+      expect(NumberText.money(101, bdt), '৳1.01');
     });
 
-    test('there is never a currency symbol or code in it', () {
+    test('every currency puts its own symbol in front', () {
       for (final c in Currencies.all) {
         final text = NumberText.money(123456, c);
-        expect(text, matches(RegExp(r'^[\d,.]+$')), reason: c.code);
+        expect(text, startsWith(c.symbol), reason: c.code);
       }
     });
 
     test('taka groups like lakh and crore', () {
-      expect(NumberText.money(123456700, bdt), '12,34,567');
-      expect(NumberText.money(4268000, bdt), '42,680');
-      expect(NumberText.money(123456789, bdt), '12,34,567.89');
+      expect(NumberText.money(123456700, bdt), '৳12,34,567');
+      expect(NumberText.money(4268000, bdt), '৳42,680');
+      expect(NumberText.money(123456789, bdt), '৳12,34,567.89');
     });
 
     test('negative uses a real minus sign', () {
-      expect(NumberText.money(-25000, bdt), '−250');
-      expect(NumberText.money(-25050, bdt), '−250.50');
+      expect(NumberText.money(-25000, bdt), '−৳250');
+      expect(NumberText.money(-25050, bdt), '−৳250.50');
     });
 
     test('showPlus adds a plus only for positive amounts', () {
-      expect(NumberText.money(5000000, bdt, showPlus: true), '+50,000');
-      expect(NumberText.money(0, bdt, showPlus: true), '0');
-      expect(NumberText.money(-1, bdt, showPlus: true), '−0.01');
+      expect(NumberText.money(5000000, bdt, showPlus: true), '+৳50,000');
+      expect(NumberText.money(0, bdt, showPlus: true), '৳0');
+      expect(NumberText.money(-1, bdt, showPlus: true), '−৳0.01');
     });
 
     test('Bengali digits', () {
       expect(
         NumberText.money(25050, bdt, language: AppLanguage.bengali),
-        '২৫০.৫০',
+        '৳২৫০.৫০',
       );
       expect(
         NumberText.money(25000, bdt, language: AppLanguage.bengali),
-        '২৫০',
+        '৳২৫০',
       );
     });
 
-    test('a currency whose symbol is its code gets no prefix either', () {
+    test('a symbol made of letters is set apart by a space', () {
       final sar = Currencies.byCode('SAR')!;
-      expect(NumberText.money(25000, sar), '250');
+      expect(NumberText.money(25000, sar), 'SAR 250');
+      expect(NumberText.money(-25000, Currencies.byCode('MYR')!), '−RM 250');
+      expect(NumberText.money(25000, Currencies.byCode('PKR')!), 'Rs 250');
+      expect(NumberText.money(25000, Currencies.byCode('AUD')!), r'A$250');
     });
 
     test('dollars group the western way', () {
       final usd = Currencies.byCode('USD')!;
-      expect(NumberText.money(123456700, usd), '1,234,567');
-      expect(NumberText.money(123456789, usd), '1,234,567.89');
+      expect(NumberText.money(123456700, usd), r'$1,234,567');
+      expect(NumberText.money(123456789, usd), r'$1,234,567.89');
     });
 
     test('yen has no decimals at all', () {
       final jpy = Currencies.byCode('JPY')!;
-      expect(NumberText.money(1500, jpy), '1,500');
+      expect(NumberText.money(1500, jpy), '¥1,500');
     });
 
     test('the biggest amount does not overflow or lose digits', () {
-      expect(NumberText.money(AmountParser.maxMinor, bdt), '9,99,99,99,999.99');
+      expect(
+        NumberText.money(AmountParser.maxMinor, bdt),
+        '৳9,99,99,99,999.99',
+      );
       expect(
         NumberText.money(AmountParser.maxMinor - 99, bdt),
-        '9,99,99,99,999',
+        '৳9,99,99,99,999',
       );
     });
   });
