@@ -12,6 +12,7 @@ import '../../../shared/format/date_text.dart';
 import '../../../shared/format/duration_text.dart';
 import '../../../shared/format/number_text.dart';
 import '../../../shared/widgets/content_width.dart';
+import '../../../shared/widgets/hero_card.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../../finance/domain/budget.dart';
 import '../../finance/presentation/budgets_page.dart';
@@ -218,14 +219,11 @@ class _Cards extends GetView<DashboardController> {
         final currency = controller.currency;
         final spent = controller.spentTodayMinor;
         add(
-          DashCard(
-            icon: Icons.account_balance_wallet_outlined,
-            color: AppColors.money,
-            title: Strings.homeSpentToday.text,
+          _SpentHero(
             value: spent == 0
                 ? Strings.homeNothingSpent.text
                 : NumberText.money(spent, currency, language: language),
-            muted: spent == 0,
+            empty: spent == 0,
             onTap: () => shell.select(ShellTab.money),
           ),
         );
@@ -248,13 +246,14 @@ class _Cards extends GetView<DashboardController> {
         }
       }
 
+      final tiles = <Widget>[];
       if (tabs.contains(ShellTab.time)) {
         final minutes = controller.loggedTodayMinutes;
-        add(
-          DashCard(
+        tiles.add(
+          MiniTile(
             icon: Icons.schedule_outlined,
             color: AppColors.indigo,
-            title: Strings.homeLoggedToday.text,
+            label: Strings.homeLoggedToday.text,
             value: minutes == 0
                 ? Strings.homeNothingLogged.text
                 : DurationText.format(minutes, language),
@@ -266,11 +265,11 @@ class _Cards extends GetView<DashboardController> {
 
       if (tabs.contains(ShellTab.health)) {
         final night = controller.lastNight;
-        add(
-          DashCard(
+        tiles.add(
+          MiniTile(
             icon: Icons.bedtime_outlined,
             color: kindColor(HealthKind.sleep),
-            title: Strings.homeLastSleep.text,
+            label: Strings.homeLastSleep.text,
             value: night == null
                 ? Strings.homeNoSleep.text
                 : DurationText.format(night.minutes, language),
@@ -280,6 +279,8 @@ class _Cards extends GetView<DashboardController> {
                 : openHealthForm(HealthKind.sleep, record: night),
           ),
         );
+        if (tiles.isNotEmpty) add(_TilePair(List.of(tiles)));
+        tiles.clear();
         if (Get.isRegistered<MedicinesController>()) {
           final summary = Get.find<MedicinesController>().todaySummary;
           if (summary != null) {
@@ -298,6 +299,8 @@ class _Cards extends GetView<DashboardController> {
           }
         }
       }
+      // Time alone (no Health tab): the tile still needs showing.
+      if (tiles.isNotEmpty) add(_TilePair(List.of(tiles)));
       if (Get.isRegistered<GoalsController>()) {
         final goals = Get.find<GoalsController>();
         final rows = goals.rows;
@@ -398,5 +401,99 @@ class _QuickAdd extends GetView<DashboardController> {
         ],
       );
     });
+  }
+}
+
+/// The big green "Spent today" card (S04).
+class _SpentHero extends StatelessWidget {
+  const _SpentHero({
+    required this.value,
+    required this.empty,
+    required this.onTap,
+  });
+
+  final String value;
+  final bool empty;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: '${Strings.homeSpentToday.text}: $value',
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(26.w),
+        onTap: onTap,
+        child: HeroCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                Strings.homeSpentToday.text,
+                style: TextStyle(
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white.withValues(alpha: 0.82),
+                ),
+              ),
+              SizedBox(height: 6.w),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: empty ? 22.sp : 42.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Two small tiles side by side. When the text is very large, or the phone
+/// narrow, they stack instead, so nothing is squeezed.
+class _TilePair extends StatelessWidget {
+  const _TilePair(this.tiles);
+
+  final List<Widget> tiles;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
+    final stacked =
+        tiles.length == 1 ||
+        scale > 1.3 ||
+        MediaQuery.sizeOf(context).width < 340;
+    if (stacked) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) SizedBox(height: 12.w),
+            tiles[i],
+          ],
+        ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) SizedBox(width: 12.w),
+            Expanded(child: tiles[i]),
+          ],
+        ],
+      ),
+    );
   }
 }
