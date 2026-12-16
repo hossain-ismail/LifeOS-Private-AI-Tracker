@@ -9,7 +9,9 @@ import '../../features/profile/domain/app_language.dart';
 import '../../features/profile/domain/profile_use_cases.dart';
 import '../../shared/format/current_language.dart';
 import '../translations/app_translations.dart';
+import '../../features/settings/domain/theme_choice.dart';
 import '../../features/settings/domain/week_start.dart';
+import '../../features/settings/theme_setting.dart';
 import '../../shared/widgets/option_sheet.dart';
 import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/page_header.dart';
@@ -129,6 +131,10 @@ class SettingsPage extends StatelessWidget {
                     Divider(height: 1, color: scheme.outline),
                   ],
                   const _WeekStartRow(),
+                  if (Get.isRegistered<ThemeSetting>()) ...[
+                    Divider(height: 1, color: scheme.outline),
+                    const _ThemeRow(),
+                  ],
                   if (Get.isRegistered<SaveUserProfile>()) ...[
                     Divider(height: 1, color: scheme.outline),
                     const _LanguageRow(),
@@ -218,6 +224,45 @@ class _LanguageRow extends StatelessWidget {
           if (picked == null) return;
           await Get.find<SaveUserProfile>()(profile.copyWith(language: picked));
           await AppTranslations.apply(picked);
+        },
+      );
+    });
+  }
+}
+
+/// "Appearance": light, dark, or the same as the phone.
+class _ThemeRow extends StatelessWidget {
+  const _ThemeRow();
+
+  static String _name(ThemeChoice c) => switch (c) {
+    ThemeChoice.system => Strings.themeSystem.text,
+    ThemeChoice.light => Strings.themeLight.text,
+    ThemeChoice.dark => Strings.themeDark.text,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final theme = Get.find<ThemeSetting>();
+    return Obx(() {
+      final chosen = theme.choice.value;
+      return RowTile(
+        icon: Icons.dark_mode_outlined,
+        color: AppColors.indigo,
+        title: Strings.settingsTheme.text,
+        subtitle: Strings.settingsThemeDesc.text,
+        trailing: _value(scheme, _name(chosen)),
+        onTap: () async {
+          final picked = await showOptionSheet<ThemeChoice>(
+            context,
+            title: Strings.settingsTheme.text,
+            selected: chosen,
+            options: [
+              for (final c in ThemeChoice.values)
+                OptionItem(value: c, title: _name(c)),
+            ],
+          );
+          if (picked != null) await theme.choose(picked);
         },
       );
     });

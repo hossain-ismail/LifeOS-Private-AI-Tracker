@@ -2859,6 +2859,23 @@ abstract class Strings {
     en: 'Bangla or English',
     bn: 'বাংলা বা ইংরেজি',
   );
+  static const settingsTheme = AppString(
+    'settings.theme',
+    en: 'Appearance',
+    bn: 'চেহারা',
+  );
+  static const settingsThemeDesc = AppString(
+    'settings.theme.desc',
+    en: 'Light or dark',
+    bn: 'লাইট বা ডার্ক',
+  );
+  static const themeSystem = AppString(
+    'theme.system',
+    en: 'Same as phone',
+    bn: 'ফোনের মতো',
+  );
+  static const themeLight = AppString('theme.light', en: 'Light', bn: 'লাইট');
+  static const themeDark = AppString('theme.dark', en: 'Dark', bn: 'ডার্ক');
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4800,6 +4817,11 @@ abstract class Strings {
     forecastEstimate,
     settingsLanguage,
     settingsLanguageDesc,
+    settingsTheme,
+    settingsThemeDesc,
+    themeSystem,
+    themeLight,
+    themeDark,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,

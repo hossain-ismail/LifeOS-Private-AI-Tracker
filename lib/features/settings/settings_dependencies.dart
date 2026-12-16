@@ -4,6 +4,7 @@ import '../../core/database/app_database.dart';
 import 'data/settings_repository_impl.dart';
 import 'domain/settings_repository.dart';
 import 'domain/week_start.dart';
+import 'theme_setting.dart';
 
 /// Creates the settings objects once the database is open. Safe to call again.
 void registerSettingsDependencies(AppDatabase database) {
@@ -12,4 +13,5 @@ void registerSettingsDependencies(AppDatabase database) {
   Get.put<SettingsRepository>(repository, permanent: true);
   Get.put(WatchWeekStart(repository), permanent: true);
   Get.put(SetWeekStart(repository), permanent: true);
+  Get.put(ThemeSetting(repository), permanent: true);
 }

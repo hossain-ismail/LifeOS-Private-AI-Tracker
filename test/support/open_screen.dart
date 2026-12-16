@@ -9,6 +9,7 @@ import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
 import 'package:lifeos/features/ai/voice/domain/speech_engine.dart';
 import 'package:lifeos/features/steps/domain/step_source.dart';
+import 'package:lifeos/features/settings/theme_setting.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
 import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
@@ -160,6 +161,7 @@ Future<FakeProfileRepository> openScreen(
   if (steps != null) Get.put<StepSource>(steps);
   Get.put(WatchWeekStart(settingsRepo));
   Get.put(SetWeekStart(settingsRepo));
+  Get.put(ThemeSetting(settingsRepo));
   Get.put(
     UserContext(
       weekStart: WatchWeekStart(settingsRepo)(),
