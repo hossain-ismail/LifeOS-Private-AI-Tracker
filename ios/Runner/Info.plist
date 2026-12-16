@@ -66,6 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMotionUsageDescription</key>
+	<string>LifeOS counts your steps when you turn step counting on.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>LifeOS uses Face ID only to confirm it is you when you reset your app PIN.</string>
 	<key>NSMicrophoneUsageDescription</key>

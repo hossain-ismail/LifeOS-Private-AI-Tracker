@@ -8,6 +8,7 @@ import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
 import 'package:lifeos/features/ai/voice/domain/speech_engine.dart';
+import 'package:lifeos/features/steps/domain/step_source.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
 import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
@@ -100,6 +101,7 @@ Future<FakeProfileRepository> openScreen(
   AiModelFakes? aiModels,
   bool quickAdd = false,
   FakeSpeechEngine? voice,
+  StepSource? steps,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -155,6 +157,7 @@ Future<FakeProfileRepository> openScreen(
 
   final settingsRepo = settings ?? FakeSettingsRepository();
   Get.put<SettingsRepository>(settingsRepo);
+  if (steps != null) Get.put<StepSource>(steps);
   Get.put(WatchWeekStart(settingsRepo));
   Get.put(SetWeekStart(settingsRepo));
   Get.put(

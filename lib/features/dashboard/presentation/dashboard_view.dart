@@ -24,6 +24,8 @@ import '../../health/domain/medicine_rules.dart';
 import '../../health/presentation/health_labels.dart';
 import '../../health/presentation/health_tab.dart';
 import '../../health/presentation/medicines_controller.dart';
+import '../../steps/presentation/steps_controller.dart';
+import '../../steps/presentation/walking_card.dart';
 import '../../time/presentation/time_labels.dart';
 import '../domain/dashboard_math.dart';
 import '../domain/home_brief.dart';
@@ -122,6 +124,12 @@ class _Brief extends GetView<DashboardController> {
       final tabs = shell.tabs.toList();
       final language = currentLanguage();
       final money = tabs.contains(ShellTab.money);
+      final steps =
+          tabs.contains(ShellTab.health) && Get.isRegistered<StepsController>()
+          ? Get.find<StepsController>().today
+          : 0;
+      // Counted steps are a record too.
+      final anyRecords = controller.anyRecords || steps > 0;
       final status = money && Get.isRegistered<BudgetsController>()
           ? _budget()
           : null;
@@ -130,7 +138,7 @@ class _Brief extends GetView<DashboardController> {
           NumberText.money(minor, controller.currency, language: language);
       final headline = switch (HomeBrief.headline(
         money: money,
-        anyRecords: controller.anyRecords,
+        anyRecords: anyRecords,
         spentTodayMinor: controller.spentTodayMinor,
         budgetMinor: status?.budget.amountMinor,
         budgetSpentMinor: status?.spentMinor ?? 0,
@@ -156,6 +164,7 @@ class _Brief extends GetView<DashboardController> {
           Strings.homeBriefLogged.withParams({
             'duration': DurationText.format(minutes, language),
           }),
+        if (steps > 0) Strings.stepsCount.withParams({'n': stepsText(steps)}),
         if (tabs.contains(ShellTab.health) && exercise > 0)
           Strings.homeBriefExercise.withParams({
             'duration': DurationText.format(exercise, language),
@@ -185,11 +194,11 @@ class _Brief extends GetView<DashboardController> {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            if (controller.anyRecords && facts.isNotEmpty) ...[
+            if (anyRecords && facts.isNotEmpty) ...[
               SizedBox(height: 8.w),
               Text(facts.join(' · '), style: soft),
             ],
-            if (money && controller.anyRecords) ...[
+            if (money && anyRecords) ...[
               SizedBox(height: 4.w),
               Text(
                 forecast == null
@@ -390,7 +399,10 @@ class _Cards extends GetView<DashboardController> {
       final cards = <Widget>[
         if (tabs.contains(ShellTab.money)) _money(shell),
         if (tabs.contains(ShellTab.time)) _time(shell),
-        if (tabs.contains(ShellTab.health)) ...[_health(), _exercise()],
+        if (tabs.contains(ShellTab.health)) ...[
+          _health(),
+          Get.isRegistered<StepsController>() ? _walking(shell) : _exercise(),
+        ],
       ];
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -527,6 +539,31 @@ class _Cards extends GetView<DashboardController> {
       onTap: () => night == null
           ? openHealthForm(HealthKind.sleep)
           : openHealthForm(HealthKind.sleep, record: night),
+    );
+  }
+
+  Widget _walking(ShellController shell) {
+    final steps = Get.find<StepsController>();
+    final log = steps.log.value;
+    final today = steps.today;
+    final off = !log.counting && today == 0;
+    final left = log.goal - today;
+    return GlanceCard(
+      title: Strings.stepsTitle.text,
+      icon: Icons.directions_walk,
+      color: AppColors.primary,
+      value: off ? Strings.stepsOff.text : stepsText(today),
+      muted: off,
+      lines: off
+          ? [Strings.stepsTurnOn.text]
+          : [
+              Strings.stepsGoal.withParams({'n': stepsText(log.goal)}),
+              left > 0
+                  ? Strings.stepsToGo.withParams({'n': stepsText(left)})
+                  : Strings.stepsGoalDone.text,
+            ],
+      fraction: off ? null : today / log.goal,
+      onTap: () => shell.select(ShellTab.health),
     );
   }
 

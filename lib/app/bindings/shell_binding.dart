@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
 
 import '../../features/finance/domain/budget_use_cases.dart';
+import '../../features/settings/domain/settings_repository.dart';
+import '../../features/steps/domain/step_source.dart';
+import '../../features/steps/presentation/steps_controller.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
 import '../../features/finance/presentation/budgets_controller.dart';
@@ -117,6 +120,22 @@ class ShellBinding extends Bindings {
               : null,
           profile: Get.isRegistered<WatchUserProfile>()
               ? Get.find<WatchUserProfile>()()
+              : null,
+        ),
+      );
+    }
+
+    // Step counting (shared by the Health tab and Home).
+    if (Get.isRegistered<StepSource>() &&
+        Get.isRegistered<SettingsRepository>() &&
+        Get.isRegistered<UserContext>()) {
+      Get.lazyPut<StepsController>(
+        () => StepsController(
+          source: Get.find<StepSource>(),
+          settings: Get.find<SettingsRepository>(),
+          context: Get.find<UserContext>(),
+          addRecord: Get.isRegistered<AddHealthRecord>()
+              ? Get.find<AddHealthRecord>()
               : null,
         ),
       );

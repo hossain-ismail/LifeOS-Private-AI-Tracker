@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../steps/presentation/steps_controller.dart';
+import '../../steps/presentation/walking_card.dart';
+
 import '../../../app/routes/app_routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/strings.dart';
@@ -77,6 +80,10 @@ class HealthTab extends GetView<HealthController> {
                 subtitle: Strings.healthLatest.text,
               ),
               SizedBox(height: 14.w),
+              if (Get.isRegistered<StepsController>()) ...[
+                const WalkingCard(),
+                SizedBox(height: 14.w),
+              ],
               const _LatestGrid(),
               SizedBox(height: 14.w),
               const _ChartsLink(),

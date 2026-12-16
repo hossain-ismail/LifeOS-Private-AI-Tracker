@@ -50,6 +50,8 @@ dependencies:
   llamadart: ^0.30.0
   speech_to_text: ^7.5.0
   local_auth: ^3.0.4
+  pedometer: ^4.2.0
+  permission_handler: ^13.1.1
 
 dev_dependencies:
   flutter_test:

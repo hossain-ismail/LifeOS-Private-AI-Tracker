@@ -2723,6 +2723,81 @@ abstract class Strings {
     en: 'Write or say: “groceries 850, study 2 hours”',
     bn: 'লিখুন বা বলুন: “বাজার ৮৫০ টাকা, পড়া ২ ঘণ্টা”',
   );
+  static const stepsTitle = AppString(
+    'steps.title',
+    en: 'Walking',
+    bn: 'হাঁটা',
+  );
+  static const stepsCount = AppString(
+    'steps.count',
+    en: '@n steps',
+    bn: '@n ধাপ',
+  );
+  static const stepsGoal = AppString(
+    'steps.goal',
+    en: 'Goal @n',
+    bn: 'লক্ষ্য @n',
+  );
+  static const stepsGoalTitle = AppString(
+    'steps.goal.title',
+    en: 'Daily step goal',
+    bn: 'দিনের ধাপের লক্ষ্য',
+  );
+  static const stepsToGo = AppString(
+    'steps.toGo',
+    en: '@n steps to go',
+    bn: 'আর @n ধাপ বাকি',
+  );
+  static const stepsGoalDone = AppString(
+    'steps.goal.done',
+    en: 'Goal reached',
+    bn: 'লক্ষ্য পূরণ',
+  );
+  static const stepsAuto = AppString(
+    'steps.auto',
+    en: 'Count automatically',
+    bn: 'নিজে থেকে গুনবে',
+  );
+  static const stepsAutoDesc = AppString(
+    'steps.auto.desc',
+    en: 'Uses the phone’s step sensor. The count updates when you open the app.',
+    bn: 'ফোনের স্টেপ সেন্সর ব্যবহার করে। অ্যাপ খুললে হিসাব হালনাগাদ হয়।',
+  );
+  static const stepsStart = AppString(
+    'steps.start',
+    en: 'Start walk',
+    bn: 'হাঁটা শুরু',
+  );
+  static const stepsStop = AppString(
+    'steps.stop',
+    en: 'Stop walk',
+    bn: 'হাঁটা শেষ',
+  );
+  static const stepsWalk = AppString(
+    'steps.walk',
+    en: 'This walk: @n steps · @duration',
+    bn: 'এই হাঁটা: @n ধাপ · @duration',
+  );
+  static const stepsDenied = AppString(
+    'steps.denied',
+    en: 'To count steps, allow physical activity for LifeOS in your phone’s settings.',
+    bn: 'ধাপ গুনতে ফোনের সেটিংস থেকে LifeOS-কে শারীরিক কার্যকলাপের অনুমতি দিন।',
+  );
+  static const stepsNoSensor = AppString(
+    'steps.noSensor',
+    en: 'This phone has no step sensor.',
+    bn: 'এই ফোনে স্টেপ সেন্সর নেই।',
+  );
+  static const stepsOff = AppString(
+    'steps.off',
+    en: 'Not counting',
+    bn: 'গোনা বন্ধ',
+  );
+  static const stepsTurnOn = AppString(
+    'steps.turnOn',
+    en: 'Turn it on in Health',
+    bn: 'স্বাস্থ্য থেকে চালু করুন',
+  );
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4636,6 +4711,21 @@ abstract class Strings {
     homeGoalMet,
     homeNoExercise,
     homeQuickHint,
+    stepsTitle,
+    stepsCount,
+    stepsGoal,
+    stepsGoalTitle,
+    stepsToGo,
+    stepsGoalDone,
+    stepsAuto,
+    stepsAutoDesc,
+    stepsStart,
+    stepsStop,
+    stepsWalk,
+    stepsDenied,
+    stepsNoSensor,
+    stepsOff,
+    stepsTurnOn,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,
