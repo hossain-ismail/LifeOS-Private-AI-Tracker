@@ -54,6 +54,7 @@ abstract class ModelDownloader {
   Future<String?> download(
     ModelEntry model, {
     void Function(DownloadProgress progress)? onProgress,
+    void Function()? onVerifying,
     CancelToken? cancel,
   });
 }

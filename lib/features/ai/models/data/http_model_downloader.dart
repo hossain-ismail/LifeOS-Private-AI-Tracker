@@ -40,6 +40,7 @@ class HttpModelDownloader implements ModelDownloader {
   Future<String?> download(
     ModelEntry model, {
     void Function(DownloadProgress progress)? onProgress,
+    void Function()? onVerifying,
     CancelToken? cancel,
   }) async {
     await directory.create(recursive: true);
@@ -65,6 +66,7 @@ class HttpModelDownloader implements ModelDownloader {
         'expected ${model.sizeBytes} bytes, have $size',
       );
     }
+    onVerifying?.call();
     final digest = await sha256FileHex(part);
     if (digest != model.sha256) {
       await part.delete();
