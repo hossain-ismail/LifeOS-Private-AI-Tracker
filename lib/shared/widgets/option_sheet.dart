@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/translations/strings.dart';
 import '../../core/layout/scale.dart';
+import 'soft_card.dart';
 
 /// One choice in [showOptionSheet].
 class OptionItem<T> {
@@ -10,6 +11,8 @@ class OptionItem<T> {
     required this.title,
     this.subtitle,
     this.searchText,
+    this.icon,
+    this.color,
   });
 
   final T value;
@@ -19,6 +22,10 @@ class OptionItem<T> {
   /// Extra words the search also matches (for example a name in another
   /// language). Title and subtitle are always searched.
   final String? searchText;
+
+  /// An icon on a faint tint of [color], drawn before the title.
+  final IconData? icon;
+  final Color? color;
 
   bool matches(String query) {
     final q = query.trim().toLowerCase();
@@ -128,6 +135,13 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
                         final option = shown[index];
                         final isSelected = option.value == widget.selected;
                         return ListTile(
+                          leading: option.icon == null
+                              ? null
+                              : ToneIcon(
+                                  icon: option.icon!,
+                                  color:
+                                      option.color ?? theme.colorScheme.primary,
+                                ),
                           selected: isSelected,
                           title: Text(option.title),
                           subtitle: option.subtitle == null

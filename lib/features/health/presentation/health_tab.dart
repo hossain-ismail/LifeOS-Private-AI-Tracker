@@ -50,7 +50,12 @@ class HealthTab extends GetView<HealthController> {
       selected: null,
       options: [
         for (final k in healthKinds)
-          OptionItem(value: k, title: kindLabel(k).text),
+          OptionItem(
+            value: k,
+            title: kindLabel(k).text,
+            icon: kindIcon(k),
+            color: kindColor(k),
+          ),
       ],
     );
     if (picked != null) openHealthForm(picked);
