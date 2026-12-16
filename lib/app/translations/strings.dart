@@ -2486,6 +2486,144 @@ abstract class Strings {
   );
   static const homeAddMeal = AppString('home.addMeal', en: 'Meal', bn: 'খাবার');
 
+  // ---- Goals (F14) --------------------------------------------------------
+  static const goalsTitle = AppString('goals.title', en: 'Goals', bn: 'লক্ষ্য');
+  static const goalsLinkDesc = AppString(
+    'goals.linkDesc',
+    en: 'What you want to reach',
+    bn: 'আপনি যা অর্জন করতে চান',
+  );
+  static const goalsEmpty = AppString(
+    'goals.empty',
+    en: 'No goals yet. Tap + to set one.',
+    bn: 'এখনো কোনো লক্ষ্য নেই। ঠিক করতে + চাপুন।',
+  );
+  static const goalsAddLabel = AppString(
+    'goals.add',
+    en: 'Add goal',
+    bn: 'লক্ষ্য যোগ করুন',
+  );
+  static const goalsSummary = AppString(
+    'goals.summary',
+    en: '@met of @total goals met',
+    bn: '@total-এর মধ্যে @met টি লক্ষ্য পূরণ',
+  );
+  static const goalFormAdd = AppString(
+    'goal.form.add',
+    en: 'Add goal',
+    bn: 'লক্ষ্য যোগ করুন',
+  );
+  static const goalFormEdit = AppString(
+    'goal.form.edit',
+    en: 'Change goal',
+    bn: 'লক্ষ্য পরিবর্তন',
+  );
+  static const goalFieldWhat = AppString(
+    'goal.field.what',
+    en: 'What do you want to reach?',
+    bn: 'কী অর্জন করতে চান?',
+  );
+  static const goalMetricSaving = AppString(
+    'goal.metric.saving',
+    en: 'Save money',
+    bn: 'টাকা জমানো',
+  );
+  static const goalMetricTime = AppString(
+    'goal.metric.time',
+    en: 'Log time',
+    bn: 'সময় লগ করা',
+  );
+  static const goalMetricSleep = AppString(
+    'goal.metric.sleep',
+    en: 'Sleep',
+    bn: 'ঘুম',
+  );
+  static const goalMetricExercise = AppString(
+    'goal.metric.exercise',
+    en: 'Exercise',
+    bn: 'ব্যায়াম',
+  );
+  static const goalFieldPeriod = AppString(
+    'goal.field.period',
+    en: 'How often?',
+    bn: 'কত দিন পরপর?',
+  );
+  static const goalPeriodDaily = AppString(
+    'goal.period.daily',
+    en: 'Every day',
+    bn: 'প্রতিদিন',
+  );
+  static const goalPeriodWeekly = AppString(
+    'goal.period.weekly',
+    en: 'Every week',
+    bn: 'প্রতি সপ্তাহে',
+  );
+  static const goalPeriodMonthly = AppString(
+    'goal.period.monthly',
+    en: 'Every month',
+    bn: 'প্রতি মাসে',
+  );
+  static const goalFieldCategory = AppString(
+    'goal.field.category',
+    en: 'Which time counts?',
+    bn: 'কোন সময় গোনা হবে?',
+  );
+  static const goalAllTime = AppString(
+    'goal.allTime',
+    en: 'All time logged',
+    bn: 'লগ করা সব সময়',
+  );
+  static const goalFieldTarget = AppString(
+    'goal.field.target',
+    en: 'At least',
+    bn: 'কমপক্ষে',
+  );
+  static const goalErrTooLong = AppString(
+    'goal.err.tooLong',
+    en: 'That is more than the time there is in that period.',
+    bn: 'এই সময়ের মধ্যে এত সময় থাকে না।',
+  );
+  static const goalErrExists = AppString(
+    'goal.err.exists',
+    en: 'You already have this goal.',
+    bn: 'এই লক্ষ্য আপনার আগে থেকেই আছে।',
+  );
+  static const goalErrNoMetric = AppString(
+    'goal.err.noMetric',
+    en: 'Turn on Money, Time or Health to set goals.',
+    bn: 'লক্ষ্য ঠিক করতে অর্থ, সময় বা স্বাস্থ্য চালু করুন।',
+  );
+  static const goalDelete = AppString(
+    'goal.delete',
+    en: 'Delete goal',
+    bn: 'লক্ষ্য মুছুন',
+  );
+  static const goalDeleteTitle = AppString(
+    'goal.delete.title',
+    en: 'Delete this goal?',
+    bn: 'এই লক্ষ্য মুছবেন?',
+  );
+  static const goalDeleteBody = AppString(
+    'goal.delete.body',
+    en: 'Your records stay; only the goal is removed.',
+    bn: 'আপনার রেকর্ড থাকবে; শুধু লক্ষ্যটি মুছে যাবে।',
+  );
+  static const goalSavedNegative = AppString(
+    'goal.savedNegative',
+    en: 'You spent more than you earned so far.',
+    bn: 'এখন পর্যন্ত আয়ের চেয়ে খরচ বেশি হয়েছে।',
+  );
+  static const settingsGoals = AppString(
+    'settings.goals',
+    en: 'Goals',
+    bn: 'লক্ষ্য',
+  );
+  static const settingsGoalsDesc = AppString(
+    'settings.goalsDesc',
+    en: 'Savings, time, sleep and exercise targets',
+    bn: 'জমানো, সময়, ঘুম ও ব্যায়ামের লক্ষ্য',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -3015,6 +3153,34 @@ abstract class Strings {
     homeLogTime,
     homeAddRecord,
     homeAddMeal,
+    goalsTitle,
+    goalsLinkDesc,
+    goalsEmpty,
+    goalsAddLabel,
+    goalsSummary,
+    goalFormAdd,
+    goalFormEdit,
+    goalFieldWhat,
+    goalMetricSaving,
+    goalMetricTime,
+    goalMetricSleep,
+    goalMetricExercise,
+    goalFieldPeriod,
+    goalPeriodDaily,
+    goalPeriodWeekly,
+    goalPeriodMonthly,
+    goalFieldCategory,
+    goalAllTime,
+    goalFieldTarget,
+    goalErrTooLong,
+    goalErrExists,
+    goalErrNoMetric,
+    goalDelete,
+    goalDeleteTitle,
+    goalDeleteBody,
+    goalSavedNegative,
+    settingsGoals,
+    settingsGoalsDesc,
     ...currencyNames,
   ];
 }

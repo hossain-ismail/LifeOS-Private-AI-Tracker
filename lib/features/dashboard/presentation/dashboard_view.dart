@@ -17,6 +17,7 @@ import '../../finance/domain/budget.dart';
 import '../../finance/presentation/budgets_page.dart';
 import '../../finance/presentation/budgets_controller.dart';
 import '../../health/domain/health_record.dart';
+import '../../goals/presentation/goals_controller.dart';
 import '../../health/presentation/health_labels.dart';
 import '../../health/presentation/health_tab.dart';
 import '../../health/presentation/medicines_controller.dart';
@@ -296,6 +297,25 @@ class _Cards extends GetView<DashboardController> {
             );
           }
         }
+      }
+      if (Get.isRegistered<GoalsController>()) {
+        final goals = Get.find<GoalsController>();
+        final rows = goals.rows;
+        add(
+          DashCard(
+            icon: Icons.flag_outlined,
+            color: AppColors.indigo,
+            title: Strings.goalsTitle.text,
+            value: rows.isEmpty
+                ? Strings.goalsLinkDesc.text
+                : Strings.goalsSummary.withParams({
+                    'met': NumberText.digits('${goals.metCount}', language),
+                    'total': NumberText.digits('${rows.length}', language),
+                  }),
+            muted: rows.isEmpty,
+            onTap: () => Get.toNamed<void>(AppRoutes.goals),
+          ),
+        );
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
