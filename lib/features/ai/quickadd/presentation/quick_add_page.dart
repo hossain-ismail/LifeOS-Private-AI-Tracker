@@ -24,14 +24,26 @@ import 'quick_add_controller.dart';
 import 'quick_add_labels.dart';
 
 /// S05: write what you did; check the cards; press Save on the ones you want.
-class QuickAddPage extends StatefulWidget {
+/// The page on its own; the assistant shows [QuickAddView] as its Add tab.
+class QuickAddPage extends StatelessWidget {
   const QuickAddPage({super.key});
 
   @override
-  State<QuickAddPage> createState() => _QuickAddPageState();
+  Widget build(BuildContext context) =>
+      const Scaffold(body: SafeArea(child: QuickAddView(showHeader: true)));
 }
 
-class _QuickAddPageState extends State<QuickAddPage> {
+class QuickAddView extends StatefulWidget {
+  const QuickAddView({super.key, this.showHeader = false});
+
+  /// The title with a back button (not needed inside the assistant).
+  final bool showHeader;
+
+  @override
+  State<QuickAddView> createState() => _QuickAddViewState();
+}
+
+class _QuickAddViewState extends State<QuickAddView> {
   final TextEditingController _text = TextEditingController();
   final QuickAddController _c = Get.find<QuickAddController>();
 
@@ -64,40 +76,37 @@ class _QuickAddPageState extends State<QuickAddPage> {
   Widget build(BuildContext context) {
     final side = ContentWidth.sidePadding(context);
     final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(side, 16.w, side, 16.w),
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                children: [
-                  PageHeader(title: Strings.quickTitle.text),
-                  SizedBox(height: 10.w),
-                  Text(
-                    Strings.quickIntro.text,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      height: 1.4,
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                  SizedBox(height: 14.w),
-                  _Results(
-                    controller: _c,
-                    onTopic: (example) => _text.text = example,
-                  ),
-                  SizedBox(height: 12.w),
-                  const _ModelNote(),
-                ],
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.fromLTRB(side, 16.w, side, 16.w),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            children: [
+              if (widget.showHeader) ...[
+                PageHeader(title: Strings.quickTitle.text),
+                SizedBox(height: 10.w),
+              ],
+              Text(
+                Strings.quickIntro.text,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  height: 1.4,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            _InputBar(text: _text, previous: _previous, onSend: _send),
-          ],
+              SizedBox(height: 14.w),
+              _Results(
+                controller: _c,
+                onTopic: (example) => _text.text = example,
+              ),
+              SizedBox(height: 12.w),
+              const _ModelNote(),
+            ],
+          ),
         ),
-      ),
+        _InputBar(text: _text, previous: _previous, onSend: _send),
+      ],
     );
   }
 }

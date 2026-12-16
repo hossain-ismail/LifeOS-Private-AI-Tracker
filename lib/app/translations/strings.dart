@@ -2964,6 +2964,87 @@ abstract class Strings {
   );
 
   // ---- Quick add (F16) -------------------------------------------------------
+  static const assistantTitle = AppString(
+    'assistant.title',
+    en: 'Assistant',
+    bn: 'সহকারী',
+  );
+  static const assistantSubtitle = AppString(
+    'assistant.subtitle',
+    en: 'On your phone · works offline',
+    bn: 'আপনার ফোনেই · অফলাইনে চলে',
+  );
+  static const assistantTabChat = AppString(
+    'assistant.tabChat',
+    en: 'Chat',
+    bn: 'আলাপ',
+  );
+  static const assistantTabAdd = AppString(
+    'assistant.tabAdd',
+    en: 'Add',
+    bn: 'যোগ করুন',
+  );
+  static const chatIntro = AppString(
+    'chat.intro',
+    en: 'Ask me about your money, time and health. I answer only from what you saved.',
+    bn: 'আপনার টাকা, সময় ও স্বাস্থ্য নিয়ে প্রশ্ন করুন। আপনি যা সেভ করেছেন, শুধু তা থেকেই উত্তর দিই।',
+  );
+  static const chatHint = AppString(
+    'chat.hint',
+    en: 'Ask a question…',
+    bn: 'একটা প্রশ্ন করুন…',
+  );
+  static const chatSend = AppString('chat.send', en: 'Send', bn: 'পাঠান');
+  static const chatThinking = AppString(
+    'chat.thinking',
+    en: 'Looking…',
+    bn: 'দেখছি…',
+  );
+  static const chatLooksAdd = AppString(
+    'chat.looksAdd',
+    en: 'That looks like something to save.',
+    bn: 'এটা সেভ করার মতো মনে হচ্ছে।',
+  );
+  static const chatAddIt = AppString(
+    'chat.addIt',
+    en: 'Add it',
+    bn: 'যোগ করুন',
+  );
+  static const chatNotUnderstood = AppString(
+    'chat.notUnderstood',
+    en: 'I did not understand that. Try one of these:',
+    bn: 'বুঝতে পারিনি। এগুলোর একটা চেষ্টা করুন:',
+  );
+  static const chatFailed = AppString(
+    'chat.failed',
+    en: 'Something went wrong. Please try again.',
+    bn: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+  );
+  static const chatExampleSpent = AppString(
+    'chat.example.spent',
+    en: 'How much did I spend this month?',
+    bn: 'এই মাসে কত খরচ হলো?',
+  );
+  static const chatExampleFood = AppString(
+    'chat.example.food',
+    en: 'How much on food this week?',
+    bn: 'এই সপ্তাহে খাবারে কত খরচ?',
+  );
+  static const chatExampleWork = AppString(
+    'chat.example.work',
+    en: 'How long did I work this week?',
+    bn: 'এই সপ্তাহে কত ঘণ্টা কাজ করলাম?',
+  );
+  static const chatExampleSleep = AppString(
+    'chat.example.sleep',
+    en: 'How did I sleep last week?',
+    bn: 'গত সপ্তাহে ঘুম কেমন হলো?',
+  );
+  static const chatExampleBalance = AppString(
+    'chat.example.balance',
+    en: 'What is my cash balance?',
+    bn: 'নগদ টাকার ব্যালেন্স কত?',
+  );
   static const quickTitle = AppString(
     'quick.title',
     en: 'Quick add',
@@ -4286,6 +4367,23 @@ abstract class Strings {
     aiModelTestFailed,
     aiModelConfirmTitle,
     aiModelConfirmBody,
+    assistantTitle,
+    assistantSubtitle,
+    assistantTabChat,
+    assistantTabAdd,
+    chatIntro,
+    chatHint,
+    chatSend,
+    chatThinking,
+    chatLooksAdd,
+    chatAddIt,
+    chatNotUnderstood,
+    chatFailed,
+    chatExampleSpent,
+    chatExampleFood,
+    chatExampleWork,
+    chatExampleSleep,
+    chatExampleBalance,
     quickTitle,
     quickIntro,
     quickHint,

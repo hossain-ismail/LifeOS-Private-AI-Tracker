@@ -63,11 +63,11 @@ class ShellController extends GetxController {
     if (tabs.contains(tab)) currentTab.value = tab;
   }
 
-  /// Opens Quick add. If it could not start, the button only says it is
+  /// Opens the assistant. If it could not start, the button only says it is
   /// coming.
   void onAiPressed() {
     if (Get.isRegistered<QuickAddService>()) {
-      Get.toNamed<void>(AppRoutes.quickAdd);
+      Get.toNamed<void>(AppRoutes.assistant);
       return;
     }
     Get.snackbar(Strings.aiAssistant.text, Strings.comingSoon.text);

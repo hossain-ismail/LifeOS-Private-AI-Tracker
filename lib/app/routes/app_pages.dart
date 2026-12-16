@@ -26,8 +26,10 @@ import '../../features/time/presentation/time_reports_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
 import '../bindings/finance_bindings.dart';
 import '../../features/ai/models/presentation/models_page.dart';
+import '../../features/ai/chat/presentation/assistant_page.dart';
 import '../../features/ai/quickadd/presentation/quick_add_page.dart';
 import '../bindings/ai_models_binding.dart';
+import '../bindings/assistant_binding.dart';
 import '../bindings/quick_add_binding.dart';
 import '../bindings/documents_bindings.dart';
 import '../bindings/goals_bindings.dart';
@@ -158,6 +160,11 @@ abstract class AppPages {
       name: AppRoutes.documentForm,
       page: () => const DocumentFormPage(),
       binding: DocumentFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.assistant,
+      page: () => const AssistantPage(),
+      binding: AssistantBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.quickAdd,

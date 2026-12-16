@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
+import 'package:lifeos/features/ai/chat/presentation/assistant_page.dart';
 import 'package:lifeos/features/ai/quickadd/presentation/quick_add_page.dart';
 import 'package:lifeos/features/documents/domain/document.dart';
 
@@ -429,11 +430,11 @@ void main() {
     expect(text('সেভ করুন'), findsOneWidget);
   });
 
-  testWidgets('the AI button of the app opens this screen', (t) async {
+  testWidgets('the AI button of the app opens the assistant', (t) async {
     await openScreen(t, AppRoutes.shell, quickAdd: true);
     await settle(t);
     await t.tap(find.bySemanticsLabel('AI assistant'));
     await settle(t);
-    expect(find.byType(QuickAddPage), findsOneWidget);
+    expect(find.byType(AssistantPage), findsOneWidget);
   });
 }

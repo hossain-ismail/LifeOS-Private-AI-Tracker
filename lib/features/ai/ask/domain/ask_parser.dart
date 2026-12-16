@@ -334,6 +334,63 @@ class AskParser {
     return null;
   }
 
+  /// A short message after an answer ("and last month?", "what about food?"):
+  /// the same question for another period, category or account. Null when
+  /// [message] is not such a follow-up.
+  AskQuery? followUp(
+    String message,
+    AskQuery previous, {
+    List<String> categoryNames = const [],
+  }) {
+    if (previous.tool == AskTool.searchDocuments ||
+        previous.tool == AskTool.unsupported) {
+      return null;
+    }
+    final tokens = TextNormalizer.words(
+      TextNormalizer.lower(TextNormalizer.normalize(message)),
+    );
+    if (tokens.isEmpty || tokens.length > 6) return null;
+    final period = _period(tokens);
+    final kind = switch (previous.tool) {
+      AskTool.incomeTotal => 'income',
+      AskTool.timeTotal ||
+      AskTool.timeBreakdown ||
+      AskTool.timeEntries ||
+      AskTool.averageTime => 'time',
+      _ => 'expense',
+    };
+    final category = _category(kind, tokens, categoryNames);
+    final account = _account(tokens);
+    if (period == null && category == null && account == null) return null;
+    // A category narrows a breakdown to a total of that category.
+    final tool = category == null
+        ? previous.tool
+        : switch (previous.tool) {
+            AskTool.expenseBreakdown => AskTool.expenseTotal,
+            AskTool.timeBreakdown => AskTool.timeTotal,
+            _ => previous.tool,
+          };
+    return AskQuery(
+      tool: tool,
+      period: period ?? previous.period,
+      category: category ?? previous.category,
+      account: account ?? previous.account,
+      toAccount: previous.toAccount,
+      topic: previous.topic,
+      medicine: previous.medicine,
+      groupBy: tool == previous.tool ? previous.groupBy : null,
+      sort: previous.sort,
+      limit: previous.limit,
+      per: previous.per,
+      agg: previous.agg,
+      metric: previous.metric,
+      context: previous.context,
+      thresholdMinutes: previous.thresholdMinutes,
+      weekendOnly: previous.weekendOnly,
+      module: previous.module,
+    );
+  }
+
   // ------------------------------------------------------------------------------------------
 
   bool _whichMost(List<String> tokens, bool Function(String) has) =>
