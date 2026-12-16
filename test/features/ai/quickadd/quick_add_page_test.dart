@@ -293,6 +293,44 @@ void main() {
   });
 
   testWidgets(
+    'after Add the message leaves the box and shows faded as the hint',
+    (t) async {
+      await open(t);
+      await send(t, 'lunch 250 taka bkash');
+      final field = t.widget<TextField>(find.byType(TextField).first);
+      expect(field.controller!.text, isEmpty);
+      expect(field.decoration!.hintText, 'lunch 250 taka bkash');
+      expect(find.text('lunch 250 taka bkash'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'pressing Add again with the empty box does not send the old text again',
+    (t) async {
+      await open(t);
+      await send(t, 'lunch 250 taka bkash');
+      await tapText(t, 'Add');
+      await settle(t);
+      expect(find.text('Save'), findsOneWidget, reason: 'still the one card');
+      expect(transactions.items.length, 0, reason: 'nothing saved by Add');
+    },
+  );
+
+  testWidgets('a new message replaces the hint, and an empty Add keeps it', (
+    t,
+  ) async {
+    await open(t);
+    await send(t, 'lunch 250 taka bkash');
+    await send(t, 'rickshaw 80');
+    final hint = () =>
+        t.widget<TextField>(find.byType(TextField).first).decoration!.hintText;
+    expect(hint(), 'rickshaw 80');
+    await tapText(t, 'Add');
+    await settle(t);
+    expect(hint(), 'rickshaw 80');
+  });
+
+  testWidgets(
     'an account the user does not have: Save is off until one is chosen',
     (t) async {
       await open(t);

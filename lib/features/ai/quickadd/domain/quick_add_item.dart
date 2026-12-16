@@ -80,6 +80,7 @@ class ProposedItem {
     String? category,
     String? account,
     String? what,
+    int? minutes,
   }) => ProposedItem(
     kind: kind,
     amount: amount,
@@ -87,7 +88,7 @@ class ProposedItem {
     category: category ?? this.category,
     account: account ?? this.account,
     toAccount: toAccount,
-    minutes: minutes,
+    minutes: minutes ?? this.minutes,
     systolic: systolic,
     diastolic: diastolic,
     pulse: pulse,

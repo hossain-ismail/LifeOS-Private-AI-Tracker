@@ -5,7 +5,13 @@ import 'quick_lexicon.dart';
 
 /// What the rules made of one clause.
 class ClauseResult {
-  const ClauseResult({this.item, this.day, this.numbers = const []});
+  const ClauseResult({
+    this.item,
+    this.day,
+    this.numbers = const [],
+    this.rangeDays,
+    this.each = false,
+  });
 
   /// The record found, complete or not. Null when the rules cannot tell what
   /// the clause is (the model may be asked then).
@@ -16,6 +22,12 @@ class ClauseResult {
 
   /// Every number in the clause (after "atsho" -> 800 and so on).
   final List<double> numbers;
+
+  /// "The last 3 days": how many days the clause spreads over, or null.
+  final int? rangeDays;
+
+  /// With a range: the amount is per day ("each", "every day"), not a total.
+  final bool each;
 
   bool get understood => item != null;
 }
@@ -35,27 +47,43 @@ class ClauseParser {
   );
   static final RegExp _isNum = RegExp(r'^\d+(\.\d+)?$');
   static final RegExp _slash = RegExp(r'(\d{2,3})\s*/\s*(\d{2,3})');
+  static final RegExp _bpWords = RegExp(
+    r'(\d{2,3})\s*(?:over|by|ba|বাই|ওপর)\s*(\d{2,3})',
+  );
+  static final RegExp _thousand = RegExp(r'(\d+(?:\.\d+)?)k\b');
+  static final RegExp _andHalf = RegExp(r'(\d+) and a half (hours?|hrs?|h)\b');
   static final RegExp _clock = RegExp(r'(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b');
 
   /// [clause] is already normalised (digits as 0-9) and lower case.
   ClauseResult parse(String clause, {List<String> accountNames = const []}) {
-    final text = NumberWords.convert(clause);
-    final tokens = [for (final m in _tokenRe.allMatches(text)) m[0]!];
+    final text = _prepare(NumberWords.convert(clause));
+    final matches = _tokenRe.allMatches(text).toList();
+    final tokens = [for (final m in matches) m[0]!];
     final numbers = [
       for (final t in tokens)
         if (_isNum.hasMatch(t)) double.parse(t),
     ];
     final day = _day(tokens);
 
-    ClauseResult done(ProposedItem item) =>
-        ClauseResult(item: item, day: day, numbers: numbers);
-    ClauseResult unknown() => ClauseResult(day: day, numbers: numbers);
-
     bool has(String list) =>
         PhraseMatcher.containsAny(tokens, lexicon.list(list));
 
+    // "last 3 days": the 3 is a count of days, never a price.
+    final range = _range(tokens);
+    final each = range != null && has('each_words');
+    ClauseResult done(ProposedItem item) => ClauseResult(
+      item: item,
+      day: day,
+      numbers: numbers,
+      rangeDays: range?.days,
+      each: each,
+    );
+    ClauseResult unknown() => ClauseResult(day: day, numbers: numbers);
+
     // ---- blood pressure: 128/82 -------------------------------------------
-    final slash = _slash.firstMatch(text);
+    final slash =
+        _slash.firstMatch(text) ??
+        (has('bp') ? _bpWords.firstMatch(text) : null);
     if (slash != null) {
       final sys = int.parse(slash[1]!);
       final dia = int.parse(slash[2]!);
@@ -86,7 +114,19 @@ class ClauseParser {
     double? hours;
     double? minutes;
     double? km;
-    final usedUnit = <int>{};
+    final usedUnit = <int>{if (range != null) range.index};
+    // A number stuck to a unit the rules do not know ("15xyz") is not a
+    // price: it is better to ask than to save a wrong expense.
+    for (var i = 0; i < matches.length - 1; i++) {
+      if (!_isNum.hasMatch(tokens[i])) continue;
+      final next = tokens[i + 1];
+      if (matches[i].end != matches[i + 1].start || _isNum.hasMatch(next)) {
+        continue;
+      }
+      if (!RegExp(r'^[a-z]+$').hasMatch(next)) continue;
+      if (_knownUnit(next)) continue;
+      usedUnit.add(i);
+    }
     for (var i = 0; i < tokens.length - 1; i++) {
       if (!_isNum.hasMatch(tokens[i])) continue;
       final n = double.parse(tokens[i]);
@@ -253,6 +293,120 @@ class ClauseParser {
   }
 
   // ----------------------------------------------------------------------------------------
+
+  static const _countWords = {
+    'one': 1,
+    'two': 2,
+    'three': 3,
+    'four': 4,
+    'five': 5,
+    'six': 6,
+    'seven': 7,
+    'eight': 8,
+    'nine': 9,
+    'ten': 10,
+    'fourteen': 14,
+    'dui': 2,
+    'tin': 3,
+    'char': 4,
+    'pach': 5,
+    'choy': 6,
+    'sat': 7,
+    'noy': 9,
+    'dosh': 10,
+    'এক': 1,
+    'দুই': 2,
+    'দুটি': 2,
+    'তিন': 3,
+    'চার': 4,
+    'পাঁচ': 5,
+    'ছয়': 6,
+    'সাত': 7,
+    'আট': 8,
+    'নয়': 9,
+    'দশ': 10,
+  };
+
+  /// "last 3 days", "past two days", "গত ২ দিন", "3 din": how many days, and
+  /// where the count is. Null when the clause names no range of days.
+  ({int days, int index})? _range(List<String> tokens) {
+    for (var i = 0; i < tokens.length - 1; i++) {
+      final n = _isNum.hasMatch(tokens[i])
+          ? (double.parse(tokens[i]) == double.parse(tokens[i]).truncate()
+                ? double.parse(tokens[i]).toInt()
+                : null)
+          : _countWords[tokens[i]];
+      if (n == null) continue;
+      final dayWord = PhraseMatcher.containsAny([
+        tokens[i + 1],
+      ], lexicon.list('day_words'));
+      if (!dayWord) continue;
+      // "3 days ago" is one day in the past, not a range.
+      if (i + 2 < tokens.length &&
+          (tokens[i + 2] == 'ago' || tokens[i + 2] == 'আগে')) {
+        continue;
+      }
+      final cue =
+          i > 0 &&
+          PhraseMatcher.containsAny([
+            tokens[i - 1],
+          ], lexicon.list('range_cues'));
+      final bangla =
+          tokens[i + 1] == 'দিনে' ||
+          (i + 2 < tokens.length &&
+              (tokens[i + 2] == 'ধরে' || tokens[i + 2] == 'dhore'));
+      if ((cue || bangla) && n >= 2 && n <= 31) return (days: n, index: i);
+    }
+    return null;
+  }
+
+  /// Spoken amounts turned into plain numbers: "half an hour" -> "0.5 hour",
+  /// "2 and a half hours" -> "2.5 hours", "5k" -> "5000" (but "5k" with a
+  /// run or a walk is 5 km, so it is left alone).
+  String _prepare(String text) {
+    var t = text
+        .replaceAll(
+          RegExp(
+            r'\b(?:half an hour|half hour|aadha ghonta|adha ghonta)\b|আধা ঘণ্টা|আধ ঘণ্টা|আধা ঘন্টা',
+          ),
+          '0.5 hour',
+        )
+        .replaceAll(RegExp(r'\bquarter (?:of an )?hour\b'), '0.25 hour')
+        .replaceAll(RegExp(r'\b(?:an|a|one) hour\b'), '1 hour')
+        .replaceAllMapped(_andHalf, (m) => '${int.parse(m[1]!)}.5 ${m[2]}');
+    final words = [for (final m in _tokenRe.allMatches(t)) m[0]!];
+    final activity = PhraseMatcher.containsAny(words, lexicon.list('exercise'));
+    if (activity) {
+      t = t.replaceAllMapped(_thousand, (m) => '${m[1]} km');
+    } else {
+      t = t.replaceAllMapped(_thousand, (m) {
+        final v = double.parse(m[1]!) * 1000;
+        return v == v.truncate() ? '${v.truncate()}' : '$v';
+      });
+    }
+    return t;
+  }
+
+  /// Words that may follow a number without making it a price.
+  bool _knownUnit(String w) {
+    bool inList(String l) => PhraseMatcher.containsAny([w], lexicon.list(l));
+    return inList('currency') ||
+        inList('hour_units') ||
+        inList('minute_units') ||
+        inList('distance_units') ||
+        inList('weight_units') ||
+        const {
+          'am',
+          'pm',
+          'ta',
+          'pcs',
+          'k',
+          'th',
+          'st',
+          'nd',
+          'rd',
+        }.contains(w);
+  }
 
   int? _day(List<String> tokens) {
     bool any(String l) => PhraseMatcher.containsAny(tokens, lexicon.list(l));
@@ -451,6 +605,10 @@ class ClauseParser {
       ...lexicon.list('day_before'),
       ...lexicon.list('expense_verbs'),
       ...lexicon.list('take'),
+      ...lexicon.list('filler_words'),
+      ...lexicon.list('range_cues'),
+      ...lexicon.list('day_words'),
+      ...lexicon.list('each_words'),
     ];
     final accountForms = {
       for (final forms in lexicon.accounts.values) ...forms,
@@ -460,6 +618,7 @@ class ClauseParser {
     for (final t in tokens) {
       if (extraWords.contains(t)) continue;
       if (_isNum.hasMatch(t)) continue;
+      if (_countWords.containsKey(t)) continue;
       if (PhraseMatcher.containsAny([t], skip)) continue;
       if (accountForms.any(
         (a) => t == a || (a.runes.any((r) => r >= 0x0980) && t.startsWith(a)),

@@ -44,6 +44,14 @@ class QuickLexicon {
       'skip_words',
       'pulse',
     ];
+    // Lists that may be absent from an older lexicon file.
+    const optional = ['range_cues', 'day_words', 'each_words', 'filler_words'];
+    for (final k in optional) {
+      final raw = json[k];
+      lists[k] = raw is List
+          ? [for (final p in raw) PhraseMatcher.parse(p as String)]
+          : const [];
+    }
     for (final k in plain) {
       final raw = json[k];
       if (raw is! List) throw FormatException('lexicon is missing "$k"');

@@ -1,6 +1,7 @@
 import '../../guardrails/domain/text_normalizer.dart';
 import '../../models/domain/llm_engine.dart';
 import 'clause_parser.dart';
+import 'day_spread.dart';
 import 'number_words.dart';
 import 'quick_add_item.dart';
 import 'quick_add_parser.dart';
@@ -69,7 +70,15 @@ class QuickAddService {
       if (result.day != null) carriedDay = result.day!;
 
       if (result.understood) {
-        add(result.item!.copyWith(dayOffset: day));
+        final item = result.item!.copyWith(dayOffset: day);
+        // "Last 2 days 20h": one record per day (a range names its own days).
+        for (final part in DaySpread.apply(
+          item,
+          days: result.rangeDays,
+          each: result.each,
+        )) {
+          add(part);
+        }
         continue;
       }
       // Nothing to record without a number.

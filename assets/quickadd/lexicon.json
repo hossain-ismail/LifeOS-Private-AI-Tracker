@@ -19,7 +19,9 @@
   "ঘণ্টা",
   "ঘন্টা",
   "ঘণ্টায়",
-  "ঘন্টায়"
+  "ঘন্টায়",
+  "h",
+  "ghontai"
  ],
  "minute_units": [
   "minute",
@@ -28,7 +30,9 @@
   "mins",
   "minit",
   "মিনিট",
-  "মিনিটে"
+  "মিনিটে",
+  "m",
+  "mn"
  ],
  "distance_units": [
   "km",
@@ -86,7 +90,11 @@
   "sugar",
   "সুগার",
   "glucose",
-  "গ্লুকোজ"
+  "গ্লুকোজ",
+  "fbs",
+  "rbs",
+  "ppbs",
+  "blood glucose"
  ],
  "fasting": [
   "fasting",
@@ -108,7 +116,9 @@
   "weight",
   "ওজন",
   "wajon",
-  "ojon"
+  "ojon",
+  "weighed",
+  "weigh"
  ],
  "exercise": [
   "walk",
@@ -138,7 +148,33 @@
   "dourailam",
   "douralam",
   "দৌড়েছি",
-  "দৌড়ালাম"
+  "দৌড়ালাম",
+  "yoga",
+  "pilates",
+  "aerobics",
+  "zumba",
+  "treadmill",
+  "stretching",
+  "football",
+  "cricket",
+  "badminton",
+  "tennis",
+  "pushup",
+  "pushups",
+  "situps",
+  "যোগব্যায়াম",
+  "যোগা",
+  "সাঁতার",
+  "ফুটবল",
+  "ক্রিকেট",
+  "ব্যাডমিন্টন",
+  "রানিং",
+  "hiking",
+  "swam",
+  "cycled",
+  "biked",
+  "danced",
+  "hiked"
  ],
  "take": [
   "took",
@@ -151,7 +187,19 @@
   "khaisi",
   "khayechi",
   "khelam",
-  "khai"
+  "khai",
+  "nilam",
+  "nisi",
+  "nesi",
+  "nichi",
+  "নিলাম",
+  "নিয়েছি",
+  "khaichi",
+  "খাইসি",
+  "khailam",
+  "খাইলাম",
+  "খেয়েছিলাম",
+  "khaisilam"
  ],
  "medicine_names": [
   "napa",
@@ -205,7 +253,6 @@
   "ঢুকল",
   "ঢুকেছে",
   "freelance payment",
-  "payment",
   "bhara paisi",
   "got",
   "came",
@@ -226,7 +273,26 @@
   "pelo",
   "pailo",
   "পেলো",
-  "পেল"
+  "পেল",
+  "refund",
+  "refunded",
+  "cashback",
+  "reimbursement",
+  "reimbursed",
+  "profit",
+  "commission",
+  "pension",
+  "dividend",
+  "interest received",
+  "ইনকাম",
+  "আয়",
+  "রোজগার",
+  "উপার্জন",
+  "লাভ",
+  "কমিশন",
+  "কাশব্যাক",
+  "রিফান্ড",
+  "ফেরত পেলাম"
  ],
  "expense_verbs": [
   "pathaisi",
@@ -248,7 +314,12 @@
   "গেল",
   "খরচ",
   "khoroch",
-  "kharcha"
+  "kharcha",
+  "down payment",
+  "installment",
+  "emi",
+  "kisti",
+  "কিস্তি"
  ],
  "transfer": [
   "transfer",
@@ -505,8 +576,10 @@
     "freelance",
     "business",
     "ব্যবসা",
-    "payment",
-    "client"
+    "client",
+    "payment from",
+    "client payment",
+    "payment received"
    ],
    "Gift": [
     "gift",
@@ -584,5 +657,61 @@
   "pulse",
   "পালস",
   "হার্ট রেট"
+ ],
+ "range_cues": [
+  "last",
+  "past",
+  "previous",
+  "for",
+  "over",
+  "in",
+  "within",
+  "gato",
+  "goto",
+  "গত",
+  "বিগত",
+  "শেষ"
+ ],
+ "day_words": [
+  "day",
+  "days",
+  "din",
+  "দিন",
+  "দিনে",
+  "দিনের",
+  "dine"
+ ],
+ "each_words": [
+  "each",
+  "every",
+  "everyday",
+  "daily",
+  "per",
+  "a day",
+  "protidin",
+  "prottek",
+  "roj",
+  "প্রতিদিন",
+  "প্রতি",
+  "রোজ",
+  "প্রত্যেক"
+ ],
+ "filler_words": [
+  "almost",
+  "about",
+  "around",
+  "nearly",
+  "approx",
+  "approximately",
+  "roughly",
+  "some",
+  "prai",
+  "প্রায়",
+  "মোটামুটি",
+  "motamuti",
+  "total",
+  "altogether",
+  "মোট",
+  "mot"
  ]
 }
