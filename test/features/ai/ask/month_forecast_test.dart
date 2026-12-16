@@ -1,4 +1,8 @@
 import 'dart:io';
+import 'dart:ui';
+
+import 'package:get/get.dart';
+import 'package:lifeos/app/translations/app_translations.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_executor.dart';
@@ -7,6 +11,8 @@ import 'package:lifeos/features/ai/ask/domain/ask_period.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_query.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_result.dart';
 import 'package:lifeos/features/ai/ask/domain/month_forecast.dart';
+import 'package:lifeos/features/ai/ask/presentation/ask_answer.dart';
+import 'package:lifeos/features/profile/domain/app_language.dart';
 import 'package:lifeos/features/finance/domain/account.dart';
 import 'package:lifeos/features/finance/domain/account_type.dart';
 import 'package:lifeos/features/finance/domain/budget.dart';
@@ -86,6 +92,28 @@ void main() {
       expect(f.perDayMinor, (1000 / 30).round());
     });
 
+    test('what is older than the window does not feed the pace', () {
+      final f = MonthForecast.of([
+        s(1, 600, month: 1),
+        s(9, 100),
+        s(10, 100),
+      ], dec(10))!;
+      expect(f.perDayMinor, (200 / 30).round());
+    });
+
+    test('the usual payment of an even number is between the middle two', () {
+      // Middle two are 100 and 300: usual 200, so 1100 is a one-off.
+      final f = MonthForecast.of([
+        s(1, 100),
+        s(2, 100),
+        s(3, 100),
+        s(4, 300),
+        s(5, 300),
+        s(6, 1100),
+      ], dec(6))!;
+      expect(f.oneOffs, 1);
+    });
+
     test('the same day of last year is not this month', () {
       final f = MonthForecast.of([
         (day: const CalendarDay(2025, 12, 5), amountMinor: 700),
@@ -148,6 +176,7 @@ void main() {
         'how much did I spend at the end of last month?',
         'how long did I work at the end of the month?',
         'what is my cash balance?',
+        'গত মাস শেষে কত থাকবে?',
       ]) {
         expect(parser.parse(q)?.tool, isNot(AskTool.monthForecast), reason: q);
       }
@@ -162,6 +191,59 @@ void main() {
         parser.followUp('this month?', forecast)!.tool,
         AskTool.monthForecast,
       );
+    });
+  });
+
+  group('the words of the answer', () {
+    setUp(() {
+      Get.testMode = true;
+      Get.clearTranslations();
+      Get.addTranslations(AppTranslations().keys);
+      Get.locale = const Locale('en');
+    });
+    String say({int oneOffs = 0, int? left, int? budget}) =>
+        AskAnswerFormatter(
+              language: AppLanguage.english,
+              currency: Currencies.bdt,
+              today: dec(10),
+              dayOf: (d) => dec(d.day),
+              categories: const [],
+              activities: const [],
+            )
+            .format(
+              ForecastResult(
+                query: const AskQuery(tool: AskTool.monthForecast),
+                range: DayRange(dec(1), dec(31)),
+                forecast: MonthForecast(
+                  spentMinor: 100000,
+                  perDayMinor: 10000,
+                  projectedMinor: 310000,
+                  daysLeft: 21,
+                  paceDays: 10,
+                  oneOffs: oneOffs,
+                ),
+                leftMinor: left,
+                budgetMinor: budget,
+              ),
+            )
+            .toString();
+
+    test('plenty left, or short', () {
+      expect(say(left: 50000), contains('about 500.'));
+      expect(say(left: 50000), isNot(contains('short')));
+      expect(say(left: -50000), contains('500 short'));
+      expect(say(left: 0), isNot(contains('short')));
+      expect(say(), contains('Add your account balances'));
+    });
+    test('over or under the budget', () {
+      expect(say(budget: 300000), contains('100 over'));
+      expect(say(budget: 400000), contains('900 to spare'));
+      expect(say(budget: 310000), contains('to spare'));
+      expect(say(), isNot(contains('budget')));
+    });
+    test('one-time payments are mentioned only when there are some', () {
+      expect(say(), isNot(contains('one-time')));
+      expect(say(oneOffs: 2), contains('one-time payments'));
     });
   });
 
