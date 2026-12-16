@@ -1,0 +1,240 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:lifeos/app/routes/app_routes.dart';
+import 'package:lifeos/features/ai/chat/presentation/assistant_page.dart';
+import 'package:lifeos/features/ai/chat/presentation/chat_controller.dart';
+
+import '../../../support/open_screen.dart';
+import '../../documents/fakes.dart';
+import '../../finance/fakes.dart';
+import '../../health/fakes.dart';
+import '../../time/fakes.dart';
+
+void main() {
+  tearDown(Get.reset);
+
+  late FakeTransactionRepository transactions;
+  late FakeTimeRepository timeRepo;
+
+  Future<void> settle(WidgetTester t) =>
+      t.pumpAndSettle(const Duration(milliseconds: 100));
+
+  Future<void> open(WidgetTester t, {bool bengali = false}) async {
+    final accounts = FakeAccountRepository.sample();
+    transactions = FakeTransactionRepository(accounts);
+    timeRepo = FakeTimeRepository();
+    await openScreen(
+      t,
+      AppRoutes.assistant,
+      size: const Size(411, 914),
+      phoneLocale: bengali
+          ? const Locale('bn', 'BD')
+          : const Locale('en', 'US'),
+      accounts: accounts,
+      transactions: transactions,
+      health: FakeHealthRepository(),
+      timeEntries: timeRepo,
+      documents: FakeDocumentRepository(),
+      quickAdd: true,
+    );
+    await settle(t);
+    expect(find.byType(AssistantPage), findsOneWidget);
+  }
+
+  ChatController chat() => Get.find<ChatController>();
+
+  Future<void> say(WidgetTester t, String message) async {
+    await t.enterText(find.byKey(const Key('chat_input')), message);
+    await t.tap(find.text('Send'));
+    await settle(t);
+  }
+
+  /// Saves an expense through the Add tab, then returns to the chat.
+  Future<void> spend(WidgetTester t, String message) async {
+    await t.tap(find.text('Add').first);
+    await settle(t);
+    await t.enterText(find.byKey(const Key('quick_input')), message);
+    await t.tap(find.widgetWithText(FilledButton, 'Add'));
+    await settle(t);
+    await t.scrollUntilVisible(
+      find.text('Save'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await t.ensureVisible(find.text('Save'));
+    await settle(t);
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(transactions.items, hasLength(1), reason: 'saved');
+    await t.tap(find.text('Chat'));
+    await settle(t);
+  }
+
+  /// The text of the newest bubble and its lines.
+  String last() {
+    final m = chat().messages.last;
+    return [m.text, ...m.lines].join('\n');
+  }
+
+  testWidgets('opens on Chat, with both tabs and example questions', (t) async {
+    await open(t);
+    expect(find.text('Assistant'), findsOneWidget);
+    expect(find.text('Chat'), findsOneWidget);
+    expect(find.text('Add'), findsOneWidget);
+    expect(find.text('How much did I spend this month?'), findsOneWidget);
+    expect(find.byKey(const Key('chat_input')), findsOneWidget);
+  });
+
+  testWidgets('a question is answered from the saved records, in bubbles', (
+    t,
+  ) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash');
+    await say(t, 'how much did I spend this month?');
+    expect(chat().messages, hasLength(2));
+    expect(chat().messages.first.fromUser, isTrue);
+    expect(last(), contains('250'));
+    expect(find.text('how much did I spend this month?'), findsOneWidget);
+    // The box is empty again.
+    expect(
+      t.widget<TextField>(find.byKey(const Key('chat_input'))).controller!.text,
+      isEmpty,
+    );
+  });
+
+  testWidgets('a follow-up keeps the question and changes the period', (
+    t,
+  ) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash');
+    await say(t, 'how much did I spend this month?');
+    await say(t, 'and last month?');
+    expect(last(), contains('last month'));
+    expect(last(), isNot(contains('250')));
+    await say(t, 'and this month?');
+    expect(last(), contains('250'));
+  });
+
+  testWidgets('a record typed in the chat is offered to Add, not saved', (
+    t,
+  ) async {
+    await open(t);
+    await say(t, 'buy 4 pcs egg at 45');
+    expect(last(), 'That looks like something to save.');
+    expect(transactions.items, isEmpty);
+    await t.tap(find.text('Add it'));
+    await settle(t);
+    // Now on the Add tab with the card ready; still nothing saved.
+    expect(find.textContaining('Egg (4 pcs)'), findsOneWidget);
+    expect(transactions.items, isEmpty);
+  });
+
+  testWidgets('an example chip asks the question', (t) async {
+    await open(t);
+    await t.tap(find.text('How much did I spend this month?'));
+    await settle(t);
+    expect(chat().messages, hasLength(2));
+    expect(chat().messages.first.text, 'How much did I spend this month?');
+  });
+
+  testWidgets('something it cannot understand says so and offers examples', (
+    t,
+  ) async {
+    await open(t);
+    await say(t, 'qwxz plmn vrt');
+    expect(chat().messages.last.showExamples, isTrue);
+    expect(find.text('How did I sleep last week?'), findsWidgets);
+  });
+
+  testWidgets('Bengali: the tabs and an answer', (t) async {
+    await open(t, bengali: true);
+    expect(find.text('আলাপ'), findsOneWidget);
+    await t.enterText(
+      find.byKey(const Key('chat_input')),
+      'এই মাসে কত খরচ হলো?',
+    );
+    await t.tap(find.text('পাঠান'));
+    await settle(t);
+    expect(chat().messages, hasLength(2));
+    expect(chat().messages.last.showExamples, isFalse);
+  });
+
+  testWidgets('switching tabs keeps the conversation', (t) async {
+    await open(t);
+    await say(t, 'how much did I spend this month?');
+    await t.tap(find.text('Add'));
+    await settle(t);
+    await t.tap(find.text('Chat'));
+    await settle(t);
+    expect(chat().messages, hasLength(2));
+  });
+
+  testWidgets('every example question is one it can answer', (t) async {
+    await open(t);
+    for (final q in [
+      'How much did I spend this month?',
+      'How much on food this week?',
+      'How long did I work this week?',
+      'How did I sleep last week?',
+      'What is my cash balance?',
+      'এই মাসে কত খরচ হলো?',
+      'এই সপ্তাহে খাবারে কত খরচ?',
+      'এই সপ্তাহে কত ঘণ্টা কাজ করলাম?',
+      'গত সপ্তাহে ঘুম কেমন হলো?',
+      'নগদ টাকার ব্যালেন্স কত?',
+    ]) {
+      await chat().send(q);
+      await settle(t);
+      final m = chat().messages.last;
+      expect(m.showExamples, isFalse, reason: '$q -> ${m.text}');
+      expect(m.addText, isNull, reason: '$q -> ${m.text}');
+    }
+  });
+
+  testWidgets('an empty message is ignored', (t) async {
+    await open(t);
+    await chat().send('   ');
+    await settle(t);
+    expect(chat().messages, isEmpty);
+  });
+
+  testWidgets('half a record ("lunch") is offered to Add too', (t) async {
+    await open(t);
+    await chat().send('lunch');
+    await settle(t);
+    expect(chat().messages.last.addText, 'lunch');
+  });
+
+  testWidgets('short follow-ups are understood after a question', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash');
+    for (final q in [
+      'and yesterday?',
+      'what about last week?',
+      'and transport?',
+      'গত মাসে?',
+      'this year?',
+    ]) {
+      await chat().send('how much did I spend this month?');
+      await chat().send(q);
+      await settle(t);
+      final m = chat().messages.last;
+      expect(m.showExamples, isFalse, reason: '$q -> ${m.text}');
+      expect(m.addText, isNull, reason: '$q -> ${m.text}');
+      if (q == 'this year?') expect(m.text, contains('this year'));
+      expect(m.text, isNot(contains('250 this month')), reason: q);
+      expect(m.lines, isEmpty, reason: q);
+      expect(
+        chat().messages.last.text,
+        isNot(contains('I can help')),
+        reason: q,
+      );
+    }
+  });
+}
