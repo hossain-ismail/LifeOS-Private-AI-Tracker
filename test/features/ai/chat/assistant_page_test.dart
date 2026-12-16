@@ -385,4 +385,22 @@ void main() {
     await say(t, 'where is my money going?');
     expect(last(), contains('100%'));
   });
+
+  testWidgets('a why with a number and no "?" is not taken as a purchase', (
+    t,
+  ) async {
+    await open(t);
+    await chat().send('why did I spend 500 more this month');
+    await settle(t);
+    expect(chat().messages.last.addText, isNull);
+  });
+
+  testWidgets('"can i afford a bike" is answered though it names no money', (
+    t,
+  ) async {
+    await open(t);
+    await chat().send('can i afford a bike');
+    await settle(t);
+    expect(last(), contains('How much is it?'));
+  });
 }
