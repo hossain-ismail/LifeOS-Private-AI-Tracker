@@ -15,6 +15,8 @@ import '../../../finance/domain/category.dart';
 import '../../../finance/presentation/finance_labels.dart';
 import '../../guardrails/domain/guardrail_pipeline.dart';
 import '../../guardrails/domain/text_normalizer.dart';
+import '../../voice/presentation/voice_bar.dart';
+import '../../voice/presentation/voice_controller.dart';
 import '../domain/quick_add_card.dart';
 import '../domain/quick_add_item.dart';
 import '../domain/quick_add_parser.dart';
@@ -80,6 +82,10 @@ class _QuickAddPageState extends State<QuickAddPage> {
                 ),
               ),
             ),
+            if (Get.isRegistered<VoiceController>()) ...[
+              SizedBox(height: 10.w),
+              VoiceBar(text: _text),
+            ],
             SizedBox(height: 10.w),
             Obx(
               () => Align(

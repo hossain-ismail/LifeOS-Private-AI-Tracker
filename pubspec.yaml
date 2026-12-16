@@ -48,6 +48,7 @@ dependencies:
   flutter_local_notifications: ^23.2.0
   crypto: ^3.0.8
   llamadart: ^0.30.0
+  speech_to_text: ^7.5.0
 
 dev_dependencies:
   flutter_test:
