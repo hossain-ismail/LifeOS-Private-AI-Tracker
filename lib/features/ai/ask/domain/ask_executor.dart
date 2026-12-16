@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
 import '../../../finance/domain/account.dart';
@@ -116,6 +118,8 @@ class AskExecutor {
         return DocumentsResult(query: q, range: range, hits: data.documentHits);
       case AskTool.monthForecast:
         return _forecast(q, range);
+      case AskTool.canAfford:
+        return _afford(q, range);
       case AskTool.budgetStatus:
       case AskTool.goalProgress:
       case AskTool.medicationAdherence:
@@ -374,16 +378,14 @@ class AskExecutor {
         : BalanceResult(query: q, range: range, rows: rows);
   }
 
-  AskResult _forecast(AskQuery q, DayRange range) {
-    final today = data.clock.today();
-    final forecast = MonthForecast.of([
-      for (final t in data.transactions)
-        if (t.type == TransactionType.expense)
-          (day: data.clock.dayOf(t.occurredAt), amountMinor: t.amountMinor),
-    ], today);
-    if (forecast == null) {
-      return ForecastResult(query: q, range: range, forecast: null);
-    }
+  MonthForecast? _pace() => MonthForecast.of([
+    for (final t in data.transactions)
+      if (t.type == TransactionType.expense)
+        (day: data.clock.dayOf(t.occurredAt), amountMinor: t.amountMinor),
+  ], data.clock.today());
+
+  /// Money in the accounts that are in use and in the user's currency.
+  int _money() {
     var balance = 0;
     for (final a in data.accounts) {
       if (a.archived || a.currency.code != data.currency.code) continue;
@@ -392,21 +394,51 @@ class AskExecutor {
         if (t.accountId == a.id) balance += t.balanceEffect;
       }
     }
-    final budget = data.budgets
-        .where(
-          (b) =>
-              b.isTotal &&
-              b.period == BudgetPeriod.monthly &&
-              b.currencyCode == data.currency.code,
-        )
-        .firstOrNull;
+    return balance;
+  }
+
+  /// The monthly budget for all spending, if there is one.
+  int? _monthBudget() => data.budgets
+      .where(
+        (b) =>
+            b.isTotal &&
+            b.period == BudgetPeriod.monthly &&
+            b.currencyCode == data.currency.code,
+      )
+      .firstOrNull
+      ?.amountMinor;
+
+  AskResult _forecast(AskQuery q, DayRange range) {
+    final forecast = _pace();
+    if (forecast == null) {
+      return ForecastResult(query: q, range: range, forecast: null);
+    }
+    final balance = _money();
     return ForecastResult(
       query: q,
       range: range,
       forecast: forecast,
       // With no money on record, "what will be left" would be made up.
       leftMinor: balance > 0 ? balance - forecast.stillToSpendMinor : null,
-      budgetMinor: budget?.amountMinor,
+      budgetMinor: _monthBudget(),
+    );
+  }
+
+  AskResult _afford(AskQuery q, DayRange range) {
+    final price = q.amount;
+    final forecast = _pace();
+    final budget = _monthBudget();
+    return AffordResult(
+      query: q,
+      range: range,
+      priceMinor: price == null
+          ? null
+          : (price * math.pow(10, data.currency.minorUnitDigits)).round(),
+      balanceMinor: _money(),
+      stillToSpendMinor: forecast?.stillToSpendMinor,
+      budgetRoomMinor: budget == null || forecast == null
+          ? null
+          : budget - forecast.projectedMinor,
     );
   }
 

@@ -51,6 +51,13 @@ class AskService {
   final SearchDocuments? searchDocuments;
   final WatchBudgets? watchBudgets;
 
+  /// True for a question that would otherwise read like a record to save
+  /// ("can I buy shoes for 3000").
+  bool isAdvice(String text) {
+    final tool = parser.parse(text)?.tool;
+    return tool == AskTool.canAfford || tool == AskTool.monthForecast;
+  }
+
   /// Null when [text] is not a question the rules understand. With
   /// [previous], a short follow-up ("and last month?") is understood too.
   Future<AskReply?> answer(String text, {AskQuery? previous}) async {

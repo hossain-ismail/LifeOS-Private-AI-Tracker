@@ -257,6 +257,32 @@ class ForecastResult extends AskResult {
   final int? budgetMinor;
 }
 
+/// Whether a price fits, from the balances and the usual spending.
+class AffordResult extends AskResult {
+  const AffordResult({
+    required super.query,
+    required super.range,
+    required this.priceMinor,
+    required this.balanceMinor,
+    this.stillToSpendMinor,
+    this.budgetRoomMinor,
+  });
+
+  /// Null when the question named no price.
+  final int? priceMinor;
+
+  /// Money in the accounts now.
+  final int balanceMinor;
+
+  /// What the usual spending will still take this month; null when there are
+  /// too few records to know.
+  final int? stillToSpendMinor;
+
+  /// What the monthly budget still allows after the usual spending; null
+  /// without a budget or a pace.
+  final int? budgetRoomMinor;
+}
+
 /// Nothing is recorded for what was asked.
 class NoRecords extends AskResult {
   const NoRecords({required super.query, required super.range});

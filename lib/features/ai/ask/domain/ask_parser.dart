@@ -99,6 +99,7 @@ class AskParser {
       AskMetric? metric,
       String? context,
       String? module,
+      double? amount,
     }) => AskQuery(
       tool: tool,
       period: period ?? fallback ?? AskPeriod.thisMonth,
@@ -114,6 +115,7 @@ class AskParser {
       context: context,
       weekendOnly: has('weekend'),
       module: module,
+      amount: amount,
     );
 
     final lastN = _lastN(tokens);
@@ -122,6 +124,11 @@ class AskParser {
     // ---- the user's own documents (a prescription, a report, notes) ---------------
     if (has('documents') && !has('money')) {
       return make(AskTool.searchDocuments, fallback: AskPeriod.allTime);
+    }
+
+    // ---- can I afford it? ------------------------------------------------------------
+    if (has('afford')) {
+      return make(AskTool.canAfford, amount: _price(text));
     }
 
     // ---- where the month is heading -----------------------------------------------
@@ -359,6 +366,15 @@ class AskParser {
       TextNormalizer.lower(TextNormalizer.normalize(message)),
     );
     if (tokens.isEmpty || tokens.length > 6) return null;
+    // "and 5000?" after "can I afford 3000?".
+    if (previous.tool == AskTool.canAfford) {
+      final price = _price(
+        TextNormalizer.lower(TextNormalizer.normalize(message)),
+      );
+      return price == null
+          ? null
+          : AskQuery(tool: AskTool.canAfford, amount: price);
+    }
     final period = _period(tokens);
     final kind = switch (previous.tool) {
       AskTool.incomeTotal => 'income',
@@ -400,6 +416,27 @@ class AskParser {
       weekendOnly: previous.weekendOnly,
       module: previous.module,
     );
+  }
+
+  static final RegExp _priceRe = RegExp(
+    r'(\d+(?:\.\d+)?)\s*(k\b|thousand|hajar|হাজার|lakh|লাখ)?',
+  );
+
+  /// The price in a question ("3,000", "5k", "2 হাজার"). With more than one
+  /// number ("2 shirts 3000") the biggest is the price.
+  static double? _price(String text) {
+    double? best;
+    final plain = text.replaceAll(RegExp(r'(?<=\d),(?=\d)'), '');
+    for (final m in _priceRe.allMatches(plain)) {
+      final times = switch (m[2]) {
+        'k' || 'thousand' || 'hajar' || 'হাজার' => 1000,
+        'lakh' || 'লাখ' => 100000,
+        _ => 1,
+      };
+      final value = double.parse(m[1]!) * times;
+      if (value > 0 && (best == null || value > best)) best = value;
+    }
+    return best;
   }
 
   // ------------------------------------------------------------------------------------------

@@ -3553,6 +3553,56 @@ abstract class Strings {
     en: 'I need at least 3 days of spending records before I can forecast.',
     bn: 'আগাম হিসাব করতে অন্তত ৩ দিনের খরচের রেকর্ড লাগবে।',
   );
+  static const askAffordNoPrice = AppString(
+    'ask.afford.noPrice',
+    en: 'How much is it? For example: can I afford 3000?',
+    bn: 'দাম কত? যেমন: আমি কি ৩০০০ টাকার জিনিস কিনতে পারি?',
+  );
+  static const askAffordNo = AppString(
+    'ask.afford.no',
+    en: 'Not now: your accounts hold only @have.',
+    bn: 'এখন নয়: আপনার অ্যাকাউন্টে আছে মাত্র @have।',
+  );
+  static const askAffordTight = AppString(
+    'ask.afford.tight',
+    en: 'You have the money, but at your usual pace you would be @amount short before the month ends.',
+    bn: 'টাকা আছে, কিন্তু সাধারণ গতিতে খরচ চললে মাস শেষের আগে @amount কম পড়বে।',
+  );
+  static const askAffordNow = AppString(
+    'ask.afford.now',
+    en: 'Yes, you have the money: @amount would be left now.',
+    bn: 'হ্যাঁ, টাকা আছে: এখনই থাকবে @amount।',
+  );
+  static const askAffordYes = AppString(
+    'ask.afford.yes',
+    en: 'Yes. About @amount would be left at month end.',
+    bn: 'হ্যাঁ। মাস শেষে আনুমানিক @amount থাকবে।',
+  );
+  static const askAffordHave = AppString(
+    'ask.afford.have',
+    en: 'In your accounts now: @amount.',
+    bn: 'এখন অ্যাকাউন্টে আছে: @amount।',
+  );
+  static const askAffordToCome = AppString(
+    'ask.afford.toCome',
+    en: 'Usual spending until month end: about @amount.',
+    bn: 'মাস শেষ পর্যন্ত সাধারণ খরচ: আনুমানিক @amount।',
+  );
+  static const askAffordNoPace = AppString(
+    'ask.afford.noPace',
+    en: 'I do not know your usual daily spending yet.',
+    bn: 'আপনার দৈনিক সাধারণ খরচ এখনো জানি না।',
+  );
+  static const askAffordOverBudget = AppString(
+    'ask.afford.overBudget',
+    en: 'It would take you @amount over your monthly budget.',
+    bn: 'এটা কিনলে মাসিক বাজেট @amount ছাড়িয়ে যাবে।',
+  );
+  static const askAffordInBudget = AppString(
+    'ask.afford.inBudget',
+    en: 'It fits your monthly budget.',
+    bn: 'মাসিক বাজেটের মধ্যেই থাকবে।',
+  );
   static const askUnsupported = AppString(
     'ask.unsupported',
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
@@ -4530,6 +4580,16 @@ abstract class Strings {
     askForecastOverBudget,
     askForecastUnderBudget,
     askForecastTooSoon,
+    askAffordNoPrice,
+    askAffordNo,
+    askAffordTight,
+    askAffordNow,
+    askAffordYes,
+    askAffordHave,
+    askAffordToCome,
+    askAffordNoPace,
+    askAffordOverBudget,
+    askAffordInBudget,
     askUnsupported,
     askNotUnderstood,
     askMetricBp,

@@ -24,6 +24,9 @@ enum AskTool {
 
   /// Where this month's spending is heading.
   monthForecast('get_month_forecast'),
+
+  /// "Can I afford this?"
+  canAfford('get_can_afford'),
   healthRecords('get_health_records'),
 
   /// Look in the documents the user saved (prescriptions, reports, notes).
@@ -97,6 +100,7 @@ class AskQuery {
     this.thresholdMinutes,
     this.weekendOnly = false,
     this.module,
+    this.amount,
   });
 
   final AskTool tool;
@@ -126,6 +130,9 @@ class AskQuery {
   /// For goals: "time", "money", "health".
   final String? module;
 
+  /// The price asked about, in whole money units ("can I afford 3000?").
+  final double? amount;
+
   AskQuery copyWith({
     AskPeriod? period,
     AskPeriod? compareTo,
@@ -150,6 +157,7 @@ class AskQuery {
     thresholdMinutes: thresholdMinutes,
     weekendOnly: weekendOnly,
     module: module,
+    amount: amount,
   );
 
   @override
