@@ -70,12 +70,15 @@ void main() {
         {'kind': 'bp', 'systolic': 128, 'diastolic': 82, 'pulse': 72},
         {'kind': 'glucose', 'value': 7.2, 'context': 'after_meal'},
         {'kind': 'weight', 'value': 70.5},
+      ]);
+      final q = _parse([
         {'kind': 'exercise', 'what': 'walk', 'km': 3},
         {'kind': 'medicine', 'what': 'Napa', 'time': '21:00'},
       ]);
-      expect(p.items.length, 10);
       expect(p.questions, isEmpty);
-      expect(p.items.map((e) => e.kind), QuickAddKind.values);
+      expect(q.questions, isEmpty);
+      // One answer holds up to eight entries, so the ten kinds take two answers.
+      expect([...p.items, ...q.items].map((e) => e.kind), QuickAddKind.values);
     });
 
     test('exercise needs minutes or distance, either is enough', () {
