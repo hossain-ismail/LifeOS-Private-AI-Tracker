@@ -1,3 +1,5 @@
+import '../../../../shared/time/user_clock.dart';
+import 'date_words.dart';
 import '../../guardrails/domain/phrase_matcher.dart';
 import 'number_words.dart';
 import 'quick_add_item.dart';
@@ -55,10 +57,17 @@ class ClauseParser {
   static final RegExp _clock = RegExp(r'(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b');
 
   /// [clause] is already normalised (digits as 0-9) and lower case.
-  ClauseResult parse(String clause, {List<String> accountNames = const []}) {
-    // Taken out before the numbers are read: the "2" of "2 weeks ago" is
-    // neither a price nor part of one ("5000 2" would be read as 5002).
-    final dated = _ago(clause);
+  ClauseResult parse(
+    String clause, {
+    List<String> accountNames = const [],
+    CalendarDay? today,
+  }) {
+    // Taken out before the numbers are read, so "5000 2 weeks ago" is not
+    // read as 5002.
+    final dated = DateWords(
+      _countWords,
+      isUnit: _knownUnit,
+    ).take(clause, today);
     final text = _prepare(NumberWords.convert(dated.rest));
     final matches = _tokenRe.allMatches(text).toList();
     final tokens = [for (final m in matches) m[0]!];
@@ -76,7 +85,8 @@ class ClauseParser {
     final each = range != null && has('each_words');
     ClauseResult done(ProposedItem item) => ClauseResult(
       item: item,
-      day: day,
+      // "Last week 40 hours" is a week of work, not one day of it.
+      day: dated.week && item.kind == QuickAddKind.time ? null : day,
       numbers: numbers,
       rangeDays: range?.days,
       each: each,
@@ -440,45 +450,6 @@ class ClauseParser {
           'nd',
           'rd',
         }.contains(w);
-  }
-
-  static final RegExp _dayBefore = RegExp(r'\b(?:the )?day before yesterday\b');
-  static final RegExp _agoRe = RegExp(
-    '(?<![\\p{L}\\p{M}\\d.])'
-    '(\\d+|an?|${_countWords.keys.join('|')})\\s*'
-    '(days?|din|দিনের|দিন|weeks?|সপ্তাহ|soptaho|shoptaho|hopta)\\s+'
-    '(?:ago|back|before|আগেই|আগে|age)'
-    '(?![\\p{L}\\p{M}])',
-    unicode: true,
-  );
-  static const Set<String> _weekWords = {
-    'week',
-    'weeks',
-    'সপ্তাহ',
-    'soptaho',
-    'shoptaho',
-    'hopta',
-  };
-
-  /// Older than this is more likely a slip than a date.
-  static const int _oldestDays = 3650;
-
-  /// The day a clause names by counting back ("3 days ago", "a week ago",
-  /// "the day before yesterday"), and the clause without those words.
-  ({int? day, String rest}) _ago(String clause) {
-    if (_dayBefore.hasMatch(clause)) {
-      return (day: -2, rest: clause.replaceFirst(_dayBefore, ' '));
-    }
-    final m = _agoRe.firstMatch(clause);
-    if (m == null) return (day: null, rest: clause);
-    final word = m[1]!;
-    final count = word == 'a' || word == 'an'
-        ? 1
-        : _countWords[word] ?? int.tryParse(word);
-    if (count == null) return (day: null, rest: clause);
-    final days = count * (_weekWords.contains(m[2]) ? 7 : 1);
-    if (days > _oldestDays) return (day: null, rest: clause);
-    return (day: -days, rest: clause.replaceRange(m.start, m.end, ' '));
   }
 
   int? _day(List<String> tokens) {

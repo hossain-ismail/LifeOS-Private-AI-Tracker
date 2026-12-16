@@ -1,3 +1,4 @@
+import '../../../../shared/time/user_clock.dart';
 import '../../models/domain/llm_engine.dart';
 import 'quick_add_schema.dart';
 
@@ -8,12 +9,16 @@ class QuickAddContext {
     this.expenseCategories = const [],
     this.incomeCategories = const [],
     this.activityCategories = const [],
+    this.today,
   });
 
   final List<String> accounts;
   final List<String> expenseCategories;
   final List<String> incomeCategories;
   final List<String> activityCategories;
+
+  /// The user's today, to work out "last Friday" and "5 December".
+  final CalendarDay? today;
 }
 
 /// Builds the request that asks the model to propose records.

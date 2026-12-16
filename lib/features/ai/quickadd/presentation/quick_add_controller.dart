@@ -199,6 +199,7 @@ class QuickAddController extends GetxController {
       _resolver = QuickAddResolver(data);
 
       final names = QuickAddContext(
+        today: clock.today(),
         accounts: [
           for (final a in accounts)
             if (!a.archived) a.name,
