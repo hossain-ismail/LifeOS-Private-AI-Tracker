@@ -19,6 +19,12 @@ class AppLockController extends GetxController with WidgetsBindingObserver {
   /// How long the app may be out of sight before it asks for the PIN again.
   static const Duration lockAfter = Duration(seconds: 30);
 
+  /// How long the phone's file window may stay open before the PIN is asked.
+  static const Duration fileWindowAllowance = Duration(minutes: 5);
+
+  /// Until when a return to the app counts as coming back from that window.
+  DateTime? _fileWindowUntil;
+
   final AppLockService _service;
   final DeviceAuth _deviceAuth;
   final DateTime Function() _now;
@@ -57,7 +63,24 @@ class AppLockController extends GetxController with WidgetsBindingObserver {
   }
 
   /// True when the app was away long enough, and the lock is on.
-  bool shouldLockAfter(Duration away) => enabled.value && away >= lockAfter;
+  bool shouldLockAfter(Duration away) {
+    final until = _fileWindowUntil;
+    if (until != null && !_now().isAfter(until)) return false;
+    return enabled.value && away >= lockAfter;
+  }
+
+  /// Runs [action], which opens a system window the user asked for.
+  Future<T> whileChoosingFile<T>(Future<T> Function() action) async {
+    final latest = _now().add(fileWindowAllowance);
+    _fileWindowUntil = latest;
+    try {
+      return await action();
+    } finally {
+      // The app may only be told it resumed a moment after the answer.
+      final soon = _now().add(const Duration(seconds: 2));
+      _fileWindowUntil = soon.isBefore(latest) ? soon : latest;
+    }
+  }
 
   /// Puts the lock screen on top of whatever is open.
   void lockNow() {

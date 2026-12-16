@@ -24,6 +24,7 @@ class BackupStoreImpl implements BackupStore {
   /// its downloaded model and what it has already explained.
   static bool staysOnPhone(String key) =>
       key.startsWith('applock.') ||
+      key.startsWith('backup.') ||
       key == 'ai_selected_model_id' ||
       key == 'voice_explained';
 
@@ -61,6 +62,7 @@ class BackupStoreImpl implements BackupStore {
         if (name == _settings) {
           await _db.customStatement(
             'DELETE FROM "$name" WHERE setting_key NOT LIKE \'applock.%\' '
+            "AND setting_key NOT LIKE 'backup.%' "
             "AND setting_key NOT IN ('ai_selected_model_id', 'voice_explained')",
           );
         } else {

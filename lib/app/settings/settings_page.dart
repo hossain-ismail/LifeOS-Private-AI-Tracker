@@ -1,3 +1,4 @@
+import '../../features/backup/domain/backup_service.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 
 import 'package:flutter/material.dart';
@@ -138,6 +139,17 @@ class SettingsPage extends StatelessWidget {
                     Divider(height: 1, color: scheme.outline),
                   ],
                   const _WeekStartRow(),
+                  if (Get.isRegistered<BackupService>()) ...[
+                    Divider(height: 1, color: scheme.outline),
+                    RowTile(
+                      icon: Icons.save_alt,
+                      color: AppColors.primary,
+                      title: Strings.backupTitle.text,
+                      subtitle: Strings.backupSubtitle.text,
+                      trailing: _chevron(scheme),
+                      onTap: () => Get.toNamed<void>(AppRoutes.backup),
+                    ),
+                  ],
                   if (Get.isRegistered<ThemeSetting>()) ...[
                     Divider(height: 1, color: scheme.outline),
                     const _ThemeRow(),

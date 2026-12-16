@@ -6,6 +6,7 @@ import '../../core/database/erase_database.dart' as erase;
 import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
+import '../../features/backup/backup_dependencies.dart';
 import '../../features/finance/finance_dependencies.dart';
 import '../../features/ai/models/ai_models_dependencies.dart';
 import '../../features/ai/quickadd/quick_add_dependencies.dart';
@@ -62,6 +63,7 @@ class AppStartup {
     Get.put<AppDatabase>(database, permanent: true);
     registerProfileDependencies(database);
     registerSettingsDependencies(database);
+    registerBackupDependencies(database);
     registerFinanceDependencies(database);
     registerTimeDependencies(database);
     registerHealthDependencies(database);

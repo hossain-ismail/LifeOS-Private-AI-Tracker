@@ -152,6 +152,22 @@ class StepsController extends GetxController with WidgetsBindingObserver {
     await _flush();
   }
 
+  /// Stops counting and saving, so that nothing is written over records that
+  /// are about to be replaced.
+  Future<void> suspend() async {
+    await _loaded;
+    _save?.cancel();
+    _save = null;
+    _stopListening();
+  }
+
+  /// Reads the saved log again.
+  Future<void> reload() async {
+    problem.value = null;
+    log.value = const StepLog();
+    await _load();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Keep what was counted if the phone closes the app.

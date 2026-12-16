@@ -2936,6 +2936,131 @@ abstract class Strings {
     en: 'This currency has no smaller unit, so fractions will be rounded off. Changing back will not restore them.',
     bn: 'এই মুদ্রায় ভগ্নাংশ নেই, তাই দশমিক অংশ গোল করা হবে। আবার বদলালেও তা ফিরবে না।',
   );
+  static const backupTitle = AppString(
+    'backup.title',
+    en: 'Backup and restore',
+    bn: 'ব্যাকআপ ও রিস্টোর',
+  );
+  static const backupSubtitle = AppString(
+    'backup.subtitle',
+    en: 'Keep your records safe',
+    bn: 'আপনার হিসাব নিরাপদ রাখুন',
+  );
+  static const backupIntro = AppString(
+    'backup.intro',
+    en: 'A backup is one file with everything you recorded, locked with a password. Keep it somewhere other than this phone, so you still have it if the phone is lost.',
+    bn: 'ব্যাকআপ হলো একটি ফাইল, যাতে আপনার সব হিসাব পাসওয়ার্ড দিয়ে আটকানো থাকে। ফোন হারালেও যেন থাকে, তাই ফাইলটি অন্য কোথাও রাখুন।',
+  );
+  static const backupNever = AppString(
+    'backup.never',
+    en: 'You have not saved a backup yet.',
+    bn: 'আপনি এখনও কোনো ব্যাকআপ রাখেননি।',
+  );
+  static const backupLast = AppString(
+    'backup.last',
+    en: 'Last saved: @date',
+    bn: 'শেষ ব্যাকআপ: @date',
+  );
+  static const backupSave = AppString(
+    'backup.save',
+    en: 'Save a backup',
+    bn: 'ব্যাকআপ রাখুন',
+  );
+  static const backupSaveDesc = AppString(
+    'backup.save.desc',
+    en: 'Choose a password and where to keep the file',
+    bn: 'পাসওয়ার্ড ও ফাইল রাখার জায়গা বেছে নিন',
+  );
+  static const backupRestore = AppString(
+    'backup.restore',
+    en: 'Restore a backup',
+    bn: 'ব্যাকআপ থেকে ফিরিয়ে আনুন',
+  );
+  static const backupRestoreDesc = AppString(
+    'backup.restore.desc',
+    en: 'Bring back the records from a file',
+    bn: 'ফাইল থেকে আগের হিসাব আনুন',
+  );
+  static const backupForgetWarning = AppString(
+    'backup.forget.warning',
+    en: 'Remember this password. Without it nobody can open the file, not even the app.',
+    bn: 'পাসওয়ার্ডটি মনে রাখুন। এটি ছাড়া কেউ ফাইল খুলতে পারবে না, অ্যাপও না।',
+  );
+  static const backupPassword = AppString(
+    'backup.password',
+    en: 'Password',
+    bn: 'পাসওয়ার্ড',
+  );
+  static const backupPasswordAgain = AppString(
+    'backup.password.again',
+    en: 'Password again',
+    bn: 'পাসওয়ার্ড আবার লিখুন',
+  );
+  static const backupPasswordShort = AppString(
+    'backup.password.short',
+    en: 'Use at least 8 characters.',
+    bn: 'অন্তত ৮টি অক্ষর দিন।',
+  );
+  static const backupPasswordMismatch = AppString(
+    'backup.password.mismatch',
+    en: 'The two passwords are not the same.',
+    bn: 'দুটি পাসওয়ার্ড মেলেনি।',
+  );
+  static const backupContinue = AppString(
+    'backup.continue',
+    en: 'Continue',
+    bn: 'এগিয়ে যান',
+  );
+  static const backupWorking = AppString(
+    'backup.working',
+    en: 'Working… keep the app open.',
+    bn: 'কাজ চলছে… অ্যাপ খোলা রাখুন।',
+  );
+  static const backupSaved = AppString(
+    'backup.saved',
+    en: 'Backup saved.',
+    bn: 'ব্যাকআপ রাখা হয়েছে।',
+  );
+  static const backupFailed = AppString(
+    'backup.failed',
+    en: 'The backup could not be saved. Please try again.',
+    bn: 'ব্যাকআপ রাখা যায়নি। আবার চেষ্টা করুন।',
+  );
+  static const restoreWarning = AppString(
+    'restore.warning',
+    en: 'Everything recorded on this phone now will be replaced by what is in the file.',
+    bn: 'এই ফোনে এখন যা আছে তা মুছে ফাইলের হিসাব বসবে।',
+  );
+  static const restoreNow = AppString(
+    'restore.now',
+    en: 'Replace and restore',
+    bn: 'বদলে ফিরিয়ে আনুন',
+  );
+  static const restoreDone = AppString(
+    'restore.done',
+    en: 'Your records are back.',
+    bn: 'আপনার হিসাব ফিরে এসেছে।',
+  );
+  static const restoreNotBackup = AppString(
+    'restore.not.backup',
+    en: 'This file is not a LifeOS backup.',
+    bn: 'এটি লাইফওএস-এর ব্যাকআপ ফাইল নয়।',
+  );
+  static const restoreWrongPassword = AppString(
+    'restore.wrong.password',
+    en: 'Wrong password, or the file is damaged.',
+    bn: 'পাসওয়ার্ড ভুল, অথবা ফাইলটি নষ্ট।',
+  );
+  static const restoreNewer = AppString(
+    'restore.newer',
+    en: 'This backup was made by a newer version. Update the app first.',
+    bn: 'এই ব্যাকআপ নতুন সংস্করণে তৈরি। আগে অ্যাপ আপডেট করুন।',
+  );
+  static const restoreFailed = AppString(
+    'restore.failed',
+    en: 'The file could not be restored. Nothing was changed.',
+    bn: 'ফাইল থেকে আনা যায়নি। কিছুই বদলায়নি।',
+  );
   static const currencyChangeConfirm = AppString(
     'currency.change.confirm',
     en: 'Change',
@@ -4905,6 +5030,31 @@ abstract class Strings {
     currencyChangeBody,
     currencyChangeRounds,
     currencyChangeConfirm,
+    backupTitle,
+    backupSubtitle,
+    backupIntro,
+    backupNever,
+    backupLast,
+    backupSave,
+    backupSaveDesc,
+    backupRestore,
+    backupRestoreDesc,
+    backupForgetWarning,
+    backupPassword,
+    backupPasswordAgain,
+    backupPasswordShort,
+    backupPasswordMismatch,
+    backupContinue,
+    backupWorking,
+    backupSaved,
+    backupFailed,
+    restoreWarning,
+    restoreNow,
+    restoreDone,
+    restoreNotBackup,
+    restoreWrongPassword,
+    restoreNewer,
+    restoreFailed,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,
