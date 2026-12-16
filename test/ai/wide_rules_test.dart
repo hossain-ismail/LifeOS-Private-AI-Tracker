@@ -7,6 +7,7 @@ import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
 import 'package:lifeos/features/ai/quickadd/domain/quick_lexicon.dart';
 
 import 'wide_rules_cases.dart';
+import 'wide_rules_unseen_cases.dart';
 
 String show(ProposedItem i) {
   String n(num v) => v == v.truncate() ? '${v.truncate()}' : '$v';
@@ -24,29 +25,39 @@ String show(ProposedItem i) {
   return b.toString();
 }
 
-void main() {
-  test('wide rules', () async {
-    final lex = QuickLexicon.parse(
-      File('assets/quickadd/lexicon.json').readAsStringSync(),
-    );
-    final service = QuickAddService(lexicon: lex);
-    var ok = 0;
-    final fails = <String>[];
-    for (final (text, want) in wideCases) {
-      final p = await service.understand(text, const QuickAddContext());
-      final got = [
-        for (final i in p.items) show(i),
-        for (final q in p.questions) '?${show(q.item)}',
-        for (final u in p.unclear) 'UNCLEAR',
-      ].join(' | ');
-      if (got == want) {
-        ok++;
-      } else {
-        fails.add('$text\n    want: $want\n    got:  $got');
-      }
+Future<(int, List<String>)> _run(List<(String, String)> cases) async {
+  final lex = QuickLexicon.parse(
+    File('assets/quickadd/lexicon.json').readAsStringSync(),
+  );
+  final service = QuickAddService(lexicon: lex);
+  var ok = 0;
+  final fails = <String>[];
+  for (final (text, want) in cases) {
+    final p = await service.understand(text, const QuickAddContext());
+    final got = [
+      for (final i in p.items) show(i),
+      for (final q in p.questions) '?${show(q.item)}',
+      for (final u in p.unclear) 'UNCLEAR',
+    ].join(' | ');
+    if (got == want) {
+      ok++;
+    } else {
+      fails.add('$text\n    want: $want\n    got:  $got');
     }
+  }
+  return (ok, fails);
+}
+
+void main() {
+  test('wide rules (tuned set)', () async {
+    final (ok, fails) = await _run(wideCases);
+    expect(fails, isEmpty, reason: '$ok / ${wideCases.length}');
+  });
+
+  test('wide rules (unseen set)', () async {
+    final (ok, fails) = await _run(wideUnseenCases);
     // ignore: avoid_print
-    print('WIDE $ok / ${wideCases.length}\n${fails.join('\n')}');
-    expect(ok, greaterThan(0));
+    print('UNSEEN $ok / ${wideUnseenCases.length}\n${fails.join('\n')}');
+    expect(fails, isEmpty, reason: '$ok / ${wideUnseenCases.length}');
   });
 }

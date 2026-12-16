@@ -90,7 +90,11 @@
   "sugar",
   "সুগার",
   "glucose",
-  "গ্লুকোজ"
+  "গ্লুকোজ",
+  "fbs",
+  "rbs",
+  "ppbs",
+  "blood glucose"
  ],
  "fasting": [
   "fasting",
@@ -112,7 +116,9 @@
   "weight",
   "ওজন",
   "wajon",
-  "ojon"
+  "ojon",
+  "weighed",
+  "weigh"
  ],
  "exercise": [
   "walk",
@@ -163,7 +169,12 @@
   "ক্রিকেট",
   "ব্যাডমিন্টন",
   "রানিং",
-  "hiking"
+  "hiking",
+  "swam",
+  "cycled",
+  "biked",
+  "danced",
+  "hiked"
  ],
  "take": [
   "took",
@@ -184,7 +195,11 @@
   "নিলাম",
   "নিয়েছি",
   "khaichi",
-  "খাইসি"
+  "খাইসি",
+  "khailam",
+  "খাইলাম",
+  "খেয়েছিলাম",
+  "khaisilam"
  ],
  "medicine_names": [
   "napa",
