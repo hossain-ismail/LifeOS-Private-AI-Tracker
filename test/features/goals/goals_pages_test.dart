@@ -6,6 +6,7 @@ import 'package:lifeos/features/goals/domain/goal.dart';
 import 'package:lifeos/features/goals/presentation/goal_form_page.dart';
 import 'package:lifeos/features/goals/presentation/goals_page.dart';
 import 'package:lifeos/features/profile/domain/app_module.dart';
+import 'package:lifeos/shared/widgets/soft_card.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/time/domain/time_entry.dart';
@@ -176,6 +177,26 @@ void main() {
       );
       expect(find.textContaining('0 of'), findsWidgets);
       expect(find.text('Goal reached'), findsNothing);
+    });
+
+    testWidgets('the period sits at the right edge of the card', (
+      tester,
+    ) async {
+      // A wide screen leaves room to see where the text sits.
+      repo = FakeGoalRepository.sample();
+      await openScreen(
+        tester,
+        AppRoutes.goals,
+        size: const Size(600, 960),
+        goals: repo,
+        timeEntries: FakeTimeRepository.sample(),
+        health: FakeHealthRepository.sample(),
+      );
+      await settle(tester);
+      final card = tester.getRect(find.byType(SoftCard).first);
+      final period = tester.getRect(find.text('Every day'));
+      // The card's own padding is 14 logical pixels.
+      expect(period.right, closeTo(card.right - 14, 2));
     });
 
     testWidgets('no goals: an invitation', (tester) async {

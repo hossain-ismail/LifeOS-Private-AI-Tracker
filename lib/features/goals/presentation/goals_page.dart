@@ -149,6 +149,7 @@ class GoalTile extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
+                    flex: 3,
                     child: Text(
                       title,
                       maxLines: 2,
@@ -162,6 +163,8 @@ class GoalTile extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Flexible(
+                    flex: 2,
+                    fit: FlexFit.tight,
                     child: Text(
                       periodLabel(g.period).text,
                       textAlign: TextAlign.end,
