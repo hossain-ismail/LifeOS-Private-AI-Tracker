@@ -22,7 +22,9 @@ import '../../features/time/presentation/time_reports_page.dart';
 import '../../features/profile/presentation/profile_setup_page.dart';
 import '../bindings/finance_bindings.dart';
 import '../../features/ai/models/presentation/models_page.dart';
+import '../../features/ai/quickadd/presentation/quick_add_page.dart';
 import '../bindings/ai_models_binding.dart';
+import '../bindings/quick_add_binding.dart';
 import '../bindings/goals_bindings.dart';
 import '../bindings/health_bindings.dart';
 import '../bindings/meal_bindings.dart';
@@ -139,6 +141,11 @@ abstract class AppPages {
       name: AppRoutes.goalForm,
       page: () => const GoalFormPage(),
       binding: GoalFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.quickAdd,
+      page: () => const QuickAddPage(),
+      binding: QuickAddBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.aiModels,

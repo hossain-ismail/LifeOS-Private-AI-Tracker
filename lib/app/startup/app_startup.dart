@@ -8,6 +8,7 @@ import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
 import '../../features/finance/finance_dependencies.dart';
 import '../../features/ai/models/ai_models_dependencies.dart';
+import '../../features/ai/quickadd/quick_add_dependencies.dart';
 import '../../features/goals/goals_dependencies.dart';
 import '../../features/health/health_dependencies.dart';
 import '../../features/time/time_dependencies.dart';
@@ -66,6 +67,7 @@ class AppStartup {
     // app still opens.
     try {
       await registerAiModelDependencies();
+      await registerQuickAddDependencies();
     } catch (_) {}
   }
 }
