@@ -10,6 +10,11 @@ import 'package:lifeos/features/time/domain/time_entry.dart';
 import 'package:lifeos/shared/time/user_clock.dart';
 import 'package:lifeos/features/health/presentation/health_form_page.dart';
 import 'package:lifeos/features/health/presentation/medicines_page.dart';
+import 'package:lifeos/features/dashboard/presentation/dashboard_view.dart';
+import 'package:lifeos/features/ai/chat/presentation/assistant_page.dart';
+import 'package:lifeos/features/ai/chat/presentation/chat_controller.dart';
+import 'package:lifeos/features/finance/domain/transaction.dart';
+import 'package:lifeos/features/finance/domain/transaction_type.dart';
 import 'package:lifeos/features/profile/domain/app_module.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 import 'package:lifeos/features/time/presentation/time_tab.dart';
@@ -17,8 +22,6 @@ import 'package:lifeos/features/time/presentation/time_tab.dart';
 import '../../support/open_screen.dart';
 import '../finance/fakes.dart';
 import '../goals/fakes.dart';
-
-import 'package:lifeos/features/goals/presentation/goals_page.dart';
 
 import '../health/fakes.dart';
 import '../profile/fakes.dart';
@@ -43,11 +46,13 @@ void main() {
     FakeBudgetRepository? budgets,
     Set<AppModule>? modules,
     FakeGoalRepository? goals,
+    String? name,
   }) async {
     final accountRepo = accounts ?? FakeAccountRepository.sample();
     await openScreen(
       tester,
       AppRoutes.shell,
+      quickAdd: true,
       phoneLocale: locale,
       accounts: accountRepo,
       transactions:
@@ -57,40 +62,172 @@ void main() {
       health: health ?? FakeHealthRepository(),
       medicines: medicines ?? FakeMedicineRepository(),
       goals: goals,
-      repository: modules == null
+      repository: modules == null && name == null
           ? null
           : (FakeProfileRepository()
-              ..saved = UserProfile.defaults().copyWith(modules: modules)),
+              ..saved = UserProfile.defaults()
+                  .copyWith(modules: modules)
+                  .withName(name)),
     );
     await settle(tester);
   }
 
-  Finder card(String title) =>
-      find.ancestor(of: find.text(title), matching: find.byType(InkWell));
+  Transaction spentOn(FakeAccountRepository accounts, int day, int minor) =>
+      Transaction(
+        id: 'd$day',
+        type: TransactionType.expense,
+        accountId: accounts.items.first.id,
+        categoryId: 'c-food',
+        amountMinor: minor,
+        direction: null,
+        occurredAt: DateTime.utc(2026, 12, day, 6),
+        note: null,
+        transferGroupId: null,
+        source: TransactionSource.manual,
+        items: const [],
+      );
 
-  group('the greeting', () {
-    testWidgets(
-      'by the hour of the day (16:00 is the afternoon) and the date',
-      (tester) async {
-        await openHome(tester);
-        expect(find.text('Good afternoon'), findsOneWidget);
-        expect(find.text('13 December'), findsOneWidget);
-      },
-    );
+  GlanceCard glance(WidgetTester tester, String title) => tester.widget(
+    find.ancestor(of: find.text(title), matching: find.byType(GlanceCard)),
+  );
+
+  /// Scrolls to [finder] first: the page is longer than the screen.
+  Future<void> tapOn(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await settle(tester);
+    await tester.tap(finder);
+    await settle(tester);
+  }
+
+  group('the top of the page', () {
+    testWidgets('the weekday, the date and the greeting', (tester) async {
+      await openHome(tester);
+      expect(find.text('Sunday, 13 December'), findsOneWidget);
+      expect(find.text('Good afternoon'), findsOneWidget);
+    });
 
     testWidgets('in Bengali', (tester) async {
       await openHome(tester, locale: const Locale('bn', 'BD'));
+      expect(find.text('রবিবার, ১৩ ডিসেম্বর'), findsOneWidget);
       expect(find.text('শুভ অপরাহ্ন'), findsOneWidget);
-      expect(find.text('১৩ ডিসেম্বর'), findsOneWidget);
+    });
+
+    testWidgets('the name greets, and its initial opens Settings', (
+      tester,
+    ) async {
+      await openHome(tester, name: 'rina');
+      expect(find.text('Good afternoon, rina'), findsOneWidget);
+      expect(find.text('R'), findsOneWidget);
+      expect(find.byIcon(Icons.settings_outlined), findsNothing);
+      expect(find.bySemanticsLabel('Settings'), findsOneWidget);
+    });
+
+    testWidgets('without a name, a gear', (tester) async {
+      await openHome(tester);
+      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     });
   });
 
-  group('the money cards', () {
+  group('the summary card', () {
+    testWidgets('nothing recorded: says where to start, no numbers', (
+      tester,
+    ) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts),
+      );
+      expect(find.textContaining('Add your first expense'), findsOneWidget);
+      expect(find.textContaining('may reach'), findsNothing);
+      expect(find.text('Where is it going?'), findsNothing);
+    });
+
+    testWidgets('spending so far, and no forecast from too few records', (
+      tester,
+    ) async {
+      final accounts = FakeAccountRepository.sample();
+      final transactions = FakeTransactionRepository(accounts, [
+        spentOn(accounts, 13, 25000),
+      ]);
+      await openHome(tester, accounts: accounts, transactions: transactions);
+      expect(find.textContaining('Spent today 250'), findsOneWidget);
+      expect(find.textContaining('A few more days'), findsOneWidget);
+      expect(find.text('Why this forecast?'), findsNothing);
+    });
+
+    testWidgets('a forecast from a few days, said as "may"', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      final transactions = FakeTransactionRepository(accounts, [
+        for (var d = 4; d <= 13; d++) spentOn(accounts, d, 10000),
+      ]);
+      await openHome(tester, accounts: accounts, transactions: transactions);
+      // 1,000 spent and 18 days left at 100 a day.
+      expect(find.textContaining('may reach about 2,800'), findsOneWidget);
+      expect(find.text('Why this forecast?'), findsOneWidget);
+    });
+
+    for (final (chip, answer) in [
+      ('Where is it going?', 'Where your money went this month'),
+      ('This week', 'Where your money went this week'),
+    ]) {
+      testWidgets('"$chip" asks the assistant, which answers', (tester) async {
+        await openHome(tester);
+        await tapOn(tester, find.text(chip));
+        expect(find.byType(AssistantPage), findsOneWidget);
+        expect(Get.find<ChatController>().messages.last.text, contains(answer));
+      });
+    }
+
+    testWidgets('the chips work in Bengali too', (tester) async {
+      await openHome(tester, locale: const Locale('bn', 'BD'));
+      await tapOn(tester, find.text('কোথায় যাচ্ছে?'));
+      final chat = Get.find<ChatController>();
+      expect(chat.messages.last.lines, isNotEmpty);
+    });
+  });
+
+  group('the money card', () {
     testWidgets('spent today, in the user\'s currency only', (tester) async {
       await openHome(tester);
-      // Today in taka (the dollar coffee is not added in).
-      expect(find.text('Spent today'), findsOneWidget);
-      expect(find.text('690'), findsOneWidget);
+      final card = glance(tester, 'Money · today');
+      expect(card.value, '690');
+      expect(card.lines.single, startsWith('This month '));
+      expect(card.fraction, isNull);
+    });
+
+    testWidgets('"this month" leaves out last month and other currencies', (
+      tester,
+    ) async {
+      final accounts = FakeAccountRepository.sample();
+      final dollars = accounts.items.firstWhere(
+        (a) => a.currency.code != 'BDT',
+      );
+      Transaction at(String id, String account, DateTime on, int minor) =>
+          Transaction(
+            id: id,
+            type: TransactionType.expense,
+            accountId: account,
+            categoryId: 'c-food',
+            amountMinor: minor,
+            direction: null,
+            occurredAt: on,
+            note: null,
+            transferGroupId: null,
+            source: TransactionSource.manual,
+            items: const [],
+          );
+      final taka = accounts.items.first.id;
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts, [
+          at('a', taka, DateTime.utc(2026, 12, 2, 6), 10000),
+          at('b', taka, DateTime.utc(2026, 11, 2, 6), 70000),
+          at('c', dollars.id, DateTime.utc(2026, 12, 2, 6), 90000),
+        ]),
+      );
+      expect(glance(tester, 'Money · today').lines.single, 'This month 100');
     });
 
     testWidgets('nothing spent yet says so', (tester) async {
@@ -100,69 +237,97 @@ void main() {
         accounts: accounts,
         transactions: FakeTransactionRepository(accounts),
       );
-      expect(find.text('Nothing spent yet'), findsOneWidget);
+      expect(glance(tester, 'Money · today').value, 'Nothing spent yet');
     });
 
-    testWidgets('the budget shows what is left, when there is one', (
+    testWidgets('with a budget: how much is used and left, with a bar', (
       tester,
     ) async {
       await openHome(tester, budgets: FakeBudgetRepository.sample());
-      expect(find.text('Budget'), findsOneWidget);
-      expect(find.textContaining('left'), findsWidgets);
+      final card = glance(tester, 'Money · today');
+      expect(card.lines.first, endsWith('% of budget used'));
+      expect(card.lines.last, anyOf(endsWith(' left'), startsWith('Over by')));
+      expect(card.fraction, isNotNull);
     });
 
-    testWidgets('no budget, no budget card', (tester) async {
+    testWidgets('opens the Money tab', (tester) async {
       await openHome(tester);
-      expect(find.text('Budget'), findsNothing);
-    });
-
-    testWidgets('the card opens the Money tab', (tester) async {
-      await openHome(tester);
-      await tester.tap(card('Spent today'));
-      await settle(tester);
+      await tapOn(tester, find.text('Money · today'));
       expect(find.byType(MoneyTab), findsOneWidget);
     });
   });
 
   group('the time card', () {
-    testWidgets('time logged today', (tester) async {
+    testWidgets('today\'s total and the two longest activities', (
+      tester,
+    ) async {
       await openHome(tester, time: FakeTimeRepository.sample());
-      expect(find.text('Time logged today'), findsOneWidget);
-      expect(find.text('11h 30m'), findsOneWidget);
+      final card = glance(tester, 'Time · today');
+      expect(card.value, '11h 30m');
+      expect(card.lines, hasLength(2));
     });
 
-    testWidgets('nothing logged says so, and the card opens the Time tab', (
+    testWidgets('nothing logged says so, and opens the Time tab', (
       tester,
     ) async {
       await openHome(tester);
-      expect(find.text('Nothing logged yet'), findsOneWidget);
-      await tester.tap(card('Time logged today'));
-      await settle(tester);
+      expect(glance(tester, 'Time · today').value, 'Nothing logged yet');
+      await tapOn(tester, find.text('Time · today'));
       expect(find.byType(TimeTab), findsOneWidget);
     });
 
-    testWidgets('only today counts, not other days', (tester) async {
-      await openHome(tester, time: FakeTimeRepository.sample());
-      expect(find.text('12h 15m'), findsNothing, reason: 'that is the week');
+    testWidgets('a new entry shows at once', (tester) async {
+      final time = FakeTimeRepository();
+      await openHome(tester, time: time);
+      await time.add(
+        const TimeEntryDraft(
+          categoryId: 'k-learning',
+          topic: '',
+          minutes: 90,
+          day: today,
+        ),
+      );
+      await settle(tester);
+      expect(glance(tester, 'Time · today').value, '1h 30m');
     });
   });
 
-  group('the sleep card', () {
-    testWidgets('last night\'s sleep, in hours and minutes', (tester) async {
-      await openHome(tester, health: FakeHealthRepository.sample());
-      expect(find.text("Last night's sleep"), findsOneWidget);
-      expect(find.text('7h 30m'), findsOneWidget);
-    });
-
-    testWidgets('no sleep recorded: an invitation that opens the form', (
+  group('the health card', () {
+    testWidgets('doses taken and the next one, opening Medicines', (
       tester,
     ) async {
-      await openHome(tester);
-      expect(find.text("Add last night's sleep"), findsOneWidget);
-      await tester.tap(card("Last night's sleep"));
+      final meds = FakeMedicineRepository.sample();
+      await openHome(tester, medicines: meds);
+      expect(glance(tester, 'Health').value, '0/3');
+      await meds.setLog('m1', today, 480, DoseStatus.taken);
       await settle(tester);
-      expect(find.byType(HealthFormPage), findsOneWidget);
-      expect(find.text('Add Sleep'), findsOneWidget);
+      final card = glance(tester, 'Health');
+      expect(card.value, '1/3');
+      expect(card.lines.first, 'Doses taken today');
+      expect(card.lines.last, startsWith('Next at '));
+      expect(card.fraction, closeTo(1 / 3, 0.001));
+      for (final slot in meds.medicines) {
+        for (final time in slot.times) {
+          await meds.setLog(slot.id, today, time, DoseStatus.taken);
+        }
+      }
+      await settle(tester);
+      expect(glance(tester, 'Health').lines.last, 'All taken');
+      await tapOn(
+        tester,
+        find.descendant(
+          of: find.byType(GlanceCard),
+          matching: find.text('Health'),
+        ),
+      );
+      expect(find.byType(MedicinesPage), findsOneWidget);
+    });
+
+    testWidgets('no medicines: last night\'s sleep', (tester) async {
+      await openHome(tester, health: FakeHealthRepository.sample());
+      expect(glance(tester, "Last night's sleep").value, '7h 30m');
+      await tapOn(tester, find.text("Last night's sleep"));
+      expect(find.text('Change Sleep'), findsOneWidget);
     });
 
     testWidgets('an old sleep record is not last night', (tester) async {
@@ -177,129 +342,49 @@ void main() {
           ),
         ]),
       );
-      expect(find.text("Add last night's sleep"), findsOneWidget);
-    });
-
-    testWidgets('a recorded sleep opens to be changed', (tester) async {
-      await openHome(tester, health: FakeHealthRepository.sample());
-      await tester.tap(card("Last night's sleep"));
-      await settle(tester);
-      expect(find.text('Change Sleep'), findsOneWidget);
-    });
-  });
-
-  group('the medicines card', () {
-    testWidgets('how many of today\'s doses are taken, opening the screen', (
-      tester,
-    ) async {
-      await openHome(tester, medicines: FakeMedicineRepository.sample());
-      expect(find.text('Medicines today'), findsOneWidget);
-      expect(find.text('0 of 3 taken today'), findsOneWidget);
-      await tester.tap(card('Medicines today'));
-      await settle(tester);
-      expect(find.byType(MedicinesPage), findsOneWidget);
-    });
-
-    testWidgets('nothing planned today: no card', (tester) async {
-      await openHome(tester);
-      expect(find.text('Medicines today'), findsNothing);
-    });
-
-    testWidgets('it follows what is taken', (tester) async {
-      final meds = FakeMedicineRepository.sample();
-      await openHome(tester, medicines: meds);
-      await meds.setLog('m1', today, 480, DoseStatus.taken);
-      await settle(tester);
-      expect(find.text('1 of 3 taken today'), findsOneWidget);
-    });
-  });
-
-  group('it updates by itself', () {
-    testWidgets('a new time entry shows at once', (tester) async {
-      final time = FakeTimeRepository();
-      await openHome(tester, time: time);
-      expect(find.text('Nothing logged yet'), findsOneWidget);
-      await time.add(
-        const TimeEntryDraft(
-          categoryId: 'k-learning',
-          topic: '',
-          minutes: 90,
-          day: today,
-        ),
+      expect(
+        glance(tester, "Last night's sleep").value,
+        "Add last night's sleep",
       );
-      await settle(tester);
-      expect(find.text('1h 30m'), findsOneWidget);
+      await tapOn(tester, find.text("Last night's sleep"));
+      expect(find.byType(HealthFormPage), findsOneWidget);
+    });
+
+    testWidgets('exercise: nothing yet, and it opens the form', (tester) async {
+      await openHome(tester);
+      expect(glance(tester, 'Exercise').value, 'Nothing yet');
+      await tapOn(tester, find.text('Exercise'));
+      expect(find.byType(HealthFormPage), findsOneWidget);
+    });
+  });
+
+  group('the quick add box', () {
+    testWidgets('opens the Add tab of the assistant', (tester) async {
+      await openHome(tester);
+      await tapOn(tester, find.textContaining('Write or say'));
+      expect(find.byType(AssistantPage), findsOneWidget);
+      expect(find.byKey(const Key('quick_input')).hitTestable(), findsOne);
     });
   });
 
   group('only what the user turned on', () {
-    testWidgets('without Money there is no spending card or expense button', (
+    testWidgets('without Money: no money card, no spending words', (
       tester,
     ) async {
       await openHome(tester, modules: {AppModule.time, AppModule.health});
-      expect(find.text('Spent today'), findsNothing);
-      expect(find.text('Expense'), findsNothing);
-      expect(find.text('Time logged today'), findsOneWidget);
+      expect(find.text('Money · today'), findsNothing);
+      expect(find.textContaining('Spent today'), findsNothing);
+      expect(find.text('Where is it going?'), findsNothing);
+      expect(find.text('Time · today'), findsOneWidget);
     });
 
-    testWidgets('without Time and Health, only Money', (tester) async {
+    testWidgets('only Money', (tester) async {
       await openHome(tester, modules: {AppModule.money});
-      expect(find.text('Spent today'), findsOneWidget);
-      expect(find.text('Time logged today'), findsNothing);
+      expect(find.text('Money · today'), findsOneWidget);
+      expect(find.text('Time · today'), findsNothing);
+      expect(find.text('Exercise'), findsNothing);
       expect(find.text("Last night's sleep"), findsNothing);
-      expect(find.text('Medicines today'), findsNothing);
-      expect(find.text('Meal'), findsNothing);
     });
-  });
-
-  group('the goals card', () {
-    testWidgets('no goals: an invitation that opens Goals', (tester) async {
-      await openHome(tester);
-      expect(find.text('Goals'), findsOneWidget);
-      expect(find.text('What you want to reach'), findsOneWidget);
-      await tester.tap(card('Goals'));
-      await settle(tester);
-      expect(find.byType(GoalsPage), findsOneWidget);
-    });
-
-    testWidgets('how many goals are met right now', (tester) async {
-      await openHome(
-        tester,
-        goals: FakeGoalRepository.sample(),
-        time: FakeTimeRepository.sample(),
-        health: FakeHealthRepository.sample(),
-      );
-      expect(find.text('2 of 3 goals met'), findsOneWidget);
-    });
-  });
-
-  group('quick add', () {
-    testWidgets('opens the expense form', (tester) async {
-      await openHome(tester);
-      await tester.tap(find.widgetWithText(ActionChip, 'Expense'));
-      await settle(tester);
-      expect(find.text('Add expense'), findsOneWidget);
-    });
-
-    testWidgets('opens the time form on today', (tester) async {
-      await openHome(tester);
-      await tester.tap(find.widgetWithText(ActionChip, 'Time'));
-      await settle(tester);
-      expect(find.text('Log time'), findsWidgets);
-      expect(find.textContaining('Today, 13 December'), findsOneWidget);
-    });
-
-    testWidgets('opens the meal form', (tester) async {
-      await openHome(tester);
-      await tester.tap(find.widgetWithText(ActionChip, 'Meal'));
-      await settle(tester);
-      expect(find.text('Add meal'), findsWidgets);
-    });
-  });
-
-  testWidgets('the settings button is still there', (tester) async {
-    await openHome(tester);
-    expect(find.bySemanticsLabel('Settings'), findsOneWidget);
   });
 
   testWidgets('the bottom bar is unchanged', (tester) async {

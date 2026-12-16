@@ -3,11 +3,16 @@ import 'dart:async';
 import 'package:get/get.dart';
 
 import '../../../shared/time/user_clock.dart';
+import '../../ai/ask/domain/month_forecast.dart';
+import '../../finance/domain/account.dart';
+import '../../finance/domain/finance_use_cases.dart';
 import '../../finance/domain/transaction.dart';
+import '../../finance/domain/transaction_type.dart';
 import '../../finance/domain/transaction_use_cases.dart';
 import '../../finance/presentation/user_context.dart';
 import '../../health/domain/health_record.dart';
 import '../../profile/domain/currency.dart';
+import '../../profile/domain/user_profile.dart';
 import '../../health/domain/health_use_cases.dart';
 import '../../time/domain/time_entry.dart';
 import '../../time/domain/time_rules.dart';
@@ -23,7 +28,17 @@ class DashboardController extends GetxController {
     WatchPeriodTotals? watchTotals,
     WatchTimeEntries? watchTime,
     WatchLatestHealth? watchLatest,
+    WatchTransactions? watchTransactions,
+    WatchAccounts? watchAccounts,
+    WatchActivityCategories? watchActivities,
+    WatchHealthRecords? watchHealth,
+    Stream<UserProfile?>? profile,
   }) : _context = context,
+       _watchTransactions = watchTransactions,
+       _watchAccounts = watchAccounts,
+       _watchActivities = watchActivities,
+       _watchHealth = watchHealth,
+       _profile = profile,
        _watchTotals = watchTotals,
        _watchTime = watchTime,
        _watchLatest = watchLatest;
@@ -32,14 +47,27 @@ class DashboardController extends GetxController {
   final WatchPeriodTotals? _watchTotals;
   final WatchTimeEntries? _watchTime;
   final WatchLatestHealth? _watchLatest;
+  final WatchTransactions? _watchTransactions;
+  final WatchAccounts? _watchAccounts;
+  final WatchActivityCategories? _watchActivities;
+  final WatchHealthRecords? _watchHealth;
+  final Stream<UserProfile?>? _profile;
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
   StreamSubscription<Object?>? _totalsSubscription;
   StreamSubscription<Object?>? _timeSubscription;
+  StreamSubscription<Object?>? _healthSubscription;
 
   final RxMap<String, PeriodTotals> todayTotals = <String, PeriodTotals>{}.obs;
   final RxList<TimeEntry> todayEntries = <TimeEntry>[].obs;
   final Rxn<SleepRecord> sleep = Rxn<SleepRecord>();
+  final RxList<Transaction> transactions = <Transaction>[].obs;
+  final RxList<Account> accounts = <Account>[].obs;
+  final RxList<ActivityCategory> activities = <ActivityCategory>[].obs;
+  final RxList<HealthRecord> todayHealth = <HealthRecord>[].obs;
+
+  /// Empty when the user gave no name.
+  final RxString name = ''.obs;
 
   UserClock get clock => _context.clock.value;
   Currency get currency => _context.currency.value;
@@ -54,6 +82,16 @@ class DashboardController extends GetxController {
           .listen((m) => sleep.value = m[HealthKind.sleep] as SleepRecord?),
     );
     ever(_context.clock, (_) => _listenToday());
+    void keep(StreamSubscription<Object?>? s) {
+      if (s != null) _subscriptions.add(s);
+    }
+
+    keep(_watchTransactions?.call().listen(transactions.assignAll));
+    keep(
+      _watchAccounts?.call(includeArchived: true).listen(accounts.assignAll),
+    );
+    keep(_watchActivities?.call().listen(activities.assignAll));
+    keep(_profile?.listen((p) => name.value = p?.name?.trim() ?? ''));
   }
 
   void _listenToday() {
@@ -69,6 +107,10 @@ class DashboardController extends GetxController {
     _timeSubscription = _watchTime
         ?.call(today, today)
         .listen(todayEntries.assignAll);
+    _healthSubscription?.cancel();
+    _healthSubscription = _watchHealth
+        ?.call(clock.startOfDay(today), clock.startOfDay(today.addDays(1)))
+        .listen(todayHealth.assignAll);
   }
 
   // ---- what the cards show -------------------------------------------------
@@ -82,6 +124,51 @@ class DashboardController extends GetxController {
 
   int get loggedTodayMinutes => TimeRules.dayTotal(todayEntries);
 
+  /// Expenses in accounts of the user's own currency.
+  List<Transaction> get _expenses {
+    final own = {
+      for (final a in accounts)
+        if (a.currency.code == currency.code) a.id,
+    };
+    return [
+      for (final t in transactions)
+        if (t.type == TransactionType.expense && own.contains(t.accountId)) t,
+    ];
+  }
+
+  /// Where this month's spending is heading; null with too few records.
+  MonthForecast? get forecast => MonthForecast.of([
+    for (final t in _expenses)
+      (day: clock.dayOf(t.occurredAt), amountMinor: t.amountMinor),
+  ], clock.today());
+
+  int get spentThisMonthMinor {
+    final today = clock.today();
+    var sum = 0;
+    for (final t in _expenses) {
+      final day = clock.dayOf(t.occurredAt);
+      if (day.year == today.year && day.month == today.month) {
+        sum += t.amountMinor;
+      }
+    }
+    return sum;
+  }
+
+  int get exerciseTodayMinutes =>
+      todayHealth.whereType<ExerciseRecord>().fold(0, (a, r) => a + r.minutes);
+
+  /// Today's walked or run distance, in hundredths of a kilometre.
+  int get exerciseTodayDistanceX100 => todayHealth
+      .whereType<ExerciseRecord>()
+      .fold(0, (a, r) => a + (r.distanceX100 ?? 0));
+
+  /// Whether anything at all has been recorded.
+  bool get anyRecords =>
+      transactions.isNotEmpty ||
+      todayEntries.isNotEmpty ||
+      todayHealth.isNotEmpty ||
+      sleep.value != null;
+
   /// Last night's sleep, or null when there is none or it is too old.
   SleepRecord? get lastNight =>
       DashboardMath.lastNight(sleep.value, clock.now());
@@ -90,6 +177,7 @@ class DashboardController extends GetxController {
   void onClose() {
     _totalsSubscription?.cancel();
     _timeSubscription?.cancel();
+    _healthSubscription?.cancel();
     for (final s in _subscriptions) {
       s.cancel();
     }

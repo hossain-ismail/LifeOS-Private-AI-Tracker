@@ -9,6 +9,7 @@ import '../../../../shared/widgets/segmented_choice.dart';
 import '../../quickadd/presentation/quick_add_controller.dart';
 import '../../quickadd/presentation/quick_add_page.dart';
 import '../../voice/presentation/voice_controller.dart';
+import 'chat_controller.dart';
 import 'chat_view.dart';
 
 enum AssistantTab { chat, add }
@@ -24,6 +25,22 @@ class AssistantPage extends StatefulWidget {
 
 class _AssistantPageState extends State<AssistantPage> {
   AssistantTab _tab = AssistantTab.chat;
+
+  /// Home can open the assistant on the Add tab ('tab': 'add'), or with a
+  /// question already asked ('ask': the question).
+  @override
+  void initState() {
+    super.initState();
+    final args = Get.arguments;
+    if (args is! Map) return;
+    if (args['tab'] == 'add') _tab = AssistantTab.add;
+    final question = args['ask'];
+    if (question is String) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) Get.find<ChatController>().send(question);
+      });
+    }
+  }
 
   void _show(AssistantTab tab) {
     if (tab == _tab) return;

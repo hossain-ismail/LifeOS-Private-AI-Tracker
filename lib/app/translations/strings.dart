@@ -2553,6 +2553,176 @@ abstract class Strings {
   );
 
   // ---- Home dashboard (F13) -----------------------------------------------
+  static const homeBriefTitle = AppString(
+    'home.brief.title',
+    en: 'Today\'s AI summary',
+    bn: 'আজকের এআই সারাংশ',
+  );
+  static const homeHeadlineEmpty = AppString(
+    'home.head.empty',
+    en: 'Add your first expense or time, and your day will show here.',
+    bn: 'প্রথম খরচ বা সময় যোগ করুন, আপনার দিন এখানে দেখা যাবে।',
+  );
+  static const homeHeadlineOver = AppString(
+    'home.head.over',
+    en: 'You have passed your budget.',
+    bn: 'আপনি বাজেট পার করেছেন।',
+  );
+  static const homeHeadlineMayOver = AppString(
+    'home.head.mayOver',
+    en: 'You are within budget now, but at this pace you may go over.',
+    bn: 'এখন বাজেটের ভেতরে আছেন, তবে এই গতিতে বাজেট ছাড়াতে পারে।',
+  );
+  static const homeHeadlineWithin = AppString(
+    'home.head.within',
+    en: 'You are within your budget.',
+    bn: 'আপনি বাজেটের ভেতরে আছেন।',
+  );
+  static const homeHeadlineNothing = AppString(
+    'home.head.nothing',
+    en: 'Nothing spent today.',
+    bn: 'আজ কোনো খরচ হয়নি।',
+  );
+  static const homeHeadlineDay = AppString(
+    'home.head.day',
+    en: 'Here is your day so far.',
+    bn: 'আজ এখন পর্যন্ত আপনার দিন।',
+  );
+  static const homeBriefSpent = AppString(
+    'home.brief.spent',
+    en: 'Spent today @amount',
+    bn: 'আজ খরচ @amount',
+  );
+  static const homeBriefLogged = AppString(
+    'home.brief.logged',
+    en: 'time @duration',
+    bn: 'সময় @duration',
+  );
+  static const homeBriefExercise = AppString(
+    'home.brief.exercise',
+    en: 'exercise @duration',
+    bn: 'ব্যায়াম @duration',
+  );
+  static const homeBriefForecast = AppString(
+    'home.brief.forecast',
+    en: 'At this pace, this month\'s spending may reach about @amount.',
+    bn: 'এই গতিতে মাস শেষে খরচ প্রায় @amount হতে পারে।',
+  );
+  static const homeBriefNeedMore = AppString(
+    'home.brief.needMore',
+    en: 'A few more days of records will give a better forecast.',
+    bn: 'আরও কয়েক দিনের রেকর্ড হলে ভালো পূর্বাভাস দেওয়া যাবে।',
+  );
+  static const homeChipWhy = AppString(
+    'home.chip.why',
+    en: 'Why this forecast?',
+    bn: 'কেন এমন হবে?',
+  );
+  static const homeChipWhere = AppString(
+    'home.chip.where',
+    en: 'Where is it going?',
+    bn: 'কোথায় যাচ্ছে?',
+  );
+  static const homeChipWeek = AppString(
+    'home.chip.week',
+    en: 'This week',
+    bn: 'এই সপ্তাহ',
+  );
+  static const homeAskWhy = AppString(
+    'home.ask.why',
+    en: 'How much will I spend by month end?',
+    bn: 'মাস শেষে কত খরচ হবে?',
+  );
+  static const homeAskWhere = AppString(
+    'home.ask.where',
+    en: 'Where is my money going?',
+    bn: 'টাকা কোথায় যাচ্ছে?',
+  );
+  static const homeAskWeek = AppString(
+    'home.ask.week',
+    en: 'Where did my money go this week?',
+    bn: 'এই সপ্তাহে টাকা কোথায় যাচ্ছে?',
+  );
+  static const homeCardMoney = AppString(
+    'home.card.money',
+    en: 'Money · today',
+    bn: 'টাকা · আজ',
+  );
+  static const homeCardTime = AppString(
+    'home.card.time',
+    en: 'Time · today',
+    bn: 'সময় · আজ',
+  );
+  static const homeCardHealth = AppString(
+    'home.card.health',
+    en: 'Health',
+    bn: 'স্বাস্থ্য',
+  );
+  static const homeCardExercise = AppString(
+    'home.card.exercise',
+    en: 'Exercise',
+    bn: 'ব্যায়াম',
+  );
+  static const homeBudgetUsed = AppString(
+    'home.budget.used',
+    en: '@percent% of budget used',
+    bn: 'বাজেটের @percent% শেষ',
+  );
+  static const homeBudgetLeft = AppString(
+    'home.budget.left',
+    en: '@amount left',
+    bn: 'বাকি @amount',
+  );
+  static const homeBudgetOver = AppString(
+    'home.budget.over',
+    en: 'Over by @amount',
+    bn: '@amount বেশি',
+  );
+  static const homeMonthSpent = AppString(
+    'home.month.spent',
+    en: 'This month @amount',
+    bn: 'এ মাসে @amount',
+  );
+  static const homeDosesTaken = AppString(
+    'home.doses.taken',
+    en: 'Doses taken today',
+    bn: 'আজ ওষুধ নেওয়া হয়েছে',
+  );
+  static const homeNextDose = AppString(
+    'home.doses.next',
+    en: 'Next at @time',
+    bn: 'পরেরটা @time',
+  );
+  static const homeAllTaken = AppString(
+    'home.doses.all',
+    en: 'All taken',
+    bn: 'সব নেওয়া হয়েছে',
+  );
+  static const homeNothingPending = AppString(
+    'home.doses.none',
+    en: 'Nothing else waiting',
+    bn: 'আর কিছু বাকি নেই',
+  );
+  static const homeGoalLeft = AppString(
+    'home.goal.left',
+    en: '@duration to go',
+    bn: 'আর @duration বাকি',
+  );
+  static const homeGoalMet = AppString(
+    'home.goal.met',
+    en: 'Goal reached',
+    bn: 'লক্ষ্য পূরণ',
+  );
+  static const homeNoExercise = AppString(
+    'home.exercise.none',
+    en: 'Nothing yet',
+    bn: 'এখনো কিছু নেই',
+  );
+  static const homeQuickHint = AppString(
+    'home.quick.hint',
+    en: 'Write or say: “groceries 850, study 2 hours”',
+    bn: 'লিখুন বা বলুন: “বাজার ৮৫০ টাকা, পড়া ২ ঘণ্টা”',
+  );
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4432,6 +4602,40 @@ abstract class Strings {
     medChannelDesc,
     medEnds,
     medSummaryToday,
+    homeBriefTitle,
+    homeHeadlineEmpty,
+    homeHeadlineOver,
+    homeHeadlineMayOver,
+    homeHeadlineWithin,
+    homeHeadlineNothing,
+    homeHeadlineDay,
+    homeBriefSpent,
+    homeBriefLogged,
+    homeBriefExercise,
+    homeBriefForecast,
+    homeBriefNeedMore,
+    homeChipWhy,
+    homeChipWhere,
+    homeChipWeek,
+    homeAskWhy,
+    homeAskWhere,
+    homeAskWeek,
+    homeCardMoney,
+    homeCardTime,
+    homeCardHealth,
+    homeCardExercise,
+    homeBudgetUsed,
+    homeBudgetLeft,
+    homeBudgetOver,
+    homeMonthSpent,
+    homeDosesTaken,
+    homeNextDose,
+    homeAllTaken,
+    homeNothingPending,
+    homeGoalLeft,
+    homeGoalMet,
+    homeNoExercise,
+    homeQuickHint,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,
