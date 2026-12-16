@@ -3012,8 +3012,8 @@ abstract class Strings {
   );
   static const chatNotUnderstood = AppString(
     'chat.notUnderstood',
-    en: 'I did not understand that. Try one of these:',
-    bn: 'বুঝতে পারিনি। এগুলোর একটা চেষ্টা করুন:',
+    en: 'I did not understand that. Try one of the questions above.',
+    bn: 'বুঝতে পারিনি। উপরের প্রশ্নগুলোর একটা চেষ্টা করুন।',
   );
   static const chatFailed = AppString(
     'chat.failed',
@@ -3025,11 +3025,6 @@ abstract class Strings {
     en: 'How much did I spend this month?',
     bn: 'এই মাসে কত খরচ হলো?',
   );
-  static const chatExampleFood = AppString(
-    'chat.example.food',
-    en: 'How much on food this week?',
-    bn: 'এই সপ্তাহে খাবারে কত খরচ?',
-  );
   static const chatExampleWork = AppString(
     'chat.example.work',
     en: 'How long did I work this week?',
@@ -3039,11 +3034,6 @@ abstract class Strings {
     'chat.example.sleep',
     en: 'How did I sleep last week?',
     bn: 'গত সপ্তাহে ঘুম কেমন হলো?',
-  );
-  static const chatExampleBalance = AppString(
-    'chat.example.balance',
-    en: 'What is my cash balance?',
-    bn: 'নগদ টাকার ব্যালেন্স কত?',
   );
   static const quickTitle = AppString(
     'quick.title',
@@ -4380,10 +4370,8 @@ abstract class Strings {
     chatNotUnderstood,
     chatFailed,
     chatExampleSpent,
-    chatExampleFood,
     chatExampleWork,
     chatExampleSleep,
-    chatExampleBalance,
     quickTitle,
     quickIntro,
     quickHint,
