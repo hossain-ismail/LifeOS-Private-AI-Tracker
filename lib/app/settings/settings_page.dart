@@ -8,6 +8,7 @@ import '../../shared/widgets/option_sheet.dart';
 import '../../shared/widgets/content_width.dart';
 import '../../shared/widgets/page_header.dart';
 import '../../shared/widgets/soft_card.dart';
+import '../../features/ai/models/domain/model_catalog.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../translations/strings.dart';
@@ -69,6 +70,17 @@ class SettingsPage extends StatelessWidget {
                     trailing: _chevron(scheme),
                     onTap: () => Get.toNamed<void>(AppRoutes.goals),
                   ),
+                  if (Get.isRegistered<ModelCatalog>()) ...[
+                    Divider(height: 1, color: scheme.outline),
+                    RowTile(
+                      icon: Icons.auto_awesome_outlined,
+                      color: AppColors.indigo,
+                      title: Strings.settingsAiModel.text,
+                      subtitle: Strings.settingsAiModelDesc.text,
+                      trailing: _chevron(scheme),
+                      onTap: () => Get.toNamed<void>(AppRoutes.aiModels),
+                    ),
+                  ],
                   Divider(height: 1, color: scheme.outline),
                   const _WeekStartRow(),
                 ],

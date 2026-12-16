@@ -9,10 +9,9 @@ import '../features/ai/guardrails/guardrail_fixture.dart';
 /// Runs every line of cases.json through the real guardrail rules and the
 /// real asset files. Each group has to be 100% right.
 void main() {
-  final cases =
-      (jsonDecode(File('test/guardrails/cases.json').readAsStringSync())
-              as List)
-          .cast<Map<String, dynamic>>();
+  final cases = (jsonDecode(
+    File('test/guardrails/cases.json').readAsStringSync(),
+  ) as List).cast<Map<String, dynamic>>();
   final pipeline = buildPipeline();
 
   String outcomeOf(String text) {

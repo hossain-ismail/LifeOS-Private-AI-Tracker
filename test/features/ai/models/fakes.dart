@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:lifeos/core/device/device_profile.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/models/domain/llm_engine.dart';
+import 'package:lifeos/features/ai/models/domain/model_catalog.dart';
 import 'package:lifeos/features/ai/models/domain/model_download.dart';
 import 'package:lifeos/features/ai/models/domain/model_entry.dart';
 import 'package:lifeos/features/ai/models/domain/model_store.dart';
@@ -113,4 +115,29 @@ class FakeLlmEngine implements LlmEngine {
     loadedNow = false;
     unloads++;
   }
+}
+
+/// Everything the model screen needs, on in-memory fakes.
+class AiModelFakes {
+  AiModelFakes({DeviceProfile? device})
+    : catalog = ModelCatalog.parse(
+        File('assets/models/model_catalog.json').readAsStringSync(),
+      ) {
+    store = FakeModelStore();
+    downloader = FakeModelDownloader(store);
+    deviceSource = FakeDeviceProfileSource(
+      device ??
+          const DeviceProfile(
+            totalRamBytes: 6000 * 1024 * 1024,
+            freeStorageBytes: 20000 * 1024 * 1024,
+          ),
+    );
+    engine = FakeLlmEngine();
+  }
+
+  final ModelCatalog catalog;
+  late final FakeModelStore store;
+  late final FakeModelDownloader downloader;
+  late final FakeDeviceProfileSource deviceSource;
+  late final FakeLlmEngine engine;
 }

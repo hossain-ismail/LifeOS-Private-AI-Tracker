@@ -56,6 +56,7 @@ class ModelManagerController extends GetxController {
   }
 
   Future<void> reload() async {
+    loaded.value = engine.isLoaded;
     final saved = await settings.get(selectedKey);
     _selectedId = (saved == null || saved.isEmpty) ? null : saved;
     device.value = await deviceSource.read();

@@ -3,6 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
+import 'package:lifeos/core/device/device_profile_source.dart';
+import 'package:lifeos/features/ai/models/domain/llm_engine.dart';
+import 'package:lifeos/features/ai/models/domain/model_catalog.dart';
+import 'package:lifeos/features/ai/models/domain/model_download.dart';
+import 'package:lifeos/features/ai/models/domain/model_store.dart';
 import 'package:lifeos/features/finance/domain/budget_repository.dart';
 import 'package:lifeos/features/finance/domain/budget_use_cases.dart';
 import 'package:lifeos/features/finance/domain/finance_repositories.dart';
@@ -32,6 +37,7 @@ import 'package:lifeos/shared/time/user_clock.dart';
 
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 
+import '../features/ai/models/fakes.dart';
 import '../features/finance/fakes.dart';
 import '../features/goals/fakes.dart';
 import '../features/health/fakes.dart';
@@ -77,6 +83,7 @@ Future<FakeProfileRepository> openScreen(
   FakeMedicineRepository? medicines,
   FakeReminderScheduler? reminders,
   FakeGoalRepository? goals,
+  AiModelFakes? aiModels,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -205,6 +212,15 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddGoal(goalRepo));
   Get.put(ChangeGoalTarget(goalRepo));
   Get.put(DeleteGoal(goalRepo));
+
+  // The AI model manager is only there when a test asks for it.
+  if (aiModels != null) {
+    Get.put<ModelCatalog>(aiModels.catalog);
+    Get.put<ModelStore>(aiModels.store);
+    Get.put<ModelDownloader>(aiModels.downloader);
+    Get.put<DeviceProfileSource>(aiModels.deviceSource);
+    Get.put<LlmEngine>(aiModels.engine);
+  }
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
   await tester.pump();
