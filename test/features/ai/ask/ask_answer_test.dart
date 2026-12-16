@@ -343,6 +343,55 @@ void main() {
         'You exercised for 40m on 1 days in the last 7 days and covered 3.50 km.',
       );
     });
+    test('averages per day, week and month', () {
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.averageExpense,
+            period: AskPeriod.thisMonth,
+          ),
+        ).text,
+        startsWith('You spent '),
+      );
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.averageExpense,
+            period: AskPeriod.thisMonth,
+          ),
+        ).text,
+        contains('a day on average this month'),
+      );
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.averageExpense,
+            period: AskPeriod.thisMonth,
+            per: AskPer.week,
+          ),
+        ).text,
+        contains('a week on average'),
+      );
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.averageTime,
+            period: AskPeriod.thisMonth,
+          ),
+        ).text,
+        contains('a day on average this month'),
+      );
+      expect(
+        ask(
+          const AskQuery(
+            tool: AskTool.averageTime,
+            period: AskPeriod.thisMonth,
+            per: AskPer.month,
+          ),
+        ).text,
+        contains('a month on average'),
+      );
+    });
     test('lists', () {
       final t = ask(
         const AskQuery(

@@ -143,7 +143,7 @@ class AskAnswerFormatter {
         return AskAnswer(
           Strings.askAverageMoney.withParams({
             'amount': _money(r.averageMinor),
-            'per': _perWord(r.per).text,
+            'rate': _perWord(r.per).text,
             'period': period,
           }),
         );
@@ -190,7 +190,7 @@ class AskAnswerFormatter {
         return AskAnswer(
           Strings.askAverageTime.withParams({
             'duration': _duration(r.averageMinutes),
-            'per': _perWord(r.per).text,
+            'rate': _perWord(r.per).text,
             'period': period,
           }),
         );

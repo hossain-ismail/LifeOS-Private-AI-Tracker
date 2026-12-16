@@ -3168,8 +3168,8 @@ abstract class Strings {
   );
   static const askAverageMoney = AppString(
     'ask.averageMoney',
-    en: 'You spent @amount @per on average @period.',
-    bn: '@period গড়ে @per আপনি @amount খরচ করেছেন।',
+    en: 'You spent @amount @rate on average @period.',
+    bn: '@period গড়ে @rate আপনি @amount খরচ করেছেন।',
   );
   static const askPerDay = AppString('ask.perDay', en: 'a day', bn: 'প্রতিদিন');
   static const askPerWeek = AppString(
@@ -3204,8 +3204,8 @@ abstract class Strings {
   );
   static const askAverageTime = AppString(
     'ask.averageTime',
-    en: 'You tracked @duration @per on average @period.',
-    bn: '@period গড়ে @per আপনি @duration সময় লিখেছেন।',
+    en: 'You tracked @duration @rate on average @period.',
+    bn: '@period গড়ে @rate আপনি @duration সময় লিখেছেন।',
   );
   static const askLongestEntries = AppString(
     'ask.longestEntries',
