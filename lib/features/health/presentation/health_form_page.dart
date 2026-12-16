@@ -405,6 +405,11 @@ Future<int?> pickClockTime(BuildContext context, int current) async {
   final t = await showTimePicker(
     context: context,
     initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
+    // AM and PM, like the times the app shows.
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+      child: child!,
+    ),
   );
   return t == null ? null : t.hour * 60 + t.minute;
 }

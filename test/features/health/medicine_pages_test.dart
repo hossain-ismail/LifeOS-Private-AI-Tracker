@@ -90,9 +90,9 @@ void main() {
     ) async {
       await openMedicines(tester);
       expect(find.text('Napa · 1 tablet'), findsWidgets);
-      expect(find.text('08:00'), findsOneWidget);
-      expect(find.text('14:00'), findsOneWidget);
-      expect(find.text('21:00'), findsOneWidget);
+      expect(find.text('8:00 AM'), findsOneWidget);
+      expect(find.text('2:00 PM'), findsOneWidget);
+      expect(find.text('9:00 PM'), findsOneWidget);
       expect(find.textContaining('After food · Missed'), findsOneWidget);
       expect(
         find.textContaining('Before food · Time to take it'),
@@ -100,12 +100,12 @@ void main() {
       );
       expect(find.textContaining('After food · Later'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text('08:00')).dy,
-        lessThan(tester.getTopLeft(find.text('14:00')).dy),
+        tester.getTopLeft(find.text('8:00 AM')).dy,
+        lessThan(tester.getTopLeft(find.text('2:00 PM')).dy),
       );
       expect(
-        tester.getTopLeft(find.text('14:00')).dy,
-        lessThan(tester.getTopLeft(find.text('21:00')).dy),
+        tester.getTopLeft(find.text('2:00 PM')).dy,
+        lessThan(tester.getTopLeft(find.text('9:00 PM')).dy),
       );
     });
 
@@ -178,7 +178,7 @@ void main() {
       await openMedicines(tester, locale: const Locale('bn', 'BD'));
       expect(find.textContaining('মিস হয়েছে'), findsOneWidget);
       expect(find.textContaining('এখন খাওয়ার সময়'), findsOneWidget);
-      expect(find.text('০৮:০০'), findsOneWidget);
+      expect(find.text('৮:০০ AM'), findsOneWidget);
     });
   });
 
@@ -270,9 +270,9 @@ void main() {
     testWidgets('times, food and the last day', (tester) async {
       await openMedicines(tester);
       await scrollTo(tester, find.text('My medicines'));
-      expect(find.text('08:00, 21:00 · After food'), findsOneWidget);
+      expect(find.text('8:00 AM, 9:00 PM · After food'), findsOneWidget);
       expect(
-        find.text('14:00 · Before food · Until 1 January 2027'),
+        find.text('2:00 PM · Before food · Until 1 January 2027'),
         findsOneWidget,
       );
     });
@@ -422,10 +422,10 @@ void main() {
       await tester.tap(find.text('OK'));
       await settle(tester);
       // The picker starts at 12:00.
-      expect(find.widgetWithText(InputChip, '12:00'), findsOneWidget);
+      expect(find.widgetWithText(InputChip, '12:00 PM'), findsOneWidget);
       await tester.tap(find.byTooltip('Delete'));
       await tester.pump();
-      expect(find.widgetWithText(InputChip, '12:00'), findsNothing);
+      expect(find.widgetWithText(InputChip, '12:00 PM'), findsNothing);
     });
 
     testWidgets('mistakes are explained, nothing is saved', (tester) async {
@@ -465,7 +465,7 @@ void main() {
     Future<void> openNapa(WidgetTester tester) async {
       await openMedicines(tester);
       await scrollTo(tester, find.text('My medicines'));
-      await tester.tap(find.text('08:00, 21:00 · After food'));
+      await tester.tap(find.text('8:00 AM, 9:00 PM · After food'));
       await settle(tester);
       expect(find.byType(MedicineFormPage), findsOneWidget);
     }
@@ -479,7 +479,7 @@ void main() {
         '1 tablet',
       );
       expect(
-        find.widgetWithText(FilterChip, 'Morning · 08:00'),
+        find.widgetWithText(FilterChip, 'Morning · 8:00 AM'),
         findsOneWidget,
       );
     });
@@ -489,7 +489,7 @@ void main() {
     ) async {
       await openMedicines(tester);
       await scrollTo(tester, find.text('My medicines'));
-      await tester.tap(find.textContaining('14:00 · Before food'));
+      await tester.tap(find.textContaining('2:00 PM · Before food'));
       await settle(tester);
       await scrollTo(tester, box('e.g. 30, empty means ongoing'));
       // Started 10 days ago, ends in 19: 30 days in all.
