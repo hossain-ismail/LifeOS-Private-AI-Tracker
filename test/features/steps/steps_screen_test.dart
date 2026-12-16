@@ -193,6 +193,16 @@ void main() {
     expect(find.text('Goal 5,000'), findsOneWidget);
   });
 
+  testWidgets('a goal outside the limits is never saved', (tester) async {
+    await open(tester);
+    final controller = Get.find<StepsController>();
+    await controller.setGoal(StepLog.minGoal - 1);
+    await controller.setGoal(StepLog.maxGoal + 1);
+    expect(controller.log.value.goal, StepLog.defaultGoal);
+    await controller.setGoal(StepLog.minGoal);
+    expect(controller.log.value.goal, StepLog.minGoal);
+  });
+
   for (final size in testScreenSizes.values) {
     for (final scale in [1.0, 2.0]) {
       testWidgets('fits $size at $scale, Bengali and dark', (tester) async {
