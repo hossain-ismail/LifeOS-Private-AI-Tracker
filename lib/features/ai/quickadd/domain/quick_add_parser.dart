@@ -115,13 +115,22 @@ class QuickAddParser {
     if (dayOffset > 0 || dayOffset < QuickAddSchema.minDayOffset) return null;
 
     final amount = _positive(m['amount'], max: _maxMoney.toDouble());
-    final minutes = _wholePositive(m['minutes'], max: 1440);
+    // The model reports the hours and minutes the user said; Dart adds them
+    // up, so the model never does arithmetic.
+    final hours = _positive(m['hours'], max: 24);
+    final minutesPart = _wholePositive(m['minutes'], max: 1440);
+    int? minutes;
+    if (hours != null || minutesPart != null) {
+      minutes = ((hours ?? 0) * 60).round() + (minutesPart ?? 0);
+      if (minutes <= 0 || minutes > 1440) return null;
+    }
     final value = _positive(m['value'], max: 100000);
     final km = _positive(m['km'], max: 1000);
     // A number that is present but impossible (negative, zero, too big) is
     // not the same as a missing one: the whole entry is dropped.
     if (_bad(m['amount'], amount) ||
-        _bad(m['minutes'], minutes) ||
+        _bad(m['hours'], hours) ||
+        _bad(m['minutes'], minutesPart) ||
         _bad(m['value'], value) ||
         _bad(m['km'], km)) {
       return null;
@@ -166,8 +175,9 @@ class QuickAddParser {
 
   static int? _int(Object? v) {
     if (v is int) return v;
-    if (v is double && v == v.truncateToDouble() && v.isFinite)
+    if (v is double && v == v.truncateToDouble() && v.isFinite) {
       return v.toInt();
+    }
     return null;
   }
 

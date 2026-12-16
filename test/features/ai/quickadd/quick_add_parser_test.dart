@@ -290,6 +290,53 @@ void main() {
     });
   });
 
+  group('hours and minutes are added up by Dart', () {
+    int? total(Map<String, Object?> f) => _parse([
+      {'kind': 'time', 'what': 'x', ...f},
+    ]).items.singleOrNull?.minutes;
+
+    test('hours alone', () {
+      expect(total({'hours': 2}), 120);
+      expect(total({'hours': 1.5}), 90);
+      expect(total({'hours': 0.5}), 30);
+    });
+    test('hours and minutes together', () {
+      expect(total({'hours': 1, 'minutes': 30}), 90);
+      expect(total({'hours': 2, 'minutes': 5}), 125);
+    });
+    test('minutes alone', () {
+      expect(total({'minutes': 45}), 45);
+    });
+    test('a fraction of an hour is rounded to a whole minute', () {
+      expect(total({'hours': 0.33}), 20);
+      expect(total({'hours': 1.01}), 61);
+    });
+    test('a day is the most that can be added up', () {
+      expect(total({'hours': 24}), 1440);
+      expect(total({'hours': 24, 'minutes': 1}), isNull);
+      expect(total({'hours': 25}), isNull);
+    });
+    test('impossible hours drop the entry', () {
+      expect(total({'hours': 0}), isNull);
+      expect(total({'hours': -1}), isNull);
+      expect(total({'hours': '2'}), isNull);
+    });
+    test('no hours and no minutes is a missing duration, not zero', () {
+      final p = _parse([
+        {'kind': 'time', 'what': 'x'},
+      ]);
+      expect(p.questions.single.missing, [QuickAddField.minutes]);
+    });
+    test('sleep and exercise use hours too', () {
+      final p = _parse([
+        {'kind': 'sleep', 'hours': 6.5},
+        {'kind': 'exercise', 'what': 'gym', 'hours': 0.75},
+      ]);
+      expect(p.items[0].minutes, 390);
+      expect(p.items[1].minutes, 45);
+    });
+  });
+
   group('times', () {
     String? time(Object? t) => _parse([
       {'kind': 'medicine', 'what': 'x', 'time': t},

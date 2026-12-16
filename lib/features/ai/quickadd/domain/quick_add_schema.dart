@@ -33,6 +33,7 @@ class QuickAddSchema {
         'category': text(),
         'account': text(),
         'to_account': text(),
+        'hours': number(),
         'minutes': integer(),
         'systolic': integer(),
         'diastolic': integer(),
