@@ -37,6 +37,9 @@ class UserContext extends GetxService {
   /// unless changed).
   final RxInt weekStart = WeekStart.defaultDay.obs;
 
+  /// The saved profile; null until it has been read.
+  final Rxn<UserProfile> saved = Rxn<UserProfile>();
+
   /// The currency of the user's profile.
   final Rx<Currency> currency = Currencies.defaultCurrency.obs;
 
@@ -46,6 +49,7 @@ class UserContext extends GetxService {
     _weekSubscription = _weekStart.listen((day) => weekStart.value = day);
     _subscription = _profile.listen((profile) {
       if (profile == null) return;
+      saved.value = profile;
       currency.value = profile.currency;
       if (profile.timezoneId != clock.value.timezoneId) {
         clock.value = UserClock(_zones, profile.timezoneId, now: _now);

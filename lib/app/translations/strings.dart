@@ -2849,6 +2849,16 @@ abstract class Strings {
     en: 'estimate',
     bn: 'অনুমান',
   );
+  static const settingsLanguage = AppString(
+    'settings.language',
+    en: 'Language',
+    bn: 'ভাষা',
+  );
+  static const settingsLanguageDesc = AppString(
+    'settings.language.desc',
+    en: 'Bangla or English',
+    bn: 'বাংলা বা ইংরেজি',
+  );
   static const homeGoodMorning = AppString(
     'home.greeting.morning',
     en: 'Good morning',
@@ -4788,6 +4798,8 @@ abstract class Strings {
     forecastThisMonth,
     forecastEnd,
     forecastEstimate,
+    settingsLanguage,
+    settingsLanguageDesc,
     homeGoodMorning,
     homeGoodAfternoon,
     homeGoodEvening,

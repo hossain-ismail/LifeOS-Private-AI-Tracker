@@ -5,6 +5,10 @@ import 'package:get/get.dart';
 
 import '../../core/layout/scale.dart';
 import '../../features/finance/presentation/user_context.dart';
+import '../../features/profile/domain/app_language.dart';
+import '../../features/profile/domain/profile_use_cases.dart';
+import '../../shared/format/current_language.dart';
+import '../translations/app_translations.dart';
 import '../../features/settings/domain/week_start.dart';
 import '../../shared/widgets/option_sheet.dart';
 import '../../shared/widgets/content_width.dart';
@@ -125,6 +129,10 @@ class SettingsPage extends StatelessWidget {
                     Divider(height: 1, color: scheme.outline),
                   ],
                   const _WeekStartRow(),
+                  if (Get.isRegistered<SaveUserProfile>()) ...[
+                    Divider(height: 1, color: scheme.outline),
+                    const _LanguageRow(),
+                  ],
                 ],
               ),
             ),
@@ -177,6 +185,54 @@ class _WeekStartRow extends StatelessWidget {
     });
   }
 }
+
+/// "Language": Bangla or English for the app's own words. What the user typed
+/// stays as typed.
+class _LanguageRow extends StatelessWidget {
+  const _LanguageRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final user = Get.find<UserContext>();
+    return Obx(() {
+      final profile = user.saved.value;
+      final shown = currentLanguage();
+      return RowTile(
+        icon: Icons.translate,
+        color: AppColors.indigo,
+        title: Strings.settingsLanguage.text,
+        subtitle: Strings.settingsLanguageDesc.text,
+        trailing: _value(scheme, shown.nativeName),
+        onTap: () async {
+          if (profile == null) return;
+          final picked = await showOptionSheet<AppLanguage>(
+            context,
+            title: Strings.settingsLanguage.text,
+            selected: shown,
+            options: [
+              for (final l in AppLanguage.values)
+                OptionItem(value: l, title: l.nativeName),
+            ],
+          );
+          if (picked == null) return;
+          await Get.find<SaveUserProfile>()(profile.copyWith(language: picked));
+          await AppTranslations.apply(picked);
+        },
+      );
+    });
+  }
+}
+
+/// The chosen value at the end of a settings row.
+Widget _value(ColorScheme scheme, String text) => Text(
+  text,
+  style: TextStyle(
+    fontSize: 13.sp,
+    fontWeight: FontWeight.w700,
+    color: scheme.onSurface,
+  ),
+);
 
 /// "App lock": a switch, and "Change PIN" when it is on. Turning it on or off
 /// goes through the PIN screens, never straight from the switch.
