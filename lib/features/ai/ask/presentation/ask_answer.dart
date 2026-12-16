@@ -16,7 +16,9 @@ import '../../../time/domain/time_entry.dart';
 import '../../../time/presentation/time_labels.dart';
 import '../domain/ask_period.dart';
 import '../domain/ask_query.dart';
+import '../../../finance/presentation/ledger_line.dart';
 import '../domain/ask_result.dart';
+import '../domain/purchases.dart';
 
 /// The words of an answer: a sentence and, for lists, the lines under it.
 class AskAnswer {
@@ -204,6 +206,53 @@ class AskAnswerFormatter {
     ]);
   }
 
+  /// How many price lines an answer shows.
+  static const int _priceLines = 5;
+
+  /// "4", or "2.5" when it is not whole.
+  String _quantity(double q) => NumberText.digits(
+    q == q.roundToDouble() ? '${q.toInt()}' : '$q',
+    language,
+  );
+
+  AskAnswer _item(ItemResult r, String period) {
+    final item = r.query.item;
+    if (item == null || r.bought.isEmpty) {
+      return AskAnswer(Strings.askItemNone.withParams({'period': period}));
+    }
+    String line(({CalendarDay day, Purchase purchase}) b) {
+      final p = b.purchase;
+      final q = p.quantity;
+      final amount = p.amountMinor!;
+      final unit = p.itemUnit == null
+          ? p.unit
+          : itemUnitLabel(p.itemUnit!).text;
+      return [
+        _day(b.day),
+        _money(amount),
+        if (q != null) '${_quantity(q)}${unit == null ? '' : ' $unit'}',
+        if (q != null && q > 1 && p.counted)
+          Strings.askItemEach.withParams({
+            'amount': _money((amount / q).round()),
+          }),
+      ].join(' · ');
+    }
+
+    final lines = [for (final b in r.bought.take(_priceLines)) line(b)];
+    if (r.query.tool == AskTool.itemPrice) {
+      return AskAnswer(Strings.askItemPrices.withParams({'item': item}), lines);
+    }
+    return AskAnswer(
+      Strings.askItemSpent.withParams({
+        'amount': _money(r.totalMinor),
+        'item': item,
+        'period': period,
+        'n': _digits(r.bought.length),
+      }),
+      lines,
+    );
+  }
+
   AskAnswer format(AskResult r) {
     final period = _period(r.query.period, r.range);
     switch (r) {
@@ -215,6 +264,8 @@ class AskAnswerFormatter {
         return _forecast(r);
       case AffordResult():
         return _afford(r);
+      case ItemResult():
+        return _item(r, period);
       case UnknownName():
         return AskAnswer(Strings.askUnknownName.withParams({'name': r.name}));
       case NoRecords():

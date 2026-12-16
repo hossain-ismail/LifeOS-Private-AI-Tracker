@@ -350,6 +350,20 @@ class AskParser {
     return null;
   }
 
+  List<String> _words(String text) => TextNormalizer.words(
+    TextNormalizer.lower(TextNormalizer.normalize(text)),
+  );
+
+  /// The period a message names, or null.
+  AskPeriod? periodIn(String text) => _period(_words(text));
+
+  /// Whether a message asks what something costs or cost.
+  bool asksPrice(String text) =>
+      PhraseMatcher.containsAny(_words(text), lexicon.list('price'));
+
+  bool asksHowMuch(String text) =>
+      PhraseMatcher.containsAny(_words(text), lexicon.list('how_much'));
+
   /// A short message after an answer ("and last month?", "what about food?"):
   /// the same question for another period, category or account. Null when
   /// [message] is not such a follow-up.
@@ -391,6 +405,7 @@ class AskParser {
     final tool = category == null
         ? previous.tool
         : switch (previous.tool) {
+            AskTool.itemSpend || AskTool.itemPrice => AskTool.expenseTotal,
             AskTool.expenseBreakdown => AskTool.expenseTotal,
             AskTool.timeBreakdown => AskTool.timeTotal,
             _ => previous.tool,
@@ -405,6 +420,7 @@ class AskParser {
       toAccount: previous.toAccount,
       topic: previous.topic,
       medicine: previous.medicine,
+      item: category == null ? previous.item : null,
       groupBy: tool == previous.tool ? previous.groupBy : null,
       sort: previous.sort,
       limit: previous.limit,

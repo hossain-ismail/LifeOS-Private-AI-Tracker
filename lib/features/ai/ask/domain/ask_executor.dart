@@ -15,6 +15,7 @@ import 'ask_period.dart';
 import 'ask_query.dart';
 import 'ask_result.dart';
 import 'month_forecast.dart';
+import 'purchases.dart';
 
 /// The user's records, as plain lists, for answering a question.
 class AskData {
@@ -120,6 +121,9 @@ class AskExecutor {
         return _forecast(q, range);
       case AskTool.canAfford:
         return _afford(q, range);
+      case AskTool.itemSpend:
+      case AskTool.itemPrice:
+        return _item(q, range);
       case AskTool.budgetStatus:
       case AskTool.goalProgress:
       case AskTool.medicationAdherence:
@@ -439,6 +443,25 @@ class AskExecutor {
       budgetRoomMinor: budget == null || forecast == null
           ? null
           : budget - forecast.projectedMinor,
+    );
+  }
+
+  AskResult _item(AskQuery q, DayRange range) {
+    final item = q.item;
+    final newestFirst = [...data.transactions]
+      ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+    final bought = [
+      if (item != null)
+        for (final t in newestFirst)
+          if (range.contains(data.clock.dayOf(t.occurredAt)))
+            for (final p in Purchases.matching(t, item))
+              (day: data.clock.dayOf(t.occurredAt), purchase: p),
+    ];
+    return ItemResult(
+      query: q,
+      range: range,
+      totalMinor: bought.fold(0, (sum, b) => sum + b.purchase.amountMinor!),
+      bought: bought,
     );
   }
 

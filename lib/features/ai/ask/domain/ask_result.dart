@@ -8,6 +8,7 @@ import '../../../documents/domain/document.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
 import 'month_forecast.dart';
+import 'purchases.dart';
 
 /// What running a question on the user's data gave. Every number in here was
 /// computed by Dart from the user's own records.
@@ -281,6 +282,21 @@ class AffordResult extends AskResult {
   /// What the monthly budget still allows after the usual spending; null
   /// without a budget or a pace.
   final int? budgetRoomMinor;
+}
+
+/// What was spent on one thing, or what it cost each time.
+class ItemResult extends AskResult {
+  const ItemResult({
+    required super.query,
+    required super.range,
+    required this.totalMinor,
+    required this.bought,
+  });
+
+  final int totalMinor;
+
+  /// The purchases, newest first.
+  final List<({CalendarDay day, Purchase purchase})> bought;
 }
 
 /// Nothing is recorded for what was asked.

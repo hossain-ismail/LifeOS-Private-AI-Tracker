@@ -4,6 +4,7 @@ import '../../../documents/domain/document.dart';
 import '../../../documents/domain/document_use_cases.dart';
 import '../../../finance/domain/budget_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
+import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
 import '../../../finance/presentation/user_context.dart';
 import '../../../health/domain/health_record.dart';
@@ -14,6 +15,7 @@ import '../domain/ask_executor.dart';
 import '../domain/ask_parser.dart';
 import '../domain/ask_period.dart';
 import '../domain/ask_query.dart';
+import '../domain/purchases.dart';
 import 'ask_answer.dart';
 
 /// An answer, and the question it came from (so "and last month?" can follow).
@@ -58,6 +60,89 @@ class AskService {
     return tool == AskTool.canAfford || tool == AskTool.monthForecast;
   }
 
+  /// Words that name a whole category, never one thing.
+  static const Set<String> _categoryWords = {
+    'food',
+    'grocery',
+    'groceries',
+    'transport',
+    'rent',
+    'bill',
+    'bills',
+    'shopping',
+    'health',
+    'education',
+    'entertainment',
+    'খাবার',
+    'যাতায়াত',
+    'বাজার',
+    'ভাড়া',
+    'বিল',
+    'কেনাকাটা',
+    'স্বাস্থ্য',
+  };
+
+  /// Turns a money question into one about a single thing, when the words name
+  /// something in the user's own notes.
+  AskQuery? _aboutAThing(
+    String text,
+    AskQuery? query,
+    AskQuery? previous,
+    List<Transaction> transactions,
+    List<String> categoryNames,
+  ) {
+    final tool = query?.tool;
+    if (tool != null &&
+        tool != AskTool.expenseTotal &&
+        tool != AskTool.itemSpend &&
+        tool != AskTool.itemPrice) {
+      return query;
+    }
+    final price = parser.asksPrice(text);
+    final item = Purchases.find(
+      text,
+      transactions,
+      skip: {..._categoryWords, for (final n in categoryNames) n.toLowerCase()},
+    );
+    if (item == null) {
+      // A price question about something never bought gets "no record", not
+      // the total of everything.
+      if (price && tool == AskTool.expenseTotal && query?.category == null) {
+        return const AskQuery(
+          tool: AskTool.itemPrice,
+          period: AskPeriod.allTime,
+        );
+      }
+      return query;
+    }
+    if (price) {
+      return AskQuery(
+        tool: AskTool.itemPrice,
+        period: AskPeriod.allTime,
+        item: item,
+      );
+    }
+    final period = parser.periodIn(text);
+    final followsItem =
+        previous?.tool == AskTool.itemSpend ||
+        previous?.tool == AskTool.itemPrice;
+    // Naming a thing ("rickshaw today") is not asking, unless the message
+    // asks how much, or follows a question about another thing.
+    if (tool == null && !followsItem && !parser.asksHowMuch(text)) return null;
+    if (tool != AskTool.expenseTotal && followsItem && period == null) {
+      return AskQuery(
+        tool: previous!.tool,
+        period: previous.period,
+        item: item,
+      );
+    }
+    return AskQuery(
+      tool: AskTool.itemSpend,
+      period: period ?? AskPeriod.thisMonth,
+      item: item,
+    );
+  }
+
   /// Null when [text] is not a question the rules understand. With
   /// [previous], a short follow-up ("and last month?") is understood too.
   Future<AskReply?> answer(String text, {AskQuery? previous}) async {
@@ -70,6 +155,8 @@ class AskService {
     if (query == null && previous != null) {
       query = parser.followUp(text, previous, categoryNames: names);
     }
+    final transactions = await watchTransactions().first;
+    query = _aboutAThing(text, query, previous, transactions, names);
     // A question about the documents, or one the rules do not understand,
     // is looked up in the documents before giving up.
     var hits = const <DocumentHit>[];
@@ -97,7 +184,7 @@ class AskService {
           ).first;
     final result = AskExecutor(
       AskData(
-        transactions: await watchTransactions().first,
+        transactions: transactions,
         accounts: accounts,
         categories: categories,
         timeEntries: entries,
