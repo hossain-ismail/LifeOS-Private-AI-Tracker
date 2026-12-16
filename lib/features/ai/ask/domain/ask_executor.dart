@@ -636,12 +636,27 @@ class AskExecutor {
               label: a?.name ?? a?.systemKey ?? id,
               value: value,
               activity: a,
+              parts: _topicsOf(f.items!.where((e) => e.categoryId == id)),
             ),
           );
       }
     });
     rows.sort((a, b) => b.value.compareTo(a.value));
     return BreakdownResult(query: q, range: range, rows: rows, isTime: true);
+  }
+
+  /// Minutes by topic, largest first; time without a topic has an empty label.
+  /// Nothing when no entry has a topic.
+  List<BreakdownRow> _topicsOf(Iterable<TimeEntry> entries) {
+    final totals = <String, int>{};
+    for (final e in entries) {
+      totals[e.topic] = (totals[e.topic] ?? 0) + e.minutes;
+    }
+    if (totals.keys.every((t) => t.isEmpty)) return const [];
+    return [
+      for (final t in totals.entries)
+        BreakdownRow(label: t.key, value: t.value),
+    ]..sort((a, b) => b.value.compareTo(a.value));
   }
 
   AskResult _timeEntries(AskQuery q, DayRange range) {

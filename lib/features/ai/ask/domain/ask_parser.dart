@@ -283,7 +283,9 @@ class AskParser {
           has('breakdown') ||
           has('which_day') ||
           has('daily') ||
-          _whichMost(tokens, has);
+          _whichMost(tokens, has) ||
+          // "What takes most of my time?" The longest session is another thing.
+          (has('max') && !has('longest'));
       final single =
           has('latest') || has('what_did') || has('longest') || lastN != null;
       if (has('count') && (has('list') || single) && !has('what_did')) {

@@ -119,6 +119,22 @@ void main() {
   });
 
   group('time', () {
+    test('asking for details or what takes most time is a breakdown', () {
+      for (final s in [
+        'give me details about my time where my most of the time goes',
+        'where my time goes',
+        'where has my time gone? details please',
+        'What takes most of my time?',
+        'time details',
+        'আমার সময়ের বিস্তারিত দেখাও',
+        'amar shomoy er bistarito',
+      ]) {
+        expect(q(s)?.tool, AskTool.timeBreakdown, reason: s);
+      }
+      expect(q('where my money goes')?.tool, AskTool.expenseBreakdown);
+      expect(q('longest study session, most hours')?.tool, AskTool.timeEntries);
+    });
+
     test('totals, breakdowns, entries, averages, goals', () {
       var r = q('How many hours did I study this week?')!;
       expect([r.tool, r.category], [AskTool.timeTotal, 'Learning']);
