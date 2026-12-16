@@ -1,0 +1,27 @@
+{
+ "note": "Models the app may offer. Sizes and SHA-256 come from the Hugging Face file listing; the URL is pinned to one commit so the file cannot change. Only 4-bit and 8-bit files are allowed (never Q2/Q3). minRamMb is the phone's total RAM we ask for before offering the model.",
+ "models": [
+  {
+   "id": "qwen3-0.6b-q4km",
+   "name": "Qwen3 0.6B",
+   "quantization": "Q4_K_M",
+   "sizeBytes": 484220320,
+   "sha256": "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14",
+   "url": "https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/60b85c0e3d8fe0f6474f406922a26d12aca4550d/Qwen_Qwen3-0.6B-Q4_K_M.gguf",
+   "license": "Apache-2.0",
+   "minRamMb": 3000,
+   "isDefault": true
+  },
+  {
+   "id": "qwen3-0.6b-q8",
+   "name": "Qwen3 0.6B",
+   "quantization": "Q8_0",
+   "sizeBytes": 804753824,
+   "sha256": "c159d1518f16bc42533d9a09f034eb598b670341adc2b08b9a9751614aea71eb",
+   "url": "https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/60b85c0e3d8fe0f6474f406922a26d12aca4550d/Qwen_Qwen3-0.6B-Q8_0.gguf",
+   "license": "Apache-2.0",
+   "minRamMb": 4000,
+   "isDefault": false
+  }
+ ]
+}

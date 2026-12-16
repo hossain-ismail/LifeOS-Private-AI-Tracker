@@ -2624,6 +2624,205 @@ abstract class Strings {
     bn: 'জমানো, সময়, ঘুম ও ব্যায়ামের লক্ষ্য',
   );
 
+  // ---- AI model manager (F15) ---------------------------------------------
+  static const settingsAiModel = AppString(
+    'settings.aiModel',
+    en: 'AI model',
+    bn: 'এআই মডেল',
+  );
+  static const settingsAiModelDesc = AppString(
+    'settings.aiModelDesc',
+    en: 'Download the assistant that works on your phone',
+    bn: 'আপনার ফোনে চলা সহকারী ডাউনলোড করুন',
+  );
+  static const aiModelsTitle = AppString(
+    'aiModels.title',
+    en: 'AI model',
+    bn: 'এআই মডেল',
+  );
+  static const aiModelsIntro = AppString(
+    'aiModels.intro',
+    en: 'The assistant runs on your phone. You download a model once, and after that it works without internet. What you write is never sent anywhere.',
+    bn: 'সহকারী আপনার ফোনেই চলে। মডেল একবার ডাউনলোড করতে হয়, তারপর ইন্টারনেট ছাড়াই কাজ করে। আপনি যা লেখেন তা কোথাও পাঠানো হয় না।',
+  );
+  static const aiModelsOptional = AppString(
+    'aiModels.optional',
+    en: 'The rest of the app works without any model.',
+    bn: 'মডেল ছাড়াও অ্যাপের বাকি সব কাজ করে।',
+  );
+  static const aiModelsUnknownDevice = AppString(
+    'aiModels.unknownDevice',
+    en: 'Could not check this phone\'s memory and free space, so a download may not fit.',
+    bn: 'এই ফোনের মেমরি ও খালি জায়গা দেখা যায়নি, তাই ডাউনলোড নাও ধরতে পারে।',
+  );
+  static const aiModelSize = AppString(
+    'aiModels.size',
+    en: '@size download',
+    bn: '@size ডাউনলোড',
+  );
+  static const aiModelLicense = AppString(
+    'aiModels.license',
+    en: 'License: @license',
+    bn: 'লাইসেন্স: @license',
+  );
+  static const aiModelKindCompact = AppString(
+    'aiModels.kindCompact',
+    en: 'Compact version: smaller file',
+    bn: 'ছোট সংস্করণ: ছোট ফাইল',
+  );
+  static const aiModelKindQuality = AppString(
+    'aiModels.kindQuality',
+    en: 'Higher-quality version: larger file',
+    bn: 'উচ্চমানের সংস্করণ: বড় ফাইল',
+  );
+  static const aiModelRecommended = AppString(
+    'aiModels.recommended',
+    en: 'Recommended for your phone',
+    bn: 'আপনার ফোনের জন্য সুপারিশ',
+  );
+  static const aiModelInUse = AppString(
+    'aiModels.inUse',
+    en: 'In use',
+    bn: 'ব্যবহার হচ্ছে',
+  );
+  static const aiModelStatusReady = AppString(
+    'aiModels.statusReady',
+    en: 'Downloaded',
+    bn: 'ডাউনলোড হয়েছে',
+  );
+  static const aiModelStatusNone = AppString(
+    'aiModels.statusNone',
+    en: 'Not downloaded',
+    bn: 'ডাউনলোড হয়নি',
+  );
+  static const aiModelStatusPaused = AppString(
+    'aiModels.statusPaused',
+    en: 'Paused at @percent%',
+    bn: '@percent% এ থামানো',
+  );
+  static const aiModelStatusDownloading = AppString(
+    'aiModels.statusDownloading',
+    en: 'Downloading @percent%',
+    bn: 'ডাউনলোড হচ্ছে @percent%',
+  );
+  static const aiModelStatusVerifying = AppString(
+    'aiModels.statusVerifying',
+    en: 'Checking the file…',
+    bn: 'ফাইল যাচাই হচ্ছে…',
+  );
+  static const aiModelFailNetwork = AppString(
+    'aiModels.failNetwork',
+    en: 'The download stopped. Check your connection and resume.',
+    bn: 'ডাউনলোড থেমে গেছে। সংযোগ দেখে আবার চালু করুন।',
+  );
+  static const aiModelFailServer = AppString(
+    'aiModels.failServer',
+    en: 'The download server did not give the file. Try again later.',
+    bn: 'ডাউনলোড সার্ভার ফাইলটি দেয়নি। পরে আবার চেষ্টা করুন।',
+  );
+  static const aiModelFailHash = AppString(
+    'aiModels.failHash',
+    en: 'The file was damaged, so it was removed. Try again.',
+    bn: 'ফাইলটি নষ্ট ছিল, তাই মুছে ফেলা হয়েছে। আবার চেষ্টা করুন।',
+  );
+  static const aiModelFailSize = AppString(
+    'aiModels.failSize',
+    en: 'The file was not complete. Try again.',
+    bn: 'ফাইলটি সম্পূর্ণ ছিল না। আবার চেষ্টা করুন।',
+  );
+  static const aiModelDownload = AppString(
+    'aiModels.download',
+    en: 'Download',
+    bn: 'ডাউনলোড',
+  );
+  static const aiModelResume = AppString(
+    'aiModels.resume',
+    en: 'Resume',
+    bn: 'চালিয়ে যান',
+  );
+  static const aiModelPause = AppString(
+    'aiModels.pause',
+    en: 'Pause',
+    bn: 'থামান',
+  );
+  static const aiModelUse = AppString(
+    'aiModels.use',
+    en: 'Use this model',
+    bn: 'এই মডেল ব্যবহার করুন',
+  );
+  static const aiModelStopUsing = AppString(
+    'aiModels.stopUsing',
+    en: 'Stop using',
+    bn: 'ব্যবহার বন্ধ করুন',
+  );
+  static const aiModelDelete = AppString(
+    'aiModels.delete',
+    en: 'Delete',
+    bn: 'মুছুন',
+  );
+  static const aiModelNeedStorage = AppString(
+    'aiModels.needStorage',
+    en: 'Not enough free space. It needs @size free.',
+    bn: 'যথেষ্ট খালি জায়গা নেই। @size খালি থাকতে হবে।',
+  );
+  static const aiModelNeedRam = AppString(
+    'aiModels.needRam',
+    en: 'This phone has too little memory for this model.',
+    bn: 'এই ফোনে এই মডেলের জন্য মেমরি কম।',
+  );
+  static const aiModelLoadFailed = AppString(
+    'aiModels.loadFailed',
+    en: 'The model could not start on this phone. Try another model.',
+    bn: 'এই ফোনে মডেলটি চালু হয়নি। অন্য মডেল চেষ্টা করুন।',
+  );
+  static const aiModelDeleteTitle = AppString(
+    'aiModels.deleteTitle',
+    en: 'Delete this model?',
+    bn: 'এই মডেল মুছবেন?',
+  );
+  static const aiModelDeleteBody = AppString(
+    'aiModels.deleteBody',
+    en: 'It is removed from your phone and frees @size. You can download it again later.',
+    bn: 'এটি ফোন থেকে মুছে যাবে এবং @size জায়গা খালি হবে। পরে আবার ডাউনলোড করা যাবে।',
+  );
+  static const aiUnitMb = AppString('aiModels.unitMb', en: 'MB', bn: 'এমবি');
+  static const aiUnitGb = AppString('aiModels.unitGb', en: 'GB', bn: 'জিবি');
+  static const aiModelTest = AppString(
+    'aiModels.test',
+    en: 'Test the model',
+    bn: 'মডেল পরীক্ষা করুন',
+  );
+  static const aiModelTesting = AppString(
+    'aiModels.testing',
+    en: 'Testing…',
+    bn: 'পরীক্ষা চলছে…',
+  );
+  static const aiModelTestPassed = AppString(
+    'aiModels.testPassed',
+    en: 'Works: it answered in @seconds seconds',
+    bn: 'কাজ করছে: @seconds সেকেন্ডে উত্তর দিয়েছে',
+  );
+  static const aiModelTestWrong = AppString(
+    'aiModels.testWrong',
+    en: 'It answered, but not correctly. Try another model.',
+    bn: 'উত্তর দিয়েছে, কিন্তু ঠিক হয়নি। অন্য মডেল চেষ্টা করুন।',
+  );
+  static const aiModelTestFailed = AppString(
+    'aiModels.testFailed',
+    en: 'The test could not run on this phone.',
+    bn: 'এই ফোনে পরীক্ষাটি চালানো যায়নি।',
+  );
+  static const aiModelConfirmTitle = AppString(
+    'aiModels.confirmTitle',
+    en: 'Download this model?',
+    bn: 'এই মডেল ডাউনলোড করবেন?',
+  );
+  static const aiModelConfirmBody = AppString(
+    'aiModels.confirmBody',
+    en: 'It is @size. If you are not on Wi-Fi, this uses your mobile data.',
+    bn: 'এটি @size। ওয়াই-ফাই না থাকলে আপনার মোবাইল ডেটা খরচ হবে।',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -3181,6 +3380,47 @@ abstract class Strings {
     goalSavedNegative,
     settingsGoals,
     settingsGoalsDesc,
+    settingsAiModel,
+    settingsAiModelDesc,
+    aiModelsTitle,
+    aiModelsIntro,
+    aiModelsOptional,
+    aiModelsUnknownDevice,
+    aiModelSize,
+    aiModelLicense,
+    aiModelKindCompact,
+    aiModelKindQuality,
+    aiModelRecommended,
+    aiModelInUse,
+    aiModelStatusReady,
+    aiModelStatusNone,
+    aiModelStatusPaused,
+    aiModelStatusDownloading,
+    aiModelStatusVerifying,
+    aiModelFailNetwork,
+    aiModelFailServer,
+    aiModelFailHash,
+    aiModelFailSize,
+    aiModelDownload,
+    aiModelResume,
+    aiModelPause,
+    aiModelUse,
+    aiModelStopUsing,
+    aiModelDelete,
+    aiModelNeedStorage,
+    aiModelNeedRam,
+    aiModelLoadFailed,
+    aiModelDeleteTitle,
+    aiModelDeleteBody,
+    aiUnitMb,
+    aiUnitGb,
+    aiModelTest,
+    aiModelTesting,
+    aiModelTestPassed,
+    aiModelTestWrong,
+    aiModelTestFailed,
+    aiModelConfirmTitle,
+    aiModelConfirmBody,
     ...currencyNames,
   ];
 }

@@ -7,6 +7,7 @@ import '../../core/database/key/database_key_provider.dart';
 import '../../core/database/key/keystore_key_provider.dart';
 import '../../core/security/secure_key_store.dart';
 import '../../features/finance/finance_dependencies.dart';
+import '../../features/ai/models/ai_models_dependencies.dart';
 import '../../features/goals/goals_dependencies.dart';
 import '../../features/health/health_dependencies.dart';
 import '../../features/time/time_dependencies.dart';
@@ -61,5 +62,10 @@ class AppStartup {
     registerTimeDependencies(database);
     registerHealthDependencies(database);
     registerGoalsDependencies(database);
+    // The AI model manager is optional: if it cannot start, the rest of the
+    // app still opens.
+    try {
+      await registerAiModelDependencies();
+    } catch (_) {}
   }
 }
