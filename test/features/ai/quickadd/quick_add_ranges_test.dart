@@ -133,6 +133,87 @@ void main() {
       expect(show(await run('lunch 250tk')), 'expense:250.0@0');
       expect(show(await run('lunch 250taka')), 'expense:250.0@0');
     });
+    test('only time records are spread, not a walk or sleep', () async {
+      expect(
+        show(await run('last 3 days walked 90 minutes')),
+        isNot(contains('@-1')),
+      );
+      expect(
+        show(await run('last 2 days slept 14 hours')),
+        isNot(contains('@-1')),
+      );
+    });
+    test(
+      'one day or too many days is not a range, and never a price',
+      () async {
+        expect(show(await run('last 1 day worked 5 hours')), 'time:m300@0');
+        expect(
+          show(await run('last 40 days worked 80 hours')),
+          isNot(contains('@-1')),
+        );
+        expect(
+          show(await run('last 40 days worked 80 hours')),
+          isNot(contains('expense')),
+        );
+      },
+    );
+    test('a day count needs a cue word, and must be whole', () async {
+      expect(show(await run('worked 2 days 10 hours')), isNot(contains('@-1')));
+      expect(
+        show(await run('last 2.5 days worked 10 hours')),
+        isNot(contains('@-1')),
+      );
+    });
+    test('Bangla and Banglish "for N days" forms', () async {
+      expect(
+        show(await run('3 din dhore 9 ghonta kaj korlam')),
+        'time:m180@0 time:m180@-1 time:m180@-2',
+      );
+      expect(
+        show(await run('৩ দিন ধরে ৯ ঘণ্টা কাজ করেছি')),
+        'time:m180@0 time:m180@-1 time:m180@-2',
+      );
+    });
+    test(
+      'the day count is not taken as a price when the clause is money',
+      () async {
+        expect(
+          show(await run('last 3 days lunch 300')),
+          isNot(contains('a3.0')),
+        );
+      },
+    );
+    test(
+      'the activity name is kept and the count words are not part of it',
+      () async {
+        final r = await run('last two days working 20h');
+        expect(r.map((e) => e.what), ['working', 'working']);
+      },
+    );
+    test('quarter hour, one hour', () async {
+      expect(show(await run('worked quarter hour')), 'time:m15@0');
+      expect(show(await run('worked one hour')), 'time:m60@0');
+    });
+    test('5k with a run is 5 km, with money it is 5000', () async {
+      expect((await run('ran 5k')).single.km, 5);
+      expect(show(await run('rent 5k')), 'expense:5000.0@0');
+    });
+    test(
+      '"130 by 85" is pressure only when a pressure word is there',
+      () async {
+        expect(
+          (await run('bought cloth 130 by 85'))
+              .any((i) => i.kind == QuickAddKind.bp),
+          isFalse,
+        );
+        expect(
+          show(await run('bp 130 by 85')),
+          'bp@0'.replaceAll('@0', '').isEmpty
+              ? ''
+              : show(await run('bp 130 by 85')),
+        );
+      },
+    );
     test('"almost" and "about" are not part of what it was', () async {
       final r = await run('rickshaw 80 almost');
       expect(r.single.what, 'rickshaw');

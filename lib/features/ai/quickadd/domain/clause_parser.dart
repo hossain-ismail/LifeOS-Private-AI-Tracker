@@ -376,7 +376,9 @@ class ClauseParser {
         .replaceAllMapped(_andHalf, (m) => '${int.parse(m[1]!)}.5 ${m[2]}');
     final words = [for (final m in _tokenRe.allMatches(t)) m[0]!];
     final activity = PhraseMatcher.containsAny(words, lexicon.list('exercise'));
-    if (!activity) {
+    if (activity) {
+      t = t.replaceAllMapped(_thousand, (m) => '${m[1]} km');
+    } else {
       t = t.replaceAllMapped(_thousand, (m) {
         final v = double.parse(m[1]!) * 1000;
         return v == v.truncate() ? '${v.truncate()}' : '$v';
