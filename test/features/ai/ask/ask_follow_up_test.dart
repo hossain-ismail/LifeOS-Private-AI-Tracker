@@ -21,6 +21,16 @@ void main() {
     expect(food.category, isNotNull);
   });
 
+  test('another period keeps the thing asked about', () {
+    const bought = AskQuery(tool: AskTool.itemSpend, item: 'rickshaw');
+    final q = parser.followUp('and last month?', bought)!;
+    expect(q.tool, AskTool.itemSpend);
+    expect(q.item, 'rickshaw');
+    final other = parser.followUp('what about food?', bought)!;
+    expect(other.tool, AskTool.expenseTotal);
+    expect(other.item, isNull);
+  });
+
   test('another period keeps the category', () {
     final q = parser.followUp('and last month?', food)!;
     expect(q.tool, AskTool.expenseTotal);

@@ -340,4 +340,29 @@ void main() {
     expect(last(), contains('45'));
     expect(chat().messages.last.addText, isNull);
   });
+
+  testWidgets('item prices: each time listed, no "each" for one piece', (
+    t,
+  ) async {
+    await open(t);
+    await spend(t, 'rickshaw 60 bkash');
+    await spend(t, 'rickshaw 80 bkash');
+    await say(t, 'what did rickshaw cost before?');
+    expect(last(), contains('60'));
+    expect(last(), contains('80'));
+    await spend(t, 'buy 1 pcs egg at 12 bkash');
+    await say(t, 'what did egg cost before?');
+    expect(last(), contains('1 pcs'));
+    expect(last(), isNot(contains('each')));
+  });
+
+  testWidgets('a thing named without asking is not answered as spending', (
+    t,
+  ) async {
+    await open(t);
+    await spend(t, 'rickshaw 60 bkash');
+    await chat().send('rickshaw');
+    await settle(t);
+    expect(last(), isNot(contains('You spent')));
+  });
 }
