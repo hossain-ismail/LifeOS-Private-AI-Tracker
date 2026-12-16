@@ -317,7 +317,10 @@ class AskParser {
         limit: lastN ?? 1,
       );
     }
-    if (moneyCue || _category('expense', tokens, categoryNames) != null) {
+    // A category word alone ("How is my health?") is not a money question.
+    if (moneyCue ||
+        (_category('expense', tokens, categoryNames) != null &&
+            has('how_much'))) {
       return make(
         AskTool.expenseTotal,
         category: _category('expense', tokens, categoryNames),

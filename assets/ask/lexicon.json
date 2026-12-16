@@ -912,5 +912,27 @@
   "eating out",
   "বাইরে খেয়েছি",
   "বাইরে খেয়ে"
+ ],
+ "how_much": [
+  "how much",
+  "total",
+  "কত",
+  "মোট",
+  "koto",
+  "mot",
+  "spend",
+  "spent",
+  "spending",
+  "paid",
+  "খরচ*",
+  "khoroch*",
+  "cost",
+  "how many",
+  "কতবার",
+  "কয়বার",
+  "কতগুলো",
+  "kotobar",
+  "koybar",
+  "how often"
  ]
 }

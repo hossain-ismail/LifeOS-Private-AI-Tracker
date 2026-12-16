@@ -2831,8 +2831,8 @@ abstract class Strings {
   );
   static const quickIntro = AppString(
     'quick.intro',
-    en: 'Write what you did in your own words. Nothing is saved until you press Save.',
-    bn: 'আপনি কী করেছেন নিজের ভাষায় লিখুন। সেভ চাপার আগে কিছুই সেভ হয় না।',
+    en: 'Write what you did, or ask about your money, time and health. Nothing is saved until you press Save.',
+    bn: 'আপনি কী করেছেন লিখুন, অথবা আপনার টাকা, সময় ও স্বাস্থ্য নিয়ে প্রশ্ন করুন। সেভ চাপার আগে কিছুই সেভ হয় না।',
   );
   static const quickHint = AppString(
     'quick.hint',

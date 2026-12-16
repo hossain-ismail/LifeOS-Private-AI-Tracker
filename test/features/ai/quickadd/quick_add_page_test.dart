@@ -153,11 +153,70 @@ void main() {
 
   testWidgets('nothing found says what to try', (t) async {
     await open(t);
-    await send(t, 'How much did I spend on food this month?');
+    await send(t, 'ajke chuti');
     expect(
       find.textContaining('I could not find anything to save'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('a question about the data is answered from the records', (
+    t,
+  ) async {
+    await open(t);
+    await send(t, 'lunch 250 taka bkash');
+    await tapText(t, 'Save');
+    await settle(t);
+    await send(t, 'How much did I spend today?');
+    expect(find.text('You spent 250 today.'), findsOneWidget);
+    expect(text('Save'), findsNothing);
+    expect(transactions.items.length, 1);
+  });
+
+  testWidgets('a question with lines shows them', (t) async {
+    await open(t);
+    await send(t, 'lunch 250 taka bkash, rickshaw 80');
+    await tapText(t, 'Save all');
+    await settle(t);
+    await send(t, 'Show my spending by category this month');
+    expect(
+      find.textContaining('Where your money went this month'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Food — 250'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a question with nothing recorded says so, with no invented number',
+    (t) async {
+      await open(t);
+      await send(t, 'How many hours did I study this week?');
+      expect(find.textContaining('I found no records'), findsOneWidget);
+    },
+  );
+
+  testWidgets('a question the rules do not understand says so', (t) async {
+    await open(t);
+    await send(t, 'How is my health?');
+    expect(
+      find.textContaining('I could not understand that question'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a Bangla question gets a Bangla answer with Bangla digits', (
+    t,
+  ) async {
+    await open(t, bengali: true);
+    await t.enterText(find.byType(TextField).first, 'দুপুরে ভাত ২৫০ টাকা');
+    await tapText(t, 'যোগ করুন');
+    await settle(t);
+    await tapText(t, 'সেভ করুন');
+    await settle(t);
+    await t.enterText(find.byType(TextField).first, 'আজ কত খরচ হয়েছে?');
+    await tapText(t, 'যোগ করুন');
+    await settle(t);
+    expect(find.text('আজ আপনি ২৫০ খরচ করেছেন।'), findsOneWidget);
   });
 
   testWidgets(
