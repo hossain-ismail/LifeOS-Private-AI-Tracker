@@ -62,6 +62,10 @@ void main() {
       expect(PhraseMatcher.matchAt(['খরচের'], 0, ['খরচ*']), 1);
       expect(PhraseMatcher.matchAt(['খর'], 0, ['খরচ*']), 0);
     });
+    test('a star word matches only at the start of a word', () {
+      expect(PhraseMatcher.matchAt(['আখরচ'], 0, ['খরচ*']), 0);
+      expect(PhraseMatcher.matchAt(['খরচ'], 0, ['খরচ*']), 1);
+    });
     test('phrase longer than the text never matches', () {
       expect(PhraseMatcher.matchAt(['a'], 0, ['a', 'b']), 0);
       expect(PhraseMatcher.matchAt(['a'], 0, []), 0);
@@ -126,6 +130,29 @@ void main() {
       );
       expect(
         detector.detect('office theke ferar pothe cha 50 taka'),
+        ChatLanguage.banglish,
+      );
+    });
+    test(
+      'one Banglish word out of two Latin words is Banglish (exact tie)',
+      () {
+        expect(detector.detect('taka lunch'), ChatLanguage.banglish);
+      },
+    );
+    test('a Bangla message with one Hindi word stays Bangla', () {
+      expect(detector.detect('আজ বাজার नमस्ते'), ChatLanguage.bangla);
+    });
+    test('only the last three messages count', () {
+      expect(
+        detector.detect(
+          'ok',
+          recent: [
+            ChatLanguage.banglish,
+            ChatLanguage.bangla,
+            ChatLanguage.english,
+            ChatLanguage.english,
+          ],
+        ),
         ChatLanguage.banglish,
       );
     });

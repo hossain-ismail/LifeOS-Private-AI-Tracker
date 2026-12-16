@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/features/ai/guardrails/domain/chat_language.dart';
 import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
+import 'package:lifeos/features/ai/guardrails/domain/guardrail_replies.dart';
 import 'package:lifeos/features/ai/guardrails/domain/output_checker.dart';
 
 import 'guardrail_fixture.dart';
@@ -55,6 +56,16 @@ void main() {
           isEmpty,
         );
         expect(check('anything', ChatLanguage.other), isEmpty);
+      },
+    );
+    test('equal Bangla and Latin letters are accepted for both languages', () {
+      expect(check('ক a', ChatLanguage.bangla), isEmpty);
+      expect(check('ক a', ChatLanguage.english), isEmpty);
+    });
+    test(
+      'an unknown language is not script-checked, even with Bangla text',
+      () {
+        expect(check('আপনার খরচ', ChatLanguage.other), isEmpty);
       },
     );
     test('a rude word in the reply is a problem', () {
@@ -118,6 +129,30 @@ void main() {
       expect(data.banglishWords, isNot(contains('')));
       expect(data.banglishWords.any((w) => w.startsWith('#')), isFalse);
       expect(data.banglishWords, contains('taka'));
+    });
+
+    test('blank lines and # comments in a word file are ignored', () {
+      final files = <String, String>{};
+      for (final name in GuardrailData.requiredFiles) {
+        final folder = name.startsWith('replies_')
+            ? 'assets/i18n'
+            : 'assets/guardrails';
+        files[name] = File('$folder/$name').readAsStringSync();
+      }
+      files['banglish_words.txt'] = '\n\n# note\n   \ntaka\n\n';
+      final parsed = GuardrailData.parse(files);
+      expect(parsed.banglishWords, ['taka']);
+    });
+
+    test('a missing reply falls back to English, then to the key', () {
+      const replies = GuardrailReplies(
+        bangla: {'a': 'বাংলা'},
+        english: {'a': 'english', 'b': 'only english'},
+      );
+      expect(replies.text('a', ChatLanguage.bangla), 'বাংলা');
+      expect(replies.text('b', ChatLanguage.bangla), 'only english');
+      expect(replies.text('zzz', ChatLanguage.bangla), 'zzz');
+      expect(replies.text('zzz', ChatLanguage.english), 'zzz');
     });
 
     test('both reply files have the same keys, and the number placeholder', () {

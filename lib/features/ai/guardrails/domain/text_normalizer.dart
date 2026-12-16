@@ -15,7 +15,10 @@ class TextNormalizer {
   static String normalize(String input) {
     var s = input.replaceAll(_invisible, '');
     // One-code-point letters that can also be typed as letter + nukta.
-    s = s.replaceAll('ড়', 'ড়').replaceAll('ঢ়', 'ঢ়').replaceAll('য়', 'য়');
+    s = s
+        .replaceAll('\u09DC', '\u09A1\u09BC') // ড়
+        .replaceAll('\u09DD', '\u09A2\u09BC') // ঢ়
+        .replaceAll('\u09DF', '\u09AF\u09BC'); // য়
     final out = StringBuffer();
     for (final unit in s.runes) {
       if (unit >= 0x09E6 && unit <= 0x09EF) {
