@@ -65,7 +65,11 @@ class QuickAddService {
     }
 
     for (final clause in Segmenter.split(cleaned)) {
-      final result = _clauses.parse(clause, accountNames: context.accounts);
+      final result = _clauses.parse(
+        clause,
+        accountNames: context.accounts,
+        today: context.today,
+      );
       final day = result.day ?? carriedDay;
       if (result.day != null) carriedDay = result.day!;
 

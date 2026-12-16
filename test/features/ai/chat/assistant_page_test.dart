@@ -416,4 +416,13 @@ void main() {
     await say(t, 'how much will be left at month end?');
     expect(last(), contains('By the end of this month'));
   });
+
+  testWidgets('a written date is saved with that date', (t) async {
+    await open(t);
+    await spend(t, 'lunch 250 taka bkash 5 december');
+    final saved = transactions.items.single;
+    final on = saved.occurredAt.toUtc();
+    expect((on.year, on.month, on.day), (2026, 12, 5));
+    expect(saved.amountMinor, 25000);
+  });
 }
