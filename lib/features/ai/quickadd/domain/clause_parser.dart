@@ -47,11 +47,16 @@ class ClauseParser {
   );
   static final RegExp _isNum = RegExp(r'^\d+(\.\d+)?$');
   static final RegExp _slash = RegExp(r'(\d{2,3})\s*/\s*(\d{2,3})');
+  static final RegExp _bpWords = RegExp(
+    r'(\d{2,3})\s*(?:over|by|ba|বাই|ওপর)\s*(\d{2,3})',
+  );
+  static final RegExp _thousand = RegExp(r'(\d+(?:\.\d+)?)k\b');
+  static final RegExp _andHalf = RegExp(r'(\d+) and a half (hours?|hrs?|h)\b');
   static final RegExp _clock = RegExp(r'(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b');
 
   /// [clause] is already normalised (digits as 0-9) and lower case.
   ClauseResult parse(String clause, {List<String> accountNames = const []}) {
-    final text = NumberWords.convert(clause);
+    final text = _prepare(NumberWords.convert(clause));
     final matches = _tokenRe.allMatches(text).toList();
     final tokens = [for (final m in matches) m[0]!];
     final numbers = [
@@ -76,7 +81,9 @@ class ClauseParser {
     ClauseResult unknown() => ClauseResult(day: day, numbers: numbers);
 
     // ---- blood pressure: 128/82 -------------------------------------------
-    final slash = _slash.firstMatch(text);
+    final slash =
+        _slash.firstMatch(text) ??
+        (has('bp') ? _bpWords.firstMatch(text) : null);
     if (slash != null) {
       final sys = int.parse(slash[1]!);
       final dia = int.parse(slash[2]!);
@@ -351,6 +358,31 @@ class ClauseParser {
       if ((cue || bangla) && n >= 2 && n <= 31) return (days: n, index: i);
     }
     return null;
+  }
+
+  /// Spoken amounts turned into plain numbers: "half an hour" -> "0.5 hour",
+  /// "2 and a half hours" -> "2.5 hours", "5k" -> "5000" (but "5k" with a
+  /// run or a walk is 5 km, so it is left alone).
+  String _prepare(String text) {
+    var t = text
+        .replaceAll(
+          RegExp(
+            r'\b(?:half an hour|half hour|aadha ghonta|adha ghonta)\b|আধা ঘণ্টা|আধ ঘণ্টা|আধা ঘন্টা',
+          ),
+          '0.5 hour',
+        )
+        .replaceAll(RegExp(r'\bquarter (?:of an )?hour\b'), '0.25 hour')
+        .replaceAll(RegExp(r'\b(?:an|a|one) hour\b'), '1 hour')
+        .replaceAllMapped(_andHalf, (m) => '${int.parse(m[1]!)}.5 ${m[2]}');
+    final words = [for (final m in _tokenRe.allMatches(t)) m[0]!];
+    final activity = PhraseMatcher.containsAny(words, lexicon.list('exercise'));
+    if (!activity) {
+      t = t.replaceAllMapped(_thousand, (m) {
+        final v = double.parse(m[1]!) * 1000;
+        return v == v.truncate() ? '${v.truncate()}' : '$v';
+      });
+    }
+    return t;
   }
 
   /// Words that may follow a number without making it a price.

@@ -7,7 +7,7 @@ class Segmenter {
   const Segmenter._();
 
   static final RegExp _splitters = RegExp(
-    r'(?<!\d),|,(?!\d)|[;।،\n]|\s(?:and|then|ar|ebong|ebom|আর|ও|এবং|তারপর)\s',
+    r'(?<!\d),|,(?!\d)|[;।،\n]|\s(?:and(?!\s+a\s+half)|then|ar|ebong|ebom|আর|ও|এবং|তারপর)\s',
     caseSensitive: false,
   );
 

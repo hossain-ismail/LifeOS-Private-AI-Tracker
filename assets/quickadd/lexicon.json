@@ -30,7 +30,9 @@
   "mins",
   "minit",
   "মিনিট",
-  "মিনিটে"
+  "মিনিটে",
+  "m",
+  "mn"
  ],
  "distance_units": [
   "km",
@@ -140,7 +142,28 @@
   "dourailam",
   "douralam",
   "দৌড়েছি",
-  "দৌড়ালাম"
+  "দৌড়ালাম",
+  "yoga",
+  "pilates",
+  "aerobics",
+  "zumba",
+  "treadmill",
+  "stretching",
+  "football",
+  "cricket",
+  "badminton",
+  "tennis",
+  "pushup",
+  "pushups",
+  "situps",
+  "যোগব্যায়াম",
+  "যোগা",
+  "সাঁতার",
+  "ফুটবল",
+  "ক্রিকেট",
+  "ব্যাডমিন্টন",
+  "রানিং",
+  "hiking"
  ],
  "take": [
   "took",
@@ -153,7 +176,15 @@
   "khaisi",
   "khayechi",
   "khelam",
-  "khai"
+  "khai",
+  "nilam",
+  "nisi",
+  "nesi",
+  "nichi",
+  "নিলাম",
+  "নিয়েছি",
+  "khaichi",
+  "খাইসি"
  ],
  "medicine_names": [
   "napa",
@@ -207,7 +238,6 @@
   "ঢুকল",
   "ঢুকেছে",
   "freelance payment",
-  "payment",
   "bhara paisi",
   "got",
   "came",
@@ -228,7 +258,26 @@
   "pelo",
   "pailo",
   "পেলো",
-  "পেল"
+  "পেল",
+  "refund",
+  "refunded",
+  "cashback",
+  "reimbursement",
+  "reimbursed",
+  "profit",
+  "commission",
+  "pension",
+  "dividend",
+  "interest received",
+  "ইনকাম",
+  "আয়",
+  "রোজগার",
+  "উপার্জন",
+  "লাভ",
+  "কমিশন",
+  "কাশব্যাক",
+  "রিফান্ড",
+  "ফেরত পেলাম"
  ],
  "expense_verbs": [
   "pathaisi",
@@ -250,7 +299,12 @@
   "গেল",
   "খরচ",
   "khoroch",
-  "kharcha"
+  "kharcha",
+  "down payment",
+  "installment",
+  "emi",
+  "kisti",
+  "কিস্তি"
  ],
  "transfer": [
   "transfer",
@@ -507,8 +561,10 @@
     "freelance",
     "business",
     "ব্যবসা",
-    "payment",
-    "client"
+    "client",
+    "payment from",
+    "client payment",
+    "payment received"
    ],
    "Gift": [
     "gift",
