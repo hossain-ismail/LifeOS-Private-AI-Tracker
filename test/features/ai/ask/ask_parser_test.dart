@@ -1,0 +1,216 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
+import 'package:lifeos/features/ai/ask/domain/ask_period.dart';
+import 'package:lifeos/features/ai/ask/domain/ask_query.dart';
+
+void main() {
+  final parser = AskParser(
+    AskLexicon.parse(File('assets/ask/lexicon.json').readAsStringSync()),
+  );
+  AskQuery? q(String s, {List<String> own = const []}) =>
+      parser.parse(s, categoryNames: own);
+
+  group('periods', () {
+    test('named periods in three languages', () {
+      expect(q('How much did I spend today?')!.period, AskPeriod.today);
+      expect(q('গতকাল কত খরচ হয়েছে?')!.period, AskPeriod.yesterday);
+      expect(q('ei mashe koto khoroch?')!.period, AskPeriod.thisMonth);
+      expect(q('goto shoptahe koto khoroch?')!.period, AskPeriod.lastWeek);
+      expect(q('How much did I spend last year?')!.period, AskPeriod.lastYear);
+    });
+    test('"last N days", with Bangla digits too', () {
+      expect(q('spending in the last 7 days')!.period, AskPeriod.last7Days);
+      expect(q('গত ৩০ দিনে কত খরচ?')!.period, AskPeriod.last30Days);
+      expect(
+        q('How much did I spend in the past 10 days?')!.period,
+        AskPeriod.lastDays(10),
+      );
+    });
+    test('a weekday name', () {
+      expect(
+        q('How much did I spend on Friday?')!.period,
+        AskPeriod.onWeekday(DateTime.friday),
+      );
+      expect(
+        q('সোমবার কত খরচ হয়েছে?')!.period,
+        AskPeriod.onWeekday(DateTime.monday),
+      );
+    });
+    test(
+      'no period: this month for money, a sensible default for the rest',
+      () {
+        expect(q('How much did I spend?')!.period, AskPeriod.thisMonth);
+        expect(q('What is my latest weight?')!.period, AskPeriod.allTime);
+        expect(q('How did I sleep?')!.period, AskPeriod.last7Days);
+      },
+    );
+    test(
+      'comparing: the current period is asked about, the other is compared',
+      () {
+        final c = q('Compare my spending this week with last week')!;
+        expect(
+          [c.period, c.compareTo],
+          [AskPeriod.thisWeek, AskPeriod.lastWeek],
+        );
+        final m = q('Did I spend more this month than last month?')!;
+        expect(
+          [m.period, m.compareTo],
+          [AskPeriod.thisMonth, AskPeriod.lastMonth],
+        );
+      },
+    );
+  });
+
+  group('money', () {
+    test('totals with a category and an account', () {
+      var r = q('How much did I spend on transport last week?')!;
+      expect([r.tool, r.category], [AskTool.expenseTotal, 'Transport']);
+      r = q('How much did I spend from bKash this month?')!;
+      expect([r.tool, r.account], [AskTool.expenseTotal, 'bkash']);
+    });
+    test('income, balance, budget, transfers, cash flow', () {
+      expect(q('What is my income this month?')!.tool, AskTool.incomeTotal);
+      expect(q('What is my balance?')!.tool, AskTool.accountBalance);
+      expect(q('Am I over budget?')!.tool, AskTool.budgetStatus);
+      expect(
+        q('How much did I transfer from Bank to bKash?')!.tool,
+        AskTool.transferTotal,
+      );
+      expect(q('How much did I save this month?')!.tool, AskTool.cashflow);
+    });
+    test('breakdown, biggest and latest', () {
+      var r = q('Show my spending by category this month')!;
+      expect(
+        [r.tool, r.groupBy],
+        [AskTool.expenseBreakdown, AskGroup.category],
+      );
+      r = q('Which day did I spend the most?')!;
+      expect([r.tool, r.groupBy], [AskTool.expenseBreakdown, AskGroup.day]);
+      r = q('What was my biggest expense this month?')!;
+      expect(
+        [r.tool, r.sort, r.limit],
+        [AskTool.transactions, AskSort.largest, 1],
+      );
+      r = q('Show my last 5 expenses')!;
+      expect(
+        [r.tool, r.sort, r.limit, r.period],
+        [AskTool.transactions, AskSort.latest, 5, AskPeriod.allTime],
+      );
+      r = q('What was my last expense?')!;
+      expect([r.tool, r.limit], [AskTool.transactions, 1]);
+    });
+    test('spending on medicine is an expense, not a medicine question', () {
+      expect(
+        q('How much did I spend on medicine this month?')!.tool,
+        AskTool.expenseTotal,
+      );
+    });
+    test('the user\'s own category name is used', () {
+      expect(
+        q(
+          'How much did I spend on coffee this month?',
+          own: ['Coffee'],
+        )!.category,
+        'Coffee',
+      );
+    });
+  });
+
+  group('time', () {
+    test('totals, breakdowns, entries, averages, goals', () {
+      var r = q('How many hours did I study this week?')!;
+      expect([r.tool, r.category], [AskTool.timeTotal, 'Learning']);
+      expect(
+        q('Show my time by category this week')!.tool,
+        AskTool.timeBreakdown,
+      );
+      r = q('Show my last 3 activities')!;
+      expect([r.tool, r.limit], [AskTool.timeEntries, 3]);
+      expect(
+        q('What are my average daily work hours this month?')!.tool,
+        AskTool.averageTime,
+      );
+      expect(q('How is my study goal going?')!.tool, AskTool.goalProgress);
+    });
+    test('"which day" asks for a day-by-day breakdown', () {
+      final r = q('Which day did I work the longest this week?')!;
+      expect([r.tool, r.groupBy], [AskTool.timeBreakdown, AskGroup.day]);
+    });
+  });
+
+  group('health', () {
+    test('measurements and what is asked of them', () {
+      var r = q('What is my average sugar this month?')!;
+      expect(
+        [r.tool, r.metric, r.agg],
+        [AskTool.metricStats, AskMetric.glucose, AskAgg.avg],
+      );
+      r = q('What was my highest blood pressure last week?')!;
+      expect([r.metric, r.agg], [AskMetric.bp, AskAgg.max]);
+      r = q('Is my weight going up?')!;
+      expect([r.metric, r.agg], [AskMetric.weight, AskAgg.trend]);
+      r = q('What is my fasting sugar?')!;
+      expect(r.context, 'fasting');
+    });
+    test('a list of readings', () {
+      expect(
+        q('Show my BP readings from last week')!.tool,
+        AskTool.healthRecords,
+      );
+    });
+    test('sleep', () {
+      var r = q('How many hours did I sleep last night?')!;
+      expect(
+        [r.tool, r.agg, r.period],
+        [AskTool.sleepStats, AskAgg.total, AskPeriod.lastNight],
+      );
+      expect(q('What time do I usually go to bed?')!.agg, AskAgg.avgBedtime);
+      expect(
+        q('Which night did I sleep the least this week?')!.agg,
+        AskAgg.min,
+      );
+    });
+    test('exercise and medicine adherence', () {
+      expect(
+        q('How many minutes did I exercise this month?')!.tool,
+        AskTool.exerciseSummary,
+      );
+      expect(
+        q('Did I miss any medicine this week?')!.tool,
+        AskTool.medicationAdherence,
+      );
+    });
+    test('what the app does not keep is a polite "unsupported"', () {
+      expect(q('How many steps did I walk today?')!.tool, AskTool.unsupported);
+      expect(q('When is my next medicine?')!.tool, AskTool.unsupported);
+    });
+  });
+
+  test('a question that is not about the user\'s data gives nothing', () {
+    expect(q('Tell me a joke'), isNull);
+    expect(q('What is the capital of France?'), isNull);
+    expect(q(''), isNull);
+  });
+
+  test('the plan names map to tools, and unknown names do not', () {
+    expect(AskTool.byPlanName('get_expense_total'), AskTool.expenseTotal);
+    expect(AskTool.byPlanName('get_steps'), isNull);
+    expect(AskTool.expenseTotal.planName, 'get_expense_total');
+  });
+
+  test('copyWith keeps the rest', () {
+    final a = const AskQuery(
+      tool: AskTool.expenseTotal,
+      category: 'Food',
+      metric: AskMetric.bp,
+    );
+    final b = a.copyWith(period: AskPeriod.today);
+    expect(
+      [b.period, b.category, b.metric, b.tool],
+      [AskPeriod.today, 'Food', AskMetric.bp, AskTool.expenseTotal],
+    );
+    expect(a.toString(), contains('Food'));
+  });
+}

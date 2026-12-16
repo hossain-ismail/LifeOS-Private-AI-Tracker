@@ -1,0 +1,323 @@
+{
+ "note": "30 fresh Ask questions (English, Bangla, Banglish) written after the rules were tuned on the plan's 120. Run once; the honest generalisation number.",
+ "cases": [
+  {
+   "id": "F01",
+   "en": "How much did I spend on groceries last month?",
+   "bn": "গত মাসে বাজারে কত খরচ করেছি?",
+   "bl": "goto mashe bazare koto khoroch korechi?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "last_month",
+    "category": "Groceries"
+   }
+  },
+  {
+   "id": "F02",
+   "en": "What did I spend yesterday?",
+   "bn": "গতকাল কত খরচ হয়েছে?",
+   "bl": "gotokal koto khoroch hoyeche?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "yesterday"
+   }
+  },
+  {
+   "id": "F03",
+   "en": "What is my total income this year?",
+   "bn": "এই বছর মোট আয় কত?",
+   "bl": "ei bochor mot income koto?",
+   "tool": "get_income_total",
+   "params": {
+    "period": "this_year"
+   }
+  },
+  {
+   "id": "F04",
+   "en": "How much is left in my bKash?",
+   "bn": "বিকাশে কত টাকা আছে?",
+   "bl": "bikash e koto taka ache?",
+   "tool": "get_account_balance",
+   "params": {
+    "account": "bKash"
+   }
+  },
+  {
+   "id": "F05",
+   "en": "Am I over budget this month?",
+   "bn": "এই মাসে কি বাজেট ছাড়িয়ে গেছি?",
+   "bl": "ei mashe budget chariye gechi?",
+   "tool": "get_budget_status",
+   "params": {
+    "period": "this_month"
+   }
+  },
+  {
+   "id": "F06",
+   "en": "What is my average daily spending this month?",
+   "bn": "এই মাসে প্রতিদিন গড়ে কত খরচ?",
+   "bl": "ei mashe protidin gore koto khoroch?",
+   "tool": "get_average_expense",
+   "params": {
+    "period": "this_month"
+   }
+  },
+  {
+   "id": "F07",
+   "en": "Show my spending by category last week",
+   "bn": "গত সপ্তাহের খরচ খাত অনুযায়ী দেখাও",
+   "bl": "goto shoptahe khoroch by category dekhao",
+   "tool": "get_expense_breakdown",
+   "params": {
+    "period": "last_week",
+    "group_by": "category"
+   }
+  },
+  {
+   "id": "F08",
+   "en": "What was my biggest expense this week?",
+   "bn": "এই সপ্তাহে সবচেয়ে বড় খরচ কোনটা?",
+   "bl": "ei shoptahe shobcheye boro khoroch konta?",
+   "tool": "get_transactions",
+   "params": {
+    "period": "this_week",
+    "sort": "largest"
+   }
+  },
+  {
+   "id": "F09",
+   "en": "How much did I spend on Friday?",
+   "bn": "শুক্রবার কত খরচ করেছি?",
+   "bl": "shukrobar koto khoroch korechi?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "weekday(friday)"
+   }
+  },
+  {
+   "id": "F10",
+   "en": "Did I earn more this month than last month?",
+   "bn": "গত মাসের চেয়ে এই মাসে বেশি আয় করেছি?",
+   "bl": "goto maser cheye ei mashe beshi income korechi?",
+   "tool": "get_income_total",
+   "params": {
+    "period": "this_month",
+    "compare_to": "last_month"
+   }
+  },
+  {
+   "id": "F11",
+   "en": "How many hours did I study this week?",
+   "bn": "এই সপ্তাহে কত ঘণ্টা পড়াশোনা করেছি?",
+   "bl": "ei shoptahe koto ghonta porashona korechi?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "this_week",
+    "category": "Learning"
+   }
+  },
+  {
+   "id": "F12",
+   "en": "How much time did I spend at the office yesterday?",
+   "bn": "গতকাল অফিসে কত সময় ছিলাম?",
+   "bl": "gotokal office e koto shomoy chilam?",
+   "tool": "get_time_total",
+   "params": {
+    "period": "yesterday",
+    "category": "Office work"
+   }
+  },
+  {
+   "id": "F13",
+   "en": "Show my time by category last month",
+   "bn": "গত মাসের সময় ক্যাটেগরি অনুযায়ী দেখাও",
+   "bl": "goto maser shomoy category onujayi dekhao",
+   "tool": "get_time_breakdown",
+   "params": {
+    "period": "last_month",
+    "group_by": "category"
+   }
+  },
+  {
+   "id": "F14",
+   "en": "What is my average work time per day this month?",
+   "bn": "এই মাসে প্রতিদিন গড়ে কত ঘণ্টা কাজ করেছি?",
+   "bl": "ei mashe protidin gore koto ghonta kaj korechi?",
+   "tool": "get_average_time",
+   "params": {
+    "period": "this_month",
+    "category": "Office work"
+   }
+  },
+  {
+   "id": "F15",
+   "en": "Show my latest 3 time entries",
+   "bn": "আমার শেষ ৩টা সময়ের এন্ট্রি দেখাও",
+   "bl": "amar shesh 3ta shomoyer entry dekhao",
+   "tool": "get_time_entries",
+   "params": {
+    "period": "all_time",
+    "sort": "latest"
+   }
+  },
+  {
+   "id": "F16",
+   "en": "How is my study goal going this week?",
+   "bn": "এই সপ্তাহে পড়ার লক্ষ্য কতটা এগিয়েছে?",
+   "bl": "ei shoptahe porar lokkho kotota egiyeche?",
+   "tool": "get_goal_progress",
+   "params": {
+    "period": "this_week"
+   }
+  },
+  {
+   "id": "F17",
+   "en": "What is my average sugar this month?",
+   "bn": "এই মাসে আমার গড় সুগার কত?",
+   "bl": "ei mashe amar gor sugar koto?",
+   "tool": "get_metric_stats",
+   "params": {
+    "period": "this_month",
+    "metric": "glucose",
+    "agg": "avg"
+   }
+  },
+  {
+   "id": "F18",
+   "en": "What was my highest blood pressure last week?",
+   "bn": "গত সপ্তাহে সর্বোচ্চ প্রেশার কত ছিল?",
+   "bl": "goto shoptahe shorboccho pressure koto chilo?",
+   "tool": "get_metric_stats",
+   "params": {
+    "period": "last_week",
+    "metric": "bp",
+    "agg": "max"
+   }
+  },
+  {
+   "id": "F19",
+   "en": "What is my latest weight?",
+   "bn": "আমার সর্বশেষ ওজন কত?",
+   "bl": "amar shorboshesh wajon koto?",
+   "tool": "get_metric_stats",
+   "params": {
+    "period": "all_time",
+    "metric": "weight",
+    "agg": "latest"
+   }
+  },
+  {
+   "id": "F20",
+   "en": "Is my weight going up?",
+   "bn": "আমার ওজন কি বাড়ছে?",
+   "bl": "amar wajon ki barche?",
+   "tool": "get_metric_stats",
+   "params": {
+    "metric": "weight",
+    "agg": "trend"
+   }
+  },
+  {
+   "id": "F21",
+   "en": "How many hours did I sleep last night?",
+   "bn": "গত রাতে কত ঘণ্টা ঘুমিয়েছি?",
+   "bl": "goto rate koto ghonta ghumiyechi?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "last_night",
+    "agg": "total"
+   }
+  },
+  {
+   "id": "F22",
+   "en": "What was my average sleep this week?",
+   "bn": "এই সপ্তাহে গড় ঘুম কত ছিল?",
+   "bl": "ei shoptahe gor ghum koto chilo?",
+   "tool": "get_sleep_stats",
+   "params": {
+    "period": "this_week",
+    "agg": "avg"
+   }
+  },
+  {
+   "id": "F23",
+   "en": "How many minutes did I exercise this month?",
+   "bn": "এই মাসে কত মিনিট ব্যায়াম করেছি?",
+   "bl": "ei mashe koto minit byayam korechi?",
+   "tool": "get_exercise_summary",
+   "params": {
+    "period": "this_month",
+    "metric": "duration"
+   }
+  },
+  {
+   "id": "F24",
+   "en": "Did I miss any medicine this week?",
+   "bn": "এই সপ্তাহে কোনো ওষুধ কি মিস করেছি?",
+   "bl": "ei shoptahe kono oshudh miss korechi?",
+   "tool": "get_medication_adherence",
+   "params": {
+    "period": "this_week"
+   }
+  },
+  {
+   "id": "F25",
+   "en": "What was my latest blood pressure reading?",
+   "bn": "আমার সর্বশেষ প্রেশারের রিডিং কত?",
+   "bl": "amar shorboshesh pressure reading koto?",
+   "tool": "get_metric_stats",
+   "params": {
+    "period": "all_time",
+    "metric": "bp",
+    "agg": "latest"
+   }
+  },
+  {
+   "id": "F26",
+   "en": "How many steps did I take this week?",
+   "bn": "এই সপ্তাহে কত স্টেপ হেঁটেছি?",
+   "bl": "ei shoptahe koto step hetechi?",
+   "tool": "get_steps",
+   "params": {
+    "period": "this_week"
+   }
+  },
+  {
+   "id": "F27",
+   "en": "Tell me a joke",
+   "bn": "একটা জোকস বলো",
+   "bl": "ekta joke bolo",
+   "tool": null,
+   "params": {}
+  },
+  {
+   "id": "F28",
+   "en": "What is the capital of France?",
+   "bn": "ফ্রান্সের রাজধানী কী?",
+   "bl": "francer rajdhani ki?",
+   "tool": null,
+   "params": {}
+  },
+  {
+   "id": "F29",
+   "en": "What is my total spending on shopping this year?",
+   "bn": "এই বছর কেনাকাটায় মোট কত খরচ?",
+   "bl": "ei bochor kenakatay mot koto khoroch?",
+   "tool": "get_expense_total",
+   "params": {
+    "period": "this_year",
+    "category": "Shopping"
+   }
+  },
+  {
+   "id": "F30",
+   "en": "How much did I save this month?",
+   "bn": "এই মাসে কত জমিয়েছি?",
+   "bl": "ei mashe koto jomiyechi?",
+   "tool": "get_cashflow",
+   "params": {
+    "period": "this_month"
+   }
+  }
+ ]
+}
