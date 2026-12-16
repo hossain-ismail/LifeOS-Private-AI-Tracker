@@ -30,7 +30,7 @@ class SoftCard extends StatelessWidget {
           color: borderColor ?? scheme.outline,
           width: borderWidth,
         ),
-        borderRadius: BorderRadius.circular(borderColor == null ? 18.w : 20.w),
+        borderRadius: BorderRadius.circular(20.w),
       ),
       child: child,
     );
