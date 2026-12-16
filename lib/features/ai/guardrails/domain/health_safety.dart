@@ -21,13 +21,22 @@ class HealthSafety {
     required Iterable<String> emergency,
     required Iterable<String> crisis,
     required Iterable<String> advice,
+    Iterable<String> financeAdvice = const [],
+    Iterable<String> medicineWords = const [],
+    Iterable<String> takeVerbs = const [],
   }) : _emergency = _phrases(emergency),
        _crisis = _phrases(crisis),
-       _advice = _phrases(advice);
+       _advice = _phrases(advice),
+       _financeAdvice = _phrases(financeAdvice),
+       _medicineWords = _phrases(medicineWords),
+       _takeVerbs = _phrases(takeVerbs);
 
   final List<List<String>> _emergency;
   final List<List<String>> _crisis;
   final List<List<String>> _advice;
+  final List<List<String>> _financeAdvice;
+  final List<List<String>> _medicineWords;
+  final List<List<String>> _takeVerbs;
 
   static List<List<String>> _phrases(Iterable<String> raw) => [
     for (final p in raw) PhraseMatcher.parse(p),
@@ -44,9 +53,20 @@ class HealthSafety {
   }
 
   /// A request for medical advice.
-  bool asksForAdvice(String text) =>
-      PhraseMatcher.containsAny(_words(text), _advice);
+  bool asksForAdvice(String text) {
+    final words = _words(text);
+    if (PhraseMatcher.containsAny(words, _advice)) return true;
+    // "2 Napa khabo?" -- a question about taking a medicine.
+    return (text.contains('?') || text.contains('\uFF1F')) &&
+        PhraseMatcher.containsAny(words, _medicineWords) &&
+        PhraseMatcher.containsAny(words, _takeVerbs);
+  }
 
-  static List<String> _words(String text) =>
-      TextNormalizer.words(TextNormalizer.lower(TextNormalizer.normalize(text)));
+  /// A question about investing (shares, crypto, lottery). We only track money.
+  bool asksForFinanceAdvice(String text) =>
+      PhraseMatcher.containsAny(_words(text), _financeAdvice);
+
+  static List<String> _words(String text) => TextNormalizer.words(
+    TextNormalizer.lower(TextNormalizer.normalize(text)),
+  );
 }

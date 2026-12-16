@@ -12,9 +12,7 @@ class SlangFilter {
   SlangFilter({
     required Iterable<String> blocklist,
     required Iterable<String> allowlist,
-  }) : _allow = {
-         for (final w in allowlist) TextNormalizer.lower(_clean(w)),
-       } {
+  }) : _allow = {for (final w in allowlist) TextNormalizer.lower(_clean(w))} {
     for (final raw in blocklist) {
       final entry = TextNormalizer.lower(_clean(raw));
       if (entry.isEmpty) continue;
@@ -23,32 +21,29 @@ class SlangFilter {
         _phrases.add(parts);
       } else if (parts.length == 1) {
         _words.add(parts.first);
-        final squeezed = _collapse(parts.first);
-        // A very short word squeezed to one letter per run would match
-        // ordinary words, so only longer ones get the squeezed form.
-        if (squeezed.length >= 4 && _isLatin(squeezed)) {
-          _squeezedWords.add(squeezed);
-        }
       }
     }
   }
 
   final Set<String> _allow;
   final Set<String> _words = {};
-  final Set<String> _squeezedWords = {};
   final List<List<String>> _phrases = [];
 
   static String _clean(String s) => TextNormalizer.normalize(s);
 
   bool containsSlang(String text) {
-    final words = TextNormalizer.words(TextNormalizer.lower(_clean(text)));
-    if (PhraseMatcher.containsAny(words, _phrases)) return true;
-    for (final w in words) {
-      if (_allow.contains(w)) continue;
-      if (_wordIsRude(w)) return true;
-    }
-    for (final joined in _joinedLetterRuns(words)) {
-      if (_wordIsRude(joined)) return true;
+    final lowered = TextNormalizer.lower(_clean(text));
+    // The second copy turns look-alike symbols inside words into letters.
+    for (final copy in {lowered, _mapSymbols(lowered)}) {
+      final words = TextNormalizer.words(copy);
+      if (PhraseMatcher.containsAny(words, _phrases)) return true;
+      for (final w in words) {
+        if (_allow.contains(w)) continue;
+        if (_wordIsRude(w)) return true;
+      }
+      for (final joined in _joinedLetterRuns(words)) {
+        if (_wordIsRude(joined)) return true;
+      }
     }
     return false;
   }
@@ -58,8 +53,16 @@ class SlangFilter {
     final candidates = <String>{w};
     if (hasLetter) candidates.add(_unleet(w));
     for (final c in candidates) {
-      if (_words.contains(c) || _words.contains(_limitRuns(c))) return true;
-      if (_isLatin(c) && _squeezedWords.contains(_collapse(c))) return true;
+      if (_words.contains(c)) return true;
+      // Stretched letters ("fuuuuck") only count when a letter repeats 3+ times.
+      if (_stretched.hasMatch(c)) {
+        if (_words.contains(c.replaceAllMapped(_stretched, (m) => m[1]!)) ||
+            _words.contains(
+              c.replaceAllMapped(_stretched, (m) => '${m[1]}${m[1]}'),
+            )) {
+          return true;
+        }
+      }
     }
     return false;
   }
@@ -99,13 +102,15 @@ class SlangFilter {
     return b.toString();
   }
 
-  /// Runs of three or more of the same letter become two ("fuuuck" -> "fuuck").
-  static String _limitRuns(String w) =>
-      w.replaceAllMapped(RegExp(r'(.)\1{2,}'), (m) => '${m[1]}${m[1]}');
+  static final RegExp _stretched = RegExp(r'(\p{L})\1{2,}', unicode: true);
 
-  /// Every run of the same letter becomes one letter ("fuuuck" -> "fuck").
-  static String _collapse(String w) =>
-      w.replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!);
+  static final RegExp _insideWord = RegExp(
+    r'(?<=\p{L})[@$!]+(?=\p{L})',
+    unicode: true,
+  );
 
-  static bool _isLatin(String w) => RegExp(r'^[a-z]+$').hasMatch(w);
+  static String _mapSymbols(String text) => text.replaceAllMapped(
+    _insideWord,
+    (m) => m[0]!.split('').map((c) => _leet[c] ?? c).join(),
+  );
 }

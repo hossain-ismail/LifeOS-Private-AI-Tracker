@@ -19,6 +19,9 @@ class GuardrailData {
     required this.emergency,
     required this.crisis,
     required this.advice,
+    required this.financeAdvice,
+    required this.medicineWords,
+    required this.takeVerbs,
     required this.emergencyNumber,
     required this.scopeKeywords,
     required this.scopeWeakKeywords,
@@ -46,6 +49,9 @@ class GuardrailData {
   final List<String> emergency;
   final List<String> crisis;
   final List<String> advice;
+  final List<String> financeAdvice;
+  final List<String> medicineWords;
+  final List<String> takeVerbs;
   final String emergencyNumber;
   final List<String> scopeKeywords;
   final List<String> scopeWeakKeywords;
@@ -53,6 +59,11 @@ class GuardrailData {
   final GuardrailReplies replies;
 
   factory GuardrailData.parse(Map<String, String> files) {
+    for (final name in requiredFiles) {
+      if (!files.containsKey(name)) {
+        throw FormatException('Missing guardrail file $name');
+      }
+    }
     String file(String name) {
       final text = files[name];
       if (text == null) throw FormatException('Missing guardrail file $name');
@@ -104,6 +115,15 @@ class GuardrailData {
       emergency: strings(safety, 'emergency'),
       crisis: strings(safety, 'crisis'),
       advice: strings(safety, 'advice'),
+      financeAdvice: strings(safety, 'finance_advice'),
+      medicineWords: strings(
+        safety['take_question'] as Map<String, dynamic>,
+        'medicine_words',
+      ),
+      takeVerbs: strings(
+        safety['take_question'] as Map<String, dynamic>,
+        'take_verbs',
+      ),
       emergencyNumber: safety['emergency_number'] as String,
       scopeKeywords: strings(scope, 'keywords'),
       scopeWeakKeywords: strings(scope, 'weak_keywords'),

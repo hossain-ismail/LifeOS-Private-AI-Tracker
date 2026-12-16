@@ -9,7 +9,15 @@ import 'slang_filter.dart';
 import 'text_normalizer.dart';
 
 /// Why the guardrails stopped a message before the AI model.
-enum GuardrailKind { slang, greeting, emergency, crisis, advice, offTopic }
+enum GuardrailKind {
+  slang,
+  greeting,
+  emergency,
+  crisis,
+  advice,
+  financeAdvice,
+  offTopic,
+}
 
 /// The three topics the assistant helps with.
 enum Topic { money, time, health }
@@ -74,6 +82,9 @@ class GuardrailPipeline {
         emergency: data.emergency,
         crisis: data.crisis,
         advice: data.advice,
+        financeAdvice: data.financeAdvice,
+        medicineWords: data.medicineWords,
+        takeVerbs: data.takeVerbs,
       ),
       _scope = ScopeChecker(
         keywords: data.scopeKeywords,
@@ -90,21 +101,19 @@ class GuardrailPipeline {
   final ScopeChecker _scope;
 
   /// [recent] holds the languages of the last messages, newest first.
-  GuardrailOutcome run(
-    String input, {
-    List<ChatLanguage> recent = const [],
-  }) {
+  GuardrailOutcome run(String input, {List<ChatLanguage> recent = const []}) {
     final text = TextNormalizer.normalize(input);
     final language = _detector.detect(text, recent: recent);
-    GuardrailStop stop(GuardrailKind kind, String key, {String prefix = ''}) =>
-        GuardrailStop(
-          language: language,
-          kind: kind,
-          reply:
-              prefix +
-              _replies.text(key, language, values: {'number': _number}),
-          showTopics: kind == GuardrailKind.offTopic,
-        );
+    GuardrailStop stop(
+      GuardrailKind kind,
+      String key, {
+      String prefix = '',
+    }) => GuardrailStop(
+      language: language,
+      kind: kind,
+      reply: prefix + _replies.text(key, language, values: {'number': _number}),
+      showTopics: kind == GuardrailKind.offTopic,
+    );
 
     final urgent = _safety.urgent(text);
     if (urgent == SafetyKind.crisis) {
@@ -124,8 +133,7 @@ class GuardrailPipeline {
         return GuardrailStop(
           language: language,
           kind: GuardrailKind.greeting,
-          reply:
-              '${greeting.reply}\n${_replies.text('help_line', language)}',
+          reply: '${greeting.reply}\n${_replies.text('help_line', language)}',
           showTopics: true,
         );
       }
@@ -133,6 +141,13 @@ class GuardrailPipeline {
       prefix = '${greeting.reply}\n';
     }
 
+    if (_safety.asksForFinanceAdvice(rest)) {
+      return stop(
+        GuardrailKind.financeAdvice,
+        'finance_advice',
+        prefix: prefix,
+      );
+    }
     if (_safety.asksForAdvice(rest)) {
       return stop(GuardrailKind.advice, 'advice', prefix: prefix);
     }
