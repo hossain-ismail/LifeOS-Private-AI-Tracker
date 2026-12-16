@@ -19,7 +19,9 @@
   "ঘণ্টা",
   "ঘন্টা",
   "ঘণ্টায়",
-  "ঘন্টায়"
+  "ঘন্টায়",
+  "h",
+  "ghontai"
  ],
  "minute_units": [
   "minute",
@@ -584,5 +586,61 @@
   "pulse",
   "পালস",
   "হার্ট রেট"
+ ],
+ "range_cues": [
+  "last",
+  "past",
+  "previous",
+  "for",
+  "over",
+  "in",
+  "within",
+  "gato",
+  "goto",
+  "গত",
+  "বিগত",
+  "শেষ"
+ ],
+ "day_words": [
+  "day",
+  "days",
+  "din",
+  "দিন",
+  "দিনে",
+  "দিনের",
+  "dine"
+ ],
+ "each_words": [
+  "each",
+  "every",
+  "everyday",
+  "daily",
+  "per",
+  "a day",
+  "protidin",
+  "prottek",
+  "roj",
+  "প্রতিদিন",
+  "প্রতি",
+  "রোজ",
+  "প্রত্যেক"
+ ],
+ "filler_words": [
+  "almost",
+  "about",
+  "around",
+  "nearly",
+  "approx",
+  "approximately",
+  "roughly",
+  "some",
+  "prai",
+  "প্রায়",
+  "মোটামুটি",
+  "motamuti",
+  "total",
+  "altogether",
+  "মোট",
+  "mot"
  ]
 }
