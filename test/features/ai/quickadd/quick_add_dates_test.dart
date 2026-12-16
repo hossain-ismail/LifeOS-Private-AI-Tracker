@@ -122,6 +122,7 @@ void main() {
       'lunch 250 last week',
       'lunch 250 last friday',
       'lunch 250 5 december',
+      'lunch 250 december 5',
       'lunch 250 2 months ago',
     ]) {
       expect((await run(text)).single.what, 'lunch', reason: text);
@@ -137,6 +138,7 @@ void main() {
   test('without today the words still do not become money', () async {
     for (final text in [
       'lunch 250 5 december',
+      'lunch 250 december 5',
       'lunch 250 2 months ago',
       'lunch 250 last friday',
     ]) {
