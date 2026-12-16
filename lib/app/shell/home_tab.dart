@@ -42,6 +42,9 @@ class _SettingsButton extends StatelessWidget {
 
   final ColorScheme scheme;
 
+  Widget get _gear =>
+      Icon(Icons.settings_outlined, size: 20.w, color: scheme.onSurface);
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -64,11 +67,24 @@ class _SettingsButton extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: scheme.outline),
               ),
-              child: Icon(
-                Icons.settings_outlined,
-                size: 20.w,
-                color: scheme.onSurface,
-              ),
+              // The user's initial, as in the design; a gear without a name.
+              child: Get.isRegistered<DashboardController>()
+                  ? Obx(() {
+                      final name = Get.find<DashboardController>().name.value;
+                      if (name.isEmpty) return _gear;
+                      return Center(
+                        child: Text(
+                          name.characters.first.toUpperCase(),
+                          textScaler: TextScaler.noScaling,
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                            color: scheme.primary,
+                          ),
+                        ),
+                      );
+                    })
+                  : _gear,
             ),
           ),
         ),

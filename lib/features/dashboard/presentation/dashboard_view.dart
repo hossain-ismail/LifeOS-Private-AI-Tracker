@@ -5,6 +5,7 @@ import '../../../app/routes/app_routes.dart';
 import '../../../app/shell/shell_controller.dart';
 import '../../../app/shell/shell_tab.dart';
 import '../../../app/theme/app_colors.dart';
+import '../../../app/translations/app_string.dart';
 import '../../../app/translations/strings.dart';
 import '../../../core/layout/scale.dart';
 import '../../../shared/format/current_language.dart';
@@ -13,24 +14,27 @@ import '../../../shared/format/duration_text.dart';
 import '../../../shared/format/number_text.dart';
 import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/hero_card.dart';
-import '../../../shared/widgets/soft_card.dart';
 import '../../finance/domain/budget.dart';
-import '../../finance/presentation/budgets_page.dart';
+import '../../finance/domain/budget_status.dart';
 import '../../finance/presentation/budgets_controller.dart';
-import '../../health/domain/health_record.dart';
+import '../../goals/domain/goal.dart';
 import '../../goals/presentation/goals_controller.dart';
+import '../../health/domain/health_record.dart';
+import '../../health/domain/medicine_rules.dart';
 import '../../health/presentation/health_labels.dart';
 import '../../health/presentation/health_tab.dart';
 import '../../health/presentation/medicines_controller.dart';
+import '../../time/presentation/time_labels.dart';
 import '../domain/dashboard_math.dart';
+import '../domain/home_brief.dart';
 import 'dashboard_controller.dart';
 
-/// S04: the Home screen. What matters today, one card per part of life the
-/// user turned on, and quick ways to add something.
+/// S04: the Home screen. One sentence about the day, a card per part of life
+/// the user turned on, and a box to write what happened.
 class DashboardView extends GetView<DashboardController> {
   const DashboardView({super.key, this.trailing});
 
-  /// Shown at the top right (the settings button).
+  /// Opens Settings; shown at the top right.
   final Widget? trailing;
 
   @override
@@ -42,9 +46,10 @@ class DashboardView extends GetView<DashboardController> {
         children: [
           _Header(trailing: trailing),
           SizedBox(height: 16.w),
+          const _Brief(),
+          SizedBox(height: 12.w),
           const _Cards(),
-          SizedBox(height: 4.w),
-          const _QuickAdd(),
+          const _QuickBox(),
         ],
       ),
     );
@@ -71,26 +76,29 @@ class _Header extends GetView<DashboardController> {
         Expanded(
           child: Obx(() {
             final today = controller.clock.today();
+            final greeting = _greetingText(controller.greeting);
+            final name = controller.name.value;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    _greetingText(controller.greeting),
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.w800,
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 2.w),
                 Text(
-                  DateText.dayMonth(today, today, currentLanguage()),
+                  '${Strings.weekdays[today.weekday - 1].text}, '
+                  '${DateText.dayMonth(today, today, currentLanguage())}',
                   style: TextStyle(
                     fontSize: 12.5.sp,
                     color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                SizedBox(height: 2.w),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    name.isEmpty ? greeting : '$greeting, $name',
+                    style: TextStyle(
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w800,
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
               ],
@@ -103,27 +111,187 @@ class _Header extends GetView<DashboardController> {
   }
 }
 
-/// A tappable card: an icon, a small title, a big value and a line below.
-class DashCard extends StatelessWidget {
-  const DashCard({
+/// The gradient card: what the day looks like, and questions to ask about it.
+class _Brief extends GetView<DashboardController> {
+  const _Brief();
+
+  @override
+  Widget build(BuildContext context) {
+    final shell = Get.find<ShellController>();
+    return Obx(() {
+      final tabs = shell.tabs.toList();
+      final language = currentLanguage();
+      final money = tabs.contains(ShellTab.money);
+      final status = money && Get.isRegistered<BudgetsController>()
+          ? _budget()
+          : null;
+      final forecast = money ? controller.forecast : null;
+      String amount(int minor) =>
+          NumberText.money(minor, controller.currency, language: language);
+      final headline = switch (HomeBrief.headline(
+        money: money,
+        anyRecords: controller.anyRecords,
+        spentTodayMinor: controller.spentTodayMinor,
+        budgetMinor: status?.budget.amountMinor,
+        budgetSpentMinor: status?.spentMinor ?? 0,
+        projectedMinor: status?.budget.period == BudgetPeriod.monthly
+            ? forecast?.projectedMinor
+            : null,
+      )) {
+        HomeHeadline.empty => Strings.homeHeadlineEmpty.text,
+        HomeHeadline.overBudget => Strings.homeHeadlineOver.text,
+        HomeHeadline.mayGoOver => Strings.homeHeadlineMayOver.text,
+        HomeHeadline.withinBudget => Strings.homeHeadlineWithin.text,
+        HomeHeadline.nothingSpent => Strings.homeHeadlineNothing.text,
+        HomeHeadline.yourDay => Strings.homeHeadlineDay.text,
+      };
+      final minutes = controller.loggedTodayMinutes;
+      final exercise = controller.exerciseTodayMinutes;
+      final facts = [
+        if (money)
+          Strings.homeBriefSpent.withParams({
+            'amount': amount(controller.spentTodayMinor),
+          }),
+        if (tabs.contains(ShellTab.time) && minutes > 0)
+          Strings.homeBriefLogged.withParams({
+            'duration': DurationText.format(minutes, language),
+          }),
+        if (tabs.contains(ShellTab.health) && exercise > 0)
+          Strings.homeBriefExercise.withParams({
+            'duration': DurationText.format(exercise, language),
+          }),
+      ];
+      final soft = TextStyle(
+        fontSize: 12.5.sp,
+        height: 1.4,
+        color: Colors.white.withValues(alpha: 0.9),
+      );
+      return HeroCard(
+        colors: const [Color(0xFF176B3B), Color(0xFF5E47B8)],
+        padding: EdgeInsets.all(18.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              Strings.homeBriefTitle.text,
+              style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w700),
+            ),
+            SizedBox(height: 6.w),
+            Text(
+              headline,
+              style: TextStyle(
+                fontSize: 17.sp,
+                height: 1.35,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (controller.anyRecords && facts.isNotEmpty) ...[
+              SizedBox(height: 8.w),
+              Text(facts.join(' · '), style: soft),
+            ],
+            if (money && controller.anyRecords) ...[
+              SizedBox(height: 4.w),
+              Text(
+                forecast == null
+                    ? Strings.homeBriefNeedMore.text
+                    : Strings.homeBriefForecast.withParams({
+                        'amount': amount(forecast.projectedMinor),
+                      }),
+                style: soft,
+              ),
+              SizedBox(height: 8.w),
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 4.w,
+                children: [
+                  if (forecast != null)
+                    _AskChip(Strings.homeChipWhy, Strings.homeAskWhy),
+                  _AskChip(Strings.homeChipWhere, Strings.homeAskWhere),
+                  _AskChip(Strings.homeChipWeek, Strings.homeAskWeek),
+                ],
+              ),
+            ],
+          ],
+        ),
+      );
+    });
+  }
+}
+
+/// The budget Home shows (the monthly one for everything, else the weekly).
+BudgetStatus? _budget() {
+  final budgets = Get.find<BudgetsController>();
+  return budgets.loaded.value ? budgets.summary : null;
+}
+
+/// Opens the assistant and asks [question] there.
+class _AskChip extends StatelessWidget {
+  const _AskChip(this.label, this.question);
+
+  final AppString label;
+  final AppString question;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label.text,
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: () => Get.toNamed<void>(
+          AppRoutes.assistant,
+          arguments: {'ask': question.text},
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: tapSize()),
+          child: Center(
+            widthFactor: 1,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.w),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.14),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.45)),
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Text(
+                label.text,
+                style: TextStyle(fontSize: 12.sp, color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One of the four small cards: a title with a badge, a big value, two lines
+/// and a bar.
+class GlanceCard extends StatelessWidget {
+  const GlanceCard({
     super.key,
+    required this.title,
     required this.icon,
     required this.color,
-    required this.title,
     required this.value,
-    this.subtitle,
+    this.lines = const [],
+    this.fraction,
     this.onTap,
     this.muted = false,
   });
 
+  final String title;
   final IconData icon;
   final Color color;
-  final String title;
   final String value;
-  final String? subtitle;
+  final List<String> lines;
+
+  /// When set, a bar is drawn at the bottom.
+  final double? fraction;
   final VoidCallback? onTap;
 
-  /// The value is an invitation, not a number: shown softer.
+  /// The value is words rather than a number: shown smaller.
   final bool muted;
 
   @override
@@ -131,66 +299,78 @@ class DashCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: onTap != null,
-      label: '$title: $value${subtitle == null ? '' : '. $subtitle'}',
+      label: '$title: $value${lines.isEmpty ? '' : '. ${lines.join('. ')}'}',
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18.w),
+        borderRadius: BorderRadius.circular(20.w),
         onTap: onTap,
-        child: SoftCard(
+        child: Container(
+          constraints: BoxConstraints(minHeight: tapSize()),
           padding: EdgeInsets.all(14.w),
-          child: Row(
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            border: Border.all(color: scheme.outline),
+            borderRadius: BorderRadius.circular(20.w),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ToneIcon(icon: icon, color: color),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
                       title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w700,
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
-                    SizedBox(height: 2.w),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        value,
-                        style: TextStyle(
-                          fontSize: muted ? 15.sp : 22.sp,
-                          fontWeight: muted ? FontWeight.w600 : FontWeight.w800,
-                          color: muted
-                              ? scheme.onSurfaceVariant
-                              : scheme.onSurface,
-                        ),
-                      ),
+                  ),
+                  Container(
+                    width: 28.w,
+                    height: 28.w,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(9.w),
                     ),
-                    if (subtitle != null) ...[
-                      SizedBox(height: 2.w),
-                      Text(
-                        subtitle!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 11.5.sp,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ],
+                    child: Icon(icon, size: 17.w, color: color),
+                  ),
+                ],
+              ),
+              SizedBox(height: 4.w),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: muted ? 14.sp : 22.sp,
+                    fontWeight: muted ? FontWeight.w600 : FontWeight.w800,
+                    color: muted ? scheme.onSurfaceVariant : scheme.onSurface,
+                  ),
                 ),
               ),
-              Icon(
-                Icons.chevron_right,
-                size: 20.w,
-                color: scheme.onSurfaceVariant,
-              ),
+              for (final line in lines)
+                Padding(
+                  padding: EdgeInsets.only(top: 3.w),
+                  child: Text(
+                    line,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              if (fraction != null) ...[
+                SizedBox(height: 9.w),
+                ThinBar(fraction: fraction!, color: color),
+              ],
             ],
           ),
         ),
@@ -207,279 +387,203 @@ class _Cards extends GetView<DashboardController> {
     final shell = Get.find<ShellController>();
     return Obx(() {
       final tabs = shell.tabs.toList();
-      final language = currentLanguage();
-      final children = <Widget>[];
-      void add(Widget w) {
-        children
-          ..add(w)
-          ..add(SizedBox(height: 12.w));
-      }
-
-      if (tabs.contains(ShellTab.money)) {
-        final currency = controller.currency;
-        final spent = controller.spentTodayMinor;
-        add(
-          _SpentHero(
-            value: spent == 0
-                ? Strings.homeNothingSpent.text
-                : NumberText.money(spent, currency, language: language),
-            empty: spent == 0,
-            onTap: () => shell.select(ShellTab.money),
-          ),
-        );
-        if (Get.isRegistered<BudgetsController>()) {
-          final budgets = Get.find<BudgetsController>();
-          final status = budgets.loaded.value ? budgets.summary : null;
-          if (status != null) {
-            add(
-              BudgetTile(
-                status: status,
-                title: status.budget.period == BudgetPeriod.monthly
-                    ? Strings.moneyBudgetTitle.text
-                    : '${Strings.moneyBudgetTitle.text} · ${Strings.segWeekly.text}',
-                icon: Icons.pie_chart_outline,
-                color: AppColors.money,
-                onTap: () => shell.select(ShellTab.money),
-              ),
-            );
-          }
-        }
-      }
-
-      final tiles = <Widget>[];
-      if (tabs.contains(ShellTab.time)) {
-        final minutes = controller.loggedTodayMinutes;
-        tiles.add(
-          MiniTile(
-            icon: Icons.schedule_outlined,
-            color: AppColors.indigo,
-            label: Strings.homeLoggedToday.text,
-            value: minutes == 0
-                ? Strings.homeNothingLogged.text
-                : DurationText.format(minutes, language),
-            muted: minutes == 0,
-            onTap: () => shell.select(ShellTab.time),
-          ),
-        );
-      }
-
-      if (tabs.contains(ShellTab.health)) {
-        final night = controller.lastNight;
-        tiles.add(
-          MiniTile(
-            icon: Icons.bedtime_outlined,
-            color: kindColor(HealthKind.sleep),
-            label: Strings.homeLastSleep.text,
-            value: night == null
-                ? Strings.homeNoSleep.text
-                : DurationText.format(night.minutes, language),
-            muted: night == null,
-            onTap: () => night == null
-                ? openHealthForm(HealthKind.sleep)
-                : openHealthForm(HealthKind.sleep, record: night),
-          ),
-        );
-        if (tiles.isNotEmpty) add(_TilePair(List.of(tiles)));
-        tiles.clear();
-        if (Get.isRegistered<MedicinesController>()) {
-          final summary = Get.find<MedicinesController>().todaySummary;
-          if (summary != null) {
-            add(
-              DashCard(
-                icon: Icons.medication_outlined,
-                color: AppColors.indigo,
-                title: Strings.homeMedicinesLeft.text,
-                value: Strings.medSummaryToday.withParams({
-                  'done': NumberText.digits('${summary.done}', language),
-                  'total': NumberText.digits('${summary.total}', language),
-                }),
-                onTap: () => Get.toNamed<void>(AppRoutes.medicines),
-              ),
-            );
-          }
-        }
-      }
-      // Time alone (no Health tab): the tile still needs showing.
-      if (tiles.isNotEmpty) add(_TilePair(List.of(tiles)));
-      if (Get.isRegistered<GoalsController>()) {
-        final goals = Get.find<GoalsController>();
-        final rows = goals.rows;
-        add(
-          DashCard(
-            icon: Icons.flag_outlined,
-            color: AppColors.indigo,
-            title: Strings.goalsTitle.text,
-            value: rows.isEmpty
-                ? Strings.goalsLinkDesc.text
-                : Strings.goalsSummary.withParams({
-                    'met': NumberText.digits('${goals.metCount}', language),
-                    'total': NumberText.digits('${rows.length}', language),
-                  }),
-            muted: rows.isEmpty,
-            onTap: () => Get.toNamed<void>(AppRoutes.goals),
-          ),
-        );
-      }
+      final cards = <Widget>[
+        if (tabs.contains(ShellTab.money)) _money(shell),
+        if (tabs.contains(ShellTab.time)) _time(shell),
+        if (tabs.contains(ShellTab.health)) ...[_health(), _exercise()],
+      ];
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
-      );
-    });
-  }
-}
-
-class _QuickAdd extends GetView<DashboardController> {
-  const _QuickAdd();
-
-  @override
-  Widget build(BuildContext context) {
-    final shell = Get.find<ShellController>();
-    final scheme = Theme.of(context).colorScheme;
-    return Obx(() {
-      final tabs = shell.tabs.toList();
-      final actions = <(IconData, String, VoidCallback)>[
-        if (tabs.contains(ShellTab.money))
-          (
-            Icons.add_card_outlined,
-            Strings.homeAddExpense.text,
-            () => Get.toNamed<void>(
-              AppRoutes.transactionForm,
-              arguments: <String, Object?>{},
-            ),
-          ),
-        if (tabs.contains(ShellTab.time))
-          (
-            Icons.more_time,
-            Strings.homeLogTime.text,
-            () => Get.toNamed<void>(
-              AppRoutes.timeForm,
-              arguments: {'day': controller.clock.today()},
-            ),
-          ),
-        if (tabs.contains(ShellTab.health))
-          (
-            Icons.restaurant_outlined,
-            Strings.homeAddMeal.text,
-            () => Get.toNamed<void>(
-              AppRoutes.mealForm,
-              arguments: <String, Object?>{},
-            ),
-          ),
-      ];
-      if (actions.isEmpty) return const SizedBox.shrink();
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsetsDirectional.only(start: 4.w, bottom: 8.w),
-            child: Semantics(
-              header: true,
-              child: Text(
-                Strings.homeQuickAdd.text,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ),
-          Wrap(
-            spacing: 10.w,
-            runSpacing: 8.w,
-            children: [
-              for (final (icon, label, onTap) in actions)
-                ActionChip(
-                  avatar: Icon(icon, size: 18.w, color: scheme.primary),
-                  label: Text(label),
-                  backgroundColor: scheme.surface,
-                  side: BorderSide(color: scheme.outline),
-                  onPressed: onTap,
-                ),
-            ],
-          ),
+          for (var i = 0; i < cards.length; i += 2) ...[
+            _Pair(cards.sublist(i, i + 2 > cards.length ? i + 1 : i + 2)),
+            SizedBox(height: 12.w),
+          ],
         ],
       );
     });
   }
-}
 
-/// The big green "Spent today" card (S04).
-class _SpentHero extends StatelessWidget {
-  const _SpentHero({
-    required this.value,
-    required this.empty,
-    required this.onTap,
-  });
-
-  final String value;
-  final bool empty;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: '${Strings.homeSpentToday.text}: $value',
-      excludeSemantics: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(26.w),
-        onTap: onTap,
-        child: HeroCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                Strings.homeSpentToday.text,
-                style: TextStyle(
-                  fontSize: 12.5.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white.withValues(alpha: 0.82),
-                ),
-              ),
-              SizedBox(height: 6.w),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  value,
-                  style: TextStyle(
-                    fontSize: empty ? 22.sp : 42.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -1,
-                    color: Colors.white,
+  Widget _money(ShellController shell) {
+    final language = currentLanguage();
+    String amount(int minor) =>
+        NumberText.money(minor, controller.currency, language: language);
+    final spent = controller.spentTodayMinor;
+    final status = Get.isRegistered<BudgetsController>() ? _budget() : null;
+    return GlanceCard(
+      title: Strings.homeCardMoney.text,
+      icon: Icons.payments_outlined,
+      color: AppColors.money,
+      value: spent == 0 ? Strings.homeNothingSpent.text : amount(spent),
+      muted: spent == 0,
+      lines: [
+        if (status == null)
+          Strings.homeMonthSpent.withParams({
+            'amount': amount(controller.spentThisMonthMinor),
+          })
+        else ...[
+          Strings.homeBudgetUsed.withParams({
+            'percent': NumberText.digits('${status.percent}', language),
+          }),
+          status.spentMinor > status.budget.amountMinor
+              ? Strings.homeBudgetOver.withParams({
+                  'amount': amount(
+                    status.spentMinor - status.budget.amountMinor,
                   ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+                })
+              : Strings.homeBudgetLeft.withParams({
+                  'amount': amount(
+                    status.budget.amountMinor - status.spentMinor,
+                  ),
+                }),
+        ],
+      ],
+      fraction: status == null ? null : status.percent / 100,
+      onTap: () => shell.select(ShellTab.money),
+    );
+  }
+
+  /// The daily goal for [metric], with how far it is today.
+  GoalRow? _dailyGoal(GoalMetric metric) {
+    if (!Get.isRegistered<GoalsController>()) return null;
+    for (final row in Get.find<GoalsController>().rows) {
+      if (row.goal.metric == metric &&
+          row.goal.period == GoalPeriod.daily &&
+          row.goal.categoryId == null) {
+        return row;
+      }
+    }
+    return null;
+  }
+
+  Widget _time(ShellController shell) {
+    final language = currentLanguage();
+    final minutes = controller.loggedTodayMinutes;
+    final names = {for (final c in controller.activities) c.id: c};
+    final goal = _dailyGoal(GoalMetric.timeLogged);
+    return GlanceCard(
+      title: Strings.homeCardTime.text,
+      icon: Icons.schedule_outlined,
+      color: AppColors.time,
+      value: minutes == 0
+          ? Strings.homeNothingLogged.text
+          : DurationText.format(minutes, language),
+      muted: minutes == 0,
+      lines: [
+        for (final a in HomeBrief.topActivities(controller.todayEntries))
+          if (names[a.categoryId] != null)
+            '${activityLabel(names[a.categoryId]!)} '
+                '${DurationText.format(a.minutes, language)}',
+      ],
+      fraction: goal?.status.fraction,
+      onTap: () => shell.select(ShellTab.time),
+    );
+  }
+
+  /// Medicines when any are planned today, else last night's sleep.
+  Widget _health() {
+    final language = currentLanguage();
+    final medicines = Get.isRegistered<MedicinesController>()
+        ? Get.find<MedicinesController>()
+        : null;
+    final summary = medicines?.todaySummary;
+    if (medicines != null && summary != null) {
+      final next = medicines.today
+          .where(
+            (r) => r.state == DoseState.upcoming || r.state == DoseState.due,
+          )
+          .firstOrNull;
+      return GlanceCard(
+        title: Strings.homeCardHealth.text,
+        icon: Icons.medication_outlined,
+        color: AppColors.health,
+        value:
+            '${NumberText.digits('${summary.done}', language)}/'
+            '${NumberText.digits('${summary.total}', language)}',
+        lines: [
+          Strings.homeDosesTaken.text,
+          if (summary.done == summary.total)
+            Strings.homeAllTaken.text
+          else if (next != null)
+            Strings.homeNextDose.withParams({
+              'time': clockText(next.dose.slot, language),
+            })
+          else
+            Strings.homeNothingPending.text,
+        ],
+        fraction: summary.done / summary.total,
+        onTap: () => Get.toNamed<void>(AppRoutes.medicines),
+      );
+    }
+    final night = controller.lastNight;
+    return GlanceCard(
+      title: Strings.homeLastSleep.text,
+      icon: Icons.bedtime_outlined,
+      color: kindColor(HealthKind.sleep),
+      value: night == null
+          ? Strings.homeNoSleep.text
+          : DurationText.format(night.minutes, language),
+      muted: night == null,
+      onTap: () => night == null
+          ? openHealthForm(HealthKind.sleep)
+          : openHealthForm(HealthKind.sleep, record: night),
+    );
+  }
+
+  Widget _exercise() {
+    final language = currentLanguage();
+    final minutes = controller.exerciseTodayMinutes;
+    final km = controller.exerciseTodayDistanceX100;
+    final goal = _dailyGoal(GoalMetric.exercise);
+    return GlanceCard(
+      title: Strings.homeCardExercise.text,
+      icon: Icons.directions_walk,
+      color: AppColors.primary,
+      value: minutes == 0
+          ? Strings.homeNoExercise.text
+          : DurationText.format(minutes, language),
+      muted: minutes == 0,
+      lines: [
+        if (km > 0)
+          '${NumberText.decimal(km / 100, language: language)} '
+              '${Strings.quickUnitKm.text}',
+        if (goal != null)
+          goal.status.met
+              ? Strings.homeGoalMet.text
+              : Strings.homeGoalLeft.withParams({
+                  'duration': DurationText.format(
+                    goal.status.remaining,
+                    language,
+                  ),
+                }),
+      ],
+      fraction: goal?.status.fraction,
+      onTap: () => openHealthForm(HealthKind.exercise),
     );
   }
 }
 
-/// Two small tiles side by side. When the text is very large, or the phone
-/// narrow, they stack instead, so nothing is squeezed.
-class _TilePair extends StatelessWidget {
-  const _TilePair(this.tiles);
+/// Two cards side by side; one above the other when the text is very large or
+/// the screen narrow, so nothing is squeezed.
+class _Pair extends StatelessWidget {
+  const _Pair(this.cards);
 
-  final List<Widget> tiles;
+  final List<Widget> cards;
 
   @override
   Widget build(BuildContext context) {
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
     final stacked =
-        tiles.length == 1 ||
+        cards.length == 1 ||
         scale > 1.3 ||
         MediaQuery.sizeOf(context).width < 340;
     if (stacked) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < tiles.length; i++) ...[
+          for (var i = 0; i < cards.length; i++) ...[
             if (i > 0) SizedBox(height: 12.w),
-            tiles[i],
+            cards[i],
           ],
         ],
       );
@@ -488,11 +592,66 @@ class _TilePair extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < tiles.length; i++) ...[
+          for (var i = 0; i < cards.length; i++) ...[
             if (i > 0) SizedBox(width: 12.w),
-            Expanded(child: tiles[i]),
+            Expanded(child: cards[i]),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Looks like a text box: tapping it (or the mic) opens the Add tab.
+class _QuickBox extends StatelessWidget {
+  const _QuickBox();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: Strings.homeQuickHint.text,
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20.w),
+        onTap: () =>
+            Get.toNamed<void>(AppRoutes.assistant, arguments: {'tab': 'add'}),
+        child: Container(
+          constraints: BoxConstraints(minHeight: tapSize()),
+          padding: EdgeInsets.all(12.w),
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            border: Border.all(
+              color: scheme.primary.withValues(alpha: 0.35),
+              width: 1.5,
+            ),
+            borderRadius: BorderRadius.circular(20.w),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  Strings.homeQuickHint.text,
+                  style: TextStyle(
+                    fontSize: 12.5.sp,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Container(
+                width: 36.w,
+                height: 36.w,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.mic, size: 20.w, color: scheme.onPrimary),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
