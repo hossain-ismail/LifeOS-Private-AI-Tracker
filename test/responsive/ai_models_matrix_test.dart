@@ -12,6 +12,15 @@ import '../support/open_screen.dart';
 /// The AI model screen at every size, at normal and double text, in both
 /// languages, light and dark. A layout overflow is an exception, so "no
 /// exception" means it fits.
+Future<void> _scrollToDownload(WidgetTester tester) async {
+  await tester.scrollUntilVisible(
+    find.text('ডাউনলোড'),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+}
+
 void main() {
   tearDown(Get.reset);
 
@@ -71,6 +80,25 @@ void main() {
     }
   }
 
+  for (final size in testScreenSizes.entries) {
+    testWidgets('the download question fits: ${size.key} · text ×2 · বাংলা', (
+      tester,
+    ) async {
+      await openModels(
+        tester,
+        size.value,
+        scale: 2,
+        bengali: true,
+        inUse: false,
+      );
+      await _scrollToDownload(tester);
+      await tester.tap(find.text('ডাউনলোড').first);
+      await settle(tester);
+      expect(find.text('এই মডেল ডাউনলোড করবেন?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('models: dark theme, small phone, double text, Bangla', (
     tester,
   ) async {
@@ -98,6 +126,8 @@ void main() {
       await tester.ensureVisible(find.text('ডাউনলোড').first);
       await settle(tester);
       await tester.tap(find.text('ডাউনলোড').first);
+      await settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'ডাউনলোড').last);
       await settle(tester);
       await tester.drag(find.byType(ListView).first, const Offset(0, -2000));
       await settle(tester);

@@ -334,7 +334,7 @@ class _Actions extends GetView<ModelManagerController> {
                 ? Strings.aiModelResume.text
                 : Strings.aiModelDownload.text,
             filled: true,
-            onTap: blocked ? null : () => controller.download(id),
+            onTap: blocked ? null : () => _start(context),
           ),
         );
         if (item.progress > 0) {
@@ -377,6 +377,39 @@ class _Actions extends GetView<ModelManagerController> {
     }
     if (children.isEmpty) return const SizedBox.shrink();
     return Wrap(spacing: 8.w, runSpacing: 8.w, children: children);
+  }
+
+  /// A fresh download asks first, because the file is large and may use
+  /// mobile data. Resuming a stopped download does not ask again.
+  Future<void> _start(BuildContext context) async {
+    if (item.progress > 0) {
+      await controller.download(item.entry.id);
+      return;
+    }
+    final language = currentLanguage();
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        scrollable: true,
+        title: Text(Strings.aiModelConfirmTitle.text),
+        content: Text(
+          Strings.aiModelConfirmBody.withParams({
+            'size': ModelLabels.size(item.entry.sizeBytes, language),
+          }),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(false),
+            child: Text(Strings.cancel.text),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(c).pop(true),
+            child: Text(Strings.aiModelDownload.text),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) await controller.download(item.entry.id);
   }
 
   Future<void> _confirmDelete(BuildContext context) async {

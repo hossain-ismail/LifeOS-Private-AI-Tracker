@@ -2812,6 +2812,16 @@ abstract class Strings {
     en: 'The test could not run on this phone.',
     bn: 'এই ফোনে পরীক্ষাটি চালানো যায়নি।',
   );
+  static const aiModelConfirmTitle = AppString(
+    'aiModels.confirmTitle',
+    en: 'Download this model?',
+    bn: 'এই মডেল ডাউনলোড করবেন?',
+  );
+  static const aiModelConfirmBody = AppString(
+    'aiModels.confirmBody',
+    en: 'It is @size. If you are not on Wi-Fi, this uses your mobile data.',
+    bn: 'এটি @size। ওয়াই-ফাই না থাকলে আপনার মোবাইল ডেটা খরচ হবে।',
+  );
 
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
@@ -3409,6 +3419,8 @@ abstract class Strings {
     aiModelTestPassed,
     aiModelTestWrong,
     aiModelTestFailed,
+    aiModelConfirmTitle,
+    aiModelConfirmBody,
     ...currencyNames,
   ];
 }

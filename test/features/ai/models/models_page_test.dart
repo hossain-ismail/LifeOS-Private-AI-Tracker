@@ -48,6 +48,15 @@ void main() {
 
   Finder text(String t) => find.text(t);
 
+  /// Taps Download on the first model and agrees to the question.
+  Future<void> startDownload(WidgetTester tester) async {
+    await tester.tap(text('Download').first);
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Download').last);
+    await tester.pump();
+  }
+
   testWidgets('lists both models with sizes, licence and a recommendation', (
     tester,
   ) async {
@@ -84,7 +93,7 @@ void main() {
       final f = AiModelFakes();
       f.downloader.verifyGate = Completer<void>();
       await open(tester, fakes: f);
-      await tester.tap(text('Download').first);
+      await startDownload(tester);
       await tester.pump();
       await tester.pump();
       expect(text('Checking the file…'), findsOneWidget);
@@ -128,7 +137,7 @@ void main() {
     f.downloader.gate = Completer<void>();
     await open(tester, fakes: f);
 
-    await tester.tap(text('Download').first);
+    await startDownload(tester);
     await tester.pump();
     await tester.pump();
     expect(find.textContaining('Downloading 50%'), findsOneWidget);
@@ -147,11 +156,54 @@ void main() {
     expect(text('Delete'), findsOneWidget);
   });
 
+  testWidgets('a fresh download asks first and shows the size', (tester) async {
+    final f = AiModelFakes();
+    await open(tester, fakes: f);
+    await tester.tap(text('Download').first);
+    await settle(tester);
+    expect(text('Download this model?'), findsOneWidget);
+    expect(find.textContaining('It is 484 MB.'), findsOneWidget);
+    expect(find.textContaining('mobile data'), findsOneWidget);
+    expect(f.downloader.started, isEmpty);
+
+    // Cancel: nothing starts.
+    await tester.tap(text('Cancel'));
+    await settle(tester);
+    expect(f.downloader.started, isEmpty);
+    expect(text('Not downloaded'), findsNWidgets(2));
+
+    // Agree: it starts.
+    await tester.tap(text('Download').first);
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Download').last);
+    await settle(tester);
+    expect(f.downloader.started, ['qwen3-0.6b-q4km']);
+  });
+
+  testWidgets('resuming a stopped download does not ask again', (tester) async {
+    final f = AiModelFakes();
+    f.store.partial['qwen3-0.6b-q4km'] = 200 * _mb;
+    await open(tester, fakes: f);
+    await tester.tap(text('Resume'));
+    await settle(tester);
+    expect(text('Download this model?'), findsNothing);
+    expect(f.downloader.started, ['qwen3-0.6b-q4km']);
+  });
+
+  testWidgets('the question is in Bangla with Bangla digits', (tester) async {
+    await open(tester, bengali: true);
+    await tester.tap(text('ডাউনলোড').first);
+    await settle(tester);
+    expect(text('এই মডেল ডাউনলোড করবেন?'), findsOneWidget);
+    expect(find.textContaining('৪৮৪ এমবি'), findsWidgets);
+    expect(find.textContaining('মোবাইল ডেটা'), findsOneWidget);
+  });
+
   testWidgets('Pause stops the download and offers Resume', (tester) async {
     final f = AiModelFakes();
     f.downloader.gate = Completer<void>();
     await open(tester, fakes: f);
-    await tester.tap(text('Download').first);
+    await startDownload(tester);
     await tester.pump();
     await tester.pump();
     await tester.tap(text('Pause'));
@@ -266,7 +318,7 @@ void main() {
     final f = AiModelFakes();
     f.downloader.gate = Completer<void>();
     await open(tester, fakes: f);
-    await tester.tap(text('Download').first);
+    await startDownload(tester);
     await tester.pump();
     await tester.pump();
     final bar = tester.widget<LinearProgressIndicator>(
@@ -287,7 +339,7 @@ void main() {
       final f = AiModelFakes();
       f.downloader.outcome = 'hash';
       await open(tester, fakes: f);
-      await tester.tap(text('Download').first);
+      await startDownload(tester);
       await settle(tester);
       expect(find.textContaining('The file was damaged'), findsOneWidget);
       expect(text('Download'), findsNWidgets(2));
