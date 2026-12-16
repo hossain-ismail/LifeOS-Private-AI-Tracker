@@ -208,6 +208,7 @@ void main() {
     });
     test('"for" points at the price when two numbers are there', () async {
       await expectBuy('ticket 2 for 300', what: 'ticket', price: 300);
+      await expectBuy('ticket 2 at 300', what: 'ticket', price: 300);
     });
   });
 
