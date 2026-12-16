@@ -223,6 +223,36 @@ void main() {
       expect(advisor.recommend(catalog, phone(ramMb: 1500)), isNull);
     });
 
+    test('the default wins even when another model is smaller', () {
+      final c = ModelCatalog.parse(
+        _catalog([
+          _model(id: 'big', size: 900 * mb, ram: 1000, isDefault: true),
+          _model(id: 'small', size: 200 * mb, ram: 1000, isDefault: false),
+        ]),
+      );
+      final roomy = DeviceProfile(
+        totalRamBytes: 6000 * mb,
+        freeStorageBytes: 10000 * mb,
+      );
+      expect(advisor.recommend(c, roomy)!.id, 'big');
+    });
+
+    test('with the default not fitting, the smallest fitting model wins', () {
+      final c = ModelCatalog.parse(
+        _catalog([
+          _model(id: 'big', size: 900 * mb, ram: 5000, isDefault: true),
+          _model(id: 'mid', size: 500 * mb, ram: 1000, isDefault: false),
+          _model(id: 'small', size: 200 * mb, ram: 1000, isDefault: false),
+          _model(id: 'other', size: 300 * mb, ram: 1000, isDefault: false),
+        ]),
+      );
+      final phone2 = DeviceProfile(
+        totalRamBytes: 2000 * mb,
+        freeStorageBytes: 10000 * mb,
+      );
+      expect(advisor.recommend(c, phone2)!.id, 'small');
+    });
+
     test(
       'falls back to a smaller model when the default is missing from fit',
       () {
