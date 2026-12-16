@@ -10,6 +10,7 @@ import '../../../shared/format/number_text.dart';
 import '../../../shared/widgets/content_width.dart';
 import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/round_buttons.dart';
+import '../../../shared/widgets/hero_card.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../../time/presentation/time_labels.dart';
 import '../domain/goal.dart';
@@ -129,7 +130,7 @@ class GoalTile extends StatelessWidget {
     final language = currentLanguage();
     final g = row.goal;
     final s = row.status;
-    final color = s.met ? scheme.primary : AppColors.indigo;
+    final color = s.met ? scheme.primary : _metricColor(g.metric);
     final title = categoryName == null
         ? metricLabel(g.metric).text
         : '${metricLabel(g.metric).text} · $categoryName';
@@ -148,6 +149,11 @@ class GoalTile extends StatelessWidget {
             children: [
               Row(
                 children: [
+                  ToneIcon(
+                    icon: _metricIcon(g.metric),
+                    color: _metricColor(g.metric),
+                  ),
+                  SizedBox(width: 12.w),
                   Expanded(
                     flex: 3,
                     child: Text(
@@ -177,7 +183,7 @@ class GoalTile extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 8.w),
+              SizedBox(height: 10.w),
               Text(
                 Strings.timeGoalProgress.withParams({
                   'done': goalValue(g, s.done < 0 ? 0 : s.done, language),
@@ -191,21 +197,7 @@ class GoalTile extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 8.w),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(99.w),
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 8.w,
-                      color: scheme.outline.withValues(alpha: 0.5),
-                    ),
-                    FractionallySizedBox(
-                      widthFactor: s.fraction,
-                      child: Container(height: 8.w, color: color),
-                    ),
-                  ],
-                ),
-              ),
+              ThinBar(fraction: s.fraction, color: color),
               SizedBox(height: 8.w),
               Text(
                 s.met
@@ -228,3 +220,17 @@ class GoalTile extends StatelessWidget {
     );
   }
 }
+
+IconData _metricIcon(GoalMetric m) => switch (m) {
+  GoalMetric.saving => Icons.account_balance_wallet_outlined,
+  GoalMetric.timeLogged => Icons.schedule_outlined,
+  GoalMetric.sleep => Icons.bedtime_outlined,
+  GoalMetric.exercise => Icons.directions_walk,
+};
+
+Color _metricColor(GoalMetric m) => switch (m) {
+  GoalMetric.saving => AppColors.money,
+  GoalMetric.timeLogged => AppColors.time,
+  GoalMetric.sleep => AppColors.health,
+  GoalMetric.exercise => AppColors.primary,
+};
