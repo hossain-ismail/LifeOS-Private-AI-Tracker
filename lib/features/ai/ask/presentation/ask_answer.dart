@@ -176,7 +176,7 @@ class AskAnswerFormatter {
     final price = r.priceMinor;
     if (price == null) return AskAnswer(Strings.askAffordNoPrice.text);
     final have = r.balanceMinor;
-    if (have <= 0) return AskAnswer(Strings.askForecastNoBalance.text);
+    if (have <= 0) return AskAnswer(Strings.askAffordNoBalance.text);
     final toCome = r.stillToSpendMinor;
     final left = have - price - (toCome ?? 0);
     final String verdict;

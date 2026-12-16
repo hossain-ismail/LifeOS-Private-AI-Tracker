@@ -192,7 +192,7 @@ void main() {
       expect(say(run(null)), startsWith('How much is it?'));
       expect(
         say(run(10, opening: 0, transactions: [])),
-        startsWith('Add your account balances'),
+        startsWith('Add your account balances so I can tell'),
       );
     });
   });
