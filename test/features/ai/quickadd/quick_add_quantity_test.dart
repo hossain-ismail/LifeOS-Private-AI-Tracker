@@ -171,6 +171,46 @@ void main() {
     });
   });
 
+  group('limits of a bare count', () {
+    test('a big number before a word is not taken as a count', () async {
+      // 60 is not a count, so there are two prices and the user is asked.
+      final r = await run('bought 60 shirts 1500');
+      expect(r.items, isEmpty);
+      expect(r.questions.single.item.quantity, isNull);
+    });
+    test(
+      'with a buy word and no price, a count over 20 is the price',
+      () async {
+        final i = await one('bought 30 shirts');
+        expect(i.amount, 30);
+        expect(i.quantity, isNull);
+      },
+    );
+    test('a fraction before a word is a price, not a count', () async {
+      final i = await one('bought 2.5 rice');
+      expect(i.amount, 2.5);
+      expect(i.quantity, isNull);
+    });
+    test('the first quantity wins', () async {
+      await expectBuy(
+        '2 kg onion 1 kg potato 100',
+        what: 'onion potato',
+        price: 100,
+        qty: 2,
+        unit: 'kg',
+      );
+    });
+    test('a buy word alone is a purchase that needs a price', () async {
+      final r = await run('buy rice');
+      expect(r.items, isEmpty);
+      expect(r.questions.single.item.kind, QuickAddKind.expense);
+      expect(r.questions.single.missing, [QuickAddField.amount]);
+    });
+    test('"for" points at the price when two numbers are there', () async {
+      await expectBuy('ticket 2 for 300', what: 'ticket', price: 300);
+    });
+  });
+
   group('the title', () {
     test('buy words are not part of it', () async {
       for (final t in [
@@ -216,6 +256,12 @@ void main() {
           ),
         ),
         'Rice (1.5 kg)',
+      );
+      expect(
+        QuickAddResolver.noteFor(
+          const ProposedItem(kind: QuickAddKind.expense, quantity: 4),
+        ),
+        '4',
       );
       expect(
         QuickAddResolver.noteFor(
