@@ -52,6 +52,7 @@ void main() {
 
   /// Saves an expense through the Add tab, then returns to the chat.
   Future<void> spend(WidgetTester t, String message) async {
+    final before = transactions.items.length;
     await t.tap(find.text('Add').first);
     await settle(t);
     await t.enterText(find.byKey(const Key('quick_input')), message);
@@ -71,7 +72,7 @@ void main() {
     await settle(t);
     await t.tap(find.text('Save'));
     await settle(t);
-    expect(transactions.items, hasLength(1), reason: 'saved');
+    expect(transactions.items, hasLength(before + 1), reason: 'saved');
     await t.tap(find.text('Chat'));
     await settle(t);
   }
@@ -301,5 +302,42 @@ void main() {
       expect(chat().messages.last.showExamples, isFalse, reason: q);
     }
     expect(transactions.items, isEmpty);
+  });
+
+  testWidgets('one thing: what was spent on it and what it cost', (t) async {
+    await open(t);
+    await spend(t, 'buy 4 pcs egg at 45 bkash');
+    await spend(t, 'rickshaw 60 bkash');
+    await spend(t, 'biscuit 30 bkash');
+
+    await say(t, 'how much on rickshaw this year?');
+    expect(last(), contains('You spent 60 on rickshaw this year (1 times)'));
+
+    await say(t, 'what did eggs cost before?');
+    expect(last(), contains('What you paid for egg'));
+    expect(last(), contains('45 · 4 pcs · 11.25 each'));
+
+    // A follow-up about another thing keeps asking for the price.
+    await say(t, 'and biscuit?');
+    expect(last(), contains('What you paid for biscuit'));
+    expect(last(), contains('30'));
+
+    // Something never bought: no record, not the total of everything.
+    await say(t, 'what did mangoes cost before?');
+    expect(last(), contains('no purchase'));
+
+    await say(t, 'how much did I spend on biscuit?');
+    expect(last(), contains('You spent 30 on biscuit this month'));
+    await say(t, 'and last month?');
+    expect(last(), contains('no purchase of that last month'));
+  });
+
+  testWidgets('Bengali: ডিমের দাম, with no question mark', (t) async {
+    await open(t);
+    await spend(t, 'ডিম ৪ টা ৪৫ টাকা bkash');
+    await chat().send('ডিমের দাম কত ছিল');
+    await settle(t);
+    expect(last(), contains('45'));
+    expect(chat().messages.last.addText, isNull);
   });
 }

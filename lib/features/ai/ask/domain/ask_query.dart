@@ -27,6 +27,12 @@ enum AskTool {
 
   /// "Can I afford this?"
   canAfford('get_can_afford'),
+
+  /// Spent on one thing the user bought ("on rickshaw").
+  itemSpend('get_item_spend'),
+
+  /// What one thing cost before.
+  itemPrice('get_item_price'),
   healthRecords('get_health_records'),
 
   /// Look in the documents the user saved (prescriptions, reports, notes).
@@ -101,6 +107,7 @@ class AskQuery {
     this.weekendOnly = false,
     this.module,
     this.amount,
+    this.item,
   });
 
   final AskTool tool;
@@ -133,6 +140,9 @@ class AskQuery {
   /// The price asked about, in whole money units ("can I afford 3000?").
   final double? amount;
 
+  /// A thing from the user's own purchase notes.
+  final String? item;
+
   AskQuery copyWith({
     AskPeriod? period,
     AskPeriod? compareTo,
@@ -158,6 +168,7 @@ class AskQuery {
     weekendOnly: weekendOnly,
     module: module,
     amount: amount,
+    item: item,
   );
 
   @override
@@ -165,6 +176,7 @@ class AskQuery {
       'AskQuery(${tool.planName}, $period'
       '${category == null ? '' : ', category: $category'}'
       '${account == null ? '' : ', account: $account'}'
+      '${item == null ? '' : ', item: $item'}'
       '${groupBy == null ? '' : ', group: ${groupBy!.name}'}'
       '${agg == null ? '' : ', agg: ${agg!.name}'}'
       '${metric == null ? '' : ', metric: ${metric!.name}'}'

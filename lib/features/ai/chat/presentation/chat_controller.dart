@@ -90,10 +90,13 @@ class ChatController extends GetxController {
           return ChatMessage(text: a.text, lines: a.lines);
         }
       }
-      // "and last month?" alone looks off topic, but follows the question.
-      if (_previous != null) {
+      // "and last month?" alone looks off topic but follows the question, and
+      // "ডিমের দাম" is about something the user bought.
+      if (guard.kind == GuardrailKind.offTopic) {
         final reply = await ask?.answer(message, previous: _previous);
-        if (reply != null) return _answered(reply);
+        if (reply != null && (_previous != null || reply.query.item != null)) {
+          return _answered(reply);
+        }
       }
       return ChatMessage(text: guard.reply, showExamples: guard.showTopics);
     }

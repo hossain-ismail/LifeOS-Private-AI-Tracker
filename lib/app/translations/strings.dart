@@ -3603,6 +3603,26 @@ abstract class Strings {
     en: 'It fits your monthly budget.',
     bn: 'মাসিক বাজেটের মধ্যেই থাকবে।',
   );
+  static const askItemSpent = AppString(
+    'ask.item.spent',
+    en: 'You spent @amount on @item @period (@n times).',
+    bn: '@period @item এর জন্য খরচ হয়েছে @amount (@n বার)।',
+  );
+  static const askItemPrices = AppString(
+    'ask.item.prices',
+    en: 'What you paid for @item, newest first:',
+    bn: '@item কিনতে যা দিয়েছেন, নতুনটি আগে:',
+  );
+  static const askItemEach = AppString(
+    'ask.item.each',
+    en: '@amount each',
+    bn: 'প্রতিটি @amount',
+  );
+  static const askItemNone = AppString(
+    'ask.item.none',
+    en: 'I found no purchase of that @period.',
+    bn: '@period এমন কিছু কেনার রেকর্ড পাইনি।',
+  );
   static const askUnsupported = AppString(
     'ask.unsupported',
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
@@ -4590,6 +4610,10 @@ abstract class Strings {
     askAffordNoPace,
     askAffordOverBudget,
     askAffordInBudget,
+    askItemSpent,
+    askItemPrices,
+    askItemEach,
+    askItemNone,
     askUnsupported,
     askNotUnderstood,
     askMetricBp,
