@@ -75,12 +75,15 @@ class ThinBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(99),
         child: SizedBox(
           height: 7.w,
+          width: double.infinity,
           child: Stack(
             children: [
               Positioned.fill(child: ColoredBox(color: track)),
               FractionallySizedBox(
                 alignment: AlignmentDirectional.centerStart,
                 widthFactor: fraction.clamp(0.0, 1.0),
+                // Without this the fill has no height and cannot be seen.
+                heightFactor: 1,
                 child: ColoredBox(color: color),
               ),
             ],
