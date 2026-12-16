@@ -80,6 +80,7 @@ flutter:
     - assets/models/
     - assets/quickadd/
     - assets/ask/
+    - assets/documents/
 
   fonts:
     - family: Inter
