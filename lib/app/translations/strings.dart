@@ -3297,6 +3297,16 @@ abstract class Strings {
     en: 'I can\'t answer that yet. I can help with your money, time, sleep, blood pressure, sugar, weight and exercise.',
     bn: 'এটার উত্তর আমি এখনো দিতে পারি না। আমি আপনার টাকা, সময়, ঘুম, প্রেশার, সুগার, ওজন ও ব্যায়াম নিয়ে সাহায্য করতে পারি।',
   );
+  static const askDocsFound = AppString(
+    'ask.docsFound',
+    en: 'This is what your documents say:',
+    bn: 'আপনার ডকুমেন্টে এটা পেয়েছি:',
+  );
+  static const askDocsNone = AppString(
+    'ask.docsNone',
+    en: 'I found nothing about that in your documents.',
+    bn: 'এ বিষয়ে আপনার ডকুমেন্টে কিছু পাইনি।',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -4024,6 +4034,8 @@ abstract class Strings {
     askMetricBp,
     askMetricGlucose,
     askMetricWeight,
+    askDocsFound,
+    askDocsNone,
     askMetricHeart,
     ...currencyNames,
   ];

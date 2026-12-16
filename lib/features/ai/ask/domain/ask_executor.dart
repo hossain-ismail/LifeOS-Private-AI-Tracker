@@ -1,4 +1,5 @@
 import '../../../../shared/time/user_clock.dart';
+import '../../../documents/domain/document.dart';
 import '../../../finance/domain/account.dart';
 import '../../../finance/domain/account_type.dart';
 import '../../../finance/domain/category.dart';
@@ -23,6 +24,7 @@ class AskData {
     required this.clock,
     required this.weekStart,
     required this.currency,
+    this.documentHits = const [],
   });
 
   final List<Transaction> transactions;
@@ -34,6 +36,9 @@ class AskData {
   final UserClock clock;
   final int weekStart;
   final Currency currency;
+
+  /// Passages already found in the user's documents for this question.
+  final List<DocumentHit> documentHits;
 }
 
 /// Runs a parsed question on the user's data. All the arithmetic is here, in
@@ -102,6 +107,8 @@ class AskExecutor {
         return _exercise(q, range);
       case AskTool.healthRecords:
         return _records(q, range);
+      case AskTool.searchDocuments:
+        return DocumentsResult(query: q, range: range, hits: data.documentHits);
       case AskTool.budgetStatus:
       case AskTool.goalProgress:
       case AskTool.medicationAdherence:

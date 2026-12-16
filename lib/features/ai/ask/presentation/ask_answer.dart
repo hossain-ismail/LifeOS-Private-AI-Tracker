@@ -4,6 +4,7 @@ import '../../../../shared/format/date_text.dart';
 import '../../../../shared/format/duration_text.dart';
 import '../../../../shared/format/number_text.dart';
 import '../../../../shared/time/user_clock.dart';
+import '../../../documents/domain/document.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/report_math.dart';
 import '../../../finance/presentation/finance_labels.dart';
@@ -126,9 +127,19 @@ class AskAnswerFormatter {
     _ => m.name,
   };
 
+  /// What the documents say: the user's own words, copied.
+  static AskAnswer documents(List<DocumentHit> hits) {
+    if (hits.isEmpty) return AskAnswer(Strings.askDocsNone.text);
+    return AskAnswer(Strings.askDocsFound.text, [
+      for (final h in hits) '${h.title}: ${h.passage}',
+    ]);
+  }
+
   AskAnswer format(AskResult r) {
     final period = _period(r.query.period, r.range);
     switch (r) {
+      case DocumentsResult():
+        return documents(r.hits);
       case UnsupportedResult():
         return AskAnswer(Strings.askUnsupported.text);
       case UnknownName():

@@ -16,6 +16,10 @@ import '../../../health/domain/medicine_use_cases.dart';
 import '../../../time/domain/time_use_cases.dart';
 import '../../ask/domain/ask_executor.dart';
 import '../../ask/domain/ask_parser.dart';
+import '../../ask/domain/ask_period.dart';
+import '../../ask/domain/ask_query.dart';
+import '../../../documents/domain/document.dart';
+import '../../../documents/domain/document_use_cases.dart';
 import '../../ask/presentation/ask_answer.dart';
 import '../../guardrails/domain/chat_language.dart';
 import '../../guardrails/domain/guardrail_pipeline.dart';
@@ -80,6 +84,7 @@ class QuickAddController extends GetxController {
     this.askParser,
     this.watchTimeEntries,
     this.watchHealth,
+    this.searchDocuments,
   });
 
   final GuardrailPipeline pipeline;
@@ -98,6 +103,9 @@ class QuickAddController extends GetxController {
   final AskParser? askParser;
   final WatchTimeEntries? watchTimeEntries;
   final WatchHealthRecords? watchHealth;
+
+  /// Looks in the documents the user saved. Null: no documents feature.
+  final SearchDocuments? searchDocuments;
 
   /// How far back a repeat or an odd amount is looked for.
   static const int historyDays = 60;
@@ -150,6 +158,16 @@ class QuickAddController extends GetxController {
       language.value = guard.language;
 
       if (guard is GuardrailStop) {
+        // "Out of scope" only means the words are not about money, time or
+        // health. If they match something the user saved, show that.
+        if (guard.kind == GuardrailKind.offTopic) {
+          final hits = await searchDocuments?.call(message) ?? const [];
+          if (hits.isNotEmpty) {
+            askAnswer.value = AskAnswerFormatter.documents(hits);
+            searched.value = true;
+            return;
+          }
+        }
         reply.value = guard.reply;
         showTopics.value = guard.showTopics;
         searched.value = true;
@@ -257,14 +275,24 @@ class QuickAddController extends GetxController {
   ) async {
     final parser = askParser;
     if (parser == null) return false;
-    final query = parser.parse(
+    var query = parser.parse(
       text,
       categoryNames: [
         for (final c in categories)
           if (c.name != null) c.name!,
       ],
     );
-    if (query == null) return false;
+    // A question about the documents, or one the rules do not understand,
+    // is looked up in the documents before giving up.
+    var hits = const <DocumentHit>[];
+    if (query == null || query.tool == AskTool.searchDocuments) {
+      hits = await searchDocuments?.call(text) ?? const [];
+      if (query == null && hits.isEmpty) return false;
+      query ??= const AskQuery(
+        tool: AskTool.searchDocuments,
+        period: AskPeriod.allTime,
+      );
+    }
     const from = CalendarDay(2000, 1, 1);
     final today = clock.today();
     final entries = watchTimeEntries == null
@@ -286,6 +314,7 @@ class QuickAddController extends GetxController {
       clock: clock,
       weekStart: context.weekStart.value,
       currency: context.currency.value,
+      documentHits: hits,
     );
     final result = AskExecutor(data).run(query);
     askAnswer.value = AskAnswerFormatter(

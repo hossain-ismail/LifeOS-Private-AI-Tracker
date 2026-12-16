@@ -934,5 +934,26 @@
   "kotobar",
   "koybar",
   "how often"
+ ],
+ "documents": [
+  "document*",
+  "prescription*",
+  "doctor*",
+  "daktar*",
+  "dactar*",
+  "report*",
+  "lab result*",
+  "test result*",
+  "my notes",
+  "my note",
+  "ডাক্তার*",
+  "ডাঃ",
+  "প্রেসক্রিপশন*",
+  "ডকুমেন্ট*",
+  "রিপোর্ট*",
+  "ল্যাব রেজাল্ট*",
+  "আমার নোট*",
+  "নোটে",
+  "নোটগুলো"
  ]
 }

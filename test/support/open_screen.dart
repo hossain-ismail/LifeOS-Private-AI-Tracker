@@ -28,6 +28,9 @@ import 'package:lifeos/features/settings/domain/week_start.dart';
 import 'package:lifeos/features/profile/domain/profile_use_cases.dart';
 import 'package:lifeos/features/profile/domain/timezone_service.dart';
 import 'package:lifeos/features/goals/domain/goal_repository.dart';
+import 'package:lifeos/features/documents/domain/document_query.dart';
+import 'package:lifeos/features/documents/domain/document_repository.dart';
+import 'package:lifeos/features/documents/domain/document_use_cases.dart';
 import 'package:lifeos/features/goals/domain/goal_use_cases.dart';
 import 'package:lifeos/features/health/domain/health_repository.dart';
 import 'package:lifeos/features/health/domain/meal_repository.dart';
@@ -46,6 +49,7 @@ import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../features/ai/models/fakes.dart';
 import '../features/finance/fakes.dart';
+import '../features/documents/fakes.dart';
 import '../features/goals/fakes.dart';
 import '../features/health/fakes.dart';
 import '../features/time/fakes.dart';
@@ -90,6 +94,7 @@ Future<FakeProfileRepository> openScreen(
   FakeMedicineRepository? medicines,
   FakeReminderScheduler? reminders,
   FakeGoalRepository? goals,
+  FakeDocumentRepository? documents,
   AiModelFakes? aiModels,
   bool quickAdd = false,
 }) async {
@@ -220,6 +225,22 @@ Future<FakeProfileRepository> openScreen(
   Get.put(AddGoal(goalRepo));
   Get.put(ChangeGoalTarget(goalRepo));
   Get.put(DeleteGoal(goalRepo));
+  final documentRepo = documents ?? FakeDocumentRepository();
+  Get.put<DocumentRepository>(documentRepo);
+  Get.put(WatchDocuments(documentRepo));
+  Get.put(AddDocument(documentRepo));
+  Get.put(UpdateDocument(documentRepo));
+  Get.put(DeleteDocument(documentRepo));
+  Get.put(
+    SearchDocuments(
+      documentRepo,
+      DocumentQueryBuilder(
+        DocumentLexicon.parse(
+          File('assets/documents/synonyms.json').readAsStringSync(),
+        ),
+      ),
+    ),
+  );
 
   // The AI model manager is only there when a test asks for it.
   if (aiModels != null) {

@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/features/ai/quickadd/presentation/quick_add_page.dart';
+import 'package:lifeos/features/documents/domain/document.dart';
 
 import '../../../support/open_screen.dart';
+import '../../documents/fakes.dart';
 import '../../finance/fakes.dart';
 import '../../health/fakes.dart';
 import '../../time/fakes.dart';
@@ -15,6 +17,7 @@ void main() {
   late FakeTransactionRepository transactions;
   late FakeHealthRepository health;
   late FakeTimeRepository timeRepo;
+  late FakeDocumentRepository docs;
 
   Future<void> settle(WidgetTester t) =>
       t.pumpAndSettle(const Duration(milliseconds: 100));
@@ -46,6 +49,7 @@ void main() {
     transactions = FakeTransactionRepository(accounts);
     health = FakeHealthRepository();
     timeRepo = FakeTimeRepository();
+    docs = FakeDocumentRepository();
     await openScreen(
       t,
       AppRoutes.quickAdd,
@@ -57,6 +61,7 @@ void main() {
       transactions: transactions,
       health: health,
       timeEntries: timeRepo,
+      documents: docs,
       quickAdd: true,
     );
     await settle(t);
@@ -194,6 +199,59 @@ void main() {
       expect(find.textContaining('I found no records'), findsOneWidget);
     },
   );
+
+  Future<void> addDoc(String title, String body) => docs.add(
+    DocumentDraft(title: title, type: DocumentType.prescription, body: body),
+    [body],
+  );
+
+  testWidgets('a question about a document shows the passage, word for word', (
+    t,
+  ) async {
+    await open(t);
+    await addDoc('Dr Rahman', 'Napa 500 twice daily after food.');
+    await send(t, 'What did the doctor say about napa?');
+    expect(find.text('This is what your documents say:'), findsOneWidget);
+    expect(
+      find.text('Dr Rahman: Napa 500 twice daily after food.'),
+      findsOneWidget,
+    );
+    expect(text('Save'), findsNothing);
+  });
+
+  testWidgets('nothing in the documents is said plainly', (t) async {
+    await open(t);
+    await addDoc('Dr Rahman', 'Napa 500 twice daily.');
+    await send(t, 'What did the doctor say about my thyroid?');
+    expect(
+      find.text('I found nothing about that in your documents.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'a question the rules do not understand is looked up in the documents',
+    (t) async {
+      await open(t);
+      await addDoc('Lab', 'Thyroid result normal, repeat in six months.');
+      await send(t, 'Anything about thyroid?');
+      expect(find.text('This is what your documents say:'), findsOneWidget);
+      expect(find.textContaining('repeat in six months'), findsOneWidget);
+    },
+  );
+
+  testWidgets('a Bangla question finds Bangla text', (t) async {
+    await open(t, bengali: true);
+    await addDoc('ডাঃ করিম', 'প্রতিদিন রাতে একটি ওষুধ খাবেন।');
+    await t.enterText(
+      find.byType(TextField).first,
+      'ডাক্তার ওষুধ নিয়ে কী বলেছেন?',
+    );
+    await tapText(t, 'যোগ করুন');
+    await settle(t);
+    expect(find.text('আপনার ডকুমেন্টে এটা পেয়েছি:'), findsOneWidget);
+    expect(find.textContaining('একটি ওষুধ খাবেন'), findsOneWidget);
+  });
 
   testWidgets('a question the rules do not understand says so', (t) async {
     await open(t);
