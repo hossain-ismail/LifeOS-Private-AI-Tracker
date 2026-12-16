@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 
+import '../../features/ai/quickadd/domain/quick_add_service.dart';
 import '../../features/profile/domain/app_module.dart';
 import '../../features/profile/domain/user_profile.dart';
+import '../routes/app_routes.dart';
 import '../translations/strings.dart';
 import 'shell_tab.dart';
 
@@ -61,9 +63,13 @@ class ShellController extends GetxController {
     if (tabs.contains(tab)) currentTab.value = tab;
   }
 
-  /// The AI assistant arrives with F15. Until then the centre button only
-  /// tells the user it is coming.
+  /// Opens Quick add. If it could not start, the button only says it is
+  /// coming.
   void onAiPressed() {
+    if (Get.isRegistered<QuickAddService>()) {
+      Get.toNamed<void>(AppRoutes.quickAdd);
+      return;
+    }
     Get.snackbar(Strings.aiAssistant.text, Strings.comingSoon.text);
   }
 

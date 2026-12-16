@@ -1,9 +1,15 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
+import 'package:lifeos/features/ai/guardrails/domain/guardrail_data.dart';
+import 'package:lifeos/features/ai/guardrails/domain/guardrail_pipeline.dart';
+import 'package:lifeos/features/ai/quickadd/domain/quick_add_service.dart';
+import 'package:lifeos/features/ai/quickadd/domain/quick_lexicon.dart';
 import 'package:lifeos/features/ai/models/domain/llm_engine.dart';
 import 'package:lifeos/features/ai/models/domain/model_catalog.dart';
 import 'package:lifeos/features/ai/models/domain/model_download.dart';
@@ -84,6 +90,7 @@ Future<FakeProfileRepository> openScreen(
   FakeReminderScheduler? reminders,
   FakeGoalRepository? goals,
   AiModelFakes? aiModels,
+  bool quickAdd = false,
 }) async {
   const pixelRatio = 2.625;
   tester.view.physicalSize = size * pixelRatio;
@@ -220,6 +227,25 @@ Future<FakeProfileRepository> openScreen(
     Get.put<ModelDownloader>(aiModels.downloader);
     Get.put<DeviceProfileSource>(aiModels.deviceSource);
     Get.put<LlmEngine>(aiModels.engine);
+  }
+
+  if (quickAdd) {
+    final fakes = aiModels ?? AiModelFakes();
+    if (!Get.isRegistered<LlmEngine>()) Get.put<LlmEngine>(fakes.engine);
+    final guard = GuardrailData.parse({
+      for (final n in GuardrailData.requiredFiles)
+        n: File(
+          '${n.startsWith('replies_') ? 'assets/i18n' : 'assets/guardrails'}/$n',
+        ).readAsStringSync(),
+    });
+    final lexicon = QuickLexicon.parse(
+      File('assets/quickadd/lexicon.json').readAsStringSync(),
+    );
+    Get.put<GuardrailPipeline>(GuardrailPipeline(guard));
+    Get.put<QuickLexicon>(lexicon);
+    Get.put<QuickAddService>(
+      QuickAddService(lexicon: lexicon, engine: Get.find<LlmEngine>()),
+    );
   }
 
   await tester.pumpWidget(LifeOSApp(initialRoute: route));
