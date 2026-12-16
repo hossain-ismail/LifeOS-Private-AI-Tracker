@@ -2938,8 +2938,8 @@ abstract class Strings {
   );
   static const backupTitle = AppString(
     'backup.title',
-    en: 'Backup and restore',
-    bn: 'ব্যাকআপ ও রিস্টোর',
+    en: 'Backup and export',
+    bn: 'ব্যাকআপ ও এক্সপোর্ট',
   );
   static const backupSubtitle = AppString(
     'backup.subtitle',
@@ -3060,6 +3060,121 @@ abstract class Strings {
     'restore.failed',
     en: 'The file could not be restored. Nothing was changed.',
     bn: 'ফাইল থেকে আনা যায়নি। কিছুই বদলায়নি।',
+  );
+  static const exportSection = AppString(
+    'export.section',
+    en: 'Export as spreadsheet',
+    bn: 'স্প্রেডশিট হিসেবে নিন',
+  );
+  static const exportIntro = AppString(
+    'export.intro',
+    en: 'A CSV file for Excel or Google Sheets. It has no password, so anyone who gets it can read it. It cannot be restored.',
+    bn: 'Excel বা Google Sheets-এর জন্য CSV ফাইল। এতে পাসওয়ার্ড নেই, তাই যে পাবে সে পড়তে পারবে। এটি থেকে রিস্টোর করা যায় না।',
+  );
+  static const exportMoney = AppString(
+    'export.money',
+    en: 'Money',
+    bn: 'টাকাপয়সা',
+  );
+  static const exportTimeLog = AppString(
+    'export.time.log',
+    en: 'Time',
+    bn: 'সময়',
+  );
+  static const exportHealth = AppString(
+    'export.health',
+    en: 'Health',
+    bn: 'স্বাস্থ্য',
+  );
+  static const exportSaved = AppString(
+    'export.saved',
+    en: 'File saved.',
+    bn: 'ফাইল রাখা হয়েছে।',
+  );
+  static const exportNothing = AppString(
+    'export.nothing',
+    en: 'There is nothing to export yet.',
+    bn: 'রাখার মতো কিছু এখনও নেই।',
+  );
+  static const exportFailed = AppString(
+    'export.failed',
+    en: 'The file could not be saved. Please try again.',
+    bn: 'ফাইল রাখা যায়নি। আবার চেষ্টা করুন।',
+  );
+  static const exportDate = AppString('export.date', en: 'Date', bn: 'তারিখ');
+  static const exportTime = AppString(
+    'export.time',
+    en: 'Time',
+    bn: 'সময়',
+  );
+  static const exportType = AppString('export.type', en: 'Type', bn: 'ধরন');
+  static const exportAccount = AppString(
+    'export.account',
+    en: 'Account',
+    bn: 'অ্যাকাউন্ট',
+  );
+  static const exportCategory = AppString(
+    'export.category',
+    en: 'Category',
+    bn: 'ক্যাটেগরি',
+  );
+  static const exportAmount = AppString(
+    'export.amount',
+    en: 'Amount',
+    bn: 'পরিমাণ',
+  );
+  static const exportCurrency = AppString(
+    'export.currency',
+    en: 'Currency',
+    bn: 'মুদ্রা',
+  );
+  static const exportNote = AppString('export.note', en: 'Note', bn: 'নোট');
+  static const exportItems = AppString('export.items', en: 'Items', bn: 'পণ্য');
+  static const exportActivity = AppString(
+    'export.activity',
+    en: 'Activity',
+    bn: 'কাজ',
+  );
+  static const exportTopic = AppString(
+    'export.topic',
+    en: 'Topic',
+    bn: 'বিষয়',
+  );
+  static const exportMinutes = AppString(
+    'export.minutes',
+    en: 'Minutes',
+    bn: 'মিনিট',
+  );
+  static const exportValue = AppString('export.value', en: 'Value', bn: 'মান');
+  static const exportDetail = AppString(
+    'export.detail',
+    en: 'Detail',
+    bn: 'বিবরণ',
+  );
+  static const exportMedicine = AppString(
+    'export.medicine',
+    en: 'Medicine',
+    bn: 'ওষুধ',
+  );
+  static const exportTaken = AppString(
+    'export.taken',
+    en: 'Taken',
+    bn: 'খাওয়া হয়েছে',
+  );
+  static const exportSkipped = AppString(
+    'export.skipped',
+    en: 'Skipped',
+    bn: 'বাদ গেছে',
+  );
+  static const exportTransferIn = AppString(
+    'export.transfer.in',
+    en: 'Transfer in',
+    bn: 'ট্রান্সফার (এসেছে)',
+  );
+  static const exportTransferOut = AppString(
+    'export.transfer.out',
+    en: 'Transfer out',
+    bn: 'ট্রান্সফার (গেছে)',
   );
   static const currencyChangeConfirm = AppString(
     'currency.change.confirm',
@@ -5030,6 +5145,33 @@ abstract class Strings {
     currencyChangeBody,
     currencyChangeRounds,
     currencyChangeConfirm,
+    exportSection,
+    exportIntro,
+    exportMoney,
+    exportTimeLog,
+    exportHealth,
+    exportSaved,
+    exportNothing,
+    exportFailed,
+    exportDate,
+    exportTime,
+    exportType,
+    exportAccount,
+    exportCategory,
+    exportAmount,
+    exportCurrency,
+    exportNote,
+    exportItems,
+    exportActivity,
+    exportTopic,
+    exportMinutes,
+    exportValue,
+    exportDetail,
+    exportMedicine,
+    exportTaken,
+    exportSkipped,
+    exportTransferIn,
+    exportTransferOut,
     backupTitle,
     backupSubtitle,
     backupIntro,

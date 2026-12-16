@@ -12,6 +12,7 @@ import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../domain/backup_service.dart';
 import 'backup_controller.dart';
+import 'spreadsheets.dart';
 
 /// Saving everything to one locked file, and bringing it back.
 class BackupPage extends GetView<BackupController> {
@@ -110,6 +111,47 @@ class BackupPage extends GetView<BackupController> {
                         subtitle: Strings.backupRestoreDesc.text,
                         onTap: busy ? null : () => _restore(context),
                       ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 16.w),
+                SectionLabel(Strings.exportSection.text),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 8.w),
+                  child: Text(Strings.exportIntro.text, style: soft),
+                ),
+                SoftCard(
+                  child: Column(
+                    children: [
+                      for (final (kind, icon, color, title) in [
+                        (
+                          SheetKind.money,
+                          Icons.payments_outlined,
+                          AppColors.money,
+                          Strings.exportMoney,
+                        ),
+                        (
+                          SheetKind.time,
+                          Icons.schedule_outlined,
+                          AppColors.time,
+                          Strings.exportTimeLog,
+                        ),
+                        (
+                          SheetKind.health,
+                          Icons.favorite_border,
+                          AppColors.health,
+                          Strings.exportHealth,
+                        ),
+                      ]) ...[
+                        if (kind != SheetKind.money)
+                          Divider(height: 1, color: scheme.outline),
+                        RowTile(
+                          icon: icon,
+                          color: color,
+                          title: title.text,
+                          onTap: busy ? null : () => controller.export(kind),
+                        ),
+                      ],
                     ],
                   ),
                 ),

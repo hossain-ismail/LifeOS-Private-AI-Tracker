@@ -4,11 +4,14 @@ import 'package:get/get.dart';
 
 import '../../../app/translations/app_string.dart';
 import '../../../app/translations/strings.dart';
+import '../../../shared/format/current_language.dart';
 import '../../app_lock/presentation/app_lock_controller.dart';
 import '../../settings/domain/settings_repository.dart';
 import '../domain/backup_codec.dart';
 import '../domain/backup_files.dart';
 import '../domain/backup_service.dart';
+import '../domain/csv.dart';
+import 'spreadsheets.dart';
 
 /// State of the Backup screen.
 class BackupController extends GetxController {
@@ -18,12 +21,14 @@ class BackupController extends GetxController {
     required SettingsRepository settings,
     required Future<void> Function() beforeRestore,
     required Future<void> Function() afterRestore,
+    Spreadsheets spreadsheets = const Spreadsheets(),
     DateTime Function()? now,
   }) : _service = service,
        _files = files,
        _settings = settings,
        _beforeRestore = beforeRestore,
        _afterRestore = afterRestore,
+       _spreadsheets = spreadsheets,
        _now = now ?? DateTime.now;
 
   /// When a backup was last saved. About this phone, so never restored.
@@ -34,6 +39,7 @@ class BackupController extends GetxController {
   final SettingsRepository _settings;
   final Future<void> Function() _beforeRestore;
   final Future<void> Function() _afterRestore;
+  final Spreadsheets _spreadsheets;
   final DateTime Function() _now;
 
   final RxBool busy = false.obs;
@@ -65,6 +71,33 @@ class BackupController extends GetxController {
       }
     } catch (_) {
       message.value = Strings.backupFailed;
+    } finally {
+      busy.value = false;
+    }
+  }
+
+  /// Saves one part of the records as a spreadsheet, readable by anyone.
+  Future<void> export(SheetKind kind) async {
+    if (busy.value) return;
+    busy.value = true;
+    message.value = null;
+    try {
+      final rows = await _spreadsheets.rows(kind, currentLanguage());
+      if (rows.length == 1) {
+        message.value = Strings.exportNothing;
+        return;
+      }
+      final day = _now().toIso8601String().substring(0, 10);
+      final saved = await _away(
+        () => _files.save(
+          'lifeos-${kind.name}-$day.csv',
+          Csv.encode(rows),
+          mimeType: 'text/csv',
+        ),
+      );
+      if (saved) message.value = Strings.exportSaved;
+    } catch (_) {
+      message.value = Strings.exportFailed;
     } finally {
       busy.value = false;
     }
