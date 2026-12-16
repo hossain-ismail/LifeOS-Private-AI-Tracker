@@ -93,6 +93,7 @@ class HealthTab extends GetView<HealthController> {
             end: side,
             bottom: 16.w,
             child: AddFab(
+              color: AppColors.health,
               label: Strings.healthAddLabel.text,
               onTap: () => _add(context),
             ),

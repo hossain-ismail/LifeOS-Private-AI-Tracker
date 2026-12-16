@@ -55,29 +55,53 @@ class RoundIconButton extends StatelessWidget {
 }
 
 class AddFab extends StatelessWidget {
-  const AddFab({super.key, required this.onTap, required this.label});
+  const AddFab({
+    super.key,
+    required this.onTap,
+    required this.label,
+    this.color,
+  });
 
   final VoidCallback onTap;
   final String label;
 
+  /// The module's colour (amber for Money, indigo for Time). Defaults to the
+  /// primary green.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final fill = color ?? scheme.primary;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(19.w),
+    );
     return Semantics(
       button: true,
       label: label,
       excludeSemantics: true,
-      child: Material(
-        color: scheme.primary,
-        shape: const CircleBorder(),
-        elevation: 4,
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: tapSize(56),
-            height: tapSize(56),
-            child: Icon(Icons.add, size: 26.w, color: scheme.onPrimary),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(19.w),
+          boxShadow: [
+            BoxShadow(
+              color: fill.withValues(alpha: 0.42),
+              blurRadius: 30.w,
+              offset: Offset(0, 16.w),
+            ),
+          ],
+        ),
+        child: Material(
+          color: fill,
+          shape: shape,
+          child: InkWell(
+            customBorder: shape,
+            onTap: onTap,
+            child: SizedBox(
+              width: tapSize(56),
+              height: tapSize(56),
+              child: Icon(Icons.add, size: 26.w, color: Colors.white),
+            ),
           ),
         ),
       ),

@@ -87,6 +87,7 @@ class _MedicinesPageState extends State<MedicinesPage> {
               end: side,
               bottom: 16.w,
               child: AddFab(
+                color: AppColors.health,
                 label: Strings.medAddLabel.text,
                 onTap: openMedicineForm,
               ),

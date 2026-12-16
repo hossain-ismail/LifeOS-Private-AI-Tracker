@@ -53,6 +53,7 @@ class MoneyTab extends GetView<MoneyController> {
             end: side,
             bottom: 16.w,
             child: AddFab(
+              color: AppColors.money,
               label: Strings.moneyAddLabel.text,
               onTap: () => Get.toNamed<void>(
                 AppRoutes.transactionForm,

@@ -43,6 +43,7 @@ class TimeTab extends GetView<TimeController> {
             end: side,
             bottom: 16.w,
             child: AddFab(
+              color: AppColors.time,
               label: Strings.timeAddLabel.text,
               onTap: () => Get.toNamed<void>(
                 AppRoutes.timeForm,
