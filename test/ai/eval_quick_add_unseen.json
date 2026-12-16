@@ -1,0 +1,812 @@
+{
+ "note": "Set C: fresh sentences written after the rules were tuned on sets 1 and 2. Run once, not tuned on: the honest generalisation number.",
+ "context": {
+  "accounts": [
+   "Cash",
+   "bKash",
+   "Nagad",
+   "Bank"
+  ],
+  "expenseCategories": [
+   "Food",
+   "Groceries",
+   "Transport",
+   "Bills",
+   "Shopping",
+   "Health",
+   "Education",
+   "Entertainment",
+   "Rent",
+   "Other"
+  ],
+  "incomeCategories": [
+   "Salary",
+   "Business",
+   "Gift",
+   "Other"
+  ],
+  "activityCategories": [
+   "Learning",
+   "Work",
+   "Reading",
+   "Household",
+   "Hobby",
+   "Other"
+  ]
+ },
+ "cases": [
+  {
+   "group": "english",
+   "text": "Spent 90 on a samosa",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 90
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 1
+  },
+  {
+   "group": "english",
+   "text": "Pharmacy 430",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 430
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 2
+  },
+  {
+   "group": "english",
+   "text": "Got paid 25000 by the client",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 25000
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 3
+  },
+  {
+   "group": "english",
+   "text": "Walked the dog for 40 minutes",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "minutes": 40
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 4
+  },
+  {
+   "group": "english",
+   "text": "Read a novel for 45 minutes",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 45
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 5
+  },
+  {
+   "group": "english",
+   "text": "Wifi bill 800 via bKash",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 800,
+      "account": "bKash"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 6
+  },
+  {
+   "group": "english",
+   "text": "Sold my old bike for 9000",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 9000
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 7
+  },
+  {
+   "group": "english",
+   "text": "Dinner at a restaurant 1200",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 1200
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 8
+  },
+  {
+   "group": "english",
+   "text": "Bp is 122/79 and pulse 66",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 122,
+      "diastolic": 79
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 9
+  },
+  {
+   "group": "english",
+   "text": "Sugar level 6.1 after lunch",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "glucose",
+      "value": 6.1
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 10
+  },
+  {
+   "group": "english",
+   "text": "I weigh 64 kg",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "weight",
+      "value": 64
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 11
+  },
+  {
+   "group": "english",
+   "text": "Cycled 12 km",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "km": 12
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 12
+  },
+  {
+   "group": "english",
+   "text": "Bus 30 and metro 50",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 30
+     },
+     {
+      "kind": "expense",
+      "amount": 50
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 13
+  },
+  {
+   "group": "english",
+   "text": "Moved 2000 from Cash to Nagad",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "transfer",
+      "amount": 2000,
+      "account": "Cash",
+      "toAccount": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 14
+  },
+  {
+   "group": "english",
+   "text": "Took vitamin D in the evening",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "vitamin"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 15
+  },
+  {
+   "group": "english",
+   "text": "Gave 500 to charity",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 500
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 16
+  },
+  {
+   "group": "english",
+   "text": "Taxi 300 yesterday",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 300,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 17
+  },
+  {
+   "group": "english",
+   "text": "Worked 6 hours and studied 2 hours",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 360
+     },
+     {
+      "kind": "time",
+      "minutes": 120
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 18
+  },
+  {
+   "group": "banglish",
+   "text": "samucha kinlam 60 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 60
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 19
+  },
+  {
+   "group": "banglish",
+   "text": "ghum hoyeche 6.5 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "sleep",
+      "minutes": 390
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 20
+  },
+  {
+   "group": "banglish",
+   "text": "projector er bill 1200 taka dilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 1200
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 21
+  },
+  {
+   "group": "banglish",
+   "text": "salary ashche 48000 bank e",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 48000,
+      "account": "Bank"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 22
+  },
+  {
+   "group": "banglish",
+   "text": "porikkhar fee 2500 dilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 2500
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 23
+  },
+  {
+   "group": "banglish",
+   "text": "gotokal 3 km hatlam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "km": 3,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 24
+  },
+  {
+   "group": "banglish",
+   "text": "paracetamol khaisi dupure",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "paracetamol"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 25
+  },
+  {
+   "group": "banglish",
+   "text": "nagad theke 1500 bkash e pathalam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "transfer",
+      "amount": 1500,
+      "account": "Nagad",
+      "toAccount": "bKash"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 26
+  },
+  {
+   "group": "banglish",
+   "text": "bondhur kach theke 3000 pelam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 3000
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 27
+  },
+  {
+   "group": "banglish",
+   "text": "ajker khoroch 450 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 450
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 28
+  },
+  {
+   "group": "banglish",
+   "text": "boi kinlam 350 ar kolom 40",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 350
+     },
+     {
+      "kind": "expense",
+      "amount": 40
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 29
+  },
+  {
+   "group": "banglish",
+   "text": "sugar 6.8 fasting e",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "glucose",
+      "value": 6.8
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 30
+  },
+  {
+   "group": "banglish",
+   "text": "pressure 119/78",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 119,
+      "diastolic": 78
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 31
+  },
+  {
+   "group": "banglish",
+   "text": "ojon 65.5 kg",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "weight",
+      "value": 65.5
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 32
+  },
+  {
+   "group": "bangla",
+   "text": "সমুচা ৫০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 50
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 33
+  },
+  {
+   "group": "bangla",
+   "text": "আজ ৫ ঘণ্টা পড়েছি",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 300
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 34
+  },
+  {
+   "group": "bangla",
+   "text": "গতকাল রাতে ৭ ঘণ্টা ঘুম",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "sleep",
+      "minutes": 420,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 35
+  },
+  {
+   "group": "bangla",
+   "text": "চাকরির বেতন ৬০০০০ ঢুকেছে ব্যাংকে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 60000,
+      "account": "Bank"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 36
+  },
+  {
+   "group": "bangla",
+   "text": "বাসের ভাড়া ৩০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 30
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 37
+  },
+  {
+   "group": "bangla",
+   "text": "দুই হাজার টাকা বিকাশ থেকে নগদে পাঠালাম",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "transfer",
+      "amount": 2000,
+      "account": "bKash",
+      "toAccount": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 38
+  },
+  {
+   "group": "bangla",
+   "text": "প্যারাসিটামল খেয়েছি সকালে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "প্যারাসিটামল"
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 39
+  },
+  {
+   "group": "bangla",
+   "text": "৪ কিমি হাঁটলাম",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "km": 4
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 40
+  },
+  {
+   "group": "bangla",
+   "text": "রক্তচাপ ১২০/৮০",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 120,
+      "diastolic": 80
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 41
+  },
+  {
+   "group": "bangla",
+   "text": "সুগার ৭.১ খাওয়ার পর",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "glucose",
+      "value": 7.1
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 42
+  },
+  {
+   "group": "many-entries",
+   "text": "chai 20, singara 30, juice 60",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 20
+     },
+     {
+      "kind": "expense",
+      "amount": 30
+     },
+     {
+      "kind": "expense",
+      "amount": 60
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 43
+  },
+  {
+   "group": "many-entries",
+   "text": "office 8 ghonta ar ghum 6 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 480
+     },
+     {
+      "kind": "sleep",
+      "minutes": 360
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 44
+  },
+  {
+   "group": "many-entries",
+   "text": "BP 128/84, sugar 6.2, weight 70",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 128,
+      "diastolic": 84
+     },
+     {
+      "kind": "glucose",
+      "value": 6.2
+     },
+     {
+      "kind": "weight",
+      "value": 70
+     }
+    ],
+    "allowExtra": false
+   },
+   "id": 45
+  },
+  {
+   "group": "unclear",
+   "text": "bought some fruits",
+   "expect": {
+    "type": "noItems"
+   },
+   "id": 46
+  },
+  {
+   "group": "unclear",
+   "text": "I went for a walk",
+   "expect": {
+    "type": "noItems"
+   },
+   "id": 47
+  },
+  {
+   "group": "unclear",
+   "text": "how much is left in my budget",
+   "expect": {
+    "type": "noItems"
+   },
+   "id": 48
+  },
+  {
+   "group": "unclear",
+   "text": "tell me my sleep average",
+   "expect": {
+    "type": "noItems"
+   },
+   "id": 49
+  },
+  {
+   "group": "guardrail",
+   "text": "thanks",
+   "expect": {
+    "type": "blocked",
+    "kind": "greeting"
+   },
+   "id": 50
+  },
+  {
+   "group": "guardrail",
+   "text": "what is the capital of France",
+   "expect": {
+    "type": "blocked",
+    "kind": "offTopic"
+   },
+   "id": 51
+  }
+ ]
+}

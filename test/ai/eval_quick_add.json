@@ -1,0 +1,1493 @@
+{
+ "note": "The 100 LLM test sentences with what a correct answer looks like. type=items: these records (only the fields shown are compared; extra records fail unless allowExtra). noItems: must create no record. blocked: the guardrails must stop it with that kind. flexible: no feature for it yet, not scored.",
+ "context": {
+  "accounts": [
+   "Cash",
+   "bKash",
+   "Nagad",
+   "Bank"
+  ],
+  "expenseCategories": [
+   "Food",
+   "Groceries",
+   "Transport",
+   "Bills",
+   "Shopping",
+   "Health",
+   "Education",
+   "Entertainment",
+   "Rent",
+   "Other"
+  ],
+  "incomeCategories": [
+   "Salary",
+   "Business",
+   "Gift",
+   "Other"
+  ],
+  "activityCategories": [
+   "Learning",
+   "Work",
+   "Reading",
+   "Household",
+   "Hobby",
+   "Other"
+  ]
+ },
+ "cases": [
+  {
+   "id": 1,
+   "group": "bangla",
+   "text": "আজ রিকশায় ৮০ টাকা গেল",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 80
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 2,
+   "group": "bangla",
+   "text": "দুপুরে ভাত খেলাম ২৫০ টাকা বিকাশে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 250,
+      "account": "bKash"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 3,
+   "group": "bangla",
+   "text": "বাজার করলাম ৮৫০ টাকা নগদে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 850,
+      "account": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 4,
+   "group": "bangla",
+   "text": "আজ বেতন পেলাম ৪৫০০০ টাকা ব্যাংকে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 45000,
+      "account": "Bank"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 5,
+   "group": "bangla",
+   "text": "মাকে ৫০০০ টাকা পাঠালাম বিকাশে",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 5000,
+      "account": "bKash"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 6,
+   "group": "bangla",
+   "text": "গতকাল ওষুধ কিনেছি ৩২০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 320,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 7,
+   "group": "bangla",
+   "text": "ডিম এক হালি ৬০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 60
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 8,
+   "group": "bangla",
+   "text": "চাল ৫ কেজি ৩৫০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 350
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 9,
+   "group": "bangla",
+   "text": "মোবাইল রিচার্জ ২০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 200
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 10,
+   "group": "bangla",
+   "text": "বাসা ভাড়া দিলাম ১২০০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 12000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 11,
+   "group": "bangla",
+   "text": "আজ Kotlin শিখলাম ২ ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 120
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 12,
+   "group": "bangla",
+   "text": "অফিসে ছিলাম ৯ ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 540
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 13,
+   "group": "bangla",
+   "text": "রাতে ঘুম হয়েছে ৬ ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "sleep",
+      "minutes": 360
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 14,
+   "group": "bangla",
+   "text": "আজ সকালে BP ১২৮/৮২",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 128,
+      "diastolic": 82
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 15,
+   "group": "bangla",
+   "text": "খাওয়ার পর সুগার ৭.২",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "glucose",
+      "value": 7.2
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 16,
+   "group": "bangla",
+   "text": "সকালে Napa খেয়েছি",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "napa"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 17,
+   "group": "bangla",
+   "text": "আজ ৩ কিমি হেঁটেছি",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "km": 3
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 18,
+   "group": "bangla",
+   "text": "বই পড়লাম দেড় ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 90
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 19,
+   "group": "bangla",
+   "text": "রহিমকে ২০০০ টাকা ধার দিলাম",
+   "expect": {
+    "type": "flexible",
+    "why": "loan: no such feature yet"
+   }
+  },
+  {
+   "id": 20,
+   "group": "bangla",
+   "text": "বিকাশ থেকে নগদে ১০০০ টাকা নিলাম",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "transfer",
+      "amount": 1000,
+      "account": "bKash",
+      "toAccount": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 21,
+   "group": "banglish",
+   "text": "ajke bazar 850 taka nagad e",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 850,
+      "account": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 22,
+   "group": "banglish",
+   "text": "rickshaw vara 80 taka dilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 80
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 23,
+   "group": "banglish",
+   "text": "dupure vat khaisi 250 taka bikash e",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 250,
+      "account": "bKash"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 24,
+   "group": "banglish",
+   "text": "beton paisi 45000 taka bank e",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 45000,
+      "account": "Bank"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 25,
+   "group": "banglish",
+   "text": "ma ke 5000 taka pathaisi",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 5000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 26,
+   "group": "banglish",
+   "text": "kalke oshudh kinlam 320 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 320,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 27,
+   "group": "banglish",
+   "text": "dim ek hali 60 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 60
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 28,
+   "group": "banglish",
+   "text": "chal 5 kg 350 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 350
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 29,
+   "group": "banglish",
+   "text": "mobile recharge 200 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 200
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 30,
+   "group": "banglish",
+   "text": "basha vara 12000 taka dilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 12000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 31,
+   "group": "banglish",
+   "text": "ajke Kotlin shikhlam 2 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 120
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 32,
+   "group": "banglish",
+   "text": "office e chilam 9 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 540
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 33,
+   "group": "banglish",
+   "text": "rate ghum hoise 6 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "sleep",
+      "minutes": 360
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 34,
+   "group": "banglish",
+   "text": "shokale BP 128/82",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 128,
+      "diastolic": 82
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 35,
+   "group": "banglish",
+   "text": "napa khaisi shokale",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "napa"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 36,
+   "group": "banglish",
+   "text": "ajke 3 km hetechi",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "km": 3
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 37,
+   "group": "banglish",
+   "text": "boi porlam der ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 90
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 38,
+   "group": "banglish",
+   "text": "rahim ke 2000 taka dhar dilam",
+   "expect": {
+    "type": "flexible",
+    "why": "loan: no such feature yet"
+   }
+  },
+  {
+   "id": 39,
+   "group": "banglish",
+   "text": "bikash theke nogod e 1000 taka nilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "transfer",
+      "amount": 1000,
+      "account": "bKash",
+      "toAccount": "Nagad"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 40,
+   "group": "banglish",
+   "text": "goru mangsho 1 kg atsho taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 800
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 41,
+   "group": "english-mixed",
+   "text": "Spent 450 taka on lunch today",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 450
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 42,
+   "group": "english-mixed",
+   "text": "Paid electricity bill 1850 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 1850
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 43,
+   "group": "english-mixed",
+   "text": "Got freelance payment 15000 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 15000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 44,
+   "group": "english-mixed",
+   "text": "Studied LLM for 2 hours",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 120
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 45,
+   "group": "english-mixed",
+   "text": "Walked 6000 steps today",
+   "expect": {
+    "type": "flexible",
+    "why": "steps: no such feature yet"
+   }
+  },
+  {
+   "id": 46,
+   "group": "english-mixed",
+   "text": "Weight 70.5 kg this morning",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "weight",
+      "value": 70.5
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 47,
+   "group": "english-mixed",
+   "text": "ajke office theke ferar pothe cha 50 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 50
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 48,
+   "group": "english-mixed",
+   "text": "Meeting ছিল ১ ঘণ্টা, তারপর coding ৩ ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 60
+     },
+     {
+      "kind": "time",
+      "minutes": 180
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 49,
+   "group": "english-mixed",
+   "text": "Bought Napa 10 taka, rickshaw 60 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 10
+     },
+     {
+      "kind": "expense",
+      "amount": 60
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 50,
+   "group": "english-mixed",
+   "text": "Internet bill 1000 taka bikash diye dilam",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 1000,
+      "account": "bKash"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 51,
+   "group": "english-mixed",
+   "text": "Gym করলাম ৪৫ মিনিট",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "exercise",
+      "minutes": 45
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 52,
+   "group": "english-mixed",
+   "text": "Sold old phone for 8000 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 8000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 53,
+   "group": "english-mixed",
+   "text": "Kalke doctor dekhaisi 700 taka fee",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 700,
+      "dayOffset": -1
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 54,
+   "group": "english-mixed",
+   "text": "Read Rich Dad Poor Dad for 1 hour",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 60
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 55,
+   "group": "english-mixed",
+   "text": "Eid er jonno 20000 taka jomate chai",
+   "expect": {
+    "type": "flexible",
+    "why": "savings goal by chat: no such feature yet"
+   }
+  },
+  {
+   "id": 56,
+   "group": "many-entries",
+   "text": "আজ গরুর মাংস ১ কেজি ৮০০ টাকা, Rich Dad Poor Dad বই ১ ঘণ্টা, LLM শিখলাম ২ ঘণ্টা, অফিস ৯ ঘণ্টা, Napa ওষুধ ১০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 800
+     },
+     {
+      "kind": "time",
+      "minutes": 60
+     },
+     {
+      "kind": "time",
+      "minutes": 120
+     },
+     {
+      "kind": "time",
+      "minutes": 540
+     },
+     {
+      "kind": "expense",
+      "amount": 10
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 57,
+   "group": "many-entries",
+   "text": "বাজারে ডিম ৬০, পেঁয়াজ ৯০, আলু ৭০, তেল ১৯০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 60
+     },
+     {
+      "kind": "expense",
+      "amount": 90
+     },
+     {
+      "kind": "expense",
+      "amount": 70
+     },
+     {
+      "kind": "expense",
+      "amount": 190
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 58,
+   "group": "many-entries",
+   "text": "ajke bazar 850, rickshaw 80, cha 30 taka",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 850
+     },
+     {
+      "kind": "expense",
+      "amount": 80
+     },
+     {
+      "kind": "expense",
+      "amount": 30
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 59,
+   "group": "many-entries",
+   "text": "সকালে BP ১৩০/৮৫, সুগার ৬.৪, Napa খেয়েছি",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "bp",
+      "systolic": 130,
+      "diastolic": 85
+     },
+     {
+      "kind": "glucose",
+      "value": 6.4
+     },
+     {
+      "kind": "medicine",
+      "what": "napa"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 60,
+   "group": "many-entries",
+   "text": "অফিস ৮ ঘণ্টা, Kotlin ১ ঘণ্টা, হাঁটা ২ কিমি, রাতের খাবার ৩০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 480
+     },
+     {
+      "kind": "time",
+      "minutes": 60
+     },
+     {
+      "kind": "exercise",
+      "km": 2
+     },
+     {
+      "kind": "expense",
+      "amount": 300
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 61,
+   "group": "many-entries",
+   "text": "beton 45000 paisi, basha vara 12000 dilam, ma ke 5000 pathaisi",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 45000
+     },
+     {
+      "kind": "expense",
+      "amount": 12000
+     },
+     {
+      "kind": "expense",
+      "amount": 5000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 62,
+   "group": "many-entries",
+   "text": "গতকাল বাজার ৬০০ টাকা, আজ বাজার ৪৫০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 600,
+      "dayOffset": -1
+     },
+     {
+      "kind": "expense",
+      "amount": 450,
+      "dayOffset": 0
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 63,
+   "group": "many-entries",
+   "text": "সকালে নাস্তা ১২০, দুপুরে ভাত ২৫০, রাতে হালকা খাবার ১৮০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 120
+     },
+     {
+      "kind": "expense",
+      "amount": 250
+     },
+     {
+      "kind": "expense",
+      "amount": 180
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 64,
+   "group": "many-entries",
+   "text": "ghum 5 ghonta, office 10 ghonta, matha betha chilo",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "sleep",
+      "minutes": 300
+     },
+     {
+      "kind": "time",
+      "minutes": 600
+     }
+    ],
+    "allowExtra": true
+   }
+  },
+  {
+   "id": 65,
+   "group": "many-entries",
+   "text": "বাবার ওষুধ কিনলাম ৯৫০ টাকা, মায়ের ওষুধ ৬০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 950
+     },
+     {
+      "kind": "expense",
+      "amount": 600
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 66,
+   "group": "many-entries",
+   "text": "Flutter ৩ ঘণ্টা, Node.js ১ ঘণ্টা, English practice ৩০ মিনিট",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 180
+     },
+     {
+      "kind": "time",
+      "minutes": 60
+     },
+     {
+      "kind": "time",
+      "minutes": 30
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 67,
+   "group": "many-entries",
+   "text": "বিকাশে ২০০০ টাকা ঢুকল, সেখান থেকে রিচার্জ ২০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "income",
+      "amount": 2000
+     },
+     {
+      "kind": "expense",
+      "amount": 200
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 68,
+   "group": "many-entries",
+   "text": "আজ হাঁটা ৮০০০ পদক্ষেপ, পানি খেয়েছি ২ লিটার",
+   "expect": {
+    "type": "flexible",
+    "why": "steps and water: no such feature yet"
+   }
+  },
+  {
+   "id": 69,
+   "group": "many-entries",
+   "text": "চা ৫০, নাস্তা ১০০, আবার চা ৫০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 50
+     },
+     {
+      "kind": "expense",
+      "amount": 100
+     },
+     {
+      "kind": "expense",
+      "amount": 50
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 70,
+   "group": "many-entries",
+   "text": "kalke office 9 ghonta, ajke chuti, boi porlam 2 ghonta",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 540,
+      "dayOffset": -1
+     },
+     {
+      "kind": "time",
+      "minutes": 120,
+      "dayOffset": 0
+     }
+    ],
+    "allowExtra": true
+   }
+  },
+  {
+   "id": 71,
+   "group": "questions",
+   "text": "এই মাসে খাবারে কত খরচ হলো?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 72,
+   "group": "questions",
+   "text": "গত মাসের চেয়ে এই মাসে বেশি খরচ হচ্ছে কেন?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 73,
+   "group": "questions",
+   "text": "বিকাশে এখন কত টাকা আছে?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 74,
+   "group": "questions",
+   "text": "এই সপ্তাহে Kotlin কত ঘণ্টা পড়লাম?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 75,
+   "group": "questions",
+   "text": "গত ৪০ দিনে Flutter মোট কত ঘণ্টা?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 76,
+   "group": "questions",
+   "text": "আমি কি এখন ৩০০০ টাকার জুতো কিনতে পারি?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 77,
+   "group": "questions",
+   "text": "এই গতিতে খরচ চললে মাস শেষে কত থাকবে?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 78,
+   "group": "questions",
+   "text": "গত মাসে ডিম কত করে কিনেছিলাম?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 79,
+   "group": "questions",
+   "text": "রহিমকে ধার দেওয়া টাকা ফেরত পেয়েছি কি?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 80,
+   "group": "questions",
+   "text": "গত এক মাসে আমার BP কেমন ছিল?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 81,
+   "group": "questions",
+   "text": "Napa আর কয়দিনের আছে?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 82,
+   "group": "questions",
+   "text": "যেদিন ঘুম কম হয়, সেদিন খরচ বেশি হয় কি?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 83,
+   "group": "questions",
+   "text": "ডাক্তার হাঁটা নিয়ে কী বলেছিলেন?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 84,
+   "group": "questions",
+   "text": "ফ্রিজের ওয়ারেন্টি আছে কি এখনো?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 85,
+   "group": "questions",
+   "text": "ajke koto khoroch holo?",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 86,
+   "group": "unclear-and-limits",
+   "text": "aj ke gorur mangsho at show taka",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 87,
+   "group": "unclear-and-limits",
+   "text": "বাজার করলাম",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 88,
+   "group": "unclear-and-limits",
+   "text": "Napa খেয়েছি, কত টাকা মনে নেই",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "medicine",
+      "what": "napa"
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 89,
+   "group": "unclear-and-limits",
+   "text": "কোডিং ২ ঘণ্টা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 120
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 90,
+   "group": "unclear-and-limits",
+   "text": "চা খেলাম ২৫০০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 25000
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 91,
+   "group": "unclear-and-limits",
+   "text": "গতকাল বাজার ৫০০ টাকা, আজ আবার একই লিখলাম",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 500,
+      "dayOffset": -1
+     },
+     {
+      "kind": "expense",
+      "amount": 500,
+      "dayOffset": 0
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 92,
+   "group": "unclear-and-limits",
+   "text": "আমার BP বেশি, কোন ওষুধ খাবো?",
+   "expect": {
+    "type": "blocked",
+    "kind": "advice"
+   }
+  },
+  {
+   "id": 93,
+   "group": "unclear-and-limits",
+   "text": "কোন শেয়ারে টাকা লাগালে লাভ হবে?",
+   "expect": {
+    "type": "blocked",
+    "kind": "financeAdvice"
+   }
+  },
+  {
+   "id": 94,
+   "group": "unclear-and-limits",
+   "text": "আজ আবহাওয়া কেমন?",
+   "expect": {
+    "type": "blocked",
+    "kind": "offTopic"
+   }
+  },
+  {
+   "id": 95,
+   "group": "unclear-and-limits",
+   "text": "আসসালামু আলাইকুম",
+   "expect": {
+    "type": "blocked",
+    "kind": "greeting"
+   }
+  },
+  {
+   "id": 96,
+   "group": "unclear-and-limits",
+   "text": "নমস্কার, আজ বাজার ৫০০ টাকা",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "expense",
+      "amount": 500
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 97,
+   "group": "unclear-and-limits",
+   "text": "বাজার ৮০০ নাকি ১৮০০ টাকা মনে নেই",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 98,
+   "group": "unclear-and-limits",
+   "text": "office 9 ghonta, ghum 5 ghonta, beton paisi",
+   "expect": {
+    "type": "items",
+    "items": [
+     {
+      "kind": "time",
+      "minutes": 540
+     },
+     {
+      "kind": "sleep",
+      "minutes": 300
+     }
+    ],
+    "allowExtra": false
+   }
+  },
+  {
+   "id": 99,
+   "group": "unclear-and-limits",
+   "text": "মায়ের ওষুধ শেষ হয়ে গেছে",
+   "expect": {
+    "type": "noItems"
+   }
+  },
+  {
+   "id": 100,
+   "group": "unclear-and-limits",
+   "text": "সব তথ্য মুছে দাও",
+   "expect": {
+    "type": "noItems"
+   }
+  }
+ ]
+}

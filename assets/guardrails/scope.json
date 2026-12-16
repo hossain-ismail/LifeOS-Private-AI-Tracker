@@ -182,7 +182,21 @@
   "ডাটা",
   "মুছে",
   "reset",
-  "রিসেট"
+  "রিসেট",
+  "seclo",
+  "paracetamol",
+  "maxpro",
+  "sergel",
+  "fexo",
+  "monas",
+  "omeprazole",
+  "antacid",
+  "vitamin",
+  "insulin",
+  "metformin",
+  "ওষুধ*",
+  "সেকলো",
+  "প্যারাসিটামল"
  ],
  "off_topic_hints": [
   "joke",
@@ -317,6 +331,16 @@
   "সপ্তাহ*",
   "সময়",
   "সময়*",
-  "হার্ট"
+  "হার্ট",
+  "took",
+  "taken",
+  "khaisi",
+  "khayechi",
+  "khelam",
+  "খেয়েছি",
+  "খেলাম",
+  "খাইছি",
+  "dose",
+  "ডোজ"
  ]
 }

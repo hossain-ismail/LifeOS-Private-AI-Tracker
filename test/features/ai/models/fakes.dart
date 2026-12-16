@@ -106,6 +106,9 @@ class FakeLlmEngine implements LlmEngine {
   Completer<void>? completeGate;
   final List<LlmRequest> requests = [];
 
+  /// Answers handed out one by one before falling back to [answer].
+  final List<String> answers = [];
+
   @override
   bool get isLoaded => loadedNow;
 
@@ -122,7 +125,7 @@ class FakeLlmEngine implements LlmEngine {
     requests.add(request);
     if (completeGate != null) await completeGate!.future;
     if (failComplete) throw const LlmEngineException('boom');
-    return answer;
+    return answers.isNotEmpty ? answers.removeAt(0) : answer;
   }
 
   @override

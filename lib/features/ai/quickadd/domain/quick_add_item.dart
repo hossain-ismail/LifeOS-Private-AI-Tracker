@@ -75,6 +75,29 @@ class ProposedItem {
   /// "HH:MM", when the user said a time.
   final String? timeOfDay;
 
+  ProposedItem copyWith({
+    int? dayOffset,
+    String? category,
+    String? account,
+    String? what,
+  }) => ProposedItem(
+    kind: kind,
+    amount: amount,
+    what: what ?? this.what,
+    category: category ?? this.category,
+    account: account ?? this.account,
+    toAccount: toAccount,
+    minutes: minutes,
+    systolic: systolic,
+    diastolic: diastolic,
+    pulse: pulse,
+    value: value,
+    km: km,
+    context: context,
+    dayOffset: dayOffset ?? this.dayOffset,
+    timeOfDay: timeOfDay,
+  );
+
   /// Fields this kind needs that the model did not give.
   List<QuickAddField> get missing {
     bool none(Object? v) => v == null || (v is String && v.trim().isEmpty);
