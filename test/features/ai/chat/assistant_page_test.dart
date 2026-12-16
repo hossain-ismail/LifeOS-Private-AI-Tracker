@@ -425,4 +425,20 @@ void main() {
     expect((on.year, on.month, on.day), (2026, 12, 5));
     expect(saved.amountMinor, 25000);
   });
+
+  testWidgets('the card shows the date of something older than a week', (
+    t,
+  ) async {
+    await open(t);
+    await t.tap(find.text('Add').first);
+    await settle(t);
+    await t.enterText(
+      find.byKey(const Key('quick_input')),
+      'lunch 250 taka bkash 1 december',
+    );
+    await t.tap(find.widgetWithText(FilledButton, 'Add'));
+    await settle(t);
+    expect(find.textContaining('1 December'), findsWidgets);
+    expect(find.textContaining('days ago'), findsNothing);
+  });
 }
