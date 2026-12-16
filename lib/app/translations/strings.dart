@@ -778,6 +778,26 @@ abstract class Strings {
     en: 'Used by weekly budgets',
     bn: 'সাপ্তাহিক বাজেটে ব্যবহার হয়',
   );
+  static const settingsSecMoney = AppString(
+    'settings.sec.money',
+    en: 'Money',
+    bn: 'টাকাপয়সা',
+  );
+  static const settingsSecLife = AppString(
+    'settings.sec.life',
+    en: 'Goals and documents',
+    bn: 'লক্ষ্য ও নথি',
+  );
+  static const settingsSecAssistant = AppString(
+    'settings.sec.assistant',
+    en: 'Assistant',
+    bn: 'সহকারী',
+  );
+  static const settingsSecApp = AppString(
+    'settings.sec.app',
+    en: 'App',
+    bn: 'অ্যাপ',
+  );
   static const pickWeekStart = AppString(
     'settings.weekStart.pick',
     en: 'Choose the first day of the week',
@@ -3739,6 +3759,10 @@ abstract class Strings {
     month12,
     settingsWeekStart,
     settingsWeekStartDesc,
+    settingsSecMoney,
+    settingsSecLife,
+    settingsSecAssistant,
+    settingsSecApp,
     pickWeekStart,
     dayMonday,
     dayTuesday,
