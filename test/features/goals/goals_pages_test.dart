@@ -152,6 +152,32 @@ void main() {
       expect(find.text('1h of 2h 30m · 40%'), findsOneWidget);
     });
 
+    testWidgets('a saving goal when more was spent than earned says so', (
+      tester,
+    ) async {
+      // The sample has a 12 dollar expense and no dollar income.
+      await openGoals(
+        tester,
+        goals: FakeGoalRepository([
+          const Goal(
+            id: 'u',
+            metric: GoalMetric.saving,
+            period: GoalPeriod.monthly,
+            target: 10000,
+            categoryId: null,
+            currencyCode: 'USD',
+            startDay: CalendarDay(2026, 12, 1),
+          ),
+        ]),
+      );
+      expect(
+        find.text('You spent more than you earned so far.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('0 of'), findsWidgets);
+      expect(find.text('Goal reached'), findsNothing);
+    });
+
     testWidgets('no goals: an invitation', (tester) async {
       await openGoals(tester, goals: FakeGoalRepository());
       expect(find.text('No goals yet. Tap + to set one.'), findsOneWidget);
