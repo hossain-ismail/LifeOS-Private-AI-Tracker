@@ -115,6 +115,15 @@ class ClauseParser {
     double? minutes;
     double? km;
     final usedUnit = <int>{if (range != null) range.index};
+    // "4 pcs", "2 kg", "1 liter": how many were bought, not a price.
+    ({double value, String? unit})? quantity;
+    void takeQuantity(int i, String unit) {
+      quantity ??= (
+        value: double.parse(tokens[i]),
+        unit: const {'ta', 'টা', 'টি'}.contains(unit) ? null : unit,
+      );
+    }
+
     // A number stuck to a unit the rules do not know ("15xyz") is not a
     // price: it is better to ask than to save a wrong expense.
     for (var i = 0; i < matches.length - 1; i++) {
@@ -147,23 +156,15 @@ class ClauseParser {
         km = (km ?? 0) + n;
         usedUnit.add(i);
       } else if (PhraseMatcher.containsAny(
-        nextToken,
-        lexicon.list('weight_units'),
-      )) {
+            nextToken,
+            lexicon.list('weight_units'),
+          ) ||
+          PhraseMatcher.containsAny(
+            nextToken,
+            lexicon.list('quantity_units'),
+          )) {
         usedUnit.add(i);
-      } else if (const {
-        'ta',
-        'টা',
-        'টি',
-        'hali',
-        'হালি',
-        'pcs',
-        'piece',
-        'pieces',
-        'dozen',
-        'ডজন',
-      }.contains(tokens[i + 1])) {
-        usedUnit.add(i);
+        takeQuantity(i, tokens[i + 1]);
       }
     }
     final totalMinutes = (hours == null && minutes == null)
@@ -229,9 +230,9 @@ class ClauseParser {
     }
 
     // ---- a medicine that was taken ----------------------------------------------------
-    final money = _money(tokens, usedUnit);
+    final firstMoney = _money(tokens, usedUnit);
     final hasCurrency = has('currency');
-    if (has('take') && !(money.amount != null && hasCurrency)) {
+    if (has('take') && !(firstMoney.amount != null && hasCurrency)) {
       final name = _medicineName(tokens);
       if (name != null) {
         return done(
@@ -257,9 +258,42 @@ class ClauseParser {
     }
 
     // ---- money -----------------------------------------------------------------------------
+    // "bought 4 eggs for 45", "3 shirts 1500": a small count right before a
+    // word is how many, when a price is given or the user says they bought.
+    var priceSkip = usedUnit;
+    if (quantity == null) {
+      final free = [
+        for (var i = 0; i < tokens.length; i++)
+          if (_isNum.hasMatch(tokens[i]) &&
+              !usedUnit.contains(i) &&
+              !(i + 1 < tokens.length &&
+                  (tokens[i + 1] == 'am' || tokens[i + 1] == 'pm')))
+            i,
+      ];
+      for (final i in free) {
+        final n = double.parse(tokens[i]);
+        if (n != n.truncate() || n < 1 || n > 50) continue;
+        if (i + 1 >= tokens.length) continue;
+        final next = tokens[i + 1];
+        if (_isNum.hasMatch(next) || _knownUnit(next)) continue;
+        if (PhraseMatcher.containsAny(
+          [next],
+          [...lexicon.list('skip_words'), ...lexicon.list('day_words')],
+        )) {
+          continue;
+        }
+        if (free.length >= 2 || (has('buy_words') && n <= 20)) {
+          quantity = (value: n, unit: null);
+          priceSkip = {...usedUnit, i};
+          break;
+        }
+      }
+    }
+    final money = quantity == null ? firstMoney : _money(tokens, priceSkip);
     final moneyCue =
         hasCurrency ||
         has('expense_verbs') ||
+        has('buy_words') ||
         has('income') ||
         category('expense') != null ||
         money.amount != null;
@@ -285,9 +319,11 @@ class ClauseParser {
       ProposedItem(
         kind: kind,
         amount: money.amount,
-        what: _what(tokens, usedUnit, extra),
+        what: _what(tokens, priceSkip, extra),
         category: category(isIncome ? 'income' : 'expense'),
         account: accounts.isEmpty ? null : accounts.first.key,
+        quantity: quantity?.value,
+        quantityUnit: quantity?.unit,
       ),
     );
   }
@@ -450,7 +486,23 @@ class ClauseParser {
       lexicon.list('choice_words'),
     );
     final pool = beside.isNotEmpty ? beside : candidates;
-    final values = {for (final i in pool) double.parse(tokens[i])};
+    var values = {for (final i in pool) double.parse(tokens[i])};
+    // "at 45", "for 45", "dam 45": the number after a price word is the price.
+    if (values.length > 1 && beside.isEmpty) {
+      final cued = {
+        for (final i in pool)
+          if (i > 0 &&
+              const {
+                'at',
+                'for',
+                'dam',
+                'দাম',
+                'price',
+              }.contains(tokens[i - 1]))
+            double.parse(tokens[i]),
+      };
+      if (cued.length == 1) values = cued;
+    }
     if (values.length > 1 || (hasChoice && candidates.length > 1)) {
       return (amount: null, ambiguous: true);
     }
@@ -599,6 +651,8 @@ class ClauseParser {
       ...lexicon.list('minute_units'),
       ...lexicon.list('distance_units'),
       ...lexicon.list('weight_units'),
+      ...lexicon.list('quantity_units'),
+      ...lexicon.list('buy_words'),
       ...lexicon.list('skip_words'),
       ...lexicon.list('yesterday'),
       ...lexicon.list('today'),

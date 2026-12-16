@@ -126,7 +126,7 @@ void main() {
       expect(d.accountId, 'a-bkash');
       expect(d.categoryId, 'c-food');
       expect(d.amountMinor, 25000);
-      expect(d.note, 'lunch');
+      expect(d.note, 'Lunch');
       expect(d.type, TransactionType.expense);
       expect(d.source.name, 'aiChat');
       expect(d.occurredAt, now);

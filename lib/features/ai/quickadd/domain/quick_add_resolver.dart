@@ -10,6 +10,8 @@ import '../../../health/domain/medicine.dart';
 import '../../../health/domain/medicine_rules.dart';
 import '../../../profile/domain/currency.dart';
 import '../../../time/domain/time_entry.dart';
+import '../../../../shared/format/current_language.dart';
+import '../../../../shared/format/number_text.dart';
 import '../../../../shared/time/user_clock.dart';
 import '../../guardrails/domain/text_normalizer.dart';
 import 'quick_add_card.dart';
@@ -71,6 +73,25 @@ class QuickAddResolver {
   static const Map<String, String> _expenseKeys = {'other': 'other_expense'};
   static const Map<String, String> _incomeKeys = {'other': 'other_income'};
   static const Map<String, String> _activityKeys = {'other': 'other_time'};
+
+  /// The note saved with a purchase: "Egg (4 pcs)". Without a quantity it is
+  /// just the name, started with a capital letter.
+  static String? noteFor(ProposedItem item) {
+    final what = item.what?.trim() ?? '';
+    final q = item.quantity;
+    if (what.isEmpty && q == null) return null;
+    final name = what.isEmpty ? '' : what[0].toUpperCase() + what.substring(1);
+    if (q == null) return name;
+    final language = currentLanguage();
+    final number = NumberText.digits(
+      q == q.truncate() ? '${q.truncate()}' : '$q',
+      language,
+    );
+    final amount = item.quantityUnit == null
+        ? number
+        : '$number ${item.quantityUnit}';
+    return name.isEmpty ? amount : '$name ($amount)';
+  }
 
   QuickAddCard resolve(
     ProposedItem item, {
@@ -341,7 +362,7 @@ class QuickAddResolver {
           categoryId: category!.id,
           amountMinor: minor,
           occurredAt: _moment(item),
-          note: item.what,
+          note: noteFor(item),
           source: TransactionSource.aiChat,
         ),
       ),

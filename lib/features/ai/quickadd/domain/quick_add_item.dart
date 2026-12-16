@@ -43,6 +43,8 @@ class ProposedItem {
     this.context,
     this.dayOffset = 0,
     this.timeOfDay,
+    this.quantity,
+    this.quantityUnit,
   });
 
   final QuickAddKind kind;
@@ -75,6 +77,11 @@ class ProposedItem {
   /// "HH:MM", when the user said a time.
   final String? timeOfDay;
 
+  /// How many were bought ("4" of "4 pcs egg"), and the unit as written.
+  /// Only for money records; the amount stays the price.
+  final double? quantity;
+  final String? quantityUnit;
+
   ProposedItem copyWith({
     int? dayOffset,
     String? category,
@@ -97,6 +104,8 @@ class ProposedItem {
     context: context,
     dayOffset: dayOffset ?? this.dayOffset,
     timeOfDay: timeOfDay,
+    quantity: quantity,
+    quantityUnit: quantityUnit,
   );
 
   /// This record with one missing field filled in by the user.
@@ -119,6 +128,8 @@ class ProposedItem {
         context: context,
         dayOffset: dayOffset,
         timeOfDay: timeOfDay,
+        quantity: quantity,
+        quantityUnit: quantityUnit,
       );
 
   /// Fields this kind needs that the model did not give.

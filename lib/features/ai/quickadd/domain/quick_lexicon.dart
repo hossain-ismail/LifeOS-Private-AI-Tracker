@@ -45,7 +45,14 @@ class QuickLexicon {
       'pulse',
     ];
     // Lists that may be absent from an older lexicon file.
-    const optional = ['range_cues', 'day_words', 'each_words', 'filler_words'];
+    const optional = [
+      'range_cues',
+      'day_words',
+      'each_words',
+      'filler_words',
+      'quantity_units',
+      'buy_words',
+    ];
     for (final k in optional) {
       final raw = json[k];
       lists[k] = raw is List
