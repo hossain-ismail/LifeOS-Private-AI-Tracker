@@ -111,6 +111,7 @@ void main() {
     await expense('lunch 250 31 february', 0, 250);
     await expense('december 20 taka lunch', 0, 20);
     await expense('lunch 250 may be', 0, 250);
+    await expense('lunch 20 may be', 0, 20);
     // A year still to come.
     final later = await run('lunch 250 5 december 2027');
     expect([for (final i in later) i.dayOffset], everyElement(0));
