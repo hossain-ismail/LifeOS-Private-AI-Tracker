@@ -12,6 +12,8 @@ import '../../features/finance/presentation/reports_page.dart';
 import '../../features/finance/presentation/transaction_form_page.dart';
 import '../../features/documents/presentation/document_form_page.dart';
 import '../../features/documents/presentation/documents_page.dart';
+import '../../features/backup/presentation/backup_binding.dart';
+import '../../features/backup/presentation/backup_page.dart';
 import '../../features/goals/presentation/goal_form_page.dart';
 import '../../features/goals/presentation/goals_page.dart';
 import '../../features/health/presentation/health_charts_page.dart';
@@ -150,6 +152,11 @@ abstract class AppPages {
       name: AppRoutes.goalForm,
       page: () => const GoalFormPage(),
       binding: GoalFormBinding(),
+    ),
+    GetPage<void>(
+      name: AppRoutes.backup,
+      page: () => const BackupPage(),
+      binding: BackupBinding(),
     ),
     GetPage<void>(
       name: AppRoutes.documents,
