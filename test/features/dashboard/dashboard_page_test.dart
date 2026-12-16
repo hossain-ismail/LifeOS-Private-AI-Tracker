@@ -93,6 +93,19 @@ void main() {
 
   /// Scrolls to [finder] first: the page is longer than the screen.
   Future<void> tapOn(WidgetTester tester, Finder finder) async {
+    // The page builds its lower cards only when scrolled to.
+    if (finder.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        finder,
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+    }
     await tester.ensureVisible(finder);
     await settle(tester);
     await tester.tap(finder);

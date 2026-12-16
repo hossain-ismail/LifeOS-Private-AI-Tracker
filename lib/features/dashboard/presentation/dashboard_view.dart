@@ -30,6 +30,7 @@ import '../../time/presentation/time_labels.dart';
 import '../domain/dashboard_math.dart';
 import '../domain/home_brief.dart';
 import 'dashboard_controller.dart';
+import 'forecast_card.dart';
 
 /// S04: the Home screen. One sentence about the day, a card per part of life
 /// the user turned on, and a box to write what happened.
@@ -51,6 +52,7 @@ class DashboardView extends GetView<DashboardController> {
           const _Brief(),
           SizedBox(height: 12.w),
           const _Cards(),
+          const _Forecast(),
           const _QuickBox(),
         ],
       ),
@@ -199,15 +201,15 @@ class _Brief extends GetView<DashboardController> {
               Text(facts.join(' · '), style: soft),
             ],
             if (money && anyRecords) ...[
-              SizedBox(height: 4.w),
-              Text(
-                forecast == null
-                    ? Strings.homeBriefNeedMore.text
-                    : Strings.homeBriefForecast.withParams({
-                        'amount': amount(forecast.projectedMinor),
-                      }),
-                style: soft,
-              ),
+              if (forecast != null) ...[
+                SizedBox(height: 4.w),
+                Text(
+                  Strings.homeBriefForecast.withParams({
+                    'amount': amount(forecast.projectedMinor),
+                  }),
+                  style: soft,
+                ),
+              ],
               SizedBox(height: 8.w),
               Wrap(
                 spacing: 8.w,
@@ -221,6 +223,32 @@ class _Brief extends GetView<DashboardController> {
               ),
             ],
           ],
+        ),
+      );
+    });
+  }
+}
+
+class _Forecast extends GetView<DashboardController> {
+  const _Forecast();
+
+  @override
+  Widget build(BuildContext context) {
+    final shell = Get.find<ShellController>();
+    return Obx(() {
+      if (!shell.tabs.contains(ShellTab.money) || !controller.hasExpenses) {
+        return const SizedBox.shrink();
+      }
+      final status = Get.isRegistered<BudgetsController>() ? _budget() : null;
+      return Padding(
+        padding: EdgeInsets.only(top: 12.w),
+        child: ForecastCard(
+          currency: controller.currency,
+          forecast: controller.forecast,
+          chart: controller.forecastBars,
+          budgetMinor: status?.budget.period == BudgetPeriod.monthly
+              ? status?.budget.amountMinor
+              : null,
         ),
       );
     });

@@ -17,6 +17,7 @@ import '../../health/domain/health_use_cases.dart';
 import '../../time/domain/time_entry.dart';
 import '../../time/domain/time_rules.dart';
 import '../../time/domain/time_use_cases.dart';
+import '../domain/forecast_bars.dart';
 import '../domain/dashboard_math.dart';
 
 /// State of the Home dashboard (S04). Each card has its own stream, so a
@@ -136,11 +137,20 @@ class DashboardController extends GetxController {
     ];
   }
 
-  /// Where this month's spending is heading; null with too few records.
-  MonthForecast? get forecast => MonthForecast.of([
+  List<Spend> get _spends => [
     for (final t in _expenses)
       (day: clock.dayOf(t.occurredAt), amountMinor: t.amountMinor),
-  ], clock.today());
+  ];
+
+  bool get hasExpenses => _expenses.isNotEmpty;
+
+  /// Where this month's spending is heading; null with too few records.
+  MonthForecast? get forecast => MonthForecast.of(_spends, clock.today());
+
+  ForecastBars? get forecastBars {
+    final now = forecast;
+    return now == null ? null : ForecastBars.of(_spends, clock.today(), now);
+  }
 
   int get spentThisMonthMinor {
     final today = clock.today();
