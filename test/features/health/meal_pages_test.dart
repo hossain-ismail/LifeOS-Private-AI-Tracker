@@ -81,7 +81,7 @@ void main() {
       expect(find.text('Dal, Roti'), findsOneWidget);
       expect(find.text("Tea, Mum's pitha"), findsOneWidget);
       // 09:00 UTC is 15:00 in Dhaka.
-      expect(find.text('15:00'), findsOneWidget);
+      expect(find.text('3:00 PM'), findsOneWidget);
     });
 
     testWidgets('newest day first', (tester) async {
@@ -111,7 +111,7 @@ void main() {
       await openMeals(tester, locale: const Locale('bn', 'BD'));
       expect(find.text('বিরিয়ানি, কোমল পানীয়'), findsOneWidget);
       expect(find.text("চা, Mum's pitha"), findsOneWidget);
-      expect(find.text('১৫:০০'), findsOneWidget);
+      expect(find.text('৩:০০ PM'), findsOneWidget);
     });
   });
 

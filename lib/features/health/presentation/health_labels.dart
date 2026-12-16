@@ -70,13 +70,14 @@ String glucoseUnitText(GlucoseUnit u) =>
 String hundredths(int x100, AppLanguage language) =>
     NumberText.plainAmount(x100, 2, language: language);
 
-/// Minutes since midnight as "14:30", with the language's digits.
+/// Minutes since midnight as "2:30 PM", with the language's digits.
+/// Midnight is 12:00 AM and noon is 12:00 PM.
 String clockText(int minutesOfDay, AppLanguage language) {
-  String two(int v) => v.toString().padLeft(2, '0');
-  return NumberText.digits(
-    '${two(minutesOfDay ~/ 60)}:${two(minutesOfDay % 60)}',
-    language,
-  );
+  final hour = minutesOfDay ~/ 60;
+  final shown = hour % 12 == 0 ? 12 : hour % 12;
+  final minute = (minutesOfDay % 60).toString().padLeft(2, '0');
+  return '${NumberText.digits('$shown:$minute', language)} '
+      '${hour < 12 ? 'AM' : 'PM'}';
 }
 
 /// The headline number of a record: "120/80", "95 mg/dL", "72.50 kg"...
