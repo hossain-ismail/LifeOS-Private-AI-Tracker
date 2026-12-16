@@ -19,6 +19,7 @@ import 'package:lifeos/features/profile/domain/app_module.dart';
 import 'package:lifeos/features/profile/domain/user_profile.dart';
 import 'package:lifeos/features/time/presentation/time_tab.dart';
 
+import 'package:lifeos/features/goals/domain/goal.dart';
 import 'package:lifeos/features/goals/presentation/goals_page.dart';
 import 'package:lifeos/features/settings/domain/week_start.dart';
 
@@ -464,6 +465,99 @@ void main() {
       await show(tester, line('After nights under 6 hours'));
       expect(line('about ৳900 a day, against ৳500'), findsOneWidget);
       expect(line('does not show that one causes'), findsOneWidget);
+    });
+
+    /// Ten nights, the first five short, with [minor] spent on each day.
+    FakeHealthRepository shortThenLong() => FakeHealthRepository([
+      for (var d = 1; d <= 10; d++)
+        SleepRecord(
+          id: 's$d',
+          note: null,
+          startAt: DateTime.utc(2026, 12, d - 1, d <= 5 ? 21 : 18),
+          endAt: DateTime.utc(2026, 12, d, 1),
+        ),
+    ]);
+
+    FakeTransactionRepository around(
+      FakeAccountRepository accounts, {
+      int extra = 0,
+    }) => FakeTransactionRepository(accounts, [
+      for (var d = 1; d <= 10; d++)
+        spentOn(accounts, d, d <= 5 ? 90000 + (d == 1 ? extra : 0) : 50000),
+    ]);
+
+    testWidgets('the sleep averages are round figures', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: around(accounts, extra: 1700),
+        health: shortThenLong(),
+      );
+      await show(tester, line('After nights under 6 hours'));
+      // 903.40 on average.
+      expect(line('about ৳903 a day'), findsOneWidget);
+    });
+
+    testWidgets('sleep and spending needs Money', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: around(accounts),
+        health: shortThenLong(),
+        modules: {AppModule.time, AppModule.health},
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('After nights'), findsNothing);
+    });
+
+    testWidgets('spending in another currency is not compared', (tester) async {
+      final accounts = FakeAccountRepository.sample();
+      Transaction dollars(int day, int minor) => Transaction(
+        id: 'u$day',
+        type: TransactionType.expense,
+        accountId: 'a3',
+        categoryId: 'c-food',
+        amountMinor: minor,
+        direction: null,
+        occurredAt: DateTime.utc(2026, 12, day, 6),
+        note: null,
+        transferGroupId: null,
+        source: TransactionSource.manual,
+        items: const [],
+      );
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts, [
+          dollars(1, 10000),
+          dollars(8, 30000),
+          dollars(9, 20000),
+        ]),
+        settings: mondayWeek(),
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('spending is'), findsNothing);
+    });
+
+    testWidgets('only time goals are mentioned', (tester) async {
+      await openHome(
+        tester,
+        goals: FakeGoalRepository([
+          const Goal(
+            id: 'w',
+            metric: GoalMetric.exercise,
+            period: GoalPeriod.weekly,
+            target: 150,
+            categoryId: null,
+            currencyCode: null,
+            startDay: today,
+          ),
+        ]),
+      );
+      await show(tester, find.text('AI noticed'));
+      expect(line('this week'), findsNothing);
     });
 
     testWidgets('records but no pattern: says so', (tester) async {
