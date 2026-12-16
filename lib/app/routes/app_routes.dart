@@ -24,6 +24,8 @@ abstract class AppRoutes {
   static const String medicineForm = '/health/medicines/form';
   static const String goals = '/goals';
   static const String goalForm = '/goals/form';
+  static const String documents = '/documents';
+  static const String documentForm = '/documents/form';
   static const String aiModels = '/ai/models';
   static const String quickAdd = '/ai/quick-add';
 }

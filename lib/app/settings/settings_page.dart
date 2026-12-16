@@ -1,3 +1,5 @@
+import '../../features/documents/domain/document_use_cases.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -70,6 +72,17 @@ class SettingsPage extends StatelessWidget {
                     trailing: _chevron(scheme),
                     onTap: () => Get.toNamed<void>(AppRoutes.goals),
                   ),
+                  if (Get.isRegistered<WatchDocuments>()) ...[
+                    Divider(height: 1, color: scheme.outline),
+                    RowTile(
+                      icon: Icons.description_outlined,
+                      color: AppColors.indigo,
+                      title: Strings.settingsDocuments.text,
+                      subtitle: Strings.settingsDocumentsDesc.text,
+                      trailing: _chevron(scheme),
+                      onTap: () => Get.toNamed<void>(AppRoutes.documents),
+                    ),
+                  ],
                   if (Get.isRegistered<ModelCatalog>()) ...[
                     Divider(height: 1, color: scheme.outline),
                     RowTile(
