@@ -196,6 +196,40 @@ void main() {
       expect(card.fraction, isNull);
     });
 
+    testWidgets('"this month" leaves out last month and other currencies', (
+      tester,
+    ) async {
+      final accounts = FakeAccountRepository.sample();
+      final dollars = accounts.items.firstWhere(
+        (a) => a.currency.code != 'BDT',
+      );
+      Transaction at(String id, String account, DateTime on, int minor) =>
+          Transaction(
+            id: id,
+            type: TransactionType.expense,
+            accountId: account,
+            categoryId: 'c-food',
+            amountMinor: minor,
+            direction: null,
+            occurredAt: on,
+            note: null,
+            transferGroupId: null,
+            source: TransactionSource.manual,
+            items: const [],
+          );
+      final taka = accounts.items.first.id;
+      await openHome(
+        tester,
+        accounts: accounts,
+        transactions: FakeTransactionRepository(accounts, [
+          at('a', taka, DateTime.utc(2026, 12, 2, 6), 10000),
+          at('b', taka, DateTime.utc(2026, 11, 2, 6), 70000),
+          at('c', dollars.id, DateTime.utc(2026, 12, 2, 6), 90000),
+        ]),
+      );
+      expect(glance(tester, 'Money · today').lines.single, 'This month 100');
+    });
+
     testWidgets('nothing spent yet says so', (tester) async {
       final accounts = FakeAccountRepository.sample();
       await openHome(
@@ -272,6 +306,13 @@ void main() {
       expect(card.lines.first, 'Doses taken today');
       expect(card.lines.last, startsWith('Next at '));
       expect(card.fraction, closeTo(1 / 3, 0.001));
+      for (final slot in meds.medicines) {
+        for (final time in slot.times) {
+          await meds.setLog(slot.id, today, time, DoseStatus.taken);
+        }
+      }
+      await settle(tester);
+      expect(glance(tester, 'Health').lines.last, 'All taken');
       await tapOn(
         tester,
         find.descendant(
