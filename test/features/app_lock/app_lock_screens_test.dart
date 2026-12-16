@@ -139,6 +139,21 @@ void main() {
     );
   });
 
+  lockTest('Forgot PIN works even during a wait, and the pad is usable', (
+    tester,
+  ) async {
+    await start(tester, route: AppRoutes.lock, pin: '1234');
+    for (var i = 0; i < 5; i++) {
+      await type(tester, '0000');
+    }
+    expect(find.textContaining('Too many wrong tries'), findsOneWidget);
+    await tester.tap(find.text('Forgot PIN?'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a PIN'), findsOneWidget);
+    await type(tester, '8888');
+    expect(find.text('Enter it again'), findsOneWidget);
+  });
+
   lockTest('Forgot PIN changes nothing when the phone does not confirm', (
     tester,
   ) async {
@@ -247,6 +262,16 @@ void main() {
       lock.didChangeAppLifecycleState(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
       expect(find.text('Welcome back'), findsOneWidget);
+      await type(tester, '1234');
+      expect(find.text('Welcome back'), findsNothing);
+    });
+
+    lockTest('asking to lock twice shows only one lock screen', (tester) async {
+      await start(tester, route: AppRoutes.pinSetup, pin: '1234');
+      lock.lockNow();
+      await tester.pumpAndSettle();
+      lock.lockNow();
+      await tester.pumpAndSettle();
       await type(tester, '1234');
       expect(find.text('Welcome back'), findsNothing);
     });

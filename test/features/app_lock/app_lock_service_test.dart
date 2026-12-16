@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/features/app_lock/domain/app_lock_service.dart';
 import 'package:lifeos/features/app_lock/domain/pin_hasher.dart';
@@ -37,6 +40,22 @@ void main() {
       expect(PinHasher.matches('4821', 'other', h), isFalse);
       expect(PinHasher.matches('4821', 's', 'short'), isFalse);
     });
+    test('it is slowed down on purpose, not one plain hash', () {
+      final plain = base64Url.encode(
+        sha256.convert(utf8.encode('a:1234')).bytes,
+      );
+      expect(PinHasher.hash('1234', 'a'), isNot(plain));
+      expect(PinHasher.rounds, greaterThanOrEqualTo(10000));
+    });
+    test('a hash changed only at the very end is not accepted', () {
+      final h = PinHasher.hash('4821', 's');
+      final last = h.endsWith('A') ? 'B' : 'A';
+      expect(PinHasher.matches('4821', 's', h), isTrue);
+      expect(
+        PinHasher.matches('4821', 's', h.substring(0, h.length - 1) + last),
+        isFalse,
+      );
+    });
     test('new salts are random and different', () {
       expect(PinHasher.newSalt(), isNot(PinHasher.newSalt()));
       expect(PinHasher.newSalt().length, greaterThan(10));
@@ -70,6 +89,14 @@ void main() {
       await service().setPin('2222');
       expect((await service().verify('1111')).check, PinCheck.wrong);
       expect((await service().verify('2222')).check, PinCheck.ok);
+    });
+    test('setting a new PIN gives all the tries back', () async {
+      await service().setPin('1111');
+      for (var i = 0; i < 4; i++) {
+        await service().verify('0000');
+      }
+      await service().setPin('2222');
+      expect((await service().verify('0000')).attemptsLeft, 4);
     });
     test('disable forgets the PIN', () async {
       await service().setPin('1234');
