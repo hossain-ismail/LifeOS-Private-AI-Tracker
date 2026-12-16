@@ -365,4 +365,42 @@ void main() {
     await settle(t);
     expect(last(), isNot(contains('You spent')));
   });
+
+  testWidgets('why and where get past the guardrail, question mark or not', (
+    t,
+  ) async {
+    await open(t);
+    await spend(t, 'lunch 250 bkash');
+    for (final q in [
+      'why is this month higher than last',
+      'why did I spend more this month?',
+      'এই মাসে খরচ বেশি কেন',
+    ]) {
+      await chat().send(q);
+      await settle(t);
+      expect(chat().messages.last.addText, isNull, reason: q);
+      expect(last(), contains('250'), reason: q);
+      expect(last(), anyOf(contains('before'), contains('আগের')), reason: q);
+    }
+    await say(t, 'where is my money going?');
+    expect(last(), contains('100%'));
+  });
+
+  testWidgets('a why with a number and no "?" is not taken as a purchase', (
+    t,
+  ) async {
+    await open(t);
+    await chat().send('why did I spend 500 more this month');
+    await settle(t);
+    expect(chat().messages.last.addText, isNull);
+  });
+
+  testWidgets('"can i afford a bike" is answered though it names no money', (
+    t,
+  ) async {
+    await open(t);
+    await chat().send('can i afford a bike');
+    await settle(t);
+    expect(last(), contains('How much is it?'));
+  });
 }

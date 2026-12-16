@@ -33,6 +33,9 @@ enum AskTool {
 
   /// What one thing cost before.
   itemPrice('get_item_price'),
+
+  /// Why spending differs from the period before.
+  spendChange('get_spend_change'),
   healthRecords('get_health_records'),
 
   /// Look in the documents the user saved (prescriptions, reports, notes).

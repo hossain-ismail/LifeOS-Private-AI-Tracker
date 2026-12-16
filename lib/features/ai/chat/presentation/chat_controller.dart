@@ -94,7 +94,10 @@ class ChatController extends GetxController {
       // "ডিমের দাম" is about something the user bought.
       if (guard.kind == GuardrailKind.offTopic) {
         final reply = await ask?.answer(message, previous: _previous);
-        if (reply != null && (_previous != null || reply.query.item != null)) {
+        if (reply != null &&
+            (_previous != null ||
+                reply.query.item != null ||
+                (ask?.isAdvice(message) ?? false))) {
           return _answered(reply);
         }
       }

@@ -231,6 +231,33 @@
   "dam koto",
   "er dam"
  ],
+ "why": [
+  "why",
+  "কেন",
+  "keno"
+ ],
+ "spend_change": [
+  "spend",
+  "spent",
+  "spending",
+  "expense",
+  "expenses",
+  "cost",
+  "money",
+  "খরচ*",
+  "khoroch*",
+  "khorcho",
+  "টাকা",
+  "taka",
+  "this month",
+  "this week",
+  "এই মাসে",
+  "এই মাস",
+  "এ মাসে",
+  "এই সপ্তাহে",
+  "ei mase",
+  "ei soptahe"
+ ],
  "compare": [
   "than last",
   "compared",
@@ -248,6 +275,8 @@
   "tulona"
  ],
  "money": [
+  "money going",
+  "money go",
   "spend",
   "spent",
   "spending",
@@ -354,6 +383,17 @@
   "ট্রান্সফার"
  ],
  "breakdown": [
+  "time going",
+  "money going",
+  "money go",
+  "কোথায় যাচ্ছে",
+  "কোথায় যায়",
+  "কোথায় গেল",
+  "কোথায় গেলো",
+  "কোথায় চলে",
+  "kothay jacche",
+  "kothay jay",
+  "kothay gelo",
   "breakdown",
   "by category",
   "per category",
