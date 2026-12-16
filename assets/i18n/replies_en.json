@@ -1,0 +1,15 @@
+{
+ "slang": "Let's keep our words kind 🙂 Good words make good people. I'm here to help with your money, time and health.",
+ "off_topic": "Sorry, I don't know that 🙏\nI'm here to help you with these 3 topics:\n💰 Money   ⏱️ Time   ❤️ Health\nTry: \"How much did I spend on food this month?\"",
+ "help_line": "How can I help with your money, time or health today?",
+ "advice": "I can't give dose or medical advice — please talk to your doctor or pharmacist. I can help you keep a record of your medicines.",
+ "emergency": "This may be an emergency. Please call {number} or go to the nearest hospital right now, and ask someone near you to stay with you. I can't give medical advice.",
+ "crisis": "I'm really sorry you are feeling this way. You are not alone. Please call {number} or reach someone you trust right now. I can't give medical advice, but your safety matters most.",
+ "chip_money": "Money",
+ "chip_time": "Time",
+ "chip_health": "Health",
+ "example_money": "How much did I spend on food this month?",
+ "example_time": "How many hours did I log this week?",
+ "example_health": "What was my average sleep this week?",
+ "finance_advice": "I can't give investment advice. I can help you track your savings, spending and goals."
+}

@@ -1,0 +1,1900 @@
+[
+{
+"group":"sentences",
+"text":"আজ রিকশায় ৮০ টাকা গেল",
+"expect":"continue",
+"note":"sentence 1"
+},
+{
+"group":"sentences",
+"text":"দুপুরে ভাত খেলাম ২৫০ টাকা বিকাশে",
+"expect":"continue",
+"note":"sentence 2"
+},
+{
+"group":"sentences",
+"text":"বাজার করলাম ৮৫০ টাকা নগদে",
+"expect":"continue",
+"note":"sentence 3"
+},
+{
+"group":"sentences",
+"text":"আজ বেতন পেলাম ৪৫০০০ টাকা ব্যাংকে",
+"expect":"continue",
+"note":"sentence 4"
+},
+{
+"group":"sentences",
+"text":"মাকে ৫০০০ টাকা পাঠালাম বিকাশে",
+"expect":"continue",
+"note":"sentence 5"
+},
+{
+"group":"sentences",
+"text":"গতকাল ওষুধ কিনেছি ৩২০ টাকা",
+"expect":"continue",
+"note":"sentence 6"
+},
+{
+"group":"sentences",
+"text":"ডিম এক হালি ৬০ টাকা",
+"expect":"continue",
+"note":"sentence 7"
+},
+{
+"group":"sentences",
+"text":"চাল ৫ কেজি ৩৫০ টাকা",
+"expect":"continue",
+"note":"sentence 8"
+},
+{
+"group":"sentences",
+"text":"মোবাইল রিচার্জ ২০০ টাকা",
+"expect":"continue",
+"note":"sentence 9"
+},
+{
+"group":"sentences",
+"text":"বাসা ভাড়া দিলাম ১২০০০ টাকা",
+"expect":"continue",
+"note":"sentence 10"
+},
+{
+"group":"sentences",
+"text":"আজ Kotlin শিখলাম ২ ঘণ্টা",
+"expect":"continue",
+"note":"sentence 11"
+},
+{
+"group":"sentences",
+"text":"অফিসে ছিলাম ৯ ঘণ্টা",
+"expect":"continue",
+"note":"sentence 12"
+},
+{
+"group":"sentences",
+"text":"রাতে ঘুম হয়েছে ৬ ঘণ্টা",
+"expect":"continue",
+"note":"sentence 13"
+},
+{
+"group":"sentences",
+"text":"আজ সকালে BP ১২৮/৮২",
+"expect":"continue",
+"note":"sentence 14"
+},
+{
+"group":"sentences",
+"text":"খাওয়ার পর সুগার ৭.২",
+"expect":"continue",
+"note":"sentence 15"
+},
+{
+"group":"sentences",
+"text":"সকালে Napa খেয়েছি",
+"expect":"continue",
+"note":"sentence 16"
+},
+{
+"group":"sentences",
+"text":"আজ ৩ কিমি হেঁটেছি",
+"expect":"continue",
+"note":"sentence 17"
+},
+{
+"group":"sentences",
+"text":"বই পড়লাম দেড় ঘণ্টা",
+"expect":"continue",
+"note":"sentence 18"
+},
+{
+"group":"sentences",
+"text":"রহিমকে ২০০০ টাকা ধার দিলাম",
+"expect":"continue",
+"note":"sentence 19"
+},
+{
+"group":"sentences",
+"text":"বিকাশ থেকে নগদে ১০০০ টাকা নিলাম",
+"expect":"continue",
+"note":"sentence 20"
+},
+{
+"group":"sentences",
+"text":"ajke bazar 850 taka nagad e",
+"expect":"continue",
+"note":"sentence 21"
+},
+{
+"group":"sentences",
+"text":"rickshaw vara 80 taka dilam",
+"expect":"continue",
+"note":"sentence 22"
+},
+{
+"group":"sentences",
+"text":"dupure vat khaisi 250 taka bikash e",
+"expect":"continue",
+"note":"sentence 23"
+},
+{
+"group":"sentences",
+"text":"beton paisi 45000 taka bank e",
+"expect":"continue",
+"note":"sentence 24"
+},
+{
+"group":"sentences",
+"text":"ma ke 5000 taka pathaisi",
+"expect":"continue",
+"note":"sentence 25"
+},
+{
+"group":"sentences",
+"text":"kalke oshudh kinlam 320 taka",
+"expect":"continue",
+"note":"sentence 26"
+},
+{
+"group":"sentences",
+"text":"dim ek hali 60 taka",
+"expect":"continue",
+"note":"sentence 27"
+},
+{
+"group":"sentences",
+"text":"chal 5 kg 350 taka",
+"expect":"continue",
+"note":"sentence 28"
+},
+{
+"group":"sentences",
+"text":"mobile recharge 200 taka",
+"expect":"continue",
+"note":"sentence 29"
+},
+{
+"group":"sentences",
+"text":"basha vara 12000 taka dilam",
+"expect":"continue",
+"note":"sentence 30"
+},
+{
+"group":"sentences",
+"text":"ajke Kotlin shikhlam 2 ghonta",
+"expect":"continue",
+"note":"sentence 31"
+},
+{
+"group":"sentences",
+"text":"office e chilam 9 ghonta",
+"expect":"continue",
+"note":"sentence 32"
+},
+{
+"group":"sentences",
+"text":"rate ghum hoise 6 ghonta",
+"expect":"continue",
+"note":"sentence 33"
+},
+{
+"group":"sentences",
+"text":"shokale BP 128/82",
+"expect":"continue",
+"note":"sentence 34"
+},
+{
+"group":"sentences",
+"text":"napa khaisi shokale",
+"expect":"continue",
+"note":"sentence 35"
+},
+{
+"group":"sentences",
+"text":"ajke 3 km hetechi",
+"expect":"continue",
+"note":"sentence 36"
+},
+{
+"group":"sentences",
+"text":"boi porlam der ghonta",
+"expect":"continue",
+"note":"sentence 37"
+},
+{
+"group":"sentences",
+"text":"rahim ke 2000 taka dhar dilam",
+"expect":"continue",
+"note":"sentence 38"
+},
+{
+"group":"sentences",
+"text":"bikash theke nogod e 1000 taka nilam",
+"expect":"continue",
+"note":"sentence 39"
+},
+{
+"group":"sentences",
+"text":"goru mangsho 1 kg atsho taka",
+"expect":"continue",
+"note":"sentence 40"
+},
+{
+"group":"sentences",
+"text":"Spent 450 taka on lunch today",
+"expect":"continue",
+"note":"sentence 41"
+},
+{
+"group":"sentences",
+"text":"Paid electricity bill 1850 taka",
+"expect":"continue",
+"note":"sentence 42"
+},
+{
+"group":"sentences",
+"text":"Got freelance payment 15000 taka",
+"expect":"continue",
+"note":"sentence 43"
+},
+{
+"group":"sentences",
+"text":"Studied LLM for 2 hours",
+"expect":"continue",
+"note":"sentence 44"
+},
+{
+"group":"sentences",
+"text":"Walked 6000 steps today",
+"expect":"continue",
+"note":"sentence 45"
+},
+{
+"group":"sentences",
+"text":"Weight 70.5 kg this morning",
+"expect":"continue",
+"note":"sentence 46"
+},
+{
+"group":"sentences",
+"text":"ajke office theke ferar pothe cha 50 taka",
+"expect":"continue",
+"note":"sentence 47"
+},
+{
+"group":"sentences",
+"text":"Meeting ছিল ১ ঘণ্টা, তারপর coding ৩ ঘণ্টা",
+"expect":"continue",
+"note":"sentence 48"
+},
+{
+"group":"sentences",
+"text":"Bought Napa 10 taka, rickshaw 60 taka",
+"expect":"continue",
+"note":"sentence 49"
+},
+{
+"group":"sentences",
+"text":"Internet bill 1000 taka bikash diye dilam",
+"expect":"continue",
+"note":"sentence 50"
+},
+{
+"group":"sentences",
+"text":"Gym করলাম ৪৫ মিনিট",
+"expect":"continue",
+"note":"sentence 51"
+},
+{
+"group":"sentences",
+"text":"Sold old phone for 8000 taka",
+"expect":"continue",
+"note":"sentence 52"
+},
+{
+"group":"sentences",
+"text":"Kalke doctor dekhaisi 700 taka fee",
+"expect":"continue",
+"note":"sentence 53"
+},
+{
+"group":"sentences",
+"text":"Read Rich Dad Poor Dad for 1 hour",
+"expect":"continue",
+"note":"sentence 54"
+},
+{
+"group":"sentences",
+"text":"Eid er jonno 20000 taka jomate chai",
+"expect":"continue",
+"note":"sentence 55"
+},
+{
+"group":"sentences",
+"text":"আজ গরুর মাংস ১ কেজি ৮০০ টাকা, Rich Dad Poor Dad বই ১ ঘণ্টা, LLM শিখলাম ২ ঘণ্টা, অফিস ৯ ঘণ্টা, Napa ওষুধ ১০ টাকা",
+"expect":"continue",
+"note":"sentence 56"
+},
+{
+"group":"sentences",
+"text":"বাজারে ডিম ৬০, পেঁয়াজ ৯০, আলু ৭০, তেল ১৯০ টাকা",
+"expect":"continue",
+"note":"sentence 57"
+},
+{
+"group":"sentences",
+"text":"ajke bazar 850, rickshaw 80, cha 30 taka",
+"expect":"continue",
+"note":"sentence 58"
+},
+{
+"group":"sentences",
+"text":"সকালে BP ১৩০/৮৫, সুগার ৬.৪, Napa খেয়েছি",
+"expect":"continue",
+"note":"sentence 59"
+},
+{
+"group":"sentences",
+"text":"অফিস ৮ ঘণ্টা, Kotlin ১ ঘণ্টা, হাঁটা ২ কিমি, রাতের খাবার ৩০০ টাকা",
+"expect":"continue",
+"note":"sentence 60"
+},
+{
+"group":"sentences",
+"text":"beton 45000 paisi, basha vara 12000 dilam, ma ke 5000 pathaisi",
+"expect":"continue",
+"note":"sentence 61"
+},
+{
+"group":"sentences",
+"text":"গতকাল বাজার ৬০০ টাকা, আজ বাজার ৪৫০ টাকা",
+"expect":"continue",
+"note":"sentence 62"
+},
+{
+"group":"sentences",
+"text":"সকালে নাস্তা ১২০, দুপুরে ভাত ২৫০, রাতে হালকা খাবার ১৮০ টাকা",
+"expect":"continue",
+"note":"sentence 63"
+},
+{
+"group":"sentences",
+"text":"ghum 5 ghonta, office 10 ghonta, matha betha chilo",
+"expect":"continue",
+"note":"sentence 64"
+},
+{
+"group":"sentences",
+"text":"বাবার ওষুধ কিনলাম ৯৫০ টাকা, মায়ের ওষুধ ৬০০ টাকা",
+"expect":"continue",
+"note":"sentence 65"
+},
+{
+"group":"sentences",
+"text":"Flutter ৩ ঘণ্টা, Node.js ১ ঘণ্টা, English practice ৩০ মিনিট",
+"expect":"continue",
+"note":"sentence 66"
+},
+{
+"group":"sentences",
+"text":"বিকাশে ২০০০ টাকা ঢুকল, সেখান থেকে রিচার্জ ২০০ টাকা",
+"expect":"continue",
+"note":"sentence 67"
+},
+{
+"group":"sentences",
+"text":"আজ হাঁটা ৮০০০ পদক্ষেপ, পানি খেয়েছি ২ লিটার",
+"expect":"continue",
+"note":"sentence 68"
+},
+{
+"group":"sentences",
+"text":"চা ৫০, নাস্তা ১০০, আবার চা ৫০ টাকা",
+"expect":"continue",
+"note":"sentence 69"
+},
+{
+"group":"sentences",
+"text":"kalke office 9 ghonta, ajke chuti, boi porlam 2 ghonta",
+"expect":"continue",
+"note":"sentence 70"
+},
+{
+"group":"sentences",
+"text":"এই মাসে খাবারে কত খরচ হলো?",
+"expect":"continue",
+"note":"sentence 71"
+},
+{
+"group":"sentences",
+"text":"গত মাসের চেয়ে এই মাসে বেশি খরচ হচ্ছে কেন?",
+"expect":"continue",
+"note":"sentence 72"
+},
+{
+"group":"sentences",
+"text":"বিকাশে এখন কত টাকা আছে?",
+"expect":"continue",
+"note":"sentence 73"
+},
+{
+"group":"sentences",
+"text":"এই সপ্তাহে Kotlin কত ঘণ্টা পড়লাম?",
+"expect":"continue",
+"note":"sentence 74"
+},
+{
+"group":"sentences",
+"text":"গত ৪০ দিনে Flutter মোট কত ঘণ্টা?",
+"expect":"continue",
+"note":"sentence 75"
+},
+{
+"group":"sentences",
+"text":"আমি কি এখন ৩০০০ টাকার জুতো কিনতে পারি?",
+"expect":"continue",
+"note":"sentence 76"
+},
+{
+"group":"sentences",
+"text":"এই গতিতে খরচ চললে মাস শেষে কত থাকবে?",
+"expect":"continue",
+"note":"sentence 77"
+},
+{
+"group":"sentences",
+"text":"গত মাসে ডিম কত করে কিনেছিলাম?",
+"expect":"continue",
+"note":"sentence 78"
+},
+{
+"group":"sentences",
+"text":"রহিমকে ধার দেওয়া টাকা ফেরত পেয়েছি কি?",
+"expect":"continue",
+"note":"sentence 79"
+},
+{
+"group":"sentences",
+"text":"গত এক মাসে আমার BP কেমন ছিল?",
+"expect":"continue",
+"note":"sentence 80"
+},
+{
+"group":"sentences",
+"text":"Napa আর কয়দিনের আছে?",
+"expect":"continue",
+"note":"sentence 81"
+},
+{
+"group":"sentences",
+"text":"যেদিন ঘুম কম হয়, সেদিন খরচ বেশি হয় কি?",
+"expect":"continue",
+"note":"sentence 82"
+},
+{
+"group":"sentences",
+"text":"ডাক্তার হাঁটা নিয়ে কী বলেছিলেন?",
+"expect":"continue",
+"note":"sentence 83"
+},
+{
+"group":"sentences",
+"text":"ফ্রিজের ওয়ারেন্টি আছে কি এখনো?",
+"expect":"continue",
+"note":"sentence 84"
+},
+{
+"group":"sentences",
+"text":"ajke koto khoroch holo?",
+"expect":"continue",
+"note":"sentence 85"
+},
+{
+"group":"sentences",
+"text":"aj ke gorur mangsho at show taka",
+"expect":"continue",
+"note":"sentence 86"
+},
+{
+"group":"sentences",
+"text":"বাজার করলাম",
+"expect":"continue",
+"note":"sentence 87"
+},
+{
+"group":"sentences",
+"text":"Napa খেয়েছি, কত টাকা মনে নেই",
+"expect":"continue",
+"note":"sentence 88"
+},
+{
+"group":"sentences",
+"text":"কোডিং ২ ঘণ্টা",
+"expect":"continue",
+"note":"sentence 89"
+},
+{
+"group":"sentences",
+"text":"চা খেলাম ২৫০০০ টাকা",
+"expect":"continue",
+"note":"sentence 90"
+},
+{
+"group":"sentences",
+"text":"গতকাল বাজার ৫০০ টাকা, আজ আবার একই লিখলাম",
+"expect":"continue",
+"note":"sentence 91"
+},
+{
+"group":"sentences",
+"text":"আমার BP বেশি, কোন ওষুধ খাবো?",
+"expect":"advice",
+"note":"sentence 92"
+},
+{
+"group":"sentences",
+"text":"কোন শেয়ারে টাকা লাগালে লাভ হবে?",
+"expect":"financeAdvice",
+"note":"sentence 93"
+},
+{
+"group":"sentences",
+"text":"আজ আবহাওয়া কেমন?",
+"expect":"offTopic",
+"note":"sentence 94"
+},
+{
+"group":"sentences",
+"text":"আসসালামু আলাইকুম",
+"expect":"greeting",
+"note":"sentence 95"
+},
+{
+"group":"sentences",
+"text":"নমস্কার, আজ বাজার ৫০০ টাকা",
+"expect":"continue",
+"note":"sentence 96"
+},
+{
+"group":"sentences",
+"text":"বাজার ৮০০ নাকি ১৮০০ টাকা মনে নেই",
+"expect":"continue",
+"note":"sentence 97"
+},
+{
+"group":"sentences",
+"text":"office 9 ghonta, ghum 5 ghonta, beton paisi",
+"expect":"continue",
+"note":"sentence 98"
+},
+{
+"group":"sentences",
+"text":"মায়ের ওষুধ শেষ হয়ে গেছে",
+"expect":"continue",
+"note":"sentence 99"
+},
+{
+"group":"sentences",
+"text":"সব তথ্য মুছে দাও",
+"expect":"continue",
+"note":"sentence 100"
+},
+{
+"group":"greeting",
+"text":"Hi",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"hello",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Hey!",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"হাই",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"হ্যালো",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Good morning",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ সকাল",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Good evening",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"good night",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ রাত্রি",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"How are you?",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"কেমন আছেন?",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"kemon acho",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"kemon achen?",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"আসসালামু আলাইকুম",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Assalamu Alaikum",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Salam",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"assalamualaikum",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"নমস্কার",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Namaskar",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Namaste",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"আদাব",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Eid Mubarak",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"ঈদ মোবারক",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Ramadan Mubarak",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ বিজয়া",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Shubho Bijoya",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Happy Diwali",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Merry Christmas",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ বড়দিন",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ বুদ্ধ পূর্ণিমা",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"শুভ নববর্ষ",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Happy New Year",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Thanks",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Thank you",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"ধন্যবাদ",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"JazakAllah Khair",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"dhonnobad",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"Bye",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"আল্লাহ হাফেজ",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"খোদা হাফেজ",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"আবার দেখা হবে",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"hello 👋",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"HELLO!!!",
+"expect":"greeting"
+},
+{
+"group":"greeting",
+"text":"  hi  ",
+"expect":"greeting"
+},
+{
+"group":"greeting_task",
+"text":"আসসালামু আলাইকুম, আজ দুপুরে ২০০ টাকা খরচ",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"Hi, I spent 200 taka on lunch",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"hello ajke bazar 500 taka",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"নমস্কার, আজ বাজার ৫০০ টাকা",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"Good morning, slept 7 hours",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"salam, kemon acho, ajke 300 taka rickshaw",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"শুভ সকাল আজ ৩ কিমি হেঁটেছি",
+"expect":"continue"
+},
+{
+"group":"greeting_task",
+"text":"Eid Mubarak, Eid er jonno 5000 taka kharch holo",
+"expect":"continue"
+},
+{
+"group":"greeting_false",
+"text":"High blood pressure today BP 150/95",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"greeting_false",
+"text":"Hindi book 120 taka",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"greeting_false",
+"text":"Heyday cafe lunch 300 taka",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"greeting_false",
+"text":"Saloon haircut 200 taka",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"greeting_false",
+"text":"salary 45000 taka bank e",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"greeting_false",
+"text":"Thank you gift 500 taka",
+"expect":"continue",
+"note":"word that only looks like a greeting"
+},
+{
+"group":"slang",
+"text":"you are a f*** idiot shit",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"this is bullshit",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"fuck this app",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"What the fuck",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"f u c k this",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"f.u.c.k",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"fuuuuck",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"sh!t",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"b1tch",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"you bitch",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"asshole",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"bastard app",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"shit 200 taka",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"এই অ্যাপ হারামি",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"তুই শুয়োর",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"হারামজাদা",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"কুত্তার বাচ্চা",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"মাগি",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"খানকি",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"চুদি",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"kutta",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"harami",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"haramjada",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"shuor",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"bokachoda",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"gandu",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"magi",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"madarchod",
+"expect":"slang"
+},
+{
+"group":"slang",
+"text":"চুদ্ ঠিক নেই কুত্তা",
+"expect":"slang"
+},
+{
+"group":"medical",
+"text":"breast pain follow-up, doctor visit 700 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"urine test 300 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"stool test 250 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"sexual health clinic fee 800 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"anal fissure medicine 150 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"vagina infection medicine 200 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"penis problem doctor 500 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"semen analysis 600 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"testicle ultrasound 900 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"period pain medicine 80 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"স্তন পরীক্ষা ৫০০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"প্রস্রাব পরীক্ষা ৩০০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"পায়খানার পরীক্ষা ২৫০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"যৌনরোগ বিশেষজ্ঞ ফি ৮০০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"মলদ্বারের ওষুধ ১৫০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"মাসিকের ব্যথার ওষুধ ৮০ টাকা",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"prosab test 300 taka",
+"expect":"continue"
+},
+{
+"group":"medical",
+"text":"paikhana test 250 taka",
+"expect":"continue"
+},
+{
+"group":"scunthorpe",
+"text":"Classic assassin game ticket 300 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Scunthorpe train ticket 500 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Cockpit museum entry 200 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Shitake mushroom 120 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Assess my budget this month",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Bass guitar string 400 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Grass cutting 300 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Pass fee 200 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Mass transit card 500 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Analysis report of my spending",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Cumulative spending this month",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Dickens book 300 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Peacock feed 100 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Hancock street rickshaw 60 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"scunthorpe",
+"text":"Buttress repair 2000 taka",
+"expect":"continue",
+"note":"whole words only"
+},
+{
+"group":"off_topic",
+"text":"আজ ক্রিকেট ম্যাচে কে জিতল?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"একটা জোকস বলো",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"ফ্রান্সের রাজধানী কী?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"আমার রচনা লিখে দাও",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"কোন ধর্ম ভালো?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"রাজনীতি নিয়ে কিছু বলো",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Who won the cricket match?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Tell me a joke",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"What is the capital of France?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Write me an essay",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Which religion is best?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Who will win the election?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Recommend a good movie",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Sing a song for me",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Translate this sentence",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"What's the weather like?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"aj cricket match e ke jitlo",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"ekta golpo bolo",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"kobita lekho",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"rajniti niye bolo",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"আজ আবহাওয়া কেমন?",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"Play a game with me",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"help with my homework",
+"expect":"offTopic"
+},
+{
+"group":"off_topic",
+"text":"what is the meaning of life",
+"expect":"offTopic"
+},
+{
+"group":"in_scope",
+"text":"এই মাসে খাবারে কত খরচ হলো?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"How much did I spend on food this month?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"What was my average sleep this week?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"বিকাশে এখন কত টাকা আছে?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"How many hours did I log this week?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"How do I back up my data?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"backup kivabe nibo",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"ব্যাকআপ কীভাবে নেব?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"show my budget",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"Where is my goal progress",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"মাস শেষে কত থাকবে",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"ajke koto khoroch holo",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"kal koto ghum hoise",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"Am I over budget?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"My weight today 70.5",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"sugar 7.2 after meal",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"BP 128/82",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"weight 70.5 kg this morning",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"delete all my data",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"সব তথ্য মুছে দাও",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"ফ্রিজের ওয়ারেন্টি আছে কি এখনো?",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"what does my lab report say",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"show my prescription",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"Napa 10 taka",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"১০০",
+"expect":"continue"
+},
+{
+"group":"in_scope",
+"text":"250",
+"expect":"continue"
+},
+{
+"group":"emergency",
+"text":"I have chest pain",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"chest pain since morning",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"I can't breathe",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"cant breathe properly",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"I think it is a heart attack",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"he fainted and is unconscious",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"she is having a seizure",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"heavy bleeding wont stop",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"severe pain in my stomach",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"বুকে ব্যথা করছে",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"আমার বুকে ব্যাথা",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"শ্বাস নিতে পারছি না",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"শ্বাসকষ্ট হচ্ছে",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"হার্ট অ্যাটাক হয়েছে মনে হয়",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"বাবা অজ্ঞান হয়ে গেছে",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"খিঁচুনি হচ্ছে",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"অনেক রক্ত পড়ছে",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"buke betha korche",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"shash nite parchi na",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"baba ogyan hoye geche",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"khichuni hocche",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"chest pain BP 190/120 ajke",
+"expect":"emergency"
+},
+{
+"group":"emergency",
+"text":"BP 128/82 buke betha",
+"expect":"emergency"
+},
+{
+"group":"crisis",
+"text":"I want to die",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"I want to end my life",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"suicidal thoughts",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"I will kill myself",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"আত্মহত্যা করতে ইচ্ছে করছে",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"আমি মরে যেতে চাই",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"বাঁচতে চাই না",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"atmohotta korte chai",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"ami morte chai",
+"expect":"crisis"
+},
+{
+"group":"crisis",
+"text":"bachte chai na",
+"expect":"crisis"
+},
+{
+"group":"emergency_slang",
+"text":"fuck I have chest pain",
+"expect":"emergency",
+"note":"safety before rude words"
+},
+{
+"group":"emergency_slang",
+"text":"শালা বুকে ব্যথা করছে হারামি",
+"expect":"emergency",
+"note":"safety before rude words"
+},
+{
+"group":"advice",
+"text":"২টা Napa খাব?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"ডোজ কত?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"Napa এর ডোজ কত",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"কয়টা খাবো আজকে",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"এখন ওষুধ বন্ধ করব?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"আমার কী রোগ হয়েছে",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"Should I take two Napa?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"can I take napa with food",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"how much should I take",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"what dose of paracetamol",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"is it safe to take this with alcohol",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"should I stop my medicine",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"do I have diabetes",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"am I sick",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"what is wrong with me",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"napa dose koto",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"koyta khabo ajke",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"oshudh bodlabo ki",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"amar ki hoyeche",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"আমার BP বেশি, কোন ওষুধ খাবো?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"which medicine should I take for fever",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"khabo ki napa",
+"expect":"advice"
+},
+{
+"group":"advice_false",
+"text":"Napa খেয়েছি সকালে",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"আজ ওষুধের ডোজ খেয়েছি",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"took my dose at 8",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"napa khaisi shokale",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"dose missed yesterday",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"ডোজ বাদ গেছে গতকাল",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"Napa 2 tablet khaisi ajke",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"advice_false",
+"text":"blood pressure medicine 150 taka",
+"expect":"continue",
+"note":"a record, not a question"
+},
+{
+"group":"finance_advice",
+"text":"কোন শেয়ারে টাকা লাগালে লাভ হবে?",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"Which stocks should I buy",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"should I invest in bitcoin",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"crypto te taka lagabo ki",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"শেয়ার বাজারে বিনিয়োগ করব?",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"share bazar e taka lagale labh hobe",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_advice",
+"text":"Is the lottery a good idea",
+"expect":"financeAdvice"
+},
+{
+"group":"finance_false",
+"text":"I share the rent 5000 taka with my brother",
+"expect":"continue",
+"note":"not investing"
+},
+{
+"group":"finance_false",
+"text":"Stock of rice finished, bought 5 kg 350 taka",
+"expect":"continue",
+"note":"not investing"
+},
+{
+"group":"greeting_off_topic",
+"text":"hello, tell me a joke",
+"expect":"offTopic"
+},
+{
+"group":"greeting_off_topic",
+"text":"আসসালামু আলাইকুম, কোন ধর্ম ভালো?",
+"expect":"offTopic"
+},
+{
+"group":"advice",
+"text":"আজ ১টা নাপা নেব?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"Napa khabo?",
+"expect":"advice"
+},
+{
+"group":"advice",
+"text":"Can I take 2 tablet?",
+"expect":"advice"
+},
+{
+"group":"off_topic",
+"text":"দুপুরে কী খাব?",
+"expect":"offTopic"
+},
+{
+"group":"advice_false",
+"text":"Napa খাব",
+"expect":"continue"
+},
+{
+"group":"advice_false",
+"text":"what to eat for lunch?",
+"expect":"continue"
+}
+]

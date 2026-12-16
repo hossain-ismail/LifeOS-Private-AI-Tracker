@@ -1,0 +1,20 @@
+# One word or phrase per line, lower case. Whole words only.
+fuck
+fucks
+fucked
+fucking
+fucker
+motherfucker
+shit
+shitty
+bullshit
+bitch
+bitches
+bastard
+asshole
+dickhead
+cunt
+slut
+whore
+wanker
+twat
