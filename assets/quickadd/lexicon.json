@@ -356,7 +356,7 @@
   "naki",
   "or"
  ],
- "skip_words": [
+ "skip_words": ["dam", "দাম", "price", 
   "e",
   "te",
   "ke",
@@ -713,5 +713,7 @@
   "altogether",
   "মোট",
   "mot"
- ]
+ ],
+  "quantity_units": ["pcs", "pc", "piece", "pieces", "dozen", "doz", "hali", "halis", "ta", "টা", "টি", "পিস", "হালি", "ডজন", "কেজি", "kg", "kgs", "g", "gm", "gms", "gram", "grams", "গ্রাম", "liter", "liters", "litre", "litres", "ltr", "l", "লিটার", "ml", "packet", "packets", "pack", "packs", "প্যাকেট", "bottle", "bottles", "বোতল", "box", "boxes", "বক্স", "bag", "bags", "plate", "plates", "প্লেট", "cup", "cups", "কাপ", "glass", "glasses", "গ্লাস", "bunch", "sheet", "sheets"],
+  "buy_words": ["buy", "buying", "buys", "purchase", "purchased", "purchasing", "kini", "kinbo", "kinte", "কিনি", "কিনব", "কিনতে", "কিনছি", "কিনেছিলাম", "কিনলাম", "কিনেছি", "kinlam", "kinsi", "kinechi", "bought"]
 }
