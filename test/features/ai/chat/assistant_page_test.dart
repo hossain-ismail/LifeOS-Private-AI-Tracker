@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lifeos/shared/widgets/soft_card.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/features/ai/chat/presentation/assistant_page.dart';
@@ -129,6 +130,23 @@ void main() {
     // The card is in the chat, ready; nothing is saved until Save is pressed.
     expect(find.textContaining('Egg (4 pcs)'), findsOneWidget);
     expect(transactions.items, isEmpty);
+  });
+
+  testWidgets('the category list in a card has a title, icons and colours', (
+    t,
+  ) async {
+    await open(t);
+    await say(t, 'lunch 250 taka bkash');
+    final button = find.widgetWithText(OutlinedButton, 'Food');
+    await t.ensureVisible(button.first);
+    await settle(t);
+    await t.tap(button.first);
+    await settle(t);
+    expect(find.text('Choose category'), findsOneWidget);
+    expect(find.byKey(const Key('option_row')), findsWidgets);
+    expect(find.byType(ToneIcon), findsWidgets);
+    // The one in use is ticked.
+    expect(find.byIcon(Icons.check), findsOneWidget);
   });
 
   testWidgets('only the newest record shows cards', (t) async {

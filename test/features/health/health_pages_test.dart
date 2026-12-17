@@ -68,7 +68,10 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Add health record'));
     await settle(tester);
     await tester.tap(
-      find.descendant(of: find.byType(ListTile), matching: find.text(kind)),
+      find.descendant(
+        of: find.byKey(const Key('option_row')),
+        matching: find.text(kind),
+      ),
     );
     await settle(tester);
     expect(find.byType(HealthFormPage), findsOneWidget);
@@ -226,7 +229,10 @@ void main() {
         'Height',
       ]) {
         expect(
-          find.descendant(of: find.byType(ListTile), matching: find.text(k)),
+          find.descendant(
+            of: find.byKey(const Key('option_row')),
+            matching: find.text(k),
+          ),
           findsOneWidget,
           reason: k,
         );

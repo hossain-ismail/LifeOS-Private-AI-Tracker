@@ -561,10 +561,15 @@ class _CardTile extends StatelessWidget {
                 .toList();
             final id = await showOptionSheet<String>(
               context,
-              title: Strings.quickChooseAccount.text,
+              title: Strings.quickChooseCategory.text,
               options: [
                 for (final x in cats)
-                  OptionItem(value: x.id, title: categoryLabel(x)),
+                  OptionItem(
+                    value: x.id,
+                    title: categoryLabel(x),
+                    icon: categoryIcon(x.iconKey),
+                    color: Color(x.colorValue),
+                  ),
               ],
               selected: card.category?.id,
             );
@@ -603,7 +608,8 @@ class _CardTile extends StatelessWidget {
       context,
       title: title,
       options: [
-        for (final a in accounts) OptionItem(value: a.id, title: a.name),
+        for (final a in accounts)
+          OptionItem(value: a.id, title: a.name, icon: accountTypeIcon(a.type)),
       ],
     );
   }
@@ -733,7 +739,11 @@ class _QuestionTileState extends State<_QuestionTile> {
                   title: Strings.quickChooseAccount.text,
                   options: [
                     for (final a in accounts)
-                      OptionItem(value: a.id, title: a.name),
+                      OptionItem(
+                        value: a.id,
+                        title: a.name,
+                        icon: accountTypeIcon(a.type),
+                      ),
                   ],
                 );
                 if (id != null) {

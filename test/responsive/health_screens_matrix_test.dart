@@ -130,7 +130,7 @@ void main() {
             await settle(tester);
             // The sheet scrolls on a small screen: bring the item into view.
             final item = find.descendant(
-              of: find.byType(ListTile),
+              of: find.byKey(const Key('option_row')),
               matching: find.text(name),
             );
             await tester.scrollUntilVisible(

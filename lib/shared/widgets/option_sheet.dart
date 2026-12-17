@@ -102,7 +102,8 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
                 child: Text(
                   widget.title,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 18.sp,
                   ),
                 ),
               ),
@@ -131,29 +132,121 @@ class _OptionSheetState<T> extends State<_OptionSheet<T>> {
                   : ListView.builder(
                       shrinkWrap: true,
                       itemCount: shown.length,
+                      padding: EdgeInsets.fromLTRB(16.w, 4.w, 16.w, 16.w),
                       itemBuilder: (context, index) {
                         final option = shown[index];
-                        final isSelected = option.value == widget.selected;
-                        return ListTile(
-                          leading: option.icon == null
-                              ? null
-                              : ToneIcon(
-                                  icon: option.icon!,
-                                  color:
-                                      option.color ?? theme.colorScheme.primary,
-                                ),
-                          selected: isSelected,
-                          title: Text(option.title),
-                          subtitle: option.subtitle == null
-                              ? null
-                              : Text(option.subtitle!),
-                          trailing: isSelected ? const Icon(Icons.check) : null,
+                        return _OptionRow(
+                          option: option,
+                          selected: option.value == widget.selected,
                           onTap: () => Navigator.of(context).pop(option.value),
                         );
                       },
                     ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One choice: a rounded card with the icon, the name, and a tick when it is
+/// the current one.
+class _OptionRow<T> extends StatelessWidget {
+  const _OptionRow({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final OptionItem<T> option;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(16.w);
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.w),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected
+              ? scheme.primary.withValues(alpha: 0.08)
+              : scheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(
+              color: selected ? scheme.primary : scheme.outline,
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+          child: InkWell(
+            key: const Key('option_row'),
+            borderRadius: radius,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: 56.w),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+                child: Row(
+                  children: [
+                    if (option.icon != null) ...[
+                      ToneIcon(
+                        icon: option.icon!,
+                        color: option.color ?? scheme.primary,
+                      ),
+                      SizedBox(width: 12.w),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            option.title,
+                            style: TextStyle(
+                              fontSize: 15.sp,
+                              fontWeight: FontWeight.w700,
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                          if (option.subtitle != null)
+                            Padding(
+                              padding: EdgeInsets.only(top: 2.w),
+                              child: Text(
+                                option.subtitle!,
+                                style: TextStyle(
+                                  fontSize: 12.5.sp,
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (selected) ...[
+                      SizedBox(width: 8.w),
+                      Container(
+                        width: 24.w,
+                        height: 24.w,
+                        decoration: BoxDecoration(
+                          color: scheme.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.check,
+                          size: 16.w,
+                          color: scheme.onPrimary,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
