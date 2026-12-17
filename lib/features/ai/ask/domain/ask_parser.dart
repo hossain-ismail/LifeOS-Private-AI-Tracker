@@ -191,7 +191,7 @@ class AskParser {
           context: 'next',
         );
       }
-      if (has('med_today')) {
+      if (has('med_today') && !has('how_much')) {
         return make(
           AskTool.medicationAdherence,
           fallback: AskPeriod.today,
@@ -227,13 +227,37 @@ class AskParser {
       );
     }
 
-    // ---- things the app does not keep -----------------------------------------
+    // ---- steps counted on this phone --------------------------------------------
     if (has('steps')) {
+      // Distance, walking time, streaks and pace predictions are not kept.
+      if (has('steps_km') || has('steps_other') || has('forecast')) {
+        return make(
+          AskTool.unsupported,
+          fallback: AskPeriod.last7Days,
+          metric: AskMetric.steps,
+          agg: AskAgg.total,
+        );
+      }
+      final agg = has('average')
+          ? AskAgg.avg
+          : (has('which_day') || has('max'))
+          ? AskAgg.max
+          : AskAgg.total;
+      if (period == null && (has('trend') || has('compare'))) {
+        // "Is my walking increasing?" is this week against last week.
+        return AskQuery(
+          tool: AskTool.stepCount,
+          period: AskPeriod.thisWeek,
+          compareTo: AskPeriod.lastWeek,
+          metric: AskMetric.steps,
+          agg: AskAgg.total,
+        );
+      }
       return make(
-        AskTool.unsupported,
-        fallback: AskPeriod.last7Days,
+        AskTool.stepCount,
+        fallback: agg == AskAgg.total ? AskPeriod.today : AskPeriod.last7Days,
         metric: AskMetric.steps,
-        agg: AskAgg.total,
+        agg: agg,
       );
     }
 

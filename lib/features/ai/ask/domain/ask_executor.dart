@@ -16,6 +16,7 @@ import '../../../health/domain/health_record.dart';
 import '../../../health/domain/medicine.dart';
 import '../../../health/domain/medicine_rules.dart';
 import '../../../profile/domain/currency.dart';
+import '../../../steps/domain/step_log.dart';
 import '../../../time/domain/time_entry.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
@@ -40,6 +41,7 @@ class AskData {
     this.goals = const [],
     this.medicines = const [],
     this.doseLogs = const [],
+    this.steps,
   });
 
   final List<Transaction> transactions;
@@ -56,6 +58,9 @@ class AskData {
   final List<Goal> goals;
   final List<Medicine> medicines;
   final List<DoseLog> doseLogs;
+
+  /// The steps counted on this phone, or null when it cannot be read.
+  final StepLog? steps;
 
   /// Passages already found in the user's documents for this question.
   final List<DocumentHit> documentHits;
@@ -144,6 +149,8 @@ class AskExecutor {
         return _goals(q, range);
       case AskTool.medicationAdherence:
         return _medicines(q, range);
+      case AskTool.stepCount:
+        return _steps(q, range);
       case AskTool.unsupported:
         return UnsupportedResult(query: q, range: range);
     }
@@ -642,6 +649,57 @@ class AskExecutor {
       range: range,
       total: total,
       rows: rows,
+    );
+  }
+
+  int _stepsIn(StepLog log, DayRange r, CalendarDay today) {
+    var sum = 0;
+    final last = r.last.compareTo(today) > 0 ? today : r.last;
+    for (var d = r.first; d.compareTo(last) <= 0; d = d.addDays(1)) {
+      sum += log.on(d);
+    }
+    return sum;
+  }
+
+  /// Steps from the counter on this phone: the total, the daily average or
+  /// the best day. Days with no count at all are not part of an average.
+  AskResult _steps(AskQuery q, DayRange range) {
+    final log = data.steps;
+    if (log == null || log.days.isEmpty) {
+      return StepsResult(query: q, range: range, hasData: false, goal: 0);
+    }
+    final today = data.clock.today();
+    final last = range.last.compareTo(today) > 0 ? today : range.last;
+    var total = 0, counted = 0;
+    CalendarDay? best;
+    var bestSteps = 0;
+    for (var d = range.first; d.compareTo(last) <= 0; d = d.addDays(1)) {
+      final n = log.on(d);
+      if (n <= 0) continue;
+      total += n;
+      counted++;
+      if (n > bestSteps) {
+        bestSteps = n;
+        best = d;
+      }
+    }
+    int? other;
+    DayRange? otherRange;
+    if (q.compareTo != null) {
+      otherRange = _periods.resolve(q.compareTo!);
+      other = _stepsIn(log, otherRange, today);
+    }
+    return StepsResult(
+      query: q,
+      range: range,
+      hasData: true,
+      goal: log.goal,
+      total: total,
+      daysCounted: counted,
+      bestDay: best,
+      bestSteps: bestSteps,
+      compareTotal: other,
+      compareRange: otherRange,
     );
   }
 

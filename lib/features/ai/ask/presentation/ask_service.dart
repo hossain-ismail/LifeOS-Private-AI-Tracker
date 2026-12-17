@@ -4,6 +4,7 @@ import '../../../documents/domain/document.dart';
 import '../../../documents/domain/document_use_cases.dart';
 import '../../../finance/domain/budget_use_cases.dart';
 import '../../../goals/domain/goal_use_cases.dart';
+import '../../../steps/domain/step_log.dart';
 import '../../../health/domain/medicine_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction.dart';
@@ -45,6 +46,7 @@ class AskService {
     this.watchGoals,
     this.watchMedicines,
     this.watchDoseLogs,
+    this.readSteps,
   });
 
   final AskParser parser;
@@ -60,6 +62,9 @@ class AskService {
   final WatchGoals? watchGoals;
   final WatchMedicines? watchMedicines;
   final WatchDoseLogs? watchDoseLogs;
+
+  /// Reads the steps counted on this phone.
+  final Future<StepLog> Function()? readSteps;
 
   /// True for a question that would otherwise read like a record to save
   /// ("can I buy shoes for 3000").
@@ -209,6 +214,7 @@ class AskService {
         medicines: watchMedicines == null
             ? const []
             : await watchMedicines!().first,
+        steps: readSteps == null ? null : await readSteps!(),
         doseLogs: watchDoseLogs == null
             ? const []
             : await watchDoseLogs!(from, today).first,

@@ -674,9 +674,6 @@
   "walked",
   "হেঁটেছি",
   "হাঁটা",
-  "কিলোমিটার",
-  "km",
-  "kilometers",
   "হেঁটেছি",
   "hetechi",
   "hatchi",
@@ -1251,5 +1248,32 @@
   "আজকের ওষুধ",
   "oshudh khaisi",
   "oshudh khaiyechi"
+ ],
+ "steps_km": [
+  "km",
+  "kms",
+  "kilometer",
+  "kilometers",
+  "kilometre",
+  "kilometres",
+  "কিলোমিটার",
+  "কিমি",
+  "distance"
+ ],
+ "steps_other": [
+  "minutes",
+  "minute",
+  "hours",
+  "hour",
+  "মিনিট",
+  "ঘণ্টা",
+  "ঘন্টা",
+  "walking time",
+  "in a row",
+  "streak",
+  "regularly",
+  "নিয়মিত",
+  "টানা",
+  "goal days"
  ]
 }

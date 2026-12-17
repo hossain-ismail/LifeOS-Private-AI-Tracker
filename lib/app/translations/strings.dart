@@ -4557,6 +4557,56 @@ abstract class Strings {
     en: 'In your records @period you took @percent% of your doses.',
     bn: 'আপনার রেকর্ডে @period আপনি @percent% ডোজ খেয়েছেন।',
   );
+  static const askSteps = AppString(
+    'ask.steps',
+    en: 'You walked @steps steps @period.',
+    bn: '@period আপনি @steps ধাপ হেঁটেছেন।',
+  );
+  static const askStepsAverage = AppString(
+    'ask.steps.average',
+    en: 'You walked about @steps steps a day @period.',
+    bn: '@period আপনি দিনে গড়ে প্রায় @steps ধাপ হেঁটেছেন।',
+  );
+  static const askStepsDays = AppString(
+    'ask.steps.days',
+    en: 'Counted over @days days that have a step count.',
+    bn: 'যে @days দিনের ধাপের হিসাব আছে সেগুলো ধরে।',
+  );
+  static const askStepsBest = AppString(
+    'ask.steps.best',
+    en: 'Your most steps @period: @steps, on @day.',
+    bn: '@period সবচেয়ে বেশি ধাপ: @steps, @day।',
+  );
+  static const askStepsGoalLeft = AppString(
+    'ask.steps.goalLeft',
+    en: 'Your daily goal is @goal steps: @left to go.',
+    bn: 'আপনার দৈনিক লক্ষ্য @goal ধাপ: আরও @left বাকি।',
+  );
+  static const askStepsGoalMet = AppString(
+    'ask.steps.goalMet',
+    en: 'Your daily goal of @goal steps is met.',
+    bn: 'আপনার দৈনিক @goal ধাপের লক্ষ্য পূরণ হয়েছে।',
+  );
+  static const askStepsMore = AppString(
+    'ask.steps.more',
+    en: '@steps more than @other (@was).',
+    bn: '@other (@was) থেকে @steps বেশি।',
+  );
+  static const askStepsLess = AppString(
+    'ask.steps.less',
+    en: '@steps fewer than @other (@was).',
+    bn: '@other (@was) থেকে @steps কম।',
+  );
+  static const askStepsSame = AppString(
+    'ask.steps.same',
+    en: 'The same as @other (@was).',
+    bn: '@other (@was)-এর সমান।',
+  );
+  static const askStepsNone = AppString(
+    'ask.steps.none',
+    en: 'No steps have been counted yet. Switch on step counting in Health and I can tell you.',
+    bn: 'এখনো কোনো ধাপ গোনা হয়নি। স্বাস্থ্য অংশে ধাপ গোনা চালু করলে আমি বলতে পারব।',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -5501,6 +5551,16 @@ abstract class Strings {
     askMedNextTomorrow,
     askMedNoNext,
     askMedAdherence,
+    askSteps,
+    askStepsAverage,
+    askStepsDays,
+    askStepsBest,
+    askStepsGoalLeft,
+    askStepsGoalMet,
+    askStepsMore,
+    askStepsLess,
+    askStepsSame,
+    askStepsNone,
     askNotUnderstood,
     askMetricBp,
     askMetricGlucose,
