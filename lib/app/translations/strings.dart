@@ -2760,8 +2760,8 @@ abstract class Strings {
   );
   static const homeQuickHint = AppString(
     'home.quick.hint',
-    en: 'Write or say: “groceries 850, study 2 hours”',
-    bn: 'লিখুন বা বলুন: “বাজার ৮৫০ টাকা, পড়া ২ ঘণ্টা”',
+    en: 'Write or say: “groceries 40, study 2 hours”',
+    bn: 'লিখুন বা বলুন: “বাজার ৪০, পড়া ২ ঘণ্টা”',
   );
   static const stepsTitle = AppString(
     'steps.title',
@@ -3676,8 +3676,8 @@ abstract class Strings {
   );
   static const quickHint = AppString(
     'quick.hint',
-    en: 'Lunch 250 taka, studied 2 hours, BP 120/80',
-    bn: 'দুপুরে ভাত ২৫০ টাকা, ২ ঘণ্টা পড়েছি, BP ১২০/৮০',
+    en: 'Lunch 12, studied 2 hours, BP 120/80',
+    bn: 'দুপুরে ভাত ১২, ২ ঘণ্টা পড়েছি, BP ১২০/৮০',
   );
   static const quickSend = AppString('quick.send', en: 'Add', bn: 'যোগ করুন');
   static const quickWorking = AppString(

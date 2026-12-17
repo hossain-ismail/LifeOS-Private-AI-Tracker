@@ -89,7 +89,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Lunch 250 taka, studied 2 hours, BP 120/80'),
+      find.text('Lunch 12, studied 2 hours, BP 120/80'),
       findsOneWidget,
     );
   });
