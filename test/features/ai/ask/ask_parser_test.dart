@@ -230,6 +230,61 @@ void main() {
     expect(a.toString(), contains('Food'));
   });
 
+  group('routing: record questions are not documents or other topics', () {
+    test('visits, summaries and PDFs are not searched in the documents', () {
+      for (final text in [
+        'When did I last visit a doctor?',
+        'Show my health summary for the doctor',
+        'Make my health report',
+        'Make my health records into a PDF',
+        'কার ডাক্তার দেখানোর তারিখ কাছে?',
+        'ডাক্তারকে দেখানোর জন্য গত এক মাসের সারাংশ বানাও',
+        'amar health report baniye dao',
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
+    });
+    test('fever and eating out are not spending or time', () {
+      for (final text in [
+        'When was my last fever?',
+        'শেষ কবে জ্বর হয়েছিল?',
+        'এই সপ্তাহে কয়বার বাইরের খাবার খেয়েছি?',
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
+    });
+    test('spending on such things is still money', () {
+      expect(
+        q('How much did I spend eating out this month?')!.tool,
+        AskTool.expenseTotal,
+      );
+    });
+    test('a pace question about steps is not a spending forecast', () {
+      expect(
+        q('At this pace, how many steps will I walk in a month?')!.tool,
+        AskTool.unsupported,
+      );
+      expect(q('এই গতিতে হাঁটলে মাসে কত ধাপ হবে?')!.tool, AskTool.unsupported);
+      expect(
+        q('At this rate, how much will be left at month end?')!.tool,
+        AskTool.monthForecast,
+      );
+    });
+    test('"run out" is not running', () {
+      expect(
+        q('How many days after payday does my money run out?')?.tool,
+        isNot(AskTool.exerciseSummary),
+      );
+      expect(q('How long did I run this week?')!.tool, AskTool.exerciseSummary);
+    });
+    test('a Bangla "the medicine" still counts as a medicine word', () {
+      expect(
+        q('কোন ওষুধটা সবচেয়ে বেশি মিস হয়?')!.tool,
+        AskTool.medicationAdherence,
+      );
+    });
+  });
+
   group('documents', () {
     test(
       'doctor, prescription, report and notes questions search the documents',

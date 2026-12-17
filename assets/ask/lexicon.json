@@ -383,7 +383,17 @@
   "ট্রান্সফার"
  ],
  "breakdown": [
-  "time goes", "time went", "money goes", "money went", "details", "detail", "detailed", "in detail", "বিস্তারিত", "bistarito", "time going",
+  "time goes",
+  "time went",
+  "money goes",
+  "money went",
+  "details",
+  "detail",
+  "detailed",
+  "in detail",
+  "বিস্তারিত",
+  "bistarito",
+  "time going",
   "money going",
   "money go",
   "কোথায় যাচ্ছে",
@@ -640,7 +650,10 @@
   "হেঁটেছি",
   "hetechi",
   "hatchi",
-  "hetesi"
+  "hetesi",
+  "ধাপ",
+  "ধাপ*",
+  "পা হাঁটলাম"
  ],
  "medicine": [
   "medicine",
@@ -657,7 +670,9 @@
   "oshudh",
   "osudh",
   "ushud",
-  "oshud"
+  "oshud",
+  "ওষুধ*",
+  "ঔষধ*"
  ],
  "missed": [
   "missed",
@@ -1041,5 +1056,50 @@
   "আমার নোট*",
   "নোটে",
   "নোটগুলো"
+ ],
+ "not_kept": [
+  "visit a doctor",
+  "visit the doctor",
+  "doctor visit",
+  "doctor visits",
+  "went to the doctor",
+  "show the doctor",
+  "show my doctor",
+  "ডাক্তারের কাছে",
+  "ডাক্তার দেখানো*",
+  "ডাক্তারকে দেখানো*",
+  "ডাক্তার দেখাতে",
+  "pdf",
+  "পিডিএফ",
+  "health report",
+  "health summary",
+  "health card",
+  "emergency card",
+  "হেলথ রিপোর্ট",
+  "স্বাস্থ্য রিপোর্ট*",
+  "স্বাস্থ্যের সারাংশ",
+  "ইমার্জেন্সি কার্ড",
+  "জরুরি কার্ড",
+  "eat out",
+  "eating out",
+  "ate out",
+  "eat outside",
+  "বাইরের খাবার*",
+  "বাইরে খেয়ে*",
+  "বাইরে খেয়েছি",
+  "fever",
+  "জ্বর",
+  "headache",
+  "মাথাব্যথা",
+  "symptom*",
+  "উপসর্গ*",
+  "was i ill",
+  "was i sick"
+ ],
+ "run_out": [
+  "run out",
+  "runs out",
+  "ran out",
+  "running out"
  ]
 }
