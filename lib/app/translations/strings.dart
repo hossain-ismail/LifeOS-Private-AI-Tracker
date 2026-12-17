@@ -4507,6 +4507,21 @@ abstract class Strings {
     en: 'I found nothing about that in your documents.',
     bn: 'এ বিষয়ে আপনার ডকুমেন্টে কিছু পাইনি।',
   );
+  static const askBudgetWithin = AppString(
+    'ask.budget.within',
+    en: 'Yes, you are within your budget @period:',
+    bn: 'হ্যাঁ, @period আপনি বাজেটের মধ্যে আছেন:',
+  );
+  static const askBudgetNear = AppString(
+    'ask.budget.near',
+    en: 'You are within your budget @period, but nearly at the limit:',
+    bn: '@period আপনি বাজেটের মধ্যে আছেন, তবে সীমার প্রায় কাছে:',
+  );
+  static const askBudgetOver = AppString(
+    'ask.budget.over',
+    en: 'No, you are over a budget @period:',
+    bn: 'না, @period একটি বাজেট ছাড়িয়ে গেছে:',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -5441,6 +5456,9 @@ abstract class Strings {
     askChangeBiggest,
     askChangeNothingBefore,
     askUnsupported,
+    askBudgetWithin,
+    askBudgetNear,
+    askBudgetOver,
     askNotUnderstood,
     askMetricBp,
     askMetricGlucose,

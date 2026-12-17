@@ -5,6 +5,7 @@ import '../../../documents/domain/document.dart';
 import '../../../finance/domain/account.dart';
 import '../../../finance/domain/account_type.dart';
 import '../../../finance/domain/budget.dart';
+import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_type.dart';
@@ -127,6 +128,7 @@ class AskExecutor {
       case AskTool.itemPrice:
         return _item(q, range);
       case AskTool.budgetStatus:
+        return _budgetStatus(q, range);
       case AskTool.goalProgress:
       case AskTool.medicationAdherence:
       case AskTool.unsupported:
@@ -413,6 +415,62 @@ class AskExecutor {
       )
       .firstOrNull
       ?.amountMinor;
+
+  /// How much of each budget is used in the month (or week) of the question.
+  /// A budget does not count for periods that ended before it was set.
+  AskResult _budgetStatus(AskQuery q, DayRange range) {
+    final weekly =
+        q.period.kind == AskPeriodKind.thisWeek ||
+        q.period.kind == AskPeriodKind.lastWeek;
+    final kind = weekly ? BudgetPeriod.weekly : BudgetPeriod.monthly;
+    final span = BudgetPeriods.containing(
+      kind,
+      range.last,
+      data.clock,
+      weekStart: data.weekStart,
+    );
+    final days = DayRange(span.start, span.endExclusive.addDays(-1));
+    Set<String>? only;
+    if (q.category != null) {
+      final cats = _categoriesNamed(q.category!, CategoryType.expense);
+      if (cats == null) {
+        return UnknownName(query: q, range: range, name: q.category!);
+      }
+      only = {for (final c in cats) c.id};
+    }
+    final lines = <BudgetLine>[];
+    for (final b in data.budgets) {
+      if (b.period != kind || b.currencyCode != data.currency.code) continue;
+      if (b.startDay.compareTo(days.last) > 0) continue;
+      if (only != null &&
+          (b.categoryId == null || !only.contains(b.categoryId))) {
+        continue;
+      }
+      var spent = 0;
+      for (final t in data.transactions) {
+        if (t.type != TransactionType.expense) continue;
+        if (!days.contains(data.clock.dayOf(t.occurredAt))) continue;
+        if (b.categoryId != null && t.categoryId != b.categoryId) continue;
+        spent += t.amountMinor;
+      }
+      lines.add(
+        BudgetLine(
+          category: b.categoryId == null
+              ? null
+              : data.categories.where((c) => c.id == b.categoryId).firstOrNull,
+          limitMinor: b.amountMinor,
+          spentMinor: spent,
+          percent: BudgetCalculator.percentOf(spent, b.amountMinor),
+          level: BudgetCalculator.levelOf(spent, b.amountMinor),
+        ),
+      );
+    }
+    // The budget on everything first, then the others.
+    lines.sort(
+      (a, b) => (a.category == null ? 0 : 1) - (b.category == null ? 0 : 1),
+    );
+    return BudgetResult(query: q, range: days, lines: lines);
+  }
 
   AskResult _forecast(AskQuery q, DayRange range) {
     final forecast = _pace();
