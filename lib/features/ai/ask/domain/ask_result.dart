@@ -2,6 +2,7 @@ import '../../../../shared/time/user_clock.dart';
 import '../../../finance/domain/account.dart';
 import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
+import '../../../goals/domain/goal.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../health/domain/health_record.dart';
 import '../../../time/domain/time_entry.dart';
@@ -262,6 +263,45 @@ class BudgetLine {
   final BudgetLevel level;
 
   int get remainingMinor => limitMinor - spentMinor;
+}
+
+/// One goal and how far along it is in its current day, week or month.
+class GoalLine {
+  const GoalLine({
+    required this.metric,
+    required this.period,
+    required this.activity,
+    required this.target,
+    required this.done,
+    required this.percent,
+    required this.met,
+    required this.remaining,
+  });
+
+  final GoalMetric metric;
+  final GoalPeriod period;
+
+  /// The time category a goal counts, or null for all of them.
+  final ActivityCategory? activity;
+
+  /// Money in small units for saving, minutes for everything else.
+  final int target;
+  final int done;
+  final int percent;
+  final bool met;
+  final int remaining;
+}
+
+/// Where the goals stand.
+class GoalsResult extends AskResult {
+  const GoalsResult({
+    required super.query,
+    required super.range,
+    required this.lines,
+  });
+
+  /// Empty when no goal of the asked kind is set.
+  final List<GoalLine> lines;
 }
 
 /// Where the budgets stand in the month (or week) of the question.

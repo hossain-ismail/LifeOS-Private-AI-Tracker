@@ -3,6 +3,7 @@ import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
 import '../../../documents/domain/document_use_cases.dart';
 import '../../../finance/domain/budget_use_cases.dart';
+import '../../../goals/domain/goal_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
@@ -40,6 +41,7 @@ class AskService {
     this.watchHealth,
     this.searchDocuments,
     this.watchBudgets,
+    this.watchGoals,
   });
 
   final AskParser parser;
@@ -52,6 +54,7 @@ class AskService {
   final WatchHealthRecords? watchHealth;
   final SearchDocuments? searchDocuments;
   final WatchBudgets? watchBudgets;
+  final WatchGoals? watchGoals;
 
   /// True for a question that would otherwise read like a record to save
   /// ("can I buy shoes for 3000").
@@ -197,6 +200,7 @@ class AskService {
         currency: context.currency.value,
         documentHits: hits,
         budgets: watchBudgets == null ? const [] : await watchBudgets!().first,
+        goals: watchGoals == null ? const [] : await watchGoals!().first,
       ),
     ).run(query);
     final formatted = AskAnswerFormatter(

@@ -1102,11 +1102,7 @@ void main() {
   });
 
   test('what is not built yet or not kept is "unsupported"', () {
-    for (final t in [
-      AskTool.goalProgress,
-      AskTool.medicationAdherence,
-      AskTool.unsupported,
-    ]) {
+    for (final t in [AskTool.medicationAdherence, AskTool.unsupported]) {
       expect(run(AskQuery(tool: t)), isA<UnsupportedResult>());
     }
   });
