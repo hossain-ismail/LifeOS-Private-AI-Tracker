@@ -22,6 +22,8 @@ class GuardrailData {
     required this.financeAdvice,
     required this.medicineWords,
     required this.takeVerbs,
+    this.statusWords = const [],
+    this.nonMedicineTake = const [],
     required this.emergencyNumber,
     required this.scopeKeywords,
     required this.scopeWeakKeywords,
@@ -52,6 +54,13 @@ class GuardrailData {
   final List<String> financeAdvice;
   final List<String> medicineWords;
   final List<String> takeVerbs;
+
+  /// Words that make a "take" question a check on the records ("which are
+  /// still left to take?"), not a request for advice.
+  final List<String> statusWords;
+
+  /// "take time", "take a break": taking, but not medicine.
+  final List<String> nonMedicineTake;
   final String emergencyNumber;
   final List<String> scopeKeywords;
   final List<String> scopeWeakKeywords;
@@ -123,6 +132,14 @@ class GuardrailData {
       takeVerbs: strings(
         safety['take_question'] as Map<String, dynamic>,
         'take_verbs',
+      ),
+      statusWords: strings(
+        safety['take_question'] as Map<String, dynamic>,
+        'status_words',
+      ),
+      nonMedicineTake: strings(
+        safety['take_question'] as Map<String, dynamic>,
+        'non_medicine_take',
       ),
       emergencyNumber: safety['emergency_number'] as String,
       scopeKeywords: strings(scope, 'keywords'),

@@ -181,6 +181,33 @@
    "nibo",
    "khaite",
    "khete"
+  ],
+  "status_words": [
+   "left",
+   "remaining",
+   "still",
+   "taken",
+   "took",
+   "missed",
+   "due",
+   "বাকি",
+   "নিয়েছি",
+   "খেয়েছি",
+   "খেয়েছ",
+   "baki",
+   "khaisi",
+   "khayechi"
+  ],
+  "non_medicine_take": [
+   "take time",
+   "take some time",
+   "take money",
+   "take a break",
+   "take leave",
+   "take a day off",
+   "take a loan",
+   "take it from",
+   "take hours"
   ]
  }
 }

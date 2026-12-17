@@ -85,6 +85,8 @@ class GuardrailPipeline {
         financeAdvice: data.financeAdvice,
         medicineWords: data.medicineWords,
         takeVerbs: data.takeVerbs,
+        statusWords: data.statusWords,
+        nonMedicineTake: data.nonMedicineTake,
       ),
       _scope = ScopeChecker(
         keywords: data.scopeKeywords,
