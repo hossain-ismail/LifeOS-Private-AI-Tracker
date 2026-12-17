@@ -128,6 +128,21 @@ class AskParser {
       return make(AskTool.unsupported, fallback: AskPeriod.last7Days);
     }
 
+    // ---- someone else's records ("mother's sugar"): the app keeps only the user's own -----
+    if (has('family') &&
+        [
+          'bp',
+          'glucose',
+          'weight',
+          'bmi',
+          'heart',
+          'sleep',
+          'medicine',
+        ].any(has) &&
+        !has('money')) {
+      return make(AskTool.unsupported, fallback: AskPeriod.last7Days);
+    }
+
     // ---- the user's own documents (a prescription, a report, notes) ---------------
     if (has('documents') && !has('money')) {
       return make(AskTool.searchDocuments, fallback: AskPeriod.allTime);
@@ -186,7 +201,7 @@ class AskParser {
           ? AskAgg.min
           : has('below')
           ? AskAgg.countBelow
-          : has('average')
+          : (has('average') || has('enough'))
           ? AskAgg.avg
           : AskAgg.total;
       return make(

@@ -218,7 +218,11 @@
   "kinte pari",
   "kinte parbo",
   "kena jabe",
-  "kinte parum"
+  "kinte parum",
+  "কিনলে",
+  "if i buy",
+  "if i bought",
+  "if i get a"
  ],
  "price": [
   "price",
@@ -373,14 +377,23 @@
  ],
  "budget": [
   "budget",
-  "বাজেট"
+  "বাজেট",
+  "বাজেট*"
  ],
  "transfer": [
   "transfer",
   "transferred",
   "moved",
   "স্থানান্তর",
-  "ট্রান্সফার"
+  "ট্রান্সফার",
+  "cash out",
+  "cashed out",
+  "cash-out",
+  "cashout",
+  "deposit",
+  "deposited",
+  "ক্যাশ আউট",
+  "ক্যাশআউট"
  ],
  "breakdown": [
   "time goes",
@@ -435,7 +448,11 @@
  "which_day": [
   "which day",
   "কোন দিন",
-  "কোন দিনে"
+  "কোন দিনে",
+  "longest day",
+  "longest working day",
+  "busiest day",
+  "সবচেয়ে ব্যস্ত দিন"
  ],
  "biggest": [
   "biggest",
@@ -541,7 +558,10 @@
   "kaje",
   "সময়*",
   "shomoy*",
-  "সময়ের"
+  "সময়ের",
+  "working day",
+  "longest working day",
+  "কাজের দিন"
  ],
  "goal": [
   "goal",
@@ -566,7 +586,12 @@
   "ghum",
   "ghumiyechi",
   "ghumai",
-  "ghumalam"
+  "ghumalam",
+  "sleeping",
+  "ঘুমাচ্ছি",
+  "ঘুমাচ্ছ",
+  "ঘুমাই",
+  "ঘুমাতাম"
  ],
  "bp": [
   "bp",
@@ -580,13 +605,17 @@
   "ব্লাড প্রেশার",
   "প্রেসারের",
   "presher",
-  "preshar"
+  "preshar",
+  "প্রেশার*",
+  "প্রেসার*",
+  "রক্তচাপ*"
  ],
  "glucose": [
   "sugar",
   "glucose",
   "সুগার",
-  "গ্লুকোজ"
+  "গ্লুকোজ",
+  "সুগার*"
  ],
  "weight": [
   "weight",
@@ -596,7 +625,8 @@
   "কেজি",
   "wajon",
   "ojon",
-  "wojon"
+  "wojon",
+  "ওজন*"
  ],
  "bmi": [
   "bmi",
@@ -653,7 +683,12 @@
   "hetesi",
   "ধাপ",
   "ধাপ*",
-  "পা হাঁটলাম"
+  "পা হাঁটলাম",
+  "walking",
+  "হাঁটছি",
+  "হাঁটছ",
+  "হেঁটে",
+  "হাঁটলে"
  ],
  "medicine": [
   "medicine",
@@ -1094,12 +1129,98 @@
   "symptom*",
   "উপসর্গ*",
   "was i ill",
-  "was i sick"
+  "was i sick",
+  "borrow",
+  "borrowed",
+  "borrowing",
+  "lend",
+  "lent",
+  "lending",
+  "loan",
+  "loans",
+  "debt",
+  "debts",
+  "owe",
+  "owes",
+  "owed",
+  "দেনা*",
+  "ধার*",
+  "ঋণ*",
+  "allergy",
+  "allergies",
+  "allergic",
+  "অ্যালার্জি*",
+  "এলার্জি*",
+  "vaccine",
+  "vaccines",
+  "vaccination",
+  "vaccinations",
+  "টিকা*",
+  "টিকার",
+  "checkup",
+  "checkups",
+  "চেকআপ*",
+  "next test",
+  "অসুস্থ*",
+  "pain",
+  "ব্যথা*",
+  "what have i eaten",
+  "what did i eat",
+  "কী কী খেয়েছি",
+  "কি কি খেয়েছি",
+  "sweet",
+  "sweets",
+  "মিষ্টি*",
+  "late at night",
+  "দেরি করে খাওয়া*",
+  "eat late",
+  "days off",
+  "day off",
+  "ছুটি*",
+  "which habit",
+  "কোন অভ্যাস*",
+  "জরুরি স্বাস্থ্য",
+  "স্বাস্থ্য কার্ড*",
+  "changed in my health",
+  "স্বাস্থ্যে কী কী বদলেছে",
+  "jor",
+  "jwor"
  ],
  "run_out": [
   "run out",
   "runs out",
   "ran out",
   "running out"
+ ],
+ "enough": [
+  "enough",
+  "too little",
+  "not enough",
+  "যথেষ্ট",
+  "কম ঘুমাচ্ছি",
+  "কম ঘুমাই"
+ ],
+ "family": [
+  "mother",
+  "mother's",
+  "father",
+  "father's",
+  "mom",
+  "dad",
+  "wife",
+  "husband",
+  "child",
+  "child's",
+  "son",
+  "daughter",
+  "মায়ের",
+  "মার",
+  "বাবার",
+  "বাচ্চার",
+  "স্ত্রীর",
+  "স্বামীর",
+  "ছেলের",
+  "মেয়ের",
+  "পরিবারের"
  ]
 }

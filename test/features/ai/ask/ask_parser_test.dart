@@ -285,6 +285,107 @@ void main() {
     });
   });
 
+  group('more ways of asking', () {
+    test('Bangla suffixes on health words are understood', () {
+      expect(q('গত মাসের সুগারের রেকর্ড দেখাও')!.tool, AskTool.healthRecords);
+      expect(q('এই বছর ওজনের পরিবর্তন কত?')!.tool, AskTool.metricStats);
+      expect(q('আমার শেষ প্রেশার কত ছিল?')!.tool, AskTool.metricStats);
+    });
+    test('"am I within budget" is a budget question', () {
+      for (final text in [
+        'আমি কি এই মাসের বাজেটের ভেতরে আছি?',
+        'গত মাসে আমি বাজেটের মধ্যে ছিলাম কি?',
+      ]) {
+        expect(q(text)!.tool, AskTool.budgetStatus, reason: text);
+      }
+    });
+    test('"if I buy" is an afford question and keeps the price', () {
+      final r = q('৫০০০ টাকার ফোন কিনলে বাজেটে সমস্যা হবে কি?')!;
+      expect(r.tool, AskTool.canAfford);
+      expect(r.amount, 5000);
+    });
+    test('cash out and deposit are transfers', () {
+      expect(
+        q('How much have I cashed out from bKash this month?')!.tool,
+        AskTool.transferTotal,
+      );
+      expect(
+        q('How much did I deposit in the bank last month?')!.tool,
+        AskTool.transferTotal,
+      );
+    });
+    test('"am I sleeping enough" shows the average sleep, no verdict', () {
+      for (final text in [
+        'Am I sleeping enough?',
+        'Am I sleeping too little?',
+        'আমি কি যথেষ্ট ঘুমাচ্ছি?',
+      ]) {
+        final r = q(text)!;
+        expect(r.tool, AskTool.sleepStats, reason: text);
+        expect(r.agg, AskAgg.avg, reason: text);
+      }
+    });
+    test('the longest working day is a time question grouped by day', () {
+      final r = q('Which is my longest working day this month?')!;
+      expect(r.tool, AskTool.timeBreakdown);
+      expect(r.groupBy, AskGroup.day);
+    });
+  });
+
+  group('things the app does not keep get an honest "not tracked"', () {
+    test('loans and debts, in three languages', () {
+      for (final text in [
+        'How much have I borrowed, and from whom?',
+        'Who owes me money, and how much?',
+        'What is my total debt altogether?',
+        'সব মিলিয়ে আমার মোট দেনা কত?',
+        'কার ধার শোধ করা বাকি আছে?',
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
+    });
+    test('allergies, vaccines, checkups, symptoms, meals, days off', () {
+      for (final text in [
+        'What allergy records do I have?',
+        'Show my vaccination records',
+        'When is my next test or checkup?',
+        'টিকা নেওয়ার রেকর্ড দেখাও',
+        'amar last jor kobe hoisilo?',
+        'গত মাসে কয়দিন অসুস্থ ছিলাম?',
+        'What have I eaten today?',
+        'How many days off did I take last month?',
+        'Which habit looks bad in my records?',
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
+    });
+    test('walking is steps, which Ask does not answer yet', () {
+      expect(
+        q('Is my walking increasing compared to before?')!.tool,
+        AskTool.unsupported,
+      );
+    });
+    test('a family member\'s records are not the user\'s', () {
+      for (final text in [
+        'বাবার প্রেশার শেষ কত ছিল?',
+        'মায়ের সুগারের রেকর্ড এই সপ্তাহে কেমন?',
+        "What was my mother's last blood pressure?",
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
+    });
+    test('but spending on a loan or on family is still money', () {
+      expect(
+        q('How much did I spend on loan repayment this month?')!.tool,
+        AskTool.expenseTotal,
+      );
+      expect(
+        q('পরিবারের স্বাস্থ্য খরচ এই মাসে কত?')!.tool,
+        AskTool.expenseTotal,
+      );
+    });
+  });
+
   group('documents', () {
     test(
       'doctor, prescription, report and notes questions search the documents',
