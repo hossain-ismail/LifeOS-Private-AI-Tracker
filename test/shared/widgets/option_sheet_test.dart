@@ -84,11 +84,17 @@ void main() {
 
   testWidgets('the current choice is marked', (tester) async {
     await openSheet(tester, onResult: (_) {}, selected: 'kolkata');
-    final tile = tester.widget<ListTile>(
-      find.widgetWithText(ListTile, 'Asia/Kolkata'),
-    );
-    expect(tile.selected, isTrue);
     expect(find.byIcon(Icons.check), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('Asia/Kolkata'),
+          matching: find.byKey(const Key('option_row')),
+        ),
+        matching: find.byIcon(Icons.check),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('no search box unless asked for', (tester) async {
@@ -133,7 +139,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Nothing found'), findsOneWidget);
-    expect(find.byType(ListTile), findsNothing);
+    expect(find.byKey(const Key('option_row')), findsNothing);
   });
 
   testWidgets('the search hint and empty message are Bengali in Bengali', (

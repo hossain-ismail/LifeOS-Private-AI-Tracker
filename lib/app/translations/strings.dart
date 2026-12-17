@@ -3809,6 +3809,11 @@ abstract class Strings {
     en: 'Choose account',
     bn: 'অ্যাকাউন্ট বেছে নিন',
   );
+  static const quickChooseCategory = AppString(
+    'quick.chooseCategory',
+    en: 'Choose category',
+    bn: 'ক্যাটাগরি বেছে নিন',
+  );
   static const quickChooseToAccount = AppString(
     'quick.chooseToAccount',
     en: 'Choose the account it goes to',
@@ -5333,6 +5338,7 @@ abstract class Strings {
     quickProbNoSlot,
     quickProbNoCategory,
     quickChooseAccount,
+    quickChooseCategory,
     quickChooseToAccount,
     quickMinutesLabel,
     quickAskAmount,
