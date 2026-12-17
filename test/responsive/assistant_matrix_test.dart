@@ -46,8 +46,8 @@ void main() {
             await settle();
             expect(find.byType(AssistantPage), findsOneWidget);
             expect(tester.takeException(), isNull, reason: 'empty chat');
-            // The mic is there in the chat.
-            expect(find.byIcon(Icons.mic), findsWidgets);
+            // The chat has no voice controls.
+            expect(find.byIcon(Icons.mic), findsNothing);
 
             // A long question and its answer must fit too.
             await Get.find<ChatController>().send(

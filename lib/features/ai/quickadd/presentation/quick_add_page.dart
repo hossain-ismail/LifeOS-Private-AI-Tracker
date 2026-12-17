@@ -15,8 +15,6 @@ import '../../../finance/domain/category.dart';
 import '../../../finance/presentation/finance_labels.dart';
 import '../../guardrails/domain/guardrail_pipeline.dart';
 import '../../guardrails/domain/text_normalizer.dart';
-import '../../voice/presentation/voice_bar.dart';
-import '../../voice/presentation/voice_controller.dart';
 import '../domain/quick_add_card.dart';
 import '../domain/quick_add_item.dart';
 import '../domain/quick_add_parser.dart';
@@ -112,7 +110,7 @@ class _QuickAddViewState extends State<QuickAddView> {
 }
 
 /// The bottom bar of the chat (the design's input bar): a rounded box to
-/// write in, the voice controls, and Add.
+/// write in, and Add.
 class _InputBar extends StatelessWidget {
   const _InputBar({
     required this.text,
@@ -167,10 +165,6 @@ class _InputBar extends StatelessWidget {
                 ),
               ),
             ),
-            if (Get.isRegistered<VoiceController>()) ...[
-              SizedBox(height: 8.w),
-              VoiceBar(text: text),
-            ],
             SizedBox(height: 8.w),
             Obx(
               () => Align(
