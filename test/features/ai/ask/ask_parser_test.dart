@@ -376,6 +376,10 @@ void main() {
     });
     test('but spending on a loan or on family is still money', () {
       expect(
+        q("How much did I spend on my mother's medicine this month?")!.tool,
+        AskTool.expenseTotal,
+      );
+      expect(
         q('How much did I spend on loan repayment this month?')!.tool,
         AskTool.expenseTotal,
       );
