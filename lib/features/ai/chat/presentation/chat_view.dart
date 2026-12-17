@@ -4,8 +4,6 @@ import 'package:get/get.dart';
 import '../../../../app/translations/strings.dart';
 import '../../../../core/layout/scale.dart';
 import '../../../../shared/widgets/content_width.dart';
-import '../../voice/presentation/voice_bar.dart';
-import '../../voice/presentation/voice_controller.dart';
 import 'chat_controller.dart';
 import '../../quickadd/presentation/quick_add_controller.dart';
 import '../../quickadd/presentation/quick_add_page.dart';
@@ -265,10 +263,6 @@ class _Bar extends StatelessWidget {
                 ),
               ),
             ),
-            if (Get.isRegistered<VoiceController>()) ...[
-              SizedBox(height: 8.w),
-              VoiceBar(text: text),
-            ],
             SizedBox(height: 8.w),
             Obx(
               () => Align(
