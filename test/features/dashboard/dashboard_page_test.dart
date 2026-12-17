@@ -443,6 +443,26 @@ void main() {
       expect(find.byType(GoalsPage), findsOneWidget);
     });
 
+    testWidgets('a goal for all time is not called today\'s', (tester) async {
+      await openHome(
+        tester,
+        goals: FakeGoalRepository([
+          const Goal(
+            id: 'all',
+            metric: GoalMetric.timeLogged,
+            period: GoalPeriod.weekly,
+            target: 2400,
+            categoryId: null,
+            currencyCode: null,
+            startDay: CalendarDay(2026, 12, 1),
+          ),
+        ]),
+      );
+      await show(tester, line('this week, '));
+      expect(line('Time logged: '), findsOneWidget);
+      expect(line('Time · today: '), findsNothing);
+    });
+
     testWidgets('spending after short nights', (tester) async {
       final accounts = FakeAccountRepository.sample();
       await openHome(

@@ -158,7 +158,7 @@ class NoticedCard extends GetView<DashboardController> {
       color: AppColors.time,
       text: text.withParams({
         'name': category == null
-            ? Strings.homeCardTime.text
+            ? Strings.homeNoticedAllTime.text
             : activityLabel(category),
         'done': DurationText.format(status.done, language),
         'target': DurationText.format(status.target, language),
