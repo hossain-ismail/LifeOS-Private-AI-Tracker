@@ -181,6 +181,13 @@ void backButtonTests() {
     expect(find.text('Close LifeOS?'), findsNothing);
     expect(closed, 0);
 
+    // Tapping outside the dialog means "stay", not "close".
+    await pressBack(tester);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Close LifeOS?'), findsNothing);
+    expect(closed, 0);
+
     await pressBack(tester);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
