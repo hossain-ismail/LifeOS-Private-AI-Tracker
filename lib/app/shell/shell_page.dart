@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'ai_fab.dart';
+import '../theme/app_colors.dart';
+import '../../shared/widgets/confirm_dialog.dart';
 import '../translations/strings.dart';
 import '../../core/layout/window_size.dart';
 import 'app_bottom_bar.dart';
@@ -103,22 +105,14 @@ class ShellPage extends GetView<ShellController> {
 
   Future<void> _onBack(BuildContext context) async {
     if (controller.onBack() == BackAction.wentHome) return;
-    final close = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(Strings.exitTitle.text),
-        content: Text(Strings.exitBody.text),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, false),
-            child: Text(Strings.exitStay.text),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, true),
-            child: Text(Strings.exitConfirm.text),
-          ),
-        ],
-      ),
+    final close = await showConfirmDialog(
+      context,
+      icon: Icons.logout_rounded,
+      color: AppColors.danger,
+      title: Strings.exitTitle.text,
+      body: Strings.exitBody.text,
+      cancelLabel: Strings.exitStay.text,
+      confirmLabel: Strings.exitConfirm.text,
     );
     if (close == true) await SystemNavigator.pop();
   }
