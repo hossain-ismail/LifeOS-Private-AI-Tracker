@@ -30,6 +30,24 @@ abstract class Strings {
   );
   static const aiShort = AppString('ai.short', en: 'AI', bn: 'এআই');
 
+  // ---- Leaving the app ----------------------------------------------------
+  static const exitTitle = AppString(
+    'exit.title',
+    en: 'Close LifeOS?',
+    bn: 'LifeOS বন্ধ করবেন?',
+  );
+  static const exitBody = AppString(
+    'exit.body',
+    en: 'Do you want to close the app?',
+    bn: 'আপনি কি অ্যাপটি বন্ধ করতে চান?',
+  );
+  static const exitStay = AppString('exit.stay', en: 'Stay', bn: 'থাকুন');
+  static const exitConfirm = AppString(
+    'exit.confirm',
+    en: 'Close',
+    bn: 'বন্ধ করুন',
+  );
+
   // ---- Tabs and modules ---------------------------------------------------
   static const tabHome = AppString('tab.home', en: 'Home', bn: 'হোম');
   static const moduleMoney = AppString('module.money', en: 'Money', bn: 'অর্থ');
@@ -4533,6 +4551,10 @@ abstract class Strings {
     tryAgain,
     aiAssistant,
     aiShort,
+    exitTitle,
+    exitBody,
+    exitStay,
+    exitConfirm,
     tabHome,
     moduleMoney,
     moduleTime,
