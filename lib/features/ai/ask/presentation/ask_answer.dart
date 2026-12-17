@@ -5,6 +5,7 @@ import '../../../../shared/format/duration_text.dart';
 import '../../../../shared/format/number_text.dart';
 import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
+import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/report_math.dart';
 import '../../../finance/presentation/finance_labels.dart';
@@ -134,6 +135,33 @@ class AskAnswerFormatter {
     if (hits.isEmpty) return AskAnswer(Strings.askDocsNone.text);
     return AskAnswer(Strings.askDocsFound.text, [
       for (final h in hits) '${h.title}: ${h.passage}',
+    ]);
+  }
+
+  AskAnswer _budgets(BudgetResult r, String period) {
+    if (r.lines.isEmpty) return AskAnswer(Strings.budgetsEmpty.text);
+    String row(BudgetLine l) {
+      final name = l.category == null
+          ? Strings.budgetAllSpending.text
+          : categoryLabel(l.category!);
+      final rest = l.remainingMinor >= 0
+          ? Strings.budgetLeft.withParams({'amount': _money(l.remainingMinor)})
+          : Strings.budgetOver.withParams({
+              'amount': _money(-l.remainingMinor),
+            });
+      return '$name — ${_money(l.spentMinor)} / ${_money(l.limitMinor)} · '
+          '${Strings.budgetPercentUsed.withParams({'percent': _digits(l.percent)})} · $rest';
+    }
+
+    final anyOver = r.lines.any((l) => l.level == BudgetLevel.over);
+    final anyNear = r.lines.any((l) => l.level == BudgetLevel.warning);
+    final head = anyOver
+        ? Strings.askBudgetOver
+        : anyNear
+        ? Strings.askBudgetNear
+        : Strings.askBudgetWithin;
+    return AskAnswer(head.withParams({'period': period}), [
+      for (final l in r.lines) row(l),
     ]);
   }
 
@@ -305,6 +333,8 @@ class AskAnswerFormatter {
         return AskAnswer(Strings.askUnsupported.text);
       case ForecastResult():
         return _forecast(r);
+      case BudgetResult():
+        return _budgets(r, period);
       case AffordResult():
         return _afford(r);
       case ChangeResult():

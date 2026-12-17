@@ -1,5 +1,6 @@
 import '../../../../shared/time/user_clock.dart';
 import '../../../finance/domain/account.dart';
+import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../health/domain/health_record.dart';
@@ -241,6 +242,38 @@ class HealthRecordsResult extends AskResult {
   });
 
   final List<HealthRecord> records;
+}
+
+/// One budget and how much of it is used.
+class BudgetLine {
+  const BudgetLine({
+    required this.category,
+    required this.limitMinor,
+    required this.spentMinor,
+    required this.percent,
+    required this.level,
+  });
+
+  /// The category it limits, or null for the budget on all spending.
+  final Category? category;
+  final int limitMinor;
+  final int spentMinor;
+  final int percent;
+  final BudgetLevel level;
+
+  int get remainingMinor => limitMinor - spentMinor;
+}
+
+/// Where the budgets stand in the month (or week) of the question.
+class BudgetResult extends AskResult {
+  const BudgetResult({
+    required super.query,
+    required super.range,
+    required this.lines,
+  });
+
+  /// Empty when the user has set no budget that applies.
+  final List<BudgetLine> lines;
 }
 
 /// Where this month is heading.
