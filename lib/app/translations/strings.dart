@@ -4522,6 +4522,16 @@ abstract class Strings {
     en: 'No, you are over a budget @period:',
     bn: 'না, @period একটি বাজেট ছাড়িয়ে গেছে:',
   );
+  static const askGoalMet = AppString(
+    'ask.goal.met',
+    en: 'goal met',
+    bn: 'লক্ষ্য পূরণ',
+  );
+  static const askGoalToGo = AppString(
+    'ask.goal.toGo',
+    en: '@amount to go',
+    bn: 'আরও @amount বাকি',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -5459,6 +5469,8 @@ abstract class Strings {
     askBudgetWithin,
     askBudgetNear,
     askBudgetOver,
+    askGoalMet,
+    askGoalToGo,
     askNotUnderstood,
     askMetricBp,
     askMetricGlucose,

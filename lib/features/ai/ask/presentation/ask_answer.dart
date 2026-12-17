@@ -7,6 +7,7 @@ import '../../../../shared/time/user_clock.dart';
 import '../../../documents/domain/document.dart';
 import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
+import '../../../goals/domain/goal.dart';
 import '../../../finance/domain/report_math.dart';
 import '../../../finance/presentation/finance_labels.dart';
 import '../../../health/domain/health_record.dart';
@@ -136,6 +137,48 @@ class AskAnswerFormatter {
     return AskAnswer(Strings.askDocsFound.text, [
       for (final h in hits) '${h.title}: ${h.passage}',
     ]);
+  }
+
+  AskAnswer _goals(GoalsResult r) {
+    if (r.lines.isEmpty) return AskAnswer(Strings.goalsEmpty.text);
+    String amount(GoalLine l, int v) =>
+        l.metric.isDuration ? _duration(v) : _money(v);
+    String what(GoalLine l) {
+      final base = switch (l.metric) {
+        GoalMetric.saving => Strings.goalMetricSaving.text,
+        GoalMetric.timeLogged => Strings.goalMetricTime.text,
+        GoalMetric.sleep => Strings.goalMetricSleep.text,
+        GoalMetric.exercise => Strings.goalMetricExercise.text,
+      };
+      return l.activity == null
+          ? base
+          : '$base (${activityLabel(l.activity!)})';
+    }
+
+    String every(GoalPeriod p) => switch (p) {
+      GoalPeriod.daily => Strings.goalPeriodDaily.text,
+      GoalPeriod.weekly => Strings.goalPeriodWeekly.text,
+      GoalPeriod.monthly => Strings.goalPeriodMonthly.text,
+    };
+    String row(GoalLine l) {
+      final tail = l.met
+          ? Strings.askGoalMet.text
+          : l.done < 0 && l.metric == GoalMetric.saving
+          ? Strings.goalSavedNegative.text
+          : Strings.askGoalToGo.withParams({'amount': amount(l, l.remaining)});
+      return '${what(l)} · ${every(l.period)} — '
+          '${amount(l, l.done)} / ${amount(l, l.target)} '
+          '(${_digits(l.percent)}%) · $tail';
+    }
+
+    final met = r.lines.where((l) => l.met).length;
+    return AskAnswer(
+      Strings.goalsSummary.withParams({
+        'met': _digits(met),
+        'total': _digits(r.lines.length),
+      }),
+      [for (final l in r.lines) row(l)],
+    );
   }
 
   AskAnswer _budgets(BudgetResult r, String period) {
@@ -335,6 +378,8 @@ class AskAnswerFormatter {
         return _forecast(r);
       case BudgetResult():
         return _budgets(r, period);
+      case GoalsResult():
+        return _goals(r);
       case AffordResult():
         return _afford(r);
       case ChangeResult():

@@ -9,6 +9,9 @@ import '../../../finance/domain/budget_status.dart';
 import '../../../finance/domain/category.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_type.dart';
+import '../../../goals/domain/goal.dart';
+import '../../../goals/domain/goal_math.dart';
+import '../../../goals/domain/goal_rules.dart';
 import '../../../health/domain/health_record.dart';
 import '../../../profile/domain/currency.dart';
 import '../../../time/domain/time_entry.dart';
@@ -32,6 +35,7 @@ class AskData {
     required this.currency,
     this.documentHits = const [],
     this.budgets = const [],
+    this.goals = const [],
   });
 
   final List<Transaction> transactions;
@@ -45,6 +49,7 @@ class AskData {
   final Currency currency;
 
   final List<Budget> budgets;
+  final List<Goal> goals;
 
   /// Passages already found in the user's documents for this question.
   final List<DocumentHit> documentHits;
@@ -130,6 +135,7 @@ class AskExecutor {
       case AskTool.budgetStatus:
         return _budgetStatus(q, range);
       case AskTool.goalProgress:
+        return _goals(q, range);
       case AskTool.medicationAdherence:
       case AskTool.unsupported:
         return UnsupportedResult(query: q, range: range);
@@ -470,6 +476,77 @@ class AskExecutor {
       (a, b) => (a.category == null ? 0 : 1) - (b.category == null ? 0 : 1),
     );
     return BudgetResult(query: q, range: days, lines: lines);
+  }
+
+  /// How each goal stands in its own day, week or month (the one that holds
+  /// the question's last day, but never a day in the future).
+  AskResult _goals(AskQuery q, DayRange range) {
+    final today = data.clock.today();
+    final day = range.last.compareTo(today) > 0 ? today : range.last;
+    Set<String>? only;
+    if (q.category != null) {
+      final cats = _activitiesNamed(q.category!);
+      if (cats == null) {
+        return UnknownName(query: q, range: range, name: q.category!);
+      }
+      only = {for (final c in cats) c.id};
+    }
+    final currencyOf = {for (final a in data.accounts) a.id: a.currency.code};
+    final lines = <GoalLine>[];
+    for (final g in data.goals) {
+      final isMoney = g.metric == GoalMetric.saving;
+      if (q.module == 'money' && !isMoney) continue;
+      if (q.module == 'time' && isMoney) continue;
+      if (only != null &&
+          (g.categoryId == null || !only.contains(g.categoryId))) {
+        continue;
+      }
+      final span = GoalRules.rangeOf(
+        g.period,
+        day,
+        data.clock,
+        weekStart: data.weekStart,
+      );
+      if (g.startDay.compareTo(span.endExclusive.addDays(-1)) > 0) continue;
+      final days = DayRange(span.start, span.endExclusive.addDays(-1));
+      final int done;
+      switch (g.metric) {
+        case GoalMetric.saving:
+          var sum = 0;
+          for (final t in data.transactions) {
+            if (currencyOf[t.accountId] != g.currencyCode) continue;
+            if (!days.contains(data.clock.dayOf(t.occurredAt))) continue;
+            if (t.type == TransactionType.income) sum += t.amountMinor;
+            if (t.type == TransactionType.expense) sum -= t.amountMinor;
+          }
+          done = sum;
+        case GoalMetric.timeLogged:
+          done = GoalMath.minutesLogged([
+            for (final e in data.timeEntries)
+              if (days.contains(e.day)) e,
+          ], categoryId: g.categoryId);
+        case GoalMetric.sleep:
+          done = GoalMath.minutesSlept(_health<SleepRecord>(days));
+        case GoalMetric.exercise:
+          done = GoalMath.minutesExercised(_health<ExerciseRecord>(days));
+      }
+      final status = GoalStatus(target: g.target, done: done);
+      lines.add(
+        GoalLine(
+          metric: g.metric,
+          period: g.period,
+          activity: g.categoryId == null
+              ? null
+              : data.activities.where((a) => a.id == g.categoryId).firstOrNull,
+          target: g.target,
+          done: done,
+          percent: status.percent,
+          met: status.met,
+          remaining: status.remaining,
+        ),
+      );
+    }
+    return GoalsResult(query: q, range: range, lines: lines);
   }
 
   AskResult _forecast(AskQuery q, DayRange range) {

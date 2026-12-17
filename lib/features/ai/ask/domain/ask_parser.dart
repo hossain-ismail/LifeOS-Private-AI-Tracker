@@ -293,7 +293,11 @@ class AskParser {
       return make(
         AskTool.goalProgress,
         fallback: AskPeriod.thisWeek,
-        module: moneyCue && !timeCue ? 'money' : 'time',
+        module: moneyCue && !timeCue
+            ? 'money'
+            : timeCue
+            ? 'time'
+            : null,
         category: _category('time', tokens, categoryNames),
       );
     }
