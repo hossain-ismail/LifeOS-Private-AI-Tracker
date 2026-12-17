@@ -264,6 +264,7 @@ void main() {
         q('At this pace, how many steps will I walk in a month?')!.tool,
         AskTool.unsupported,
       );
+      expect(q('এই গতিতে হাঁটলে মাসে কত ধাপ হবে?')!.tool, AskTool.unsupported);
       expect(
         q('At this rate, how much will be left at month end?')!.tool,
         AskTool.monthForecast,
