@@ -380,9 +380,30 @@ void main() {
   group('the quick add box', () {
     testWidgets('opens the assistant chat, ready to write in', (tester) async {
       await openHome(tester);
-      await tapOn(tester, find.textContaining('Write or say'));
+      await tapOn(tester, find.textContaining('Write:'));
       expect(find.byType(AssistantPage), findsOneWidget);
       expect(find.byKey(const Key('chat_input')).hitTestable(), findsOne);
+    });
+  });
+
+  group('no voice on Home', () {
+    testWidgets('the quick box has no mic and does not ask to speak', (
+      tester,
+    ) async {
+      await openHome(tester);
+      await tester.scrollUntilVisible(
+        find.textContaining('Write:'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(find.byIcon(Icons.mic), findsNothing);
+      expect(find.textContaining('say'), findsNothing);
+      expect(find.textContaining('Write:'), findsOneWidget);
     });
   });
 
