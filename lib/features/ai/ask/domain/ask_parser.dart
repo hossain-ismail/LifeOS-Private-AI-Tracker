@@ -179,8 +179,7 @@ class AskParser {
     }
 
     // ---- medicines: adherence is supported; logs and schedules are not -------------
-    final spending =
-        has('money') && _category('expense', tokens, categoryNames) != null;
+    final spending = has('money');
     if (has('medicine') && !spending) {
       if (has('adherence')) {
         return make(AskTool.medicationAdherence, fallback: AskPeriod.last7Days);

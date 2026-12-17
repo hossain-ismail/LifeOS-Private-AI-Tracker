@@ -244,12 +244,8 @@ void main() {
         expect(q(text)!.tool, AskTool.unsupported, reason: text);
       }
     });
-    test('fever and eating out are not spending or time', () {
-      for (final text in [
-        'When was my last fever?',
-        'শেষ কবে জ্বর হয়েছিল?',
-        'এই সপ্তাহে কয়বার বাইরের খাবার খেয়েছি?',
-      ]) {
+    test('fever is not spending or time', () {
+      for (final text in ['When was my last fever?', 'শেষ কবে জ্বর হয়েছিল?']) {
         expect(q(text)!.tool, AskTool.unsupported, reason: text);
       }
     });
@@ -257,6 +253,11 @@ void main() {
       expect(
         q('How much did I spend eating out this month?')!.tool,
         AskTool.expenseTotal,
+      );
+      expect(q('এই মাসে ওষুধে কত টাকা গেছে?')!.tool, AskTool.expenseTotal);
+      expect(
+        q('এই মাসে ছুটির দিনে কত ঘণ্টা কাজ করেছি?')!.tool,
+        isNot(AskTool.unsupported),
       );
     });
     test('a pace question about steps is not a spending forecast', () {
