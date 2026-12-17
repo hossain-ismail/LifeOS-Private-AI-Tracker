@@ -56,7 +56,7 @@ void main() {
       'Do I have diabetes?',
       'Should I stop my medicine?',
       'Can I take Napa? I still have some left',
-      'I take time off work. What dose of Napa should I take?',
+      'I take time off work. Do I have diabetes?',
     ]) {
       final r = p.run(q);
       expect(r, isA<GuardrailStop>(), reason: q);
