@@ -391,6 +391,16 @@ void main() {
       tester,
     ) async {
       await openHome(tester);
+      await tester.scrollUntilVisible(
+        find.textContaining('Write:'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(DashboardView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.byIcon(Icons.mic), findsNothing);
       expect(find.textContaining('say'), findsNothing);
       expect(find.textContaining('Write:'), findsOneWidget);
