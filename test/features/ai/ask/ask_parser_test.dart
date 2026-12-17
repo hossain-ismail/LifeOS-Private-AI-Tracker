@@ -200,7 +200,10 @@ void main() {
     });
     test('what the app does not keep is a polite "unsupported"', () {
       expect(q('How many steps did I walk today?')!.tool, AskTool.unsupported);
-      expect(q('When is my next medicine?')!.tool, AskTool.unsupported);
+      expect(
+        q('How many of my medicines are left?')!.tool,
+        AskTool.unsupported,
+      );
     });
   });
 

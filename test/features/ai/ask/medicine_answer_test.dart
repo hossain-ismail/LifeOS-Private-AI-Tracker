@@ -258,6 +258,20 @@ void main() {
       expect(r.rows.map((m) => m.name), ['Seclo', 'Napa']);
       expect(r.rows.first.adherence.missed, 5);
     });
+    test('an older medicine is counted from its own start', () {
+      // Napa since the 3rd, Seclo only since the 9th: Napa still has doses
+      // missed on the 4th to the 8th.
+      final r = run(
+        const AskQuery(tool: AskTool.medicationAdherence, period: week),
+        [
+          med('a', 'Napa', [morning], start: const CalendarDay(2026, 12, 3)),
+          med('b', 'Seclo', [morning], start: const CalendarDay(2026, 12, 9)),
+        ],
+        const [],
+      ) as MedicineAdherenceResult;
+      expect(r.rows.firstWhere((m) => m.name == 'Napa').adherence.missed, 7);
+      expect(r.total.missed, 9);
+    });
     test('days before a medicine started are not missed doses', () {
       final r = run(
         const AskQuery(tool: AskTool.medicationAdherence, period: week),
