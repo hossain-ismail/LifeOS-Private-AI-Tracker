@@ -23,7 +23,7 @@ enum AskTool {
   medicationAdherence('get_medication_adherence'),
 
   /// Steps counted on this phone.
-  stepCount('get_step_count'),
+  stepCount('get_steps'),
 
   /// Where this month's spending is heading.
   monthForecast('get_month_forecast'),

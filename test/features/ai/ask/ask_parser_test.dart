@@ -218,7 +218,8 @@ void main() {
 
   test('the plan names map to tools, and unknown names do not', () {
     expect(AskTool.byPlanName('get_expense_total'), AskTool.expenseTotal);
-    expect(AskTool.byPlanName('get_steps'), isNull);
+    expect(AskTool.byPlanName('get_steps'), AskTool.stepCount);
+    expect(AskTool.byPlanName('get_nothing'), isNull);
     expect(AskTool.expenseTotal.planName, 'get_expense_total');
   });
 

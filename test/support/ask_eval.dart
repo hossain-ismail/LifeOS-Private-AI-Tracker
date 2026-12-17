@@ -72,10 +72,12 @@ class AskEval {
     if (got == null) return 'not understood (wanted $tool)';
     final params = (expected['params'] as Map).cast<String, String>();
     final wantTool = AskTool.byPlanName(tool) ?? AskTool.unsupported;
-    // Steps and the like are asked about, but the app keeps none: a polite refusal.
+    // What the plan did not build is a polite refusal. The app now answers
+    // "when is my next medicine?" from the medicine list, which is better.
     final stepsOk =
-        (tool == 'get_steps' || wantTool == AskTool.unsupported) &&
-        got.tool == AskTool.unsupported;
+        wantTool == AskTool.unsupported &&
+        (got.tool == AskTool.unsupported ||
+            (got.tool == AskTool.medicationAdherence && got.context == 'next'));
     if (got.tool != wantTool && !stepsOk)
       return 'tool ${got.tool.planName}, wanted $tool';
 

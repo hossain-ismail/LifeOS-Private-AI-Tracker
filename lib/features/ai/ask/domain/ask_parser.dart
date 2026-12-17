@@ -191,7 +191,7 @@ class AskParser {
           context: 'next',
         );
       }
-      if (has('med_today')) {
+      if (has('med_today') && !has('how_much')) {
         return make(
           AskTool.medicationAdherence,
           fallback: AskPeriod.today,

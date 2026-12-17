@@ -101,6 +101,7 @@ void main() {
         'Which medicine is running out?',
         'amar oshudh koyta baki ase?',
         'When did I last buy medicine?',
+        'How many Napa did I take this week?',
       ]) {
         expect(parser.parse(text)?.tool, AskTool.unsupported, reason: text);
       }
