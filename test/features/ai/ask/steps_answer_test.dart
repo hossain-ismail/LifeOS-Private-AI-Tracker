@@ -122,6 +122,13 @@ void main() {
       expect(r.bestDay, const CalendarDay(2026, 12, 9));
       expect(r.bestSteps, 9000);
     });
+    test('two days with the same best count: the earlier one is named', () {
+      final r = run(
+        ask(AskPeriod.thisWeek, agg: AskAgg.max),
+        log({'2026-12-06': 7000, '2026-12-08': 7000}),
+      );
+      expect(r.bestDay, const CalendarDay(2026, 12, 6));
+    });
     test('compared with last week', () {
       final r = run(
         ask(AskPeriod.thisWeek, compare: AskPeriod.lastWeek),
