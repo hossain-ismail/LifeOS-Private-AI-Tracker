@@ -7,13 +7,12 @@ import '../../../../shared/widgets/content_width.dart';
 import '../../voice/presentation/voice_bar.dart';
 import '../../voice/presentation/voice_controller.dart';
 import 'chat_controller.dart';
+import '../../quickadd/presentation/quick_add_controller.dart';
+import '../../quickadd/presentation/quick_add_page.dart';
 
 /// The conversation: three example questions on top, bubbles, and the box.
 class ChatView extends StatefulWidget {
-  const ChatView({super.key, required this.onAdd});
-
-  /// Called with the message the user wants saved (opens the Add tab).
-  final void Function(String text) onAdd;
+  const ChatView({super.key});
 
   @override
   State<ChatView> createState() => _ChatViewState();
@@ -111,13 +110,17 @@ class _ChatViewState extends State<ChatView> {
                     ),
                   ),
                 ],
-                for (final m in messages) ...[
-                  _Bubble(message: m, onAdd: widget.onAdd),
+                for (var i = 0; i < messages.length; i++) ...[
+                  _Bubble(message: messages[i]),
+                  // The cards belong to the newest record only; the Add
+                  // controller holds one message at a time.
+                  if (messages[i].addText != null &&
+                      i == messages.lastIndexWhere((m) => m.addText != null))
+                    _RecordPanel(onTopic: (example) => _text.text = example),
                 ],
                 if (busy)
                   _Bubble(
                     message: ChatMessage(text: Strings.chatThinking.text),
-                    onAdd: widget.onAdd,
                   ),
               ],
             );
@@ -130,10 +133,9 @@ class _ChatViewState extends State<ChatView> {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message, required this.onAdd});
+  const _Bubble({required this.message});
 
   final ChatMessage message;
-  final void Function(String text) onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +145,6 @@ class _Bubble extends StatelessWidget {
     final round = Radius.circular(18.w);
     final sharp = Radius.circular(5.w);
     final style = TextStyle(fontSize: 14.sp, height: 1.4, color: color);
-    final add = message.addText;
     return Align(
       alignment: mine
           ? AlignmentDirectional.centerEnd
@@ -176,19 +177,40 @@ class _Bubble extends StatelessWidget {
                 padding: EdgeInsets.only(top: 5.w),
                 child: Text(line, style: style),
               ),
-            if (add != null) ...[
-              SizedBox(height: 8.w),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: Size(tapSize(), tapSize()),
-                ),
-                onPressed: () => onAdd(add),
-                icon: Icon(Icons.add, size: 18.w),
-                label: Text(Strings.chatAddIt.text),
-              ),
-            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The cards for the record just written, with their Save buttons.
+class _RecordPanel extends StatelessWidget {
+  const _RecordPanel({required this.onTopic});
+
+  final void Function(String example) onTopic;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Get.isRegistered<QuickAddController>()) return const SizedBox.shrink();
+    final c = Get.find<QuickAddController>();
+    return Padding(
+      padding: EdgeInsets.only(bottom: 10.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Obx(
+            () => c.busy.value
+                ? Padding(
+                    padding: EdgeInsets.only(bottom: 8.w),
+                    child: Text(Strings.chatThinking.text),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          QuickAddResults(controller: c, onTopic: onTopic),
+          SizedBox(height: 8.w),
+          const QuickAddModelNote(),
+        ],
       ),
     );
   }

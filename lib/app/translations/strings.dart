@@ -3621,16 +3621,6 @@ abstract class Strings {
     en: 'On your phone · works offline',
     bn: 'আপনার ফোনেই · অফলাইনে চলে',
   );
-  static const assistantTabChat = AppString(
-    'assistant.tabChat',
-    en: 'Chat',
-    bn: 'আলাপ',
-  );
-  static const assistantTabAdd = AppString(
-    'assistant.tabAdd',
-    en: 'Add',
-    bn: 'যোগ করুন',
-  );
   static const chatIntro = AppString(
     'chat.intro',
     en: 'Ask me about your money, time and health. I answer only from what you saved.',
@@ -3649,13 +3639,8 @@ abstract class Strings {
   );
   static const chatLooksAdd = AppString(
     'chat.looksAdd',
-    en: 'That looks like something to save.',
-    bn: 'এটা সেভ করার মতো মনে হচ্ছে।',
-  );
-  static const chatAddIt = AppString(
-    'chat.addIt',
-    en: 'Add it',
-    bn: 'যোগ করুন',
+    en: 'I read that as a record. Check it, then save.',
+    bn: 'আমি এটাকে রেকর্ড হিসেবে পড়েছি। দেখে নিয়ে সেভ করুন।',
   );
   static const chatNotUnderstood = AppString(
     'chat.notUnderstood',
@@ -5308,14 +5293,11 @@ abstract class Strings {
     aiModelConfirmBody,
     assistantTitle,
     assistantSubtitle,
-    assistantTabChat,
-    assistantTabAdd,
     chatIntro,
     chatHint,
     chatSend,
     chatThinking,
     chatLooksAdd,
-    chatAddIt,
     chatNotUnderstood,
     chatFailed,
     chatExampleSpent,

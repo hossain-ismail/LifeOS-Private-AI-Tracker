@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 
 import '../../features/ai/ask/domain/ask_parser.dart';
@@ -5,6 +7,7 @@ import '../../features/ai/ask/presentation/ask_service.dart';
 import '../../features/ai/chat/presentation/chat_controller.dart';
 import '../../features/ai/guardrails/domain/guardrail_pipeline.dart';
 import '../../features/ai/quickadd/domain/quick_lexicon.dart';
+import '../../features/ai/quickadd/presentation/quick_add_controller.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
@@ -17,6 +20,9 @@ import 'quick_add_binding.dart';
 ChatController makeChatController() => ChatController(
   pipeline: Get.find<GuardrailPipeline>(),
   lexicon: Get.find<QuickLexicon>(),
+  startAdd: Get.isRegistered<QuickAddController>()
+      ? (message) => unawaited(Get.find<QuickAddController>().submit(message))
+      : null,
   ask: Get.isRegistered<AskParser>()
       ? AskService(
           parser: Get.find<AskParser>(),

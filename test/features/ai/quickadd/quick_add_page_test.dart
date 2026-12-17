@@ -88,10 +88,7 @@ void main() {
       find.textContaining('Simple messages work without the AI model'),
       findsOneWidget,
     );
-    expect(
-      find.text('Lunch 12, studied 2 hours, BP 120/80'),
-      findsOneWidget,
-    );
+    expect(find.text('Lunch 12, studied 2 hours, BP 120/80'), findsOneWidget);
   });
 
   testWidgets('a message becomes a card; nothing is saved until Save', (

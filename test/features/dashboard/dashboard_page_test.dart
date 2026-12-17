@@ -378,11 +378,11 @@ void main() {
   });
 
   group('the quick add box', () {
-    testWidgets('opens the Add tab of the assistant', (tester) async {
+    testWidgets('opens the assistant chat, ready to write in', (tester) async {
       await openHome(tester);
       await tapOn(tester, find.textContaining('Write or say'));
       expect(find.byType(AssistantPage), findsOneWidget);
-      expect(find.byKey(const Key('quick_input')).hitTestable(), findsOne);
+      expect(find.byKey(const Key('chat_input')).hitTestable(), findsOne);
     });
   });
 

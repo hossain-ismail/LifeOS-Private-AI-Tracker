@@ -50,14 +50,10 @@ void main() {
     await settle(t);
   }
 
-  /// Saves an expense through the Add tab, then returns to the chat.
+  /// Writes an expense in the chat and saves it from its card.
   Future<void> spend(WidgetTester t, String message) async {
     final before = transactions.items.length;
-    await t.tap(find.text('Add').first);
-    await settle(t);
-    await t.enterText(find.byKey(const Key('quick_input')), message);
-    await t.tap(find.widgetWithText(FilledButton, 'Add'));
-    await settle(t);
+    await say(t, message);
     await t.scrollUntilVisible(
       find.text('Save'),
       200,
@@ -73,8 +69,8 @@ void main() {
     await t.tap(find.text('Save'));
     await settle(t);
     expect(transactions.items, hasLength(before + 1), reason: 'saved');
-    await t.tap(find.text('Chat'));
-    await settle(t);
+    // The tests that follow count the bubbles of their own conversation.
+    chat().messages.clear();
   }
 
   /// The text of the newest bubble and its lines.
@@ -83,11 +79,13 @@ void main() {
     return [m.text, ...m.lines].join('\n');
   }
 
-  testWidgets('opens on Chat, with both tabs and example questions', (t) async {
+  testWidgets('opens on the chat, with no tabs, and example questions', (
+    t,
+  ) async {
     await open(t);
     expect(find.text('Assistant'), findsOneWidget);
-    expect(find.text('Chat'), findsOneWidget);
-    expect(find.text('Add'), findsOneWidget);
+    expect(find.text('Chat'), findsNothing);
+    expect(find.text('Add'), findsNothing);
     expect(find.text('How much did I spend this month?'), findsOneWidget);
     expect(find.byKey(const Key('chat_input')), findsOneWidget);
   });
@@ -122,18 +120,26 @@ void main() {
     expect(last(), contains('250'));
   });
 
-  testWidgets('a record typed in the chat is offered to Add, not saved', (
+  testWidgets('a record typed in the chat becomes a card, not a saved entry', (
     t,
   ) async {
     await open(t);
     await say(t, 'buy 4 pcs egg at 45');
-    expect(last(), 'That looks like something to save.');
-    expect(transactions.items, isEmpty);
-    await t.tap(find.text('Add it'));
-    await settle(t);
-    // Now on the Add tab with the card ready; still nothing saved.
+    expect(last(), 'I read that as a record. Check it, then save.');
+    // The card is in the chat, ready; nothing is saved until Save is pressed.
     expect(find.textContaining('Egg (4 pcs)'), findsOneWidget);
     expect(transactions.items, isEmpty);
+  });
+
+  testWidgets('only the newest record shows cards', (t) async {
+    await open(t);
+    await say(t, 'buy 4 pcs egg at 45');
+    await say(t, 'lunch 250 taka bkash');
+    expect(find.text('Save', skipOffstage: false), findsOneWidget);
+    expect(
+      find.textContaining('Egg (4 pcs)', skipOffstage: false),
+      findsNothing,
+    );
   });
 
   testWidgets('an example chip asks the question', (t) async {
@@ -153,9 +159,8 @@ void main() {
     expect(find.text('How did I sleep last week?'), findsOneWidget);
   });
 
-  testWidgets('Bengali: the tabs and an answer', (t) async {
+  testWidgets('Bengali: an answer', (t) async {
     await open(t, bengali: true);
-    expect(find.text('আলাপ'), findsOneWidget);
     await t.enterText(
       find.byKey(const Key('chat_input')),
       'এই মাসে কত খরচ হলো?',
@@ -166,14 +171,14 @@ void main() {
     expect(chat().messages.last.showExamples, isFalse);
   });
 
-  testWidgets('switching tabs keeps the conversation', (t) async {
+  testWidgets('a record and a question can follow each other', (t) async {
     await open(t);
     await say(t, 'how much did I spend this month?');
-    await t.tap(find.text('Add'));
-    await settle(t);
-    await t.tap(find.text('Chat'));
-    await settle(t);
-    expect(chat().messages, hasLength(2));
+    await say(t, 'lunch 250 taka bkash');
+    await say(t, 'how much did I spend this month?');
+    expect(chat().messages, hasLength(6));
+    expect(chat().messages[3].addText, isNotNull);
+    expect(chat().messages.last.addText, isNull);
   });
 
   testWidgets('every example question is one it can answer', (t) async {
@@ -430,14 +435,7 @@ void main() {
     t,
   ) async {
     await open(t);
-    await t.tap(find.text('Add').first);
-    await settle(t);
-    await t.enterText(
-      find.byKey(const Key('quick_input')),
-      'lunch 250 taka bkash 1 december',
-    );
-    await t.tap(find.widgetWithText(FilledButton, 'Add'));
-    await settle(t);
+    await say(t, 'lunch 250 taka bkash 1 december');
     expect(find.textContaining('1 December'), findsWidgets);
     expect(find.textContaining('days ago'), findsNothing);
   });
