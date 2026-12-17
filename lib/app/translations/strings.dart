@@ -2668,6 +2668,11 @@ abstract class Strings {
     en: 'After nights under 6 hours you spent about @short a day, against @other after other nights (short nights: @n). This does not show that one causes the other.',
     bn: '৬ ঘণ্টার কম ঘুমের পরের দিনে গড়ে প্রায় @short খরচ হয়েছে, অন্য দিনে @other (কম ঘুমের রাত: @n)। একটি অন্যটির কারণ, তা এতে প্রমাণ হয় না।',
   );
+  static const homeNoticedAllTime = AppString(
+    'home.noticed.allTime',
+    en: 'Time logged',
+    bn: 'লেখা সময়',
+  );
   static const homeNoticedGoalLeft = AppString(
     'home.noticed.goalLeft',
     en: '@name: @done of @target this week, @left to go.',
@@ -3102,11 +3107,7 @@ abstract class Strings {
     bn: 'ফাইল রাখা যায়নি। আবার চেষ্টা করুন।',
   );
   static const exportDate = AppString('export.date', en: 'Date', bn: 'তারিখ');
-  static const exportTime = AppString(
-    'export.time',
-    en: 'Time',
-    bn: 'সময়',
-  );
+  static const exportTime = AppString('export.time', en: 'Time', bn: 'সময়');
   static const exportType = AppString('export.type', en: 'Type', bn: 'ধরন');
   static const exportAccount = AppString(
     'export.account',
@@ -5088,6 +5089,7 @@ abstract class Strings {
     homeNoticedUp,
     homeNoticedDown,
     homeNoticedSleep,
+    homeNoticedAllTime,
     homeNoticedGoalLeft,
     homeNoticedGoalMet,
     homeCardMoney,
