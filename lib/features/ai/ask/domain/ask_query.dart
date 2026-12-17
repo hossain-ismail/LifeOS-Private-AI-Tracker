@@ -22,6 +22,9 @@ enum AskTool {
   exerciseSummary('get_exercise_summary'),
   medicationAdherence('get_medication_adherence'),
 
+  /// Steps counted on this phone.
+  stepCount('get_step_count'),
+
   /// Where this month's spending is heading.
   monthForecast('get_month_forecast'),
 

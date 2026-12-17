@@ -11,6 +11,9 @@ import '../../features/ai/quickadd/presentation/quick_add_controller.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/goals/domain/goal_use_cases.dart';
+import '../../features/settings/domain/settings_repository.dart';
+import '../../features/steps/domain/step_log.dart';
+import '../../features/steps/presentation/steps_controller.dart';
 import '../../features/health/domain/medicine_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
@@ -41,6 +44,11 @@ ChatController makeChatController() => ChatController(
               : null,
           watchBudgets: Get.isRegistered<WatchBudgets>()
               ? Get.find<WatchBudgets>()
+              : null,
+          readSteps: Get.isRegistered<SettingsRepository>()
+              ? () async => StepLog.fromJson(
+                  await Get.find<SettingsRepository>().get(StepsController.key),
+                )
               : null,
           watchMedicines: Get.isRegistered<WatchMedicines>()
               ? Get.find<WatchMedicines>()

@@ -266,6 +266,36 @@ class BudgetLine {
   int get remainingMinor => limitMinor - spentMinor;
 }
 
+/// Steps counted on this phone in a period.
+class StepsResult extends AskResult {
+  const StepsResult({
+    required super.query,
+    required super.range,
+    required this.hasData,
+    required this.goal,
+    this.total = 0,
+    this.daysCounted = 0,
+    this.bestDay,
+    this.bestSteps = 0,
+    this.compareTotal,
+    this.compareRange,
+  });
+
+  /// False until steps have been counted at least once.
+  final bool hasData;
+
+  /// The daily goal the user set.
+  final int goal;
+  final int total;
+
+  /// Days in the period that have a count.
+  final int daysCounted;
+  final CalendarDay? bestDay;
+  final int bestSteps;
+  final int? compareTotal;
+  final DayRange? compareRange;
+}
+
 /// One dose and how it stands.
 class DoseLine {
   const DoseLine({

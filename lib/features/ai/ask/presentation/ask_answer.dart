@@ -140,6 +140,78 @@ class AskAnswerFormatter {
     ]);
   }
 
+  AskAnswer _stepCount(StepsResult r, String period) {
+    if (!r.hasData) return AskAnswer(Strings.askStepsNone.text);
+    if (r.daysCounted == 0) {
+      return AskAnswer(
+        Strings.askNoRecordsPeriod.withParams({'period': period}),
+      );
+    }
+    final lines = <String>[];
+    final String head;
+    switch (r.query.agg) {
+      case AskAgg.avg:
+        head = Strings.askStepsAverage.withParams({
+          'steps': _digits(_group(r.total ~/ r.daysCounted)),
+          'period': period,
+        });
+        lines.add(
+          Strings.askStepsDays.withParams({'days': _digits(r.daysCounted)}),
+        );
+      case AskAgg.max:
+        head = Strings.askStepsBest.withParams({
+          'steps': _digits(_group(r.bestSteps)),
+          'day': _day(r.bestDay!),
+          'period': period,
+        });
+      default:
+        head = Strings.askSteps.withParams({
+          'steps': _digits(_group(r.total)),
+          'period': period,
+        });
+        final single = r.range.first == r.range.last;
+        if (single && r.range.last == today) {
+          lines.add(
+            r.total >= r.goal
+                ? Strings.askStepsGoalMet.withParams({
+                    'goal': _digits(_group(r.goal)),
+                  })
+                : Strings.askStepsGoalLeft.withParams({
+                    'left': _digits(_group(r.goal - r.total)),
+                    'goal': _digits(_group(r.goal)),
+                  }),
+          );
+        }
+    }
+    if (r.compareTotal != null) {
+      final diff = r.total - r.compareTotal!;
+      final p = {
+        'steps': _digits(_group(diff.abs())),
+        'other': _period(r.query.compareTo!, r.compareRange!),
+        'was': _digits(_group(r.compareTotal!)),
+      };
+      lines.add(
+        diff > 0
+            ? Strings.askStepsMore.withParams(p)
+            : diff < 0
+            ? Strings.askStepsLess.withParams(p)
+            : Strings.askStepsSame.withParams(p),
+      );
+    }
+    return AskAnswer(head, lines);
+  }
+
+  /// 12345 as "12,345" (the digits follow the language afterwards).
+  String _group(int n) {
+    final s = n.abs().toString();
+    final out = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) out.write(',');
+      out.write(s[i]);
+    }
+    return n < 0 ? '-$out' : '$out';
+  }
+
   String _stateText(DoseState s) => switch (s) {
     DoseState.upcoming => Strings.medStateUpcoming.text,
     DoseState.due => Strings.medStateDue.text,
@@ -439,6 +511,8 @@ class AskAnswerFormatter {
         return _budgets(r, period);
       case GoalsResult():
         return _goals(r);
+      case StepsResult():
+        return _stepCount(r, period);
       case MedicineDosesResult():
         return _doses(r);
       case MedicineAdherenceResult():

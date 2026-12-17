@@ -199,7 +199,10 @@ void main() {
       );
     });
     test('what the app does not keep is a polite "unsupported"', () {
-      expect(q('How many steps did I walk today?')!.tool, AskTool.unsupported);
+      expect(
+        q('How many kilometres did I walk today?')!.tool,
+        AskTool.unsupported,
+      );
       expect(
         q('How many of my medicines are left?')!.tool,
         AskTool.unsupported,
@@ -363,11 +366,14 @@ void main() {
         expect(q(text)!.tool, AskTool.unsupported, reason: text);
       }
     });
-    test('walking is steps, which Ask does not answer yet', () {
-      expect(
-        q('Is my walking increasing compared to before?')!.tool,
-        AskTool.unsupported,
-      );
+    test('walking time and streaks are not kept', () {
+      for (final text in [
+        'How many minutes did I walk today?',
+        'For how many days have I been walking regularly?',
+        'At this pace, how many steps will I walk in a month?',
+      ]) {
+        expect(q(text)!.tool, AskTool.unsupported, reason: text);
+      }
     });
     test('a family member\'s records are not the user\'s', () {
       for (final text in [
