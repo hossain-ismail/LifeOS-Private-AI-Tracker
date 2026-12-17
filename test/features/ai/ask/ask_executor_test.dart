@@ -1103,7 +1103,6 @@ void main() {
 
   test('what is not built yet or not kept is "unsupported"', () {
     for (final t in [
-      AskTool.budgetStatus,
       AskTool.goalProgress,
       AskTool.medicationAdherence,
       AskTool.unsupported,
