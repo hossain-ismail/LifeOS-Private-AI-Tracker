@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/app/shell/ai_fab.dart';
+import 'package:lifeos/app/shell/shell_controller.dart';
+import 'package:lifeos/app/shell/shell_tab.dart';
 import 'package:lifeos/app/shell/app_bottom_bar.dart';
 import 'package:lifeos/app/theme/app_colors.dart';
 import 'package:lifeos/app/shell/placeholder_tab.dart';
@@ -17,6 +20,7 @@ void phone(WidgetTester tester) {
 }
 
 void main() {
+  group('back button', backButtonTests);
   tearDown(Get.reset);
 
   Finder tabLabel(String label) => find.byWidgetPredicate(
@@ -128,5 +132,58 @@ void main() {
     // label, not a Text), so this fails if the snackbar does not appear.
     expect(find.text('AI assistant'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+}
+
+void backButtonTests() {
+  tearDown(Get.reset);
+
+  Future<void> pressBack(WidgetTester tester) async {
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('back from another tab goes Home, then asks before closing', (
+    tester,
+  ) async {
+    phone(tester);
+    var closed = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') closed++;
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(const LifeOSApp(initialRoute: AppRoutes.shell));
+    await tester.pumpAndSettle();
+    final shell = Get.find<ShellController>();
+
+    shell.select(ShellTab.health);
+    await tester.pump();
+    await pressBack(tester);
+    expect(shell.currentTab.value, ShellTab.home);
+    expect(find.text('Close LifeOS?'), findsNothing);
+    expect(closed, 0);
+
+    await pressBack(tester);
+    expect(find.text('Close LifeOS?'), findsOneWidget);
+    expect(closed, 0);
+
+    await tester.tap(find.text('Stay'));
+    await tester.pumpAndSettle();
+    expect(find.text('Close LifeOS?'), findsNothing);
+    expect(closed, 0);
+
+    await pressBack(tester);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(closed, 1);
   });
 }

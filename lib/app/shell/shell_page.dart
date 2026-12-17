@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'ai_fab.dart';
+import '../translations/strings.dart';
 import '../../core/layout/window_size.dart';
 import 'app_bottom_bar.dart';
 import 'app_side_rail.dart';
@@ -57,40 +59,67 @@ class ShellPage extends GetView<ShellController> {
             )
           : const SizedBox.shrink();
 
-      return Scaffold(
-        // Wide: the rail at the left. The keyed Expanded keeps the open tab's
-        // state when the screen is turned and the layout changes.
-        body: wide && ready
-            ? Row(
-                // The rail runs the full height of the screen.
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppSideRail(
-                    tabs: tabs,
-                    current: current,
-                    onSelected: controller.select,
-                    onAiPressed: controller.onAiPressed,
-                  ),
-                  Expanded(key: const ValueKey('content'), child: content),
-                ],
-              )
-            : Row(
-                children: [
-                  Expanded(key: const ValueKey('content'), child: content),
-                ],
-              ),
-        floatingActionButton: ready && !wide
-            ? AiFab(onPressed: controller.onAiPressed)
-            : null,
-        floatingActionButtonLocation: const AiFabLocation(),
-        bottomNavigationBar: ready && !wide
-            ? AppBottomBar(
-                tabs: tabs,
-                current: current,
-                onSelected: controller.select,
-              )
-            : null,
+      return PopScope(
+        // Back never closes the app by itself: it goes Home first, then asks.
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) => _onBack(context),
+        child: Scaffold(
+          // Wide: the rail at the left. The keyed Expanded keeps the open tab's
+          // state when the screen is turned and the layout changes.
+          body: wide && ready
+              ? Row(
+                  // The rail runs the full height of the screen.
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppSideRail(
+                      tabs: tabs,
+                      current: current,
+                      onSelected: controller.select,
+                      onAiPressed: controller.onAiPressed,
+                    ),
+                    Expanded(key: const ValueKey('content'), child: content),
+                  ],
+                )
+              : Row(
+                  children: [
+                    Expanded(key: const ValueKey('content'), child: content),
+                  ],
+                ),
+          floatingActionButton: ready && !wide
+              ? AiFab(onPressed: controller.onAiPressed)
+              : null,
+          floatingActionButtonLocation: const AiFabLocation(),
+          bottomNavigationBar: ready && !wide
+              ? AppBottomBar(
+                  tabs: tabs,
+                  current: current,
+                  onSelected: controller.select,
+                )
+              : null,
+        ),
       );
     });
+  }
+
+  Future<void> _onBack(BuildContext context) async {
+    if (controller.onBack() == BackAction.wentHome) return;
+    final close = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(Strings.exitTitle.text),
+        content: Text(Strings.exitBody.text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(Strings.exitStay.text),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(Strings.exitConfirm.text),
+          ),
+        ],
+      ),
+    );
+    if (close == true) await SystemNavigator.pop();
   }
 }

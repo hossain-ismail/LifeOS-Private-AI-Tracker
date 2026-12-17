@@ -9,6 +9,9 @@ import '../routes/app_routes.dart';
 import '../translations/strings.dart';
 import 'shell_tab.dart';
 
+/// What pressing back on the app frame led to.
+enum BackAction { wentHome, askToClose }
+
 /// Which tab is open, and which tabs exist. The tabs follow the modules in the
 /// user's profile. No business logic lives here.
 class ShellController extends GetxController {
@@ -61,6 +64,16 @@ class ShellController extends GetxController {
   /// Opens [tab]. A tab that is not on the bar is ignored.
   void select(ShellTab tab) {
     if (tabs.contains(tab)) currentTab.value = tab;
+  }
+
+  /// What the back button does on the app frame: from any other tab it goes
+  /// Home; on Home it asks whether to close the app.
+  BackAction onBack() {
+    if (currentTab.value != ShellTab.home) {
+      currentTab.value = ShellTab.home;
+      return BackAction.wentHome;
+    }
+    return BackAction.askToClose;
   }
 
   /// Opens the assistant. If it could not start, the button only says it is
