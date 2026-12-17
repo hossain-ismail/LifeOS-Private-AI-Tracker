@@ -121,6 +121,13 @@ class AskParser {
     final lastN = _lastN(tokens);
     final accountsNamed = _accounts(tokens);
 
+    // ---- things the app keeps no record of (visits, symptoms, PDFs...) ----------------
+    // Before documents and the money rules, so they are not mistaken for them.
+    // A spending question ("what did doctor visits cost?") is still money.
+    if (has('not_kept') && !has('money')) {
+      return make(AskTool.unsupported, fallback: AskPeriod.last7Days);
+    }
+
     // ---- the user's own documents (a prescription, a report, notes) ---------------
     if (has('documents') && !has('money')) {
       return make(AskTool.searchDocuments, fallback: AskPeriod.allTime);
@@ -149,6 +156,7 @@ class AskParser {
     // ---- where the month is heading -----------------------------------------------
     // "last month" asks about the past, not about where this one ends.
     if (has('forecast') &&
+        !has('steps') &&
         !has('time') &&
         !has('sleep') &&
         period?.kind != AskPeriodKind.lastMonth) {
@@ -208,7 +216,7 @@ class AskParser {
         metric: AskMetric.calories,
       );
     }
-    if (has('exercise')) {
+    if (has('exercise') && !has('run_out')) {
       return make(
         AskTool.exerciseSummary,
         fallback: AskPeriod.last7Days,
