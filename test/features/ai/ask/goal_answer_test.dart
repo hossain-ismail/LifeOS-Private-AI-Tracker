@@ -247,6 +247,31 @@ void main() {
       );
       expect(run(ask, both).lines.length, 2);
     });
+    test('a week that runs into next month still judges this month', () {
+      // Wednesday 30 December: this week ends on 1 January.
+      final late = UserClock(
+        FakeTimezones(),
+        'Asia/Dhaka',
+        now: () => DateTime.utc(2026, 12, 30, 12),
+      );
+      final r = AskExecutor(
+        AskData(
+          transactions: [money(TransactionType.income, 29, 4000)],
+          accounts: [account],
+          categories: const [],
+          timeEntries: const [],
+          activities: const [],
+          health: const [],
+          clock: late,
+          weekStart: DateTime.saturday,
+          currency: Currencies.bdt,
+          goals: [
+            goal(GoalMetric.saving, 10000, p: GoalPeriod.monthly, code: 'BDT'),
+          ],
+        ),
+      ).run(ask) as GoalsResult;
+      expect(r.lines.single.done, 4000);
+    });
     test('no goals gives an empty result', () {
       expect(run(ask, []).lines, isEmpty);
     });
