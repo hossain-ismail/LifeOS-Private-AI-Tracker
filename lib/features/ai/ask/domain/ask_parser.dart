@@ -178,12 +178,27 @@ class AskParser {
       return make(AskTool.monthForecast);
     }
 
-    // ---- medicines: adherence is supported; logs and schedules are not -------------
+    // ---- medicines: today's doses, the next dose and regularity; not stock ---------
     final spending = has('money');
     if (has('medicine') && !spending) {
       if (has('adherence')) {
         return make(AskTool.medicationAdherence, fallback: AskPeriod.last7Days);
       }
+      if (has('med_next')) {
+        return make(
+          AskTool.medicationAdherence,
+          fallback: AskPeriod.today,
+          context: 'next',
+        );
+      }
+      if (has('med_today')) {
+        return make(
+          AskTool.medicationAdherence,
+          fallback: AskPeriod.today,
+          context: 'today',
+        );
+      }
+      // Stock, refills and prices are not kept.
       return make(AskTool.unsupported, fallback: AskPeriod.last7Days);
     }
 

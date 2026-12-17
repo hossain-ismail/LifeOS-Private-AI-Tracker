@@ -11,6 +11,7 @@ import '../../../goals/domain/goal.dart';
 import '../../../finance/domain/report_math.dart';
 import '../../../finance/presentation/finance_labels.dart';
 import '../../../health/domain/health_record.dart';
+import '../../../health/domain/medicine_rules.dart';
 import '../../../health/presentation/health_labels.dart';
 import '../../../profile/domain/app_language.dart';
 import '../../../profile/domain/currency.dart';
@@ -137,6 +138,64 @@ class AskAnswerFormatter {
     return AskAnswer(Strings.askDocsFound.text, [
       for (final h in hits) '${h.title}: ${h.passage}',
     ]);
+  }
+
+  String _stateText(DoseState s) => switch (s) {
+    DoseState.upcoming => Strings.medStateUpcoming.text,
+    DoseState.due => Strings.medStateDue.text,
+    DoseState.taken => Strings.medStateTaken.text,
+    DoseState.skipped => Strings.medStateSkipped.text,
+    DoseState.missed => Strings.medStateMissed.text,
+  };
+
+  String _doseText(DoseLine d) {
+    final what = d.dose.isEmpty ? d.name : '${d.name} (${d.dose})';
+    return '$what · ${clockText(d.slot, language)} — ${_stateText(d.state)}';
+  }
+
+  AskAnswer _doses(MedicineDosesResult r) {
+    if (r.doses.isEmpty) {
+      return AskAnswer(
+        r.query.context == 'next'
+            ? Strings.askMedNoNext.text
+            : Strings.medNothingToday.text,
+      );
+    }
+    if (r.next) {
+      final d = r.doses.single;
+      final tomorrow = d.day.compareTo(today) > 0;
+      return AskAnswer(
+        (tomorrow ? Strings.askMedNextTomorrow : Strings.askMedNext).text,
+        [_doseText(d)],
+      );
+    }
+    final taken = r.doses.where((d) => d.state == DoseState.taken).length;
+    return AskAnswer(
+      Strings.askMedToday.withParams({
+        'done': _digits(taken),
+        'total': _digits(r.doses.length),
+      }),
+      [for (final d in r.doses) _doseText(d)],
+    );
+  }
+
+  AskAnswer _adherence(MedicineAdherenceResult r, String period) {
+    String detail(Adherence a) => Strings.medAdherenceDetail.withParams({
+      'taken': _digits(a.taken),
+      'skipped': _digits(a.skipped),
+      'missed': _digits(a.missed),
+    });
+    return AskAnswer(
+      Strings.askMedAdherence.withParams({
+        'period': period,
+        'percent': _digits(r.total.percent ?? 0),
+      }),
+      [
+        detail(r.total),
+        if (r.rows.length > 1)
+          for (final m in r.rows) '${m.name} — ${detail(m.adherence)}',
+      ],
+    );
   }
 
   AskAnswer _goals(GoalsResult r) {
@@ -380,6 +439,10 @@ class AskAnswerFormatter {
         return _budgets(r, period);
       case GoalsResult():
         return _goals(r);
+      case MedicineDosesResult():
+        return _doses(r);
+      case MedicineAdherenceResult():
+        return _adherence(r, period);
       case AffordResult():
         return _afford(r);
       case ChangeResult():

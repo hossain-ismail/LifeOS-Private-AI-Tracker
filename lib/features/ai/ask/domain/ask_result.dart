@@ -5,6 +5,7 @@ import '../../../finance/domain/category.dart';
 import '../../../goals/domain/goal.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../health/domain/health_record.dart';
+import '../../../health/domain/medicine_rules.dart';
 import '../../../time/domain/time_entry.dart';
 import '../../../documents/domain/document.dart';
 import 'ask_period.dart';
@@ -263,6 +264,63 @@ class BudgetLine {
   final BudgetLevel level;
 
   int get remainingMinor => limitMinor - spentMinor;
+}
+
+/// One dose and how it stands.
+class DoseLine {
+  const DoseLine({
+    required this.name,
+    required this.dose,
+    required this.day,
+    required this.slot,
+    required this.state,
+  });
+
+  final String name;
+
+  /// What to take, in the user's own words; may be empty.
+  final String dose;
+  final CalendarDay day;
+
+  /// Minutes since midnight.
+  final int slot;
+  final DoseState state;
+}
+
+/// Today's doses, or the next one ([next]). Empty [doses] with no medicines
+/// at all, or nothing planned.
+class MedicineDosesResult extends AskResult {
+  const MedicineDosesResult({
+    required super.query,
+    required super.range,
+    required this.doses,
+    this.next = false,
+  });
+
+  final List<DoseLine> doses;
+  final bool next;
+}
+
+class MedicineStat {
+  const MedicineStat({required this.name, required this.adherence});
+
+  final String name;
+  final Adherence adherence;
+}
+
+/// How regularly doses were taken in the period, and for each medicine.
+class MedicineAdherenceResult extends AskResult {
+  const MedicineAdherenceResult({
+    required super.query,
+    required super.range,
+    required this.total,
+    required this.rows,
+  });
+
+  final Adherence total;
+
+  /// Most missed first.
+  final List<MedicineStat> rows;
 }
 
 /// One goal and how far along it is in its current day, week or month.

@@ -13,6 +13,8 @@ import '../../../goals/domain/goal.dart';
 import '../../../goals/domain/goal_math.dart';
 import '../../../goals/domain/goal_rules.dart';
 import '../../../health/domain/health_record.dart';
+import '../../../health/domain/medicine.dart';
+import '../../../health/domain/medicine_rules.dart';
 import '../../../profile/domain/currency.dart';
 import '../../../time/domain/time_entry.dart';
 import 'ask_period.dart';
@@ -36,6 +38,8 @@ class AskData {
     this.documentHits = const [],
     this.budgets = const [],
     this.goals = const [],
+    this.medicines = const [],
+    this.doseLogs = const [],
   });
 
   final List<Transaction> transactions;
@@ -50,6 +54,8 @@ class AskData {
 
   final List<Budget> budgets;
   final List<Goal> goals;
+  final List<Medicine> medicines;
+  final List<DoseLog> doseLogs;
 
   /// Passages already found in the user's documents for this question.
   final List<DocumentHit> documentHits;
@@ -137,6 +143,7 @@ class AskExecutor {
       case AskTool.goalProgress:
         return _goals(q, range);
       case AskTool.medicationAdherence:
+        return _medicines(q, range);
       case AskTool.unsupported:
         return UnsupportedResult(query: q, range: range);
     }
@@ -547,6 +554,95 @@ class AskExecutor {
       );
     }
     return GoalsResult(query: q, range: range, lines: lines);
+  }
+
+  DoseState _doseState(Dose d) => MedicineRules.stateOf(
+    d,
+    data.doseLogs,
+    data.clock.momentAt(d.day, d.slot),
+    data.clock.now(),
+  );
+
+  /// What the user's own medicine log says: today's doses, the next dose, or
+  /// how regularly doses were taken over the period. Only records are read;
+  /// nothing here says what to take.
+  AskResult _medicines(AskQuery q, DayRange range) {
+    if (data.medicines.isEmpty) {
+      return MedicineDosesResult(query: q, range: range, doses: const []);
+    }
+    final today = data.clock.today();
+    DoseLine line(Dose d) => DoseLine(
+      name: d.medicine.name,
+      dose: d.medicine.dose,
+      day: d.day,
+      slot: d.slot,
+      state: _doseState(d),
+    );
+    if (q.context == 'today') {
+      return MedicineDosesResult(
+        query: q,
+        range: DayRange(today, today),
+        doses: [
+          for (final d in MedicineRules.dosesOn(data.medicines, today)) line(d),
+        ],
+      );
+    }
+    if (q.context == 'next') {
+      for (var i = 0; i <= 1; i++) {
+        final day = today.addDays(i);
+        for (final d in MedicineRules.dosesOn(data.medicines, day)) {
+          final s = _doseState(d);
+          if (s == DoseState.upcoming || s == DoseState.due) {
+            return MedicineDosesResult(
+              query: q,
+              range: DayRange(today, today),
+              doses: [line(d)],
+              next: true,
+            );
+          }
+        }
+      }
+      return MedicineDosesResult(
+        query: q,
+        range: DayRange(today, today),
+        doses: const [],
+        next: true,
+      );
+    }
+    // Regularity: every dose planned on the days asked about, up to today,
+    // whose time and grace have passed.
+    // No need to look before the earliest medicine started.
+    var earliest = data.medicines.first.startDay;
+    for (final m in data.medicines) {
+      if (m.startDay.compareTo(earliest) < 0) earliest = m.startDay;
+    }
+    final first = earliest.compareTo(range.first) > 0 ? earliest : range.first;
+    final last = range.last.compareTo(today) > 0 ? today : range.last;
+    final all = <DoseState>[];
+    final per = <String, List<DoseState>>{};
+    for (var day = first; day.compareTo(last) <= 0; day = day.addDays(1)) {
+      for (final d in MedicineRules.dosesOn(data.medicines, day)) {
+        final s = _doseState(d);
+        all.add(s);
+        (per[d.medicine.name] ??= []).add(s);
+      }
+    }
+    final total = Adherence.of(all);
+    if (total.counted == 0) return NoRecords(query: q, range: range);
+    final rows = [
+      for (final e in per.entries)
+        MedicineStat(name: e.key, adherence: Adherence.of(e.value)),
+    ]..removeWhere((r) => r.adherence.counted == 0);
+    rows.sort((a, b) {
+      final byMissed = b.adherence.missed.compareTo(a.adherence.missed);
+      return byMissed != 0 ? byMissed : a.name.compareTo(b.name);
+    });
+    return MedicineAdherenceResult(
+      query: q,
+      range: range,
+      total: total,
+      rows: rows,
+    );
   }
 
   AskResult _forecast(AskQuery q, DayRange range) {

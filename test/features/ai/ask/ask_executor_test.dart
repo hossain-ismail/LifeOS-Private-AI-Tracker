@@ -1102,9 +1102,10 @@ void main() {
   });
 
   test('what is not built yet or not kept is "unsupported"', () {
-    for (final t in [AskTool.medicationAdherence, AskTool.unsupported]) {
-      expect(run(AskQuery(tool: t)), isA<UnsupportedResult>());
-    }
+    expect(
+      run(const AskQuery(tool: AskTool.unsupported)),
+      isA<UnsupportedResult>(),
+    );
   });
 
   test('every result carries the days it covers', () {

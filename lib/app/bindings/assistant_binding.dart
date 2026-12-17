@@ -11,6 +11,7 @@ import '../../features/ai/quickadd/presentation/quick_add_controller.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 import '../../features/finance/domain/budget_use_cases.dart';
 import '../../features/goals/domain/goal_use_cases.dart';
+import '../../features/health/domain/medicine_use_cases.dart';
 import '../../features/finance/domain/finance_use_cases.dart';
 import '../../features/finance/domain/transaction_use_cases.dart';
 import '../../features/finance/presentation/user_context.dart';
@@ -40,6 +41,12 @@ ChatController makeChatController() => ChatController(
               : null,
           watchBudgets: Get.isRegistered<WatchBudgets>()
               ? Get.find<WatchBudgets>()
+              : null,
+          watchMedicines: Get.isRegistered<WatchMedicines>()
+              ? Get.find<WatchMedicines>()
+              : null,
+          watchDoseLogs: Get.isRegistered<WatchDoseLogs>()
+              ? Get.find<WatchDoseLogs>()
               : null,
           watchGoals: Get.isRegistered<WatchGoals>()
               ? Get.find<WatchGoals>()
