@@ -611,10 +611,12 @@ class AskExecutor {
     }
     // Regularity: every dose planned on the days asked about, up to today,
     // whose time and grace have passed.
-    var first = range.first;
+    // No need to look before the earliest medicine started.
+    var earliest = data.medicines.first.startDay;
     for (final m in data.medicines) {
-      if (m.startDay.compareTo(first) > 0) first = m.startDay;
+      if (m.startDay.compareTo(earliest) < 0) earliest = m.startDay;
     }
+    final first = earliest.compareTo(range.first) > 0 ? earliest : range.first;
     final last = range.last.compareTo(today) > 0 ? today : range.last;
     final all = <DoseState>[];
     final per = <String, List<DoseState>>{};
