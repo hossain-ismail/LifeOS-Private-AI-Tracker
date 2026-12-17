@@ -2778,8 +2778,8 @@ abstract class Strings {
   );
   static const homeQuickHint = AppString(
     'home.quick.hint',
-    en: 'Write or say: “groceries 40, study 2 hours”',
-    bn: 'লিখুন বা বলুন: “বাজার ৪০, পড়া ২ ঘণ্টা”',
+    en: 'Write: “groceries 40, study 2 hours”',
+    bn: 'লিখুন: “বাজার ৪০, পড়া ২ ঘণ্টা”',
   );
   static const stepsTitle = AppString(
     'steps.title',

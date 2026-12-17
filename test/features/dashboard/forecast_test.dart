@@ -202,7 +202,7 @@ void main() {
 
     testWidgets('a gap between the card and the quick add box', (tester) async {
       await open(tester, tenDays);
-      final box = find.textContaining('Write or say');
+      final box = find.textContaining('Write:');
       await tester.scrollUntilVisible(
         box,
         200,

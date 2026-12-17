@@ -669,7 +669,7 @@ class _Pair extends StatelessWidget {
   }
 }
 
-/// Looks like a text box: tapping it (or the mic) opens the Add tab.
+/// Looks like a text box: tapping it opens the AI chat.
 class _QuickBox extends StatelessWidget {
   const _QuickBox();
 
@@ -704,16 +704,6 @@ class _QuickBox extends StatelessWidget {
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
-              ),
-              SizedBox(width: 10.w),
-              Container(
-                width: 36.w,
-                height: 36.w,
-                decoration: BoxDecoration(
-                  color: scheme.primary,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(Icons.mic, size: 20.w, color: scheme.onPrimary),
               ),
             ],
           ),
