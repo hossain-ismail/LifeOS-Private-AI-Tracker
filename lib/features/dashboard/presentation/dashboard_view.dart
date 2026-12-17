@@ -682,8 +682,7 @@ class _QuickBox extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(20.w),
-        onTap: () =>
-            Get.toNamed<void>(AppRoutes.assistant, arguments: {'tab': 'add'}),
+        onTap: () => Get.toNamed<void>(AppRoutes.assistant),
         child: Container(
           constraints: BoxConstraints(minHeight: tapSize()),
           padding: EdgeInsets.all(12.w),

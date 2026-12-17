@@ -32,26 +32,31 @@ class ChatMessage {
   /// Lines under the sentence (the rows of a list or a breakdown).
   final List<String> lines;
 
-  /// The message looks like something to save: the text to hand to Add.
+  /// The message is a record to save: its cards are shown under this bubble.
   final String? addText;
 
   /// Offer the example questions under this bubble.
   final bool showExamples;
 }
 
-/// The conversation. It only reads: saving stays on the Add tab, behind a
-/// Save button. Forgotten when the screen closes.
+/// The conversation. A message that is a record is read into cards in the
+/// chat; saving stays behind each card's Save button. Forgotten when the screen closes.
 class ChatController extends GetxController {
   ChatController({
     required this.pipeline,
     required QuickLexicon lexicon,
     this.ask,
+    this.startAdd,
   }) : _entries = QuickAddService(lexicon: lexicon);
 
   final GuardrailPipeline pipeline;
 
   /// Null: questions cannot be answered.
   final AskService? ask;
+
+  /// Reads a message as records for the user to check and save. Saving never
+  /// happens here: the cards have their own Save buttons.
+  final void Function(String message)? startAdd;
 
   /// Rules only (no model): just to notice that a message is a record.
   final QuickAddService _entries;
@@ -136,6 +141,8 @@ class ChatController extends GetxController {
     return ChatMessage(text: reply.answer.text, lines: reply.answer.lines);
   }
 
-  ChatMessage _offerAdd(String message) =>
-      ChatMessage(text: Strings.chatLooksAdd.text, addText: message);
+  ChatMessage _offerAdd(String message) {
+    startAdd?.call(message);
+    return ChatMessage(text: Strings.chatLooksAdd.text, addText: message);
+  }
 }

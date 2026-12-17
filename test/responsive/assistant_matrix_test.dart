@@ -46,7 +46,7 @@ void main() {
             await settle();
             expect(find.byType(AssistantPage), findsOneWidget);
             expect(tester.takeException(), isNull, reason: 'empty chat');
-            // The mic is there on the chat tab.
+            // The mic is there in the chat.
             expect(find.byIcon(Icons.mic), findsWidgets);
 
             // A long question and its answer must fit too.
@@ -60,10 +60,9 @@ void main() {
             await settle();
             expect(tester.takeException(), isNull, reason: 'bubbles');
 
-            // And the Add tab.
-            await tester.tap(find.text(bengali ? 'যোগ করুন' : 'Add').first);
-            await settle();
-            expect(tester.takeException(), isNull, reason: 'add tab');
+            // The egg card is part of the chat now, with its Save button.
+            expect(find.textContaining('Egg'), findsWidgets);
+            expect(tester.takeException(), isNull, reason: 'record card');
           });
         }
       }

@@ -96,12 +96,12 @@ class _QuickAddViewState extends State<QuickAddView> {
                 ),
               ),
               SizedBox(height: 14.w),
-              _Results(
+              QuickAddResults(
                 controller: _c,
                 onTopic: (example) => _text.text = example,
               ),
               SizedBox(height: 12.w),
-              const _ModelNote(),
+              const QuickAddModelNote(),
             ],
           ),
         ),
@@ -199,8 +199,10 @@ class _InputBar extends StatelessWidget {
   }
 }
 
-class _Results extends StatelessWidget {
-  const _Results({required this.controller, required this.onTopic});
+/// The records, questions and answers for the last message. Used by the Add
+/// page and inside the chat.
+class QuickAddResults extends StatelessWidget {
+  const QuickAddResults({required this.controller, required this.onTopic});
 
   final QuickAddController controller;
   final void Function(String example) onTopic;
@@ -802,8 +804,9 @@ class _QuestionTileState extends State<_QuestionTile> {
 }
 
 /// Says the screen works without a model, and links to the model screen.
-class _ModelNote extends StatelessWidget {
-  const _ModelNote();
+/// Says whether an AI model is helping, with a link to install one.
+class QuickAddModelNote extends StatelessWidget {
+  const QuickAddModelNote();
 
   @override
   Widget build(BuildContext context) {
