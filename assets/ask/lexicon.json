@@ -1216,5 +1216,40 @@
   "ছেলের",
   "মেয়ের",
   "পরিবারের"
+ ],
+ "med_next": [
+  "next medicine",
+  "next dose",
+  "next tablet",
+  "next pill",
+  "পরের ওষুধ",
+  "পরের ডোজ",
+  "পরবর্তী ওষুধ",
+  "পরবর্তী ডোজ",
+  "porer oshudh",
+  "porer dose"
+ ],
+ "med_today": [
+  "left to take",
+  "still to take",
+  "taken today",
+  "have i taken",
+  "did i take",
+  "today's medicine",
+  "today's medicines",
+  "morning medicine",
+  "afternoon medicine",
+  "evening medicine",
+  "night medicine",
+  "ওষুধ বাকি",
+  "ওষুধ খেয়েছি",
+  "ওষুধ খেয়েছি কি",
+  "সকালের ওষুধ",
+  "দুপুরের ওষুধ",
+  "বিকেলের ওষুধ",
+  "রাতের ওষুধ",
+  "আজকের ওষুধ",
+  "oshudh khaisi",
+  "oshudh khaiyechi"
  ]
 }

@@ -4,6 +4,7 @@ import '../../../documents/domain/document.dart';
 import '../../../documents/domain/document_use_cases.dart';
 import '../../../finance/domain/budget_use_cases.dart';
 import '../../../goals/domain/goal_use_cases.dart';
+import '../../../health/domain/medicine_use_cases.dart';
 import '../../../finance/domain/finance_use_cases.dart';
 import '../../../finance/domain/transaction.dart';
 import '../../../finance/domain/transaction_use_cases.dart';
@@ -42,6 +43,8 @@ class AskService {
     this.searchDocuments,
     this.watchBudgets,
     this.watchGoals,
+    this.watchMedicines,
+    this.watchDoseLogs,
   });
 
   final AskParser parser;
@@ -55,6 +58,8 @@ class AskService {
   final SearchDocuments? searchDocuments;
   final WatchBudgets? watchBudgets;
   final WatchGoals? watchGoals;
+  final WatchMedicines? watchMedicines;
+  final WatchDoseLogs? watchDoseLogs;
 
   /// True for a question that would otherwise read like a record to save
   /// ("can I buy shoes for 3000").
@@ -201,6 +206,12 @@ class AskService {
         documentHits: hits,
         budgets: watchBudgets == null ? const [] : await watchBudgets!().first,
         goals: watchGoals == null ? const [] : await watchGoals!().first,
+        medicines: watchMedicines == null
+            ? const []
+            : await watchMedicines!().first,
+        doseLogs: watchDoseLogs == null
+            ? const []
+            : await watchDoseLogs!(from, today).first,
       ),
     ).run(query);
     final formatted = AskAnswerFormatter(

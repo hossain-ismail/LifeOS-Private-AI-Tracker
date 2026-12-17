@@ -4532,6 +4532,31 @@ abstract class Strings {
     en: '@amount to go',
     bn: 'আরও @amount বাকি',
   );
+  static const askMedToday = AppString(
+    'ask.med.today',
+    en: 'Today: @done of @total doses taken.',
+    bn: 'আজ: @total টির মধ্যে @done টি ডোজ খাওয়া হয়েছে।',
+  );
+  static const askMedNext = AppString(
+    'ask.med.next',
+    en: 'Your next dose:',
+    bn: 'আপনার পরের ডোজ:',
+  );
+  static const askMedNextTomorrow = AppString(
+    'ask.med.nextTomorrow',
+    en: 'Nothing more today. Your next dose is tomorrow:',
+    bn: 'আজ আর কিছু নেই। পরের ডোজ কাল:',
+  );
+  static const askMedNoNext = AppString(
+    'ask.med.noNext',
+    en: 'You have no upcoming doses in your medicine list.',
+    bn: 'আপনার ওষুধের তালিকায় আসন্ন কোনো ডোজ নেই।',
+  );
+  static const askMedAdherence = AppString(
+    'ask.med.adherence',
+    en: 'In your records @period you took @percent% of your doses.',
+    bn: 'আপনার রেকর্ডে @period আপনি @percent% ডোজ খেয়েছেন।',
+  );
   static const askNotUnderstood = AppString(
     'ask.notUnderstood',
     en: 'I could not understand that question. Try: How much did I spend on food this month?',
@@ -5471,6 +5496,11 @@ abstract class Strings {
     askBudgetOver,
     askGoalMet,
     askGoalToGo,
+    askMedToday,
+    askMedNext,
+    askMedNextTomorrow,
+    askMedNoNext,
+    askMedAdherence,
     askNotUnderstood,
     askMetricBp,
     askMetricGlucose,
