@@ -17,6 +17,12 @@ Set<String> _placeholders(String text) =>
     _placeholder.allMatches(text).map((m) => m.group(0)!).toSet();
 
 void main() {
+  test('example text names no currency', () {
+    for (final s in [Strings.homeQuickHint, Strings.quickHint]) {
+      expect('${s.en} ${s.bn}', isNot(matches(r'taka|টাকা|৳|\$')));
+    }
+  });
+
   group('every string', () {
     test('has English and Bengali text, and keys are unique', () {
       final keys = <String>{};
