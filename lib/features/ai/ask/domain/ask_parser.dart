@@ -149,7 +149,8 @@ class AskParser {
     }
 
     // ---- can I afford it? ------------------------------------------------------------
-    if (has('afford')) {
+    // "can I spend 10000?" asks about an amount; "how much can I spend?" does not.
+    if (has('afford') || (has('afford_spend') && _price(text) != null)) {
       return make(AskTool.canAfford, amount: _price(text));
     }
 
