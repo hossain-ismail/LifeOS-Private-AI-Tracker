@@ -427,6 +427,16 @@ void main() {
     expect(last(), contains('How much is it?'));
   });
 
+  testWidgets('"may i buy iphone price 67000" is a question, not a record', (
+    t,
+  ) async {
+    await open(t);
+    await chat().send('may i buy iphone price 67000');
+    await settle(t);
+    expect(chat().messages.last.addText, isNull);
+    expect(transactions.items, isEmpty);
+  });
+
   testWidgets('"3 days ago" is saved with that date', (t) async {
     await open(t);
     await spend(t, 'lunch 250 taka bkash 3 days ago');

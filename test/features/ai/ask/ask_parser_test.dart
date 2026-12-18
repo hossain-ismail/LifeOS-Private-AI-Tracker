@@ -345,6 +345,26 @@ void main() {
       expect(r.tool, AskTool.canAfford);
       expect(r.amount, 5000);
     });
+    test('"may I buy ... price 67000" and other ways to ask are afford', () {
+      for (final text in [
+        'may I buy iPhone price 67000',
+        'should I buy a phone for 20000',
+        'is it ok to buy a laptop 50000',
+        'can I purchase a bike 90000',
+        'Can I spend 10,000 taka right now?',
+        'আইফোন কিনব কি? দাম ৬৭০০০',
+      ]) {
+        expect(q(text)!.tool, AskTool.canAfford, reason: text);
+      }
+      expect(q('may I buy iPhone price 67000')!.amount, 67000);
+      expect(q('Can I spend 10,000 taka right now?')!.amount, 10000);
+    });
+    test('"how much can I spend" is not an afford question', () {
+      expect(
+        q('How much can I spend per day without crossing the budget?')?.tool,
+        isNot(AskTool.canAfford),
+      );
+    });
     test('cash out and deposit are transfers', () {
       expect(
         q('How much have I cashed out from bKash this month?')!.tool,
