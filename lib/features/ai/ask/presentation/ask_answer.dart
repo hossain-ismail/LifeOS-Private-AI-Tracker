@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../../../../app/translations/app_string.dart';
 import '../../../../app/translations/strings.dart';
 import '../../../../shared/format/date_text.dart';
@@ -405,7 +407,47 @@ class AskAnswerFormatter {
           'amount': _money(price - room),
         }),
       if (room != null && price <= room) Strings.askAffordInBudget.text,
+      ..._affordUsual(r, price, have),
     ]);
+  }
+
+  /// "2.5", or "3" when it is whole: one decimal at most.
+  String _tenths(double v) {
+    final t = (v * 10).round();
+    return _digits(t % 10 == 0 ? '${t ~/ 10}' : '${t ~/ 10}.${t % 10}');
+  }
+
+  /// How the price compares with the usual income, and what the usual
+  /// saving would do about a shortfall. All numbers come from the records.
+  List<String> _affordUsual(AffordResult r, int price, int have) {
+    final u = r.usual;
+    if (u == null || u.incomeMinor <= 0) return const [];
+    final ratio = price / u.incomeMinor;
+    final share = ratio < 1
+        ? Strings.askAffordIncomePart.withParams({
+            'percent': _digits(math.max(1, (ratio * 100).round())),
+            'income': _money(u.incomeMinor),
+          })
+        : Strings.askAffordIncomeMonths.withParams({
+            'months': _tenths(ratio),
+            'income': _money(u.incomeMinor),
+          });
+    final String saving;
+    if (u.savingMinor <= 0) {
+      saving = Strings.askAffordNoSaving.text;
+    } else if (price > have) {
+      final missing = price - have;
+      saving = Strings.askAffordSavesMonths.withParams({
+        'amount': _money(u.savingMinor),
+        'missing': _money(missing),
+        'months': _digits((missing / u.savingMinor).ceil()),
+      });
+    } else {
+      saving = Strings.askAffordSaves.withParams({
+        'amount': _money(u.savingMinor),
+      });
+    }
+    return [share, saving];
   }
 
   /// How many price lines an answer shows.

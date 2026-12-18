@@ -188,6 +188,93 @@ void main() {
       // Exactly what is left of the budget is not "over".
       expect(say(run(1900, budget: 500000)), isNot(contains('over your')));
     });
+    group('salary and savings', () {
+      // Two complete months: income 20,000.00 each, spending 12,000.00 and
+      // 8,000.00 -> usual saving 10,000.00 a month.
+      Transaction income(int month, int minor) => Transaction(
+        id: 'i${n++}',
+        type: TransactionType.income,
+        accountId: 'a',
+        categoryId: 'c',
+        amountMinor: minor,
+        direction: null,
+        occurredAt: DateTime.utc(2026, month, 1, 6),
+        note: null,
+        transferGroupId: null,
+        source: TransactionSource.manual,
+        items: const [],
+      );
+      Transaction spentIn(int month, int minor) => Transaction(
+        id: 'm${n++}',
+        type: TransactionType.expense,
+        accountId: 'a',
+        categoryId: 'c',
+        amountMinor: minor,
+        direction: null,
+        occurredAt: DateTime.utc(2026, month, 5, 6),
+        note: null,
+        transferGroupId: null,
+        source: TransactionSource.manual,
+        items: const [],
+      );
+      final history = [
+        income(10, 2000000),
+        spentIn(10, 1200000),
+        income(11, 2000000),
+        spentIn(11, 800000),
+        ...tenDays,
+      ];
+
+      test('a price below a month of income is shown as a share of it', () {
+        final text = say(run(3000, transactions: history));
+        expect(text, contains('about 15% of your usual monthly income'));
+        expect(text, contains('(৳20,000)'));
+        expect(text, contains('You usually save about ৳10,000 a month.'));
+      });
+      test('a bigger price is shown in months of income', () {
+        final text = say(run(50000, opening: 6000000, transactions: history));
+        expect(text, contains('about 2.5 months of your usual income'));
+      });
+      test('a shortfall says how many months of saving it would take', () {
+        // Balance is 10,000 + 40,000 - 12,000 - 8,000 - 1,000 = 29,000.
+        // Price 70,000: missing 41,000, saving 10,000 a month -> 5 months.
+        final text = say(run(70000, transactions: history, opening: 1000000));
+        expect(text, startsWith('Not now'));
+        expect(text, contains('the missing ৳41,000 would take about 5 months'));
+      });
+      test('spending all the income says nothing was left to save', () {
+        final text = say(
+          run(
+            3000,
+            transactions: [
+              income(11, 1000000),
+              spentIn(11, 1200000),
+              ...tenDays,
+            ],
+          ),
+        );
+        expect(text, contains('spent all you earned'));
+        expect(text, isNot(contains('You usually save')));
+      });
+      test('in Bangla, with Bangla digits', () {
+        Get.locale = const Locale('bn');
+        final text = AskAnswerFormatter(
+          language: AppLanguage.bengali,
+          currency: Currencies.bdt,
+          today: const CalendarDay(2026, 12, 10),
+          dayOf: (d) => const CalendarDay(2026, 12, 10),
+          categories: const [],
+          activities: const [],
+        ).format(run(70000, transactions: history)).toString();
+        expect(text, contains('৫ মাস লাগবে'));
+        expect(text, contains('মাসে প্রায় ৳১০,০০০ জমান'));
+      });
+      test('no income on record: no salary or saving lines', () {
+        final text = say(run(3000));
+        expect(text, isNot(contains('usual monthly income')));
+        expect(text, isNot(contains('save')));
+      });
+    });
     test('no price, or no money on record', () {
       expect(say(run(null)), startsWith('How much is it?'));
       expect(

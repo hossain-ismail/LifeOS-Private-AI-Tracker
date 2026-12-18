@@ -21,6 +21,7 @@ import '../../../time/domain/time_entry.dart';
 import 'ask_period.dart';
 import 'ask_query.dart';
 import 'ask_result.dart';
+import 'usual_month.dart';
 import 'month_forecast.dart';
 import 'purchases.dart';
 
@@ -734,6 +735,18 @@ class AskExecutor {
       budgetRoomMinor: budget == null || forecast == null
           ? null
           : budget - forecast.projectedMinor,
+      usual: UsualMonth.of([
+        for (final t in data.transactions)
+          if (t.type == TransactionType.income ||
+              t.type == TransactionType.expense)
+            (
+              day: data.clock.dayOf(t.occurredAt),
+              incomeMinor: t.type == TransactionType.income ? t.amountMinor : 0,
+              expenseMinor: t.type == TransactionType.expense
+                  ? t.amountMinor
+                  : 0,
+            ),
+      ], data.clock.today()),
     );
   }
 

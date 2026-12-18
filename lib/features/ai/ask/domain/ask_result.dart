@@ -1,3 +1,4 @@
+import 'usual_month.dart';
 import '../../../../shared/time/user_clock.dart';
 import '../../../finance/domain/account.dart';
 import '../../../finance/domain/budget_status.dart';
@@ -433,6 +434,7 @@ class AffordResult extends AskResult {
     required this.balanceMinor,
     this.stillToSpendMinor,
     this.budgetRoomMinor,
+    this.usual,
   });
 
   /// Null when the question named no price.
@@ -448,6 +450,9 @@ class AffordResult extends AskResult {
   /// What the monthly budget still allows after the usual spending; null
   /// without a budget or a pace.
   final int? budgetRoomMinor;
+
+  /// What a usual month brings in and leaves; null with no income on record.
+  final UsualMonth? usual;
 }
 
 /// What was spent on one thing, or what it cost each time.
