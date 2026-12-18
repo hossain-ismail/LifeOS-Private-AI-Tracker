@@ -4633,6 +4633,138 @@ abstract class Strings {
     bn: 'হার্ট রেট',
   );
 
+  static const aiMissingTitle = AppString(
+    'ai.missingTitle',
+    en: 'AI model is not downloaded',
+    bn: 'এআই মডেল ডাউনলোড করা হয়নি',
+  );
+
+  static const aiReasonStorage = AppString(
+    'ai.reasonStorage',
+    en: 'There is not enough free space on this phone. The model needs about @size free.',
+    bn: 'এই ফোনে যথেষ্ট খালি জায়গা নেই। মডেলটির জন্য প্রায় @size খালি জায়গা লাগবে।',
+  );
+
+  static const aiReasonRam = AppString(
+    'ai.reasonRam',
+    en: 'This phone does not have enough memory to run the model.',
+    bn: 'মডেলটি চালানোর মতো মেমোরি এই ফোনে নেই।',
+  );
+
+  static const aiReasonDamaged = AppString(
+    'ai.reasonDamaged',
+    en: 'The downloaded file was damaged. Try again.',
+    bn: 'ডাউনলোড করা ফাইলটি নষ্ট ছিল। আবার চেষ্টা করুন।',
+  );
+
+  static const aiReasonServer = AppString(
+    'ai.reasonServer',
+    en: 'The download server did not answer. Try again later.',
+    bn: 'ডাউনলোড সার্ভার সাড়া দেয়নি। পরে আবার চেষ্টা করুন।',
+  );
+
+  static const aiNote = AppString(
+    'ai.note',
+    en: 'Simple questions still work. Harder messages need the AI model.',
+    bn: 'সহজ প্রশ্ন এখনও কাজ করবে। কঠিন বার্তার জন্য এআই মডেল লাগবে।',
+  );
+
+  static const aiDownloadingTitle = AppString(
+    'ai.downloadingTitle',
+    en: 'AI model is downloading',
+    bn: 'এআই মডেল ডাউনলোড হচ্ছে',
+  );
+
+  static const aiDownloadingLine = AppString(
+    'ai.downloadingLine',
+    en: '@percent% done. You can keep using the app.',
+    bn: '@percent% হয়েছে। আপনি অ্যাপ ব্যবহার চালিয়ে যেতে পারেন।',
+  );
+
+  static const aiVerifyingTitle = AppString(
+    'ai.verifyingTitle',
+    en: 'Checking the AI model',
+    bn: 'এআই মডেল যাচাই করা হচ্ছে',
+  );
+
+  static const aiWaitingWifiTitle = AppString(
+    'ai.waitingWifiTitle',
+    en: 'AI model is waiting for Wi-Fi',
+    bn: 'এআই মডেল ওয়াই-ফাইয়ের জন্য অপেক্ষা করছে',
+  );
+
+  static const aiWaitingWifiLine = AppString(
+    'ai.waitingWifiLine',
+    en: 'The model is about @size. Connect to Wi-Fi, or download on mobile data.',
+    bn: 'মডেলটি প্রায় @size। ওয়াই-ফাইতে যুক্ত হন, অথবা মোবাইল ডেটায় ডাউনলোড করুন।',
+  );
+
+  static const aiWaitingConnTitle = AppString(
+    'ai.waitingConnTitle',
+    en: 'AI model download is paused',
+    bn: 'এআই মডেল ডাউনলোড থেমে আছে',
+  );
+
+  static const aiWaitingConnLine = AppString(
+    'ai.waitingConnLine',
+    en: 'There is no internet. It carries on when you are online.',
+    bn: 'ইন্টারনেট নেই। অনলাইনে এলে আবার চলবে।',
+  );
+
+  static const aiPausedLine = AppString(
+    'ai.pausedLine',
+    en: 'Tap Continue to carry on.',
+    bn: 'চালিয়ে যেতে "চালিয়ে যান" চাপুন।',
+  );
+
+  static const aiActionMobile = AppString(
+    'ai.actionMobile',
+    en: 'Use mobile data',
+    bn: 'মোবাইল ডেটা ব্যবহার করুন',
+  );
+
+  static const aiActionContinue = AppString(
+    'ai.actionContinue',
+    en: 'Continue',
+    bn: 'চালিয়ে যান',
+  );
+
+  static const aiNoticeTitle = AppString(
+    'ai.noticeTitle',
+    en: 'AI model cannot be downloaded',
+    bn: 'এআই মডেল ডাউনলোড করা যাচ্ছে না',
+  );
+
+  static const aiNoticeBody = AppString(
+    'ai.noticeBody',
+    en: 'You can still use LifeOS as a normal app: your records, reports and simple questions work. Harder typed messages in Add will not be understood. You can try again later in Settings, AI model.',
+    bn: 'আপনি LifeOS সাধারণ অ্যাপ হিসেবেই ব্যবহার করতে পারবেন: আপনার রেকর্ড, রিপোর্ট ও সহজ প্রশ্ন কাজ করবে। যোগ করার সময় কঠিন লেখা বোঝা যাবে না। পরে সেটিংস > এআই মডেল থেকে আবার চেষ্টা করতে পারবেন।',
+  );
+
+  static const aiNoticeConfirm = AppString(
+    'ai.noticeConfirm',
+    en: 'Continue without AI',
+    bn: 'এআই ছাড়াই চালিয়ে যান',
+  );
+
+  static const aiNoticeSettings = AppString(
+    'ai.noticeSettings',
+    en: 'AI model settings',
+    bn: 'এআই মডেলের সেটিংস',
+  );
+
+  static const aiNotDownloadedLine = AppString(
+    'ai.notDownloadedLine',
+    en: 'Download it to use every AI feature.',
+    bn: 'সব এআই সুবিধা পেতে এটি ডাউনলোড করুন।',
+  );
+
+  static const aiActionDownload = AppString(
+    'ai.actionDownload',
+    en: 'Download',
+    bn: 'ডাউনলোড',
+  );
+
   /// Every string, so they can be registered and checked. A test makes sure
   /// nothing declared above is missing from this list.
   static const List<AppString> all = [
@@ -5607,6 +5739,28 @@ abstract class Strings {
     askDocsFound,
     askDocsNone,
     askMetricHeart,
+    aiMissingTitle,
+    aiReasonStorage,
+    aiReasonRam,
+    aiReasonDamaged,
+    aiReasonServer,
+    aiNote,
+    aiDownloadingTitle,
+    aiDownloadingLine,
+    aiVerifyingTitle,
+    aiWaitingWifiTitle,
+    aiWaitingWifiLine,
+    aiWaitingConnTitle,
+    aiWaitingConnLine,
+    aiPausedLine,
+    aiActionMobile,
+    aiActionContinue,
+    aiNoticeTitle,
+    aiNoticeBody,
+    aiNoticeConfirm,
+    aiNoticeSettings,
+    aiNotDownloadedLine,
+    aiActionDownload,
     ...currencyNames,
   ];
 }

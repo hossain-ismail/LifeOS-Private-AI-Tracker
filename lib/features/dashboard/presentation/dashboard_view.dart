@@ -7,6 +7,7 @@ import '../../../app/shell/shell_tab.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/translations/app_string.dart';
 import '../../../app/translations/strings.dart';
+import '../../ai/models/presentation/ai_status_widgets.dart';
 import '../../../core/layout/scale.dart';
 import '../../../shared/format/current_language.dart';
 import '../../../shared/format/date_text.dart';
@@ -224,6 +225,7 @@ class _Brief extends GetView<DashboardController> {
                 ],
               ),
             ],
+            const AiHomeNotice(),
           ],
         ),
       );

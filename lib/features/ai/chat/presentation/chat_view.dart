@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../app/translations/strings.dart';
 import '../../../../core/layout/scale.dart';
 import '../../../../shared/widgets/content_width.dart';
+import '../../models/presentation/ai_status_widgets.dart';
 import 'chat_controller.dart';
 import '../../quickadd/presentation/quick_add_controller.dart';
 import '../../quickadd/presentation/quick_add_page.dart';
@@ -87,6 +88,7 @@ class _ChatViewState extends State<ChatView> {
     final pinned = MediaQuery.sizeOf(context).height >= 500;
     return Column(
       children: [
+        const AiChatBanner(),
         if (pinned) row,
         Expanded(
           child: Obx(() {

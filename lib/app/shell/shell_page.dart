@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'ai_fab.dart';
+import '../../features/ai/models/presentation/ai_status_widgets.dart';
 import '../theme/app_colors.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../translations/strings.dart';
@@ -61,43 +62,45 @@ class ShellPage extends GetView<ShellController> {
             )
           : const SizedBox.shrink();
 
-      return PopScope(
-        // Back never closes the app by itself: it goes Home first, then asks.
-        canPop: false,
-        onPopInvokedWithResult: (didPop, _) => _onBack(context),
-        child: Scaffold(
-          // Wide: the rail at the left. The keyed Expanded keeps the open tab's
-          // state when the screen is turned and the layout changes.
-          body: wide && ready
-              ? Row(
-                  // The rail runs the full height of the screen.
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AppSideRail(
-                      tabs: tabs,
-                      current: current,
-                      onSelected: controller.select,
-                      onAiPressed: controller.onAiPressed,
-                    ),
-                    Expanded(key: const ValueKey('content'), child: content),
-                  ],
-                )
-              : Row(
-                  children: [
-                    Expanded(key: const ValueKey('content'), child: content),
-                  ],
-                ),
-          floatingActionButton: ready && !wide
-              ? AiFab(onPressed: controller.onAiPressed)
-              : null,
-          floatingActionButtonLocation: const AiFabLocation(),
-          bottomNavigationBar: ready && !wide
-              ? AppBottomBar(
-                  tabs: tabs,
-                  current: current,
-                  onSelected: controller.select,
-                )
-              : null,
+      return AiSetupGate(
+        child: PopScope(
+          // Back never closes the app by itself: it goes Home first, then asks.
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) => _onBack(context),
+          child: Scaffold(
+            // Wide: the rail at the left. The keyed Expanded keeps the open tab's
+            // state when the screen is turned and the layout changes.
+            body: wide && ready
+                ? Row(
+                    // The rail runs the full height of the screen.
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppSideRail(
+                        tabs: tabs,
+                        current: current,
+                        onSelected: controller.select,
+                        onAiPressed: controller.onAiPressed,
+                      ),
+                      Expanded(key: const ValueKey('content'), child: content),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      Expanded(key: const ValueKey('content'), child: content),
+                    ],
+                  ),
+            floatingActionButton: ready && !wide
+                ? AiFab(onPressed: controller.onAiPressed)
+                : null,
+            floatingActionButtonLocation: const AiFabLocation(),
+            bottomNavigationBar: ready && !wide
+                ? AppBottomBar(
+                    tabs: tabs,
+                    current: current,
+                    onSelected: controller.select,
+                  )
+                : null,
+          ),
         ),
       );
     });
