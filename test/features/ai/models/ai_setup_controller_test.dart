@@ -140,6 +140,9 @@ void main() {
     await first.acknowledgeNotice();
     expect(first.needsNotice.value, isFalse);
     expect(first.status.value.kind, AiSetupKind.unavailable);
+    // Something changes later (the model list reloads): still no pop-up.
+    await first.manager.reload();
+    expect(first.needsNotice.value, isFalse);
 
     // Next launch: still unavailable, but no second pop-up.
     final second = make();
