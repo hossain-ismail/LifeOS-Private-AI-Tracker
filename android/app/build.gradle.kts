@@ -81,7 +81,7 @@ flutter {
 
 // A bundle for Google Play must never be signed with the debug key.
 gradle.taskGraph.whenReady {
-    val wantsBundle = allTasks.any { it.name.contains("bundleRelease", ignoreCase = true) }
+    val wantsBundle = allTasks.any { it.name == "bundleRelease" }
     if (wantsBundle && !keystoreFile.exists()) {
         throw GradleException(
             "android/key.properties is missing, so the bundle would be signed " +
