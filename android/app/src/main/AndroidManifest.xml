@@ -5,6 +5,8 @@
     <!-- AI model download: used only to fetch the model file the user chooses
          to download. Nothing the user writes is ever sent. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Only to tell Wi-Fi from mobile data before the big model download. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>

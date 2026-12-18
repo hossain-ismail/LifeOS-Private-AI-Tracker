@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/device/device_profile_source.dart';
+import '../../../core/device/network_source.dart';
 import 'data/http_model_downloader.dart';
 import 'data/llamadart_engine.dart';
 import 'data/local_model_store.dart';
@@ -34,5 +35,6 @@ Future<void> registerAiModelDependencies({
     permanent: true,
   );
   Get.put<DeviceProfileSource>(PlatformDeviceProfileSource(), permanent: true);
+  Get.put<NetworkSource>(PlatformNetworkSource(), permanent: true);
   Get.put<LlmEngine>(LlamaDartEngine(), permanent: true);
 }

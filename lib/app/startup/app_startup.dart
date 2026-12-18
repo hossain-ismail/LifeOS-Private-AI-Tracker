@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../bindings/ai_models_binding.dart';
+
 import '../../core/database/app_database.dart';
 import '../../core/database/encrypted_database.dart';
 import '../../core/database/erase_database.dart' as erase;
@@ -77,6 +79,7 @@ class AppStartup {
     try {
       await registerAiModelDependencies();
       await registerQuickAddDependencies();
+      registerAiSetup();
       registerVoiceDependencies();
       registerStepsDependencies();
     } catch (_) {}
