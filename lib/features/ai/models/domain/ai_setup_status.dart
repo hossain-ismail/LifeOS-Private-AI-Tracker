@@ -99,12 +99,12 @@ class AiSetupStatus {
             progress: item.progress,
             problem: AiProblem.serverError,
           ),
-          DownloadFailure.hashMismatch || DownloadFailure.wrongSize =>
-            AiSetupStatus(
-              AiSetupKind.failed,
-              progress: item.progress,
-              problem: AiProblem.damagedFile,
-            ),
+          DownloadFailure.hashMismatch ||
+          DownloadFailure.wrongSize => AiSetupStatus(
+            AiSetupKind.failed,
+            progress: item.progress,
+            problem: AiProblem.damagedFile,
+          ),
         };
       case ModelItemStatus.paused:
       case ModelItemStatus.notDownloaded:
