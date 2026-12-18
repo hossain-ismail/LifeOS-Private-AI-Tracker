@@ -24,7 +24,7 @@ The picture above opens a smaller copy of the video that is stored in this repos
 
 **[Download LifeOS 1.1.2 for Android (APK, 122 MB)](https://drive.google.com/file/d/1UfYC-fqmd80704YJrOsXs_nrydaGRDiy/view?usp=sharing)**
 
-For 64-bit Android phones (nearly every phone made in the last 8 years) running Android 7.0 or newer. This is a test build, not the Google Play version.
+For 64-bit Android phones running Android 7.0 or newer. This is a test build, not the Google Play version.
 
 1. Open the link on your phone and tap **Download**. Google Drive cannot scan files this big for viruses, so it shows a warning: tap **Download anyway**.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to **install unknown apps**, then tap **Install**.
