@@ -1,7 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The upload key for Google Play. Its details live in android/key.properties,
+// which is never committed (see android/.gitignore).
+val keystoreFile = rootProject.file("key.properties")
+val keystoreProperties = Properties().apply {
+    if (keystoreFile.exists()) keystoreFile.inputStream().use { load(it) }
 }
 
 android {
@@ -31,11 +40,27 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // With android/key.properties the release is signed with the upload
+            // key. Without it, the debug key is used so `flutter run --release`
+            // still works; a Play bundle is refused below in that case.
+            signingConfig = if (keystoreFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -52,4 +77,16 @@ dependencies {
 
 flutter {
     source = "../.."
+}
+
+// A bundle for Google Play must never be signed with the debug key.
+gradle.taskGraph.whenReady {
+    val wantsBundle = allTasks.any { it.name.contains("bundleRelease", ignoreCase = true) }
+    if (wantsBundle && !keystoreFile.exists()) {
+        throw GradleException(
+            "android/key.properties is missing, so the bundle would be signed " +
+                "with the debug key and Google Play would refuse it. " +
+                "Create the upload key first (see the deployment guide)."
+        )
+    }
 }
