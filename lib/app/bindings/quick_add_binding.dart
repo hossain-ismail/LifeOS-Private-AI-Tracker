@@ -1,11 +1,6 @@
 import 'package:get/get.dart';
 
 import '../../features/ai/ask/domain/ask_parser.dart';
-import '../../features/ai/voice/domain/speech_engine.dart';
-import '../../features/ai/voice/presentation/voice_controller.dart';
-import '../../features/profile/domain/app_language.dart';
-import '../../features/settings/domain/settings_repository.dart';
-import '../../shared/format/current_language.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 import '../../features/ai/guardrails/domain/guardrail_pipeline.dart';
 import '../../features/ai/models/domain/llm_engine.dart';
@@ -59,17 +54,5 @@ class QuickAddBinding extends Bindings {
   void dependencies() {
     if (Get.isRegistered<QuickAddController>()) return;
     Get.lazyPut<QuickAddController>(makeQuickAddController);
-    if (Get.isRegistered<SpeechEngine>() &&
-        !Get.isRegistered<VoiceController>()) {
-      Get.lazyPut<VoiceController>(
-        () => VoiceController(
-          engine: Get.find<SpeechEngine>(),
-          settings: Get.find<SettingsRepository>(),
-          initialLanguage: currentLanguage() == AppLanguage.bengali
-              ? 'bn'
-              : 'en',
-        ),
-      );
-    }
   }
 }

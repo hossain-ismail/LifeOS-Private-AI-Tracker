@@ -5,7 +5,6 @@ import 'package:lifeos/app/routes/app_routes.dart';
 import 'package:lifeos/features/ai/chat/presentation/assistant_page.dart';
 import 'package:lifeos/features/ai/chat/presentation/chat_controller.dart';
 
-import '../features/ai/voice/fakes.dart';
 import '../features/documents/fakes.dart';
 import '../features/finance/fakes.dart';
 import '../features/health/fakes.dart';
@@ -39,7 +38,6 @@ void main() {
               timeEntries: FakeTimeRepository(),
               documents: FakeDocumentRepository(),
               quickAdd: true,
-              voice: FakeSpeechEngine(),
             );
             Future<void> settle() =>
                 tester.pumpAndSettle(const Duration(milliseconds: 100));
