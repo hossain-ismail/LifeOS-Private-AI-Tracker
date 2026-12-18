@@ -23,9 +23,6 @@ class AiSetupController extends GetxController {
   /// is not quietly downloaded again.
   static const String doneKey = 'ai_setup_done';
 
-  /// Saved once the user has read the "this phone cannot take it" message.
-  static const String noticeKey = 'ai_setup_notice_seen';
-
   final ModelManagerController manager;
   final SettingsRepository settings;
   final NetworkSource network;
@@ -69,15 +66,13 @@ class AiSetupController extends GetxController {
       waitingForWifi: _waitingForWifi,
     );
     final s = status.value;
-    if (s.kind == AiSetupKind.unavailable &&
-        _evaluated &&
-        !_noticeSeen &&
-        _startedFresh) {
+    if (s.kind == AiSetupKind.unavailable && _evaluated && _startedFresh) {
       needsNotice.value = true;
     }
   }
 
-  bool _noticeSeen = false;
+  /// True when this is the first time: setup has not been finished or
+  /// confirmed before, so a phone that cannot take the model is told once.
   bool _startedFresh = false;
 
   /// Looks at the phone and, the first time, starts the download. Safe to
@@ -86,7 +81,6 @@ class AiSetupController extends GetxController {
     if (_started) return;
     _started = true;
     await manager.reload();
-    _noticeSeen = (await settings.get(noticeKey)) == '1';
     final done = (await settings.get(doneKey)) == '1';
     _startedFresh = !done;
     _evaluated = true;
@@ -140,9 +134,8 @@ class AiSetupController extends GetxController {
 
   /// The user has read the message about a phone that cannot take the model.
   Future<void> acknowledgeNotice() async {
-    _noticeSeen = true;
     needsNotice.value = false;
-    await settings.set(noticeKey, '1');
+    _startedFresh = false;
     await _markDone();
   }
 }

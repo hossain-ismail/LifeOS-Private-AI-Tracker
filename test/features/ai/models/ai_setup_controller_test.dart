@@ -232,6 +232,22 @@ void main() {
     expect(downloader.started, [_q4]);
   });
 
+  test(
+    'asking again while a download runs does not start a second one',
+    () async {
+      downloader.gate = Completer<void>();
+      final c = make();
+      final run = c.start();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      await c.downloadNow();
+      expect(downloader.started, [_q4]);
+      downloader.gate!.complete();
+      await run;
+      expect(downloader.started, [_q4]);
+    },
+  );
+
   test('shows progress while the download runs', () async {
     downloader.gate = Completer<void>();
     final c = make();
