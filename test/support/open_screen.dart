@@ -7,7 +7,6 @@ import 'package:lifeos/app/app.dart';
 import 'package:lifeos/app/startup/app_startup.dart';
 import 'package:lifeos/core/device/device_profile_source.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_parser.dart';
-import 'package:lifeos/features/ai/voice/domain/speech_engine.dart';
 import 'package:lifeos/features/steps/domain/step_source.dart';
 import 'package:lifeos/features/settings/domain/change_currency.dart';
 import 'package:lifeos/features/settings/theme_setting.dart';
@@ -53,7 +52,6 @@ import 'package:lifeos/features/profile/domain/user_profile.dart';
 
 import '../features/ai/models/fakes.dart';
 import '../features/finance/fakes.dart';
-import '../features/ai/voice/fakes.dart';
 import '../features/documents/fakes.dart';
 import '../features/goals/fakes.dart';
 import '../features/health/fakes.dart';
@@ -102,7 +100,6 @@ Future<FakeProfileRepository> openScreen(
   FakeDocumentRepository? documents,
   AiModelFakes? aiModels,
   bool quickAdd = false,
-  FakeSpeechEngine? voice,
   StepSource? steps,
   ChangeCurrency? changeCurrency,
 }) async {
@@ -279,7 +276,6 @@ Future<FakeProfileRepository> openScreen(
         AskLexicon.parse(File('assets/ask/lexicon.json').readAsStringSync()),
       ),
     );
-    if (voice != null) Get.put<SpeechEngine>(voice);
     Get.put<GuardrailPipeline>(GuardrailPipeline(guard));
     Get.put<QuickLexicon>(lexicon);
     Get.put<QuickAddService>(

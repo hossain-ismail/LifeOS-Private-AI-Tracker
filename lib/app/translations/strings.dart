@@ -4430,73 +4430,6 @@ abstract class Strings {
     en: 'Delete document',
     bn: 'ডকুমেন্ট মুছুন',
   );
-  static const voiceMic = AppString('voice.mic', en: 'Speak', bn: 'বলুন');
-  static const voiceStop = AppString('voice.stop', en: 'Stop', bn: 'থামান');
-  static const voiceListening = AppString(
-    'voice.listening',
-    en: 'Listening… speak now. Tap stop when you are done.',
-    bn: 'শুনছি… এখন বলুন। শেষ হলে থামান চাপুন।',
-  );
-  static const voiceLangBn = AppString(
-    'voice.langBn',
-    en: 'Bangla',
-    bn: 'বাংলা',
-  );
-  static const voiceLangEn = AppString(
-    'voice.langEn',
-    en: 'English',
-    bn: 'ইংরেজি',
-  );
-  static const voiceSpokenLanguage = AppString(
-    'voice.spokenLanguage',
-    en: 'Language you speak',
-    bn: 'যে ভাষায় বলবেন',
-  );
-  static const voiceExplainTitle = AppString(
-    'voice.explainTitle',
-    en: 'Use your voice?',
-    bn: 'কথা বলে লিখবেন?',
-  );
-  static const voiceExplainBody = AppString(
-    'voice.explainBody',
-    en: 'LifeOS needs the microphone to turn your speech into text. It listens only while it says "Listening", and the speech is recognised on your phone, never sent to a server by LifeOS. You read the text and press Add; speaking alone saves nothing.',
-    bn: 'আপনার কথা লেখায় বদলাতে LifeOS-এর মাইক্রোফোন লাগবে। "শুনছি" লেখা থাকলে তবেই শোনে, আর কথা আপনার ফোনেই চেনা হয় — LifeOS কোনো সার্ভারে পাঠায় না। আপনি লেখাটা পড়ে যোগ করুন চাপবেন; শুধু বললে কিছু সেভ হয় না।',
-  );
-  static const voiceExplainContinue = AppString(
-    'voice.explainContinue',
-    en: 'Continue',
-    bn: 'চালিয়ে যান',
-  );
-  static const voiceExplainNotNow = AppString(
-    'voice.explainNotNow',
-    en: 'Not now',
-    bn: 'এখন না',
-  );
-  static const voiceErrPermission = AppString(
-    'voice.errPermission',
-    en: 'The microphone is off for LifeOS. Turn it on in your phone: Settings, Apps, LifeOS, Permissions.',
-    bn: 'LifeOS-এর জন্য মাইক্রোফোন বন্ধ। ফোনের সেটিংস, অ্যাপস, LifeOS, পারমিশনস থেকে চালু করুন।',
-  );
-  static const voiceErrUnavailable = AppString(
-    'voice.errUnavailable',
-    en: 'This phone has no speech recognizer I can use. You can still type.',
-    bn: 'এই ফোনে আমি ব্যবহার করতে পারি এমন স্পিচ রিকগনাইজার নেই। তবে টাইপ করতে পারেন।',
-  );
-  static const voiceErrLanguage = AppString(
-    'voice.errLanguage',
-    en: 'Speech recognition for @language is not installed on this phone for offline use. LifeOS never sends your voice online. Install it in your phone settings (Google app, Settings, Voice, Offline speech recognition), or type instead.',
-    bn: 'এই ফোনে @language-এর অফলাইন স্পিচ রিকগনিশন নেই। LifeOS আপনার কণ্ঠ কখনো অনলাইনে পাঠায় না। ফোনের সেটিংসে (Google অ্যাপ, সেটিংস, ভয়েস, অফলাইন স্পিচ রিকগনিশন) ইনস্টল করুন, অথবা টাইপ করুন।',
-  );
-  static const voiceErrNoSpeech = AppString(
-    'voice.errNoSpeech',
-    en: 'I did not hear anything. Try again.',
-    bn: 'কিছু শুনতে পাইনি। আবার চেষ্টা করুন।',
-  );
-  static const voiceErrFailed = AppString(
-    'voice.errFailed',
-    en: 'Voice input did not work. You can type instead.',
-    bn: 'ভয়েস ইনপুট কাজ করেনি। টাইপ করতে পারেন।',
-  );
   static const askDocsFound = AppString(
     'ask.docsFound',
     en: 'This is what your documents say:',
@@ -5721,21 +5654,6 @@ abstract class Strings {
     documentDeleteTitle,
     documentDeleteBody,
     documentDelete,
-    voiceMic,
-    voiceStop,
-    voiceListening,
-    voiceLangBn,
-    voiceLangEn,
-    voiceSpokenLanguage,
-    voiceExplainTitle,
-    voiceExplainBody,
-    voiceExplainContinue,
-    voiceExplainNotNow,
-    voiceErrPermission,
-    voiceErrUnavailable,
-    voiceErrLanguage,
-    voiceErrNoSpeech,
-    voiceErrFailed,
     askDocsFound,
     askDocsNone,
     askMetricHeart,
