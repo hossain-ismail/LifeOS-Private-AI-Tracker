@@ -231,9 +231,9 @@ void main() {
         expect(text, contains('(৳20,000)'));
         expect(text, contains('You usually save about ৳10,000 a month.'));
       });
-      test('a bigger price is shown in months of income', () {
+      test('a bigger price is shown as a multiple of income', () {
         final text = say(run(50000, opening: 6000000, transactions: history));
-        expect(text, contains('about 2.5 months of your usual income'));
+        expect(text, contains('about 2.5× your usual monthly income'));
       });
       test('a shortfall says how many months of saving it would take', () {
         // Balance is 10,000 + 40,000 - 12,000 - 8,000 - 1,000 = 29,000.
@@ -255,6 +255,30 @@ void main() {
         );
         expect(text, contains('spent all you earned'));
         expect(text, isNot(contains('You usually save')));
+      });
+      test(
+        'exactly one month of income is shown as a multiple, not percent',
+        () {
+          final text = say(run(20000, opening: 6000000, transactions: history));
+          expect(text, contains('about 1× your usual monthly income'));
+          final more = say(run(30000, opening: 6000000, transactions: history));
+          expect(more, contains('about 1.5× your usual monthly income'));
+          expect(more, isNot(contains('% of your usual')));
+        },
+      );
+      test('saving exactly nothing is not shown as "save ৳0"', () {
+        final text = say(
+          run(
+            3000,
+            transactions: [
+              income(11, 1000000),
+              spentIn(11, 1000000),
+              ...tenDays,
+            ],
+          ),
+        );
+        expect(text, contains('spent all you earned'));
+        expect(text, isNot(contains('save about')));
       });
       test('in Bangla, with Bangla digits', () {
         Get.locale = const Locale('bn');

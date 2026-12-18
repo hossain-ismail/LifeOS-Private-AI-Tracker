@@ -4257,8 +4257,8 @@ abstract class Strings {
   );
   static const askAffordIncomeMonths = AppString(
     'ask.afford.incomeMonths',
-    en: 'That is about @months months of your usual income (@income a month).',
-    bn: 'এটা আপনার সাধারণ আয়ের (মাসে @income) প্রায় @months মাসের সমান।',
+    en: 'That is about @months× your usual monthly income (@income).',
+    bn: 'এটা আপনার মাসের সাধারণ আয়ের (@income) প্রায় @months গুণ।',
   );
   static const askAffordSaves = AppString(
     'ask.afford.saves',
