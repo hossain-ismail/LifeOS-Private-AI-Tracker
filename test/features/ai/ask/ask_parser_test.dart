@@ -13,6 +13,39 @@ void main() {
       parser.parse(s, categoryNames: own);
 
   group('periods', () {
+    test('"so far" with a period keeps that period', () {
+      expect(
+        q('How much have I spent so far this month?')!.period,
+        AskPeriod.thisMonth,
+      );
+      expect(
+        q('How much have I spent in total this year so far?')!.period,
+        AskPeriod.thisYear,
+      );
+      expect(
+        q('এই মাসে এখন পর্যন্ত কত খরচ হয়েছে?')!.period,
+        AskPeriod.thisMonth,
+      );
+      expect(q('How much have I spent so far?')!.period, AskPeriod.allTime);
+      expect(q('How much have I spent ever?')!.period, AskPeriod.allTime);
+    });
+    test('possessive forms: today\'s, month\'s', () {
+      final a = q(
+        'What is the difference between today\'s and yesterday\'s spending?',
+      )!;
+      expect(a.period, AskPeriod.today);
+      expect(a.compareTo, AskPeriod.yesterday);
+      final b = q(
+        'Is this month\'s spending higher or lower than last month\'s?',
+      )!;
+      expect(b.period, AskPeriod.thisMonth);
+      expect(b.compareTo, AskPeriod.lastMonth);
+      final c = q('আজ আর গতকালের খরচের পার্থক্য কত?')!;
+      expect(c.period, AskPeriod.today);
+      expect(c.compareTo, AskPeriod.yesterday);
+      final d = q('এই মাসের খরচ গত মাসের চেয়ে বেশি নাকি কম?')!;
+      expect(d.compareTo, AskPeriod.lastMonth);
+    });
     test('named periods in three languages', () {
       expect(q('How much did I spend today?')!.period, AskPeriod.today);
       expect(q('গতকাল কত খরচ হয়েছে?')!.period, AskPeriod.yesterday);
