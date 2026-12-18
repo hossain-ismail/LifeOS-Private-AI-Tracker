@@ -16,7 +16,9 @@ By **CodeNestify** · Package `com.codenestify.lifeos` · Version 1.1.2
 
 [![Watch the demo video](readme-media/01-home.jpg)](readme-media/lifeos-demo.mp4)
 
-▶ Click the picture to watch the demo video (`readme-media/lifeos-demo.mp4`, about 2 minutes).
+▶ **[Watch the full-quality demo video on Google Drive](https://drive.google.com/file/d/1CjRXvHmVLTbLNP3wbcFjFl2bCJG0O_nQ/view?usp=sharing)** (1920×1080).
+
+The picture above opens a smaller copy of the video that is stored in this repository (`readme-media/lifeos-demo.mp4`, about 2 minutes).
 
 ## Screenshots
 
