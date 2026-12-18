@@ -2,6 +2,7 @@
  "note": "Words the Ask rules look for (Bangla, Banglish, English). Lower case. A word ending in * matches any ending.",
  "periods": {
   "today": [
+   "todays",
    "today",
    "আজ",
    "আজকে",
@@ -13,6 +14,7 @@
    "ajker"
   ],
   "yesterday": [
+   "yesterdays",
    "yesterday",
    "গতকাল",
    "gotokal",
@@ -33,6 +35,7 @@
    "goto raat"
   ],
   "this_week": [
+   "this weeks",
    "this week",
    "এই সপ্তাহে",
    "এই সপ্তাহ",
@@ -47,6 +50,7 @@
    "ei soptaher"
   ],
   "last_week": [
+   "last weeks",
    "last week",
    "past week",
    "গত সপ্তাহে",
@@ -63,6 +67,7 @@
    "goto soptaher"
   ],
   "this_month": [
+   "this months",
    "this month",
    "এই মাসে",
    "এই মাস",
@@ -76,6 +81,7 @@
    "ei maaser"
   ],
   "last_month": [
+   "last months",
    "last month",
    "গত মাসে",
    "গত মাস",
@@ -90,6 +96,7 @@
    "goto maaser"
   ],
   "this_year": [
+   "this years",
    "this year",
    "এই বছর",
    "এই বছরে",
@@ -99,6 +106,7 @@
    "ei bochorer"
   ],
   "last_year": [
+   "last years",
    "last year",
    "গত বছর",
    "গত বছরে",
@@ -263,6 +271,11 @@
   "ei soptahe"
  ],
  "compare": [
+  "difference between",
+  "higher or lower",
+  "more or less",
+  "পার্থক্য",
+  "বেশি নাকি কম",
   "than last",
   "compared",
   "compare",

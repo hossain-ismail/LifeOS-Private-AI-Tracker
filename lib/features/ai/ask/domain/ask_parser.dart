@@ -615,7 +615,6 @@ class AskParser {
             'yesterday',
           ]
         : [
-            'all_time',
             'last_night',
             'last_week',
             'last_month',
@@ -625,6 +624,8 @@ class AskParser {
             'this_year',
             'yesterday',
             'today',
+            // "so far this month" is this month; "so far" alone is everything.
+            'all_time',
           ];
     for (final name in order) {
       final phrases = lexicon.periods[name];
