@@ -242,6 +242,12 @@ void main() {
         expect(text, startsWith('Not now'));
         expect(text, contains('the missing ৳41,000 would take about 5 months'));
       });
+      test('one month of saving is not "1 months"', () {
+        // Balance 29,000; price 35,000: missing 6,000, saving 10,000.
+        final text = say(run(35000, transactions: history));
+        expect(text, contains('would take about 1 month.'));
+        expect(text, isNot(contains('1 months')));
+      });
       test('spending all the income says nothing was left to save', () {
         final text = say(
           run(

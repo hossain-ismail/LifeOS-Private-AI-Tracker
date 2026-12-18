@@ -437,11 +437,16 @@ class AskAnswerFormatter {
       saving = Strings.askAffordNoSaving.text;
     } else if (price > have) {
       final missing = price - have;
-      saving = Strings.askAffordSavesMonths.withParams({
-        'amount': _money(u.savingMinor),
-        'missing': _money(missing),
-        'months': _digits((missing / u.savingMinor).ceil()),
-      });
+      final months = (missing / u.savingMinor).ceil();
+      saving =
+          (months == 1
+                  ? Strings.askAffordSavesOneMonth
+                  : Strings.askAffordSavesMonths)
+              .withParams({
+                'amount': _money(u.savingMinor),
+                'missing': _money(missing),
+                'months': _digits(months),
+              });
     } else {
       saving = Strings.askAffordSaves.withParams({
         'amount': _money(u.savingMinor),

@@ -4270,6 +4270,11 @@ abstract class Strings {
     en: 'You usually save about @amount a month, so the missing @missing would take about @months months.',
     bn: 'আপনি সাধারণত মাসে প্রায় @amount জমান, তাই ঘাটতি @missing পূরণ করতে প্রায় @months মাস লাগবে।',
   );
+  static const askAffordSavesOneMonth = AppString(
+    'ask.afford.savesOneMonth',
+    en: 'You usually save about @amount a month, so the missing @missing would take about 1 month.',
+    bn: 'আপনি সাধারণত মাসে প্রায় @amount জমান, তাই ঘাটতি @missing পূরণ করতে প্রায় ১ মাস লাগবে।',
+  );
   static const askAffordNoSaving = AppString(
     'ask.afford.noSaving',
     en: 'In recent months you spent all you earned, so nothing was left to save.',
@@ -5623,6 +5628,7 @@ abstract class Strings {
     askAffordIncomeMonths,
     askAffordSaves,
     askAffordSavesMonths,
+    askAffordSavesOneMonth,
     askAffordNoSaving,
     askItemSpent,
     askItemPrices,
