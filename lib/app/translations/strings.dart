@@ -4250,6 +4250,31 @@ abstract class Strings {
     en: 'It fits your monthly budget.',
     bn: 'মাসিক বাজেটের মধ্যেই থাকবে।',
   );
+  static const askAffordIncomePart = AppString(
+    'ask.afford.incomePart',
+    en: 'That is about @percent% of your usual monthly income (@income).',
+    bn: 'এটা আপনার মাসের সাধারণ আয়ের (@income) প্রায় @percent%।',
+  );
+  static const askAffordIncomeMonths = AppString(
+    'ask.afford.incomeMonths',
+    en: 'That is about @months× your usual monthly income (@income).',
+    bn: 'এটা আপনার মাসের সাধারণ আয়ের (@income) প্রায় @months গুণ।',
+  );
+  static const askAffordSaves = AppString(
+    'ask.afford.saves',
+    en: 'You usually save about @amount a month.',
+    bn: 'আপনি সাধারণত মাসে প্রায় @amount জমান।',
+  );
+  static const askAffordSavesMonths = AppString(
+    'ask.afford.savesMonths',
+    en: 'You usually save about @amount a month, so the missing @missing would take about @months months.',
+    bn: 'আপনি সাধারণত মাসে প্রায় @amount জমান, তাই ঘাটতি @missing পূরণ করতে প্রায় @months মাস লাগবে।',
+  );
+  static const askAffordNoSaving = AppString(
+    'ask.afford.noSaving',
+    en: 'In recent months you spent all you earned, so nothing was left to save.',
+    bn: 'সাম্প্রতিক মাসগুলোতে যা আয় করেছেন সবই খরচ হয়েছে, জমানোর মতো কিছু থাকেনি।',
+  );
   static const askItemSpent = AppString(
     'ask.item.spent',
     en: 'You spent @amount on @item @period (@n times).',
@@ -5594,6 +5619,11 @@ abstract class Strings {
     askAffordNoPace,
     askAffordOverBudget,
     askAffordInBudget,
+    askAffordIncomePart,
+    askAffordIncomeMonths,
+    askAffordSaves,
+    askAffordSavesMonths,
+    askAffordNoSaving,
     askItemSpent,
     askItemPrices,
     askItemEach,
