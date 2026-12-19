@@ -1,3 +1,4 @@
+import '../../../../app/edition.dart';
 import '../../guardrails/domain/text_normalizer.dart';
 import '../../models/domain/llm_engine.dart';
 import 'clause_parser.dart';
@@ -16,6 +17,12 @@ import 'segmenter.dart';
 ///    model, one clause at a time.
 /// 3. Whatever the model returns must use numbers that are in the user's own
 ///    text; anything else is dropped. Nothing is ever saved from here.
+/// Kinds the Google Play edition does not record.
+bool _isMedical(QuickAddKind kind) =>
+    kind == QuickAddKind.bp ||
+    kind == QuickAddKind.glucose ||
+    kind == QuickAddKind.medicine;
+
 class QuickAddService {
   QuickAddService({required this.lexicon, this.engine, this.ensureModel})
     : _clauses = ClauseParser(lexicon);
@@ -55,7 +62,12 @@ class QuickAddService {
     var dropped = 0;
     var carriedDay = 0;
 
-    void add(ProposedItem item) {
+    void add(ProposedItem item, String clause) {
+      // The Google Play edition records no blood pressure, sugar or medicine.
+      if (!Edition.medical && _isMedical(item.kind)) {
+        unclear.add(clause);
+        return;
+      }
       final missing = item.missing;
       if (missing.isEmpty) {
         items.add(item);
@@ -81,7 +93,7 @@ class QuickAddService {
           days: result.rangeDays,
           each: result.each,
         )) {
-          add(part);
+          add(part, clause);
         }
         continue;
       }
@@ -114,7 +126,7 @@ class QuickAddService {
       var kept = 0;
       for (final item in proposal.items) {
         if (_usesOnlyGivenNumbers(item, result.numbers)) {
-          add(item.copyWith(dayOffset: day));
+          add(item.copyWith(dayOffset: day), clause);
           kept++;
         } else {
           dropped++;

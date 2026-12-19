@@ -1,3 +1,5 @@
+import '../../../../app/edition.dart';
+
 import 'dart:math' as math;
 
 import '../../../../shared/time/user_clock.dart';
@@ -98,8 +100,19 @@ class AskExecutor {
     'Hobby': 'hobby',
   };
 
+  /// Blood pressure, sugar, heart rate and medicines are not part of the
+  /// Google Play edition, so they are answered as "not something I track".
+  static bool _isMedical(AskQuery q) =>
+      q.tool == AskTool.medicationAdherence ||
+      q.metric == AskMetric.bp ||
+      q.metric == AskMetric.glucose ||
+      q.metric == AskMetric.heartRate;
+
   AskResult run(AskQuery q) {
     final range = _periods.resolve(q.period);
+    if (!Edition.medical && _isMedical(q)) {
+      return UnsupportedResult(query: q, range: range);
+    }
     switch (q.tool) {
       case AskTool.expenseTotal:
         return _moneyTotal(q, range, TransactionType.expense);
@@ -1006,7 +1019,10 @@ class AskExecutor {
 
   List<T> _health<T extends HealthRecord>(DayRange range) => [
     for (final r in data.health)
-      if (r is T && range.contains(data.clock.dayOf(r.recordedAt))) r,
+      if (r is T &&
+          Edition.allows(r.kind) &&
+          range.contains(data.clock.dayOf(r.recordedAt)))
+        r,
   ]..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
 
   AskResult _sleep(AskQuery q, DayRange range) {
