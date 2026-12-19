@@ -18,13 +18,14 @@ import '../../../shared/widgets/round_buttons.dart';
 import '../../../shared/widgets/soft_card.dart';
 import '../../profile/domain/app_language.dart';
 import '../../../shared/time/user_clock.dart';
+import '../../../app/edition.dart';
 import '../domain/health_record.dart';
 import 'health_controller.dart';
 import 'medicines_controller.dart';
 import 'health_labels.dart';
 
 /// The order the kinds are offered and shown in.
-const List<HealthKind> healthKinds = [
+const List<HealthKind> _allHealthKinds = [
   HealthKind.bp,
   HealthKind.glucose,
   HealthKind.weight,
@@ -32,6 +33,13 @@ const List<HealthKind> healthKinds = [
   HealthKind.sleep,
   HealthKind.exercise,
   HealthKind.height,
+];
+
+/// The kinds this edition offers (no blood pressure, sugar or heart rate in
+/// the Google Play edition).
+List<HealthKind> get healthKinds => [
+  for (final k in _allHealthKinds)
+    if (Edition.allows(k)) k,
 ];
 
 void openHealthForm(HealthKind kind, {HealthRecord? record}) =>
@@ -88,7 +96,7 @@ class HealthTab extends GetView<HealthController> {
               SizedBox(height: 14.w),
               const _ChartsLink(),
               const _FoodLink(),
-              const _MedicinesLink(),
+              if (Edition.medical) const _MedicinesLink(),
               const _Recent(),
               SizedBox(height: 8.w),
               Text(

@@ -24,6 +24,7 @@ import '../../features/goals/presentation/goals_controller.dart';
 import 'finance_bindings.dart';
 import 'goals_bindings.dart';
 import 'health_bindings.dart';
+import '../edition.dart';
 import 'medicine_bindings.dart';
 import 'time_bindings.dart';
 
@@ -84,7 +85,7 @@ class ShellBinding extends Bindings {
     if (Get.isRegistered<WatchHealthRecords>() &&
         Get.isRegistered<UserContext>()) {
       Get.lazyPut<HealthController>(makeHealthController);
-      if (Get.isRegistered<WatchMedicines>()) {
+      if (Edition.medical && Get.isRegistered<WatchMedicines>()) {
         // Shared by the Health tab's card and the Medicines screen. No timer
         // here: the screen's own controller refreshes while it is open.
         Get.lazyPut<MedicinesController>(makeMedicinesController);

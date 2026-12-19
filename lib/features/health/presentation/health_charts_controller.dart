@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 
+import '../../../app/edition.dart';
 import '../../../shared/time/user_clock.dart';
 import '../../finance/presentation/user_context.dart';
 import '../domain/health_record.dart';
@@ -9,11 +10,17 @@ import '../domain/health_trends.dart';
 import '../domain/health_use_cases.dart';
 
 /// What a chart can show.
-const List<HealthKind> chartKinds = [
+const List<HealthKind> _allChartKinds = [
   HealthKind.bp,
   HealthKind.glucose,
   HealthKind.weight,
   HealthKind.heartRate,
+];
+
+/// The kinds this edition can chart.
+List<HealthKind> get chartKinds => [
+  for (final k in _allChartKinds)
+    if (Edition.allows(k)) k,
 ];
 
 /// One line of a chart and the words for it.
@@ -32,10 +39,14 @@ class HealthChartsController extends GetxController {
   HealthChartsController({
     required WatchHealthRecords watchRecords,
     required UserContext context,
-    HealthKind initialKind = HealthKind.bp,
+    HealthKind? initialKind,
   }) : _watchRecords = watchRecords,
        _context = context,
-       kind = initialKind.obs;
+       kind =
+           (initialKind != null && Edition.allows(initialKind)
+                   ? initialKind
+                   : Edition.firstKind)
+               .obs;
 
   final WatchHealthRecords _watchRecords;
   final UserContext _context;

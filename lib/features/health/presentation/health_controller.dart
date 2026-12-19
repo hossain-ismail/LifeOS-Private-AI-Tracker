@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 
+import '../../../app/edition.dart';
 import '../../../shared/time/user_clock.dart';
 import '../../finance/presentation/user_context.dart';
 import '../domain/health_math.dart';
@@ -49,7 +50,10 @@ class HealthController extends GetxController {
       _watchLatest().listen((m) {
         latest
           ..clear()
-          ..addAll(m);
+          ..addAll({
+            for (final e in m.entries)
+              if (Edition.allows(e.key)) e.key: e.value,
+          });
       }),
     );
     _listen();
@@ -62,7 +66,10 @@ class HealthController extends GetxController {
     final from = clock.startOfDay(today.addDays(-(recentDays - 1)));
     final to = clock.startOfDay(today.addDays(1));
     _recordsSubscription = _watchRecords(from, to).listen((list) {
-      records.assignAll(list);
+      records.assignAll([
+        for (final r in list)
+          if (Edition.allows(r.kind)) r,
+      ]);
       loaded.value = true;
     });
   }

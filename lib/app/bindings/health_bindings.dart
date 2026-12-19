@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../features/finance/presentation/user_context.dart';
+import '../edition.dart';
 import '../../features/health/domain/health_record.dart';
 import '../../features/health/domain/health_use_cases.dart';
 import '../../features/health/presentation/health_charts_controller.dart';
@@ -23,9 +24,10 @@ class HealthFormBinding extends Bindings {
     final record = map['record'] is HealthRecord
         ? map['record'] as HealthRecord
         : null;
+    final asked = map['kind'] is HealthKind ? map['kind'] as HealthKind : null;
     final kind =
         record?.kind ??
-        (map['kind'] is HealthKind ? map['kind'] as HealthKind : HealthKind.bp);
+        (asked != null && Edition.allows(asked) ? asked : Edition.firstKind);
     Get.lazyPut<HealthFormController>(
       () => HealthFormController(
         kind: kind,
@@ -46,7 +48,7 @@ class HealthChartsBinding extends Bindings {
     final arguments = Get.arguments;
     final kind = arguments is Map && arguments['kind'] is HealthKind
         ? arguments['kind'] as HealthKind
-        : HealthKind.bp;
+        : Edition.firstKind;
     Get.lazyPut<HealthChartsController>(
       () => HealthChartsController(
         watchRecords: Get.find<WatchHealthRecords>(),
