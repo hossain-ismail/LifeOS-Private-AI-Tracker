@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../../features/profile/domain/app_module.dart';
 import '../../features/profile/domain/currency.dart';
 import 'app_string.dart';
@@ -1416,7 +1417,8 @@ abstract class Strings {
   static AppString moduleDescription(AppModule module) => switch (module) {
     AppModule.money => moduleMoneyDesc,
     AppModule.time => moduleTimeDesc,
-    AppModule.health => moduleHealthDesc,
+    AppModule.health =>
+      Edition.medical ? moduleHealthDesc : moduleHealthDescPlay,
     AppModule.medicines => moduleMedicinesDesc,
   };
 
@@ -4275,6 +4277,48 @@ abstract class Strings {
     en: 'You usually save about @amount a month, so the missing @missing would take about 1 month.',
     bn: 'আপনি সাধারণত মাসে প্রায় @amount জমান, তাই ঘাটতি @missing পূরণ করতে প্রায় ১ মাস লাগবে।',
   );
+  // ---- Google Play edition wording (no medical features) ------------------
+  static const askUnsupportedPlay = AppString(
+    'ask.unsupported.play',
+    en: 'I can\'t answer that yet. I can help with your money, time, sleep, weight and exercise.',
+    bn: 'এটার উত্তর আমি এখনো দিতে পারি না। আমি আপনার টাকা, সময়, ঘুম, ওজন ও ব্যায়াম নিয়ে সাহায্য করতে পারি।',
+  );
+  static const quickHintPlay = AppString(
+    'quick.hint.play',
+    en: 'Lunch 12, studied 2 hours, weight 70 kg',
+    bn: 'দুপুরে ভাত ১২, ২ ঘণ্টা পড়েছি, ওজন ৭০ কেজি',
+  );
+  static const demoHealthInputPlay = AppString(
+    'demo.health.input.play',
+    en: 'Weight 70 kg',
+    bn: 'ওজন ৭০ কেজি',
+  );
+  static const demoHealthTitlePlay = AppString(
+    'demo.health.title.play',
+    en: 'Weight',
+    bn: 'ওজন',
+  );
+  static const demoHealthDetailPlay = AppString(
+    'demo.health.detail.play',
+    en: '70 kg',
+    bn: '৭০ কেজি',
+  );
+  static const moduleHealthDescPlay = AppString(
+    'module.health.desc.play',
+    en: 'Sleep, food, walking, weight',
+    bn: 'ঘুম, খাবার, হাঁটা, ওজন',
+  );
+  static const documentsEmptyBodyPlay = AppString(
+    'documents.emptyBody.play',
+    en: 'Type or paste a note, a bill or a list. Then ask about it in the chat, for example "What did I write about the electricity bill?".',
+    bn: 'নোট, বিল বা তালিকা লিখুন বা পেস্ট করুন। তারপর চ্যাটে জিজ্ঞেস করুন, যেমন "বিদ্যুৎ বিল নিয়ে কী লিখেছিলাম?"।',
+  );
+  static const settingsDocumentsDescPlay = AppString(
+    'settings.documentsDesc.play',
+    en: 'Notes and lists you can ask about',
+    bn: 'নোট ও তালিকা, যা নিয়ে প্রশ্ন করা যায়',
+  );
+
   static const askAffordNoSaving = AppString(
     'ask.afford.noSaving',
     en: 'In recent months you spent all you earned, so nothing was left to save.',
@@ -5630,6 +5674,14 @@ abstract class Strings {
     askAffordSavesMonths,
     askAffordSavesOneMonth,
     askAffordNoSaving,
+    askUnsupportedPlay,
+    quickHintPlay,
+    demoHealthInputPlay,
+    demoHealthTitlePlay,
+    demoHealthDetailPlay,
+    moduleHealthDescPlay,
+    documentsEmptyBodyPlay,
+    settingsDocumentsDescPlay,
     askItemSpent,
     askItemPrices,
     askItemEach,

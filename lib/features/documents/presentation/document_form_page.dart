@@ -1,3 +1,5 @@
+import '../../../app/edition.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -37,7 +39,8 @@ class DocumentFormPage extends GetView<DocumentFormController> {
                 onChanged: controller.setType,
                 options: [
                   for (final t in DocumentType.values)
-                    (t, documentTypeLabel(t).text),
+                    if (Edition.medical || t == DocumentType.note)
+                      (t, documentTypeLabel(t).text),
                 ],
               ),
             ),

@@ -1,3 +1,5 @@
+import '../../../../app/edition.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -151,7 +153,12 @@ class _InputBar extends StatelessWidget {
               textInputAction: TextInputAction.newline,
               style: TextStyle(fontSize: 15.sp),
               decoration: InputDecoration(
-                hintText: previous.isEmpty ? Strings.quickHint.text : previous,
+                hintText: previous.isEmpty
+                    ? (Edition.medical
+                              ? Strings.quickHint
+                              : Strings.quickHintPlay)
+                          .text
+                    : previous,
                 hintMaxLines: 2,
                 filled: true,
                 fillColor: scheme.onSurface.withValues(alpha: 0.05),

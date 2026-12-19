@@ -1,3 +1,5 @@
+import '../../../../app/edition.dart';
+
 import 'dart:math' as math;
 
 import '../../../../app/translations/app_string.dart';
@@ -551,7 +553,12 @@ class AskAnswerFormatter {
       case DocumentsResult():
         return documents(r.hits);
       case UnsupportedResult():
-        return AskAnswer(Strings.askUnsupported.text);
+        return AskAnswer(
+          (Edition.medical
+                  ? Strings.askUnsupported
+                  : Strings.askUnsupportedPlay)
+              .text,
+        );
       case ForecastResult():
         return _forecast(r);
       case BudgetResult():

@@ -1,3 +1,5 @@
+import '../../../app/edition.dart';
+
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +19,12 @@ class DocumentFormController extends GetxController {
     this.editing,
     void Function()? onDone,
   }) : _onDone = onDone ?? Get.back,
-       type = (editing?.type ?? DocumentType.prescription).obs;
+       type =
+           (editing?.type ??
+                   (Edition.medical
+                       ? DocumentType.prescription
+                       : DocumentType.note))
+               .obs;
 
   final AddDocument addDocument;
   final UpdateDocument updateDocument;

@@ -1,3 +1,4 @@
+import '../edition.dart';
 import '../../features/backup/domain/backup_service.dart';
 import '../../features/documents/domain/document_use_cases.dart';
 
@@ -103,7 +104,11 @@ class SettingsPage extends StatelessWidget {
                       icon: Icons.description_outlined,
                       color: AppColors.indigo,
                       title: Strings.settingsDocuments.text,
-                      subtitle: Strings.settingsDocumentsDesc.text,
+                      subtitle:
+                          (Edition.medical
+                                  ? Strings.settingsDocumentsDesc
+                                  : Strings.settingsDocumentsDescPlay)
+                              .text,
                       trailing: _chevron(scheme),
                       onTap: () => Get.toNamed<void>(AppRoutes.documents),
                     ),

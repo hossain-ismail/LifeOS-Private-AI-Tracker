@@ -1,3 +1,5 @@
+import '../../../app/edition.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -85,7 +87,10 @@ class _List extends GetView<DocumentsController> {
             ),
             SizedBox(height: 6.w),
             Text(
-              Strings.documentsEmptyBody.text,
+              (Edition.medical
+                      ? Strings.documentsEmptyBody
+                      : Strings.documentsEmptyBodyPlay)
+                  .text,
               style: TextStyle(
                 fontSize: 13.sp,
                 height: 1.45,

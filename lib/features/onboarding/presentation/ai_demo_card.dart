@@ -1,3 +1,5 @@
+import '../../../app/edition.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_colors.dart';
@@ -23,7 +25,7 @@ class AiDemoExample {
 }
 
 /// The three stories, one per module, in the module colours of the logo.
-const List<AiDemoExample> aiDemoExamples = [
+const List<AiDemoExample> _fullDemoExamples = [
   AiDemoExample(
     input: Strings.demoMoneyInput,
     title: Strings.demoMoneyTitle,
@@ -46,6 +48,24 @@ const List<AiDemoExample> aiDemoExamples = [
     icon: Icons.schedule_outlined,
   ),
 ];
+
+/// The Google Play edition shows a weight example where the full app shows
+/// blood pressure.
+List<AiDemoExample> get aiDemoExamples => Edition.medical
+    ? _fullDemoExamples
+    : [
+        for (final e in _fullDemoExamples)
+          if (e.input == Strings.demoHealthInput)
+            AiDemoExample(
+              input: Strings.demoHealthInputPlay,
+              title: Strings.demoHealthTitlePlay,
+              detail: Strings.demoHealthDetailPlay,
+              color: e.color,
+              icon: e.icon,
+            )
+          else
+            e,
+      ];
 
 /// A scripted example of what the AI will do: a message is typed, the AI
 /// "thinks", and a card appears. It is an animation only, not the real AI, and
