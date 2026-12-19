@@ -18,7 +18,9 @@ By **CodeNestify** · Package `com.codenestify.lifeos` · Version 1.1.3 · **Goo
 
 [![Watch the demo video](readme-media/01-home.jpg)](readme-media/lifeos-demo.mp4)
 
-The picture above opens the demo video, which is stored in this repository (`readme-media/lifeos-demo.mp4`, about 70 seconds).
+▶ **[Watch the full-quality demo video on Google Drive](https://drive.google.com/file/d/1WQoxJajrIdFugwIoJyoPwM5g0cxjo2J3/view?usp=drive_link)** (1920×1080).
+
+The picture above opens a smaller copy of the video, which is stored in this repository (`readme-media/lifeos-demo.mp4`, about 70 seconds).
 
 ## Download
 
@@ -45,6 +47,16 @@ The app sends nothing anywhere; the model download is its only network use.
 | Health charts | Bangla, English, light and dark |
 |:---:|:---:|
 | <img src="readme-media/07-health.jpg" width="230"> | <img src="readme-media/08-languages-dark.jpg" width="230"> |
+
+More screens:
+
+| Money list | Health charts | Goals |
+|:---:|:---:|:---:|
+| <img src="readme-media/09-money-list.jpg" width="230"> | <img src="readme-media/10-health-charts.jpg" width="230"> | <img src="readme-media/11-goals.jpg" width="230"> |
+
+| Budgets | Notes you can ask about | Backup and export |
+|:---:|:---:|:---:|
+| <img src="readme-media/12-budgets.jpg" width="230"> | <img src="readme-media/13-notes.jpg" width="230"> | <img src="readme-media/14-backup.jpg" width="230"> |
 
 ## Features
 
