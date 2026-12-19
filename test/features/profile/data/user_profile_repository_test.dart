@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lifeos/app/edition.dart';
 import 'package:lifeos/core/database/app_database.dart';
 import 'package:lifeos/core/database/encrypted_database.dart';
 import 'package:lifeos/features/profile/data/user_profile_repository_impl.dart';
@@ -170,6 +171,23 @@ void main() {
         AppModule.medicines,
       });
     });
+
+    test('the Google Play edition drops the Medicines module', () async {
+      Edition.medical = false;
+      addTearDown(() => Edition.medical = true);
+      await insertRaw(modules: 'money,medicines');
+      expect((await repository.get())!.modules, {AppModule.money});
+    });
+
+    test(
+      'the Google Play edition: only Medicines left gets the defaults',
+      () async {
+        Edition.medical = false;
+        addTearDown(() => Edition.medical = true);
+        await insertRaw(modules: 'medicines');
+        expect((await repository.get())!.modules, AppModule.defaults);
+      },
+    );
 
     test('a spaces-only name becomes no name', () async {
       await insertRaw(name: '   ');
