@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:lifeos/app/edition.dart';
 import 'package:lifeos/app/translations/app_translations.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_executor.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_period.dart';
@@ -568,4 +569,33 @@ void main() {
       contains('so far'),
     );
   });
+
+  group(
+    'the "can\'t answer that" reply names only what the edition offers',
+    () {
+      setUp(() => useLocale('en'));
+      tearDown(() => Edition.medical = true);
+
+      const bp = AskQuery(tool: AskTool.metricStats, metric: AskMetric.bp);
+
+      test(
+        'the Play edition does not offer blood pressure, sugar or medicine',
+        () {
+          Edition.medical = false;
+          final text = ask(bp).text;
+          expect(text, contains("can't answer"));
+          expect(text, isNot(contains('blood pressure')));
+          expect(text, isNot(contains('sugar')));
+          expect(text, contains('weight'));
+        },
+      );
+
+      test('the full edition still lists blood pressure and sugar', () {
+        expect(
+          ask(const AskQuery(tool: AskTool.unsupported)).text,
+          contains('blood pressure, sugar'),
+        );
+      });
+    },
+  );
 }

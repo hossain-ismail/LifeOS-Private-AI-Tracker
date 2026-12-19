@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifeos/app/edition.dart';
+import 'package:lifeos/app/translations/strings.dart';
+import 'package:lifeos/features/onboarding/presentation/ai_demo_card.dart';
+import 'package:lifeos/features/profile/domain/app_module.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_executor.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_period.dart';
 import 'package:lifeos/features/ai/ask/domain/ask_query.dart';
@@ -140,6 +143,76 @@ void main() {
           const AskQuery(tool: AskTool.metricStats, metric: AskMetric.weight),
         ),
         isNot(isA<UnsupportedResult>()),
+      );
+    });
+  });
+
+  group('Play edition wording', () {
+    const medicalWords = [
+      'blood',
+      'pressure',
+      'sugar',
+      'medicine',
+      'prescription',
+      'doctor',
+      'pulse',
+      'bp ',
+      'রক্ত',
+      'প্রেশার',
+      'সুগার',
+      'ওষুধ',
+      'প্রেসক্রিপশন',
+      'ডাক্তার',
+    ];
+    final playTexts = [
+      Strings.askUnsupportedPlay,
+      Strings.quickHintPlay,
+      Strings.demoHealthInputPlay,
+      Strings.demoHealthTitlePlay,
+      Strings.demoHealthDetailPlay,
+      Strings.moduleHealthDescPlay,
+      Strings.documentsEmptyBodyPlay,
+      Strings.settingsDocumentsDescPlay,
+    ];
+
+    test('no Play text mentions a medical thing, in English or Bangla', () {
+      for (final t in playTexts) {
+        for (final w in medicalWords) {
+          expect(t.en.toLowerCase(), isNot(contains(w)), reason: t.key);
+          expect(t.bn.toLowerCase(), isNot(contains(w)), reason: t.key);
+        }
+      }
+    });
+
+    test('the Play texts are in the list of all strings', () {
+      for (final t in playTexts) {
+        expect(Strings.all, contains(t), reason: t.key);
+      }
+    });
+
+    test('the onboarding demo shows weight, not blood pressure', () {
+      Edition.medical = false;
+      final inputs = aiDemoExamples.map((e) => e.input).toList();
+      expect(inputs, isNot(contains(Strings.demoHealthInput)));
+      expect(inputs, contains(Strings.demoHealthInputPlay));
+      expect(inputs.length, 3);
+      Edition.medical = true;
+      expect(
+        aiDemoExamples.map((e) => e.input),
+        contains(Strings.demoHealthInput),
+      );
+    });
+
+    test('the Health module text changes with the edition', () {
+      Edition.medical = false;
+      expect(
+        Strings.moduleDescription(AppModule.health),
+        Strings.moduleHealthDescPlay,
+      );
+      Edition.medical = true;
+      expect(
+        Strings.moduleDescription(AppModule.health),
+        Strings.moduleHealthDesc,
       );
     });
   });
