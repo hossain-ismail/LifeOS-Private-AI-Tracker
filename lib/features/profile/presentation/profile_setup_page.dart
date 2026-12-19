@@ -1,3 +1,5 @@
+import '../../../app/edition.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -561,6 +563,11 @@ class _ModulesCard extends GetView<ProfileSetupController> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // The Google Play edition has no medicines module.
+    final offered = [
+      for (final m in AppModule.values)
+        if (Edition.medical || m != AppModule.medicines) m,
+    ];
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
       decoration: BoxDecoration(
@@ -570,9 +577,9 @@ class _ModulesCard extends GetView<ProfileSetupController> {
       ),
       child: Column(
         children: [
-          for (var i = 0; i < AppModule.values.length; i++) ...[
-            _ModuleRow(module: AppModule.values[i]),
-            if (i < AppModule.values.length - 1)
+          for (var i = 0; i < offered.length; i++) ...[
+            _ModuleRow(module: offered[i]),
+            if (i < offered.length - 1)
               Divider(height: 1.w, thickness: 1.w, color: scheme.outline),
           ],
         ],

@@ -1,3 +1,4 @@
+import '../../../app/edition.dart';
 import '../domain/app_language.dart';
 import '../domain/app_module.dart';
 import '../domain/currency.dart';
@@ -37,7 +38,11 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   UserProfile? _toEntity(UserProfileRow? row) {
     if (row == null) return null;
 
-    var modules = row.enabledModules;
+    // The Google Play edition has no medicines module, so it can never be on.
+    var modules = {
+      for (final m in row.enabledModules)
+        if (Edition.medical || m != AppModule.medicines) m,
+    };
     if (!modules.any(AppModule.main.contains)) {
       modules = {
         ...AppModule.defaults,
