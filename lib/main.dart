@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'app/app.dart';
+import 'app/edition.dart';
 import 'app/routes/app_routes.dart';
 import 'app/startup/app_startup.dart';
 import 'core/security/secure_key_store.dart';
@@ -11,6 +12,12 @@ import 'features/app_lock/presentation/app_lock_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The Google Play edition has no medical features. Build the full app with
+  // --dart-define=LIFEOS_MEDICAL=true.
+  Edition.medical = const bool.fromEnvironment(
+    'LIFEOS_MEDICAL',
+    defaultValue: false,
+  );
   // The splash screen runs this (opens the database) and shows progress.
   Get.put<AppStartup>(AppStartup());
 
