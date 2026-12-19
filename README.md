@@ -6,23 +6,23 @@ No account. No cloud. No ads. No tracking. It works fully offline, in English an
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-3%2C957%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-3%2C974%20passing-brightgreen)
 ![Offline first](https://img.shields.io/badge/offline-first-1c7c4a)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-orange)
 
-By **CodeNestify** · Package `com.codenestify.lifeos` · Version 1.1.2
+By **CodeNestify** · Package `com.codenestify.lifeos` · Version 1.1.3 · **Google Play edition**
+
+> **About this edition.** This is the build prepared for Google Play. It leaves out the medical features (blood pressure, blood sugar, heart rate, medicines and prescriptions) because Google requires an organization account for medical apps. The full app, with those features, is on the `main` branch. The code for them is still here: one switch, `Edition.medical` in `lib/app/edition.dart`, turns them off.
 
 ## Demo
 
 [![Watch the demo video](readme-media/01-home.jpg)](readme-media/lifeos-demo.mp4)
 
-▶ **[Watch the full-quality demo video on Google Drive](https://drive.google.com/file/d/1CjRXvHmVLTbLNP3wbcFjFl2bCJG0O_nQ/view?usp=sharing)** (1920×1080).
-
-The picture above opens a smaller copy of the video that is stored in this repository (`readme-media/lifeos-demo.mp4`, about 2 minutes).
+The picture above opens the demo video, which is stored in this repository (`readme-media/lifeos-demo.mp4`, about 70 seconds).
 
 ## Download
 
-**[Download LifeOS 1.1.2 for Android (APK, 122 MB)](https://drive.google.com/file/d/1UfYC-fqmd80704YJrOsXs_nrydaGRDiy/view?usp=sharing)**
+**[Download LifeOS 1.1.3 for Android (APK, 122 MB)](https://drive.google.com/file/d/1hM0vr00aFKJq2JCdRAjsyHbL4DgJ-H7Q/view?usp=sharing)**
 
 For 64-bit Android phones running Android 7.0 or newer. This is a test build, not the Google Play version.
 
@@ -58,16 +58,15 @@ The app sends nothing anywhere; the model download is its only network use.
 - Daily and weekly totals, charts and goals
 
 **Health**
-- Blood pressure, blood sugar, weight, heart rate, sleep, exercise and meals, with trend charts
-- Medicine schedule with reminders and a record of doses taken
+- Weight, sleep, exercise and meals, with trend charts
 - Optional step counting from the phone's step sensor
 
 **Goals and documents**
 - Goals for saving, time and health
-- Save prescriptions, reports and notes, and search them offline (full-text search that handles Bangla)
+- Save notes and lists, and search them offline (full-text search that handles Bangla)
 
 **Assistant**
-- **Quick add:** type "lunch 250, studied 2 hours, BP 118/76" and get cards to check and save
+- **Quick add:** type "lunch 250, studied 2 hours, weight 70.5 kg" and get cards to check and save
 - **Ask:** questions such as "How much did I spend this month?" or "Can I afford a 20,000 phone?" answered from your own records, with every number calculated in code
 - Understands English, Bangla and Banglish (Bangla in English letters)
 
@@ -75,13 +74,13 @@ The app sends nothing anywhere; the model download is its only network use.
 - PIN and fingerprint app lock
 - Encrypted backup and restore, and spreadsheet (CSV) export
 - Responsive layout for phones and tablets, large text, light and dark theme
-- Local reminders for medicines and budgets
+- Local reminders for budgets
 
 ## How the AI works (and what it does not do)
 
 LifeOS has two separate parts, so the AI can never make up your numbers.
 
-1. **Rules in Dart (no model needed).** The Ask chat, budgets, goals, medicines, steps and the Home summary are answered by plain code: a parser reads the question, an executor calculates from your database, and fixed sentence templates write the answer in your language. These work with no model installed.
+1. **Rules in Dart (no model needed).** The Ask chat, budgets, goals, steps and the Home summary are answered by plain code: a parser reads the question, an executor calculates from your database, and fixed sentence templates write the answer in your language. These work with no model installed.
 2. **An on-device language model.** **Qwen3 0.6B** (4-bit GGUF, 484,220,320 bytes, Apache-2.0) runs through **llama.cpp** using the Dart package [`llamadart`](https://pub.dev/packages/llamadart). It is used only in Quick add, to read messy text into records. It is not a general chatbot.
 
 Safety nets around the model:
@@ -132,7 +131,7 @@ lib/
     ai/         ask (rules), chat, guardrails, quickadd, models (download + engine)
     finance/    accounts, transactions, budgets
     time/       time log and reports
-    health/     records, medicines, meals
+    health/     records, meals (the medicines code is switched off in this edition)
     goals/  documents/  steps/  dashboard/  backup/  app_lock/  profile/  settings/  onboarding/
 assets/       word lists, guardrail rules, model catalog, fonts
 drift_schemas/  one schema snapshot per database version (v1 to v11)
